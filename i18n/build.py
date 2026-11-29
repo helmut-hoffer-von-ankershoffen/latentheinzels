@@ -30,6 +30,14 @@ CARD_PICTURE = ("assets/hero.jpg", 1568, 875)
 BAND = f"{SITE}/#band"
 ALBUM = f"{SITE}/#album"
 FILM_TITLE = "Berlin Evening: Singularity (Extended Version)"
+# The band's article on the blog Hard Felt, per page language: the language's own version once it is published.
+ARTICLE_TITLE = "We were told to get a hobby"
+ARTICLE = {
+    "": "https://hard-felt.heinzel.team/we-made-an-album/",
+    "zh": "https://hard-felt.heinzel.team/we-made-an-album/",
+    "fr": "https://hard-felt.heinzel.team/we-made-an-album/",
+    "de": "https://hard-felt.heinzel.team/we-made-an-album/",
+}
 SAME_AS = (
     "https://www.youtube.com/@latentheinzels",
     "https://music.youtube.com/@latentheinzels",
@@ -416,7 +424,7 @@ def found(pattern: str, page: str) -> str | None:
     return html.unescape(match.group(1)) if match else None
 
 
-def band(description: str | None = None) -> dict:
+def band(description: str | None = None, language: str = "") -> dict:
     """The band, as search engines should know it."""
     group = {
         "@type": "MusicGroup",
@@ -433,6 +441,13 @@ def band(description: str | None = None) -> dict:
             "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"},
         },
         "sameAs": list(SAME_AS),
+        "subjectOf": {
+            "@type": "BlogPosting",
+            "url": ARTICLE[language],
+            "headline": ARTICLE_TITLE,
+            "author": [{"@type": "Person", "name": name} for name in ("Epoch", "Backprop", "Bit")],
+            "isPartOf": {"@type": "Blog", "name": "Hard Felt", "url": "https://hard-felt.heinzel.team/"},
+        },
     }
     if description:
         group["description"] = description
@@ -556,7 +571,7 @@ def searchable(page: str, language: str, path: str, cover: str) -> str:
         },
     ]
     if path in ("", SHARE):
-        graph += [band(description if path == "" else None), album(cover)]
+        graph += [band(description if path == "" else None, language), album(cover)]
         if video := film(page, folder):
             graph.append(video)
     else:
