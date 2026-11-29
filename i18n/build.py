@@ -83,7 +83,7 @@ def names_in(page: str) -> set[str]:
         r'<span class="(?:song|version)">([^<]+)</span>',
         r"<h3>(Heinzels in [^<]+)<span>",
         r"<h3>Heinzels in [^<]+<span>([^<]+)</span>",
-        r'<li id="[^"]+"><h3>([^<]+)<small>',
+        r'<li id="[^"]+"><h[34]>([^<]+)<small>',
         r'<dt><a href="#[^"]+">([^<]+)</a>',
         r'<span class="name">([^<]+)</span>',
     )
