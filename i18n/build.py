@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://latentheinzels.heinzel.team"
+SITE = "https://latent-heinzels.heinzel.team"
 PAGES = ("", "imprint/", "privacy/", "artwork/")
 ARTWORK = "artwork/"
 # The address people share: the main page under its own title and picture, open at the film.

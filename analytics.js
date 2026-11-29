@@ -4,7 +4,7 @@
   const ID = "G-EL18RTQ5GY";
   const KEY = "latentheinzels-analytics";
   // Google's default would set the cookies on all of heinzel.team, as the first version of this script did.
-  const DOMAIN = "latentheinzels.heinzel.team";
+  const DOMAIN = "latent-heinzels.heinzel.team";
   const PARENT = "heinzel.team";
   const SESSION = `_ga_${ID.slice(2)}`;
   const banner = document.querySelector(".consent");
