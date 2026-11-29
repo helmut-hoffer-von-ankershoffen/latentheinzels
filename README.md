@@ -24,6 +24,9 @@ On SoundCloud:
 Edit the English pages, then run `python3 -I i18n/build.py`: it writes the Chinese, French and German
 pages and `sitemap.xml`, and fails on a string without a translation.
 
+Media under `/media/` comes from R2 through a Cloudflare Worker, not from this repository: see
+[infra/media-worker](infra/media-worker/README.md).
+
 Preview it locally:
 
 ```sh
