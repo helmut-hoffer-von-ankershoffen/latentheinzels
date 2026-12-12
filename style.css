@@ -147,3 +147,8 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; pa
   .still h1 span::before, .still h1 span::after { animation-play-state: paused; }
   @keyframes interpolate { to { transform: translate(.018em, -.03em); opacity: .4; } }
 }
+/* Follow, in the footer of every page: Instagram, YouTube, then Hard Felt's newsletter and RSS; each a logo in the
+   same 24x20 box, centred on its label's line (owner, 12 December 2026) */
+footer .follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; width: 100%; }
+footer .follow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; }
+footer .follow img { flex: none; width: 24px; height: 20px; object-fit: contain; }
