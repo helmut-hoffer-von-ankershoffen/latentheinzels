@@ -1,0 +1,75 @@
+"""The band's merch on the main page, from shop.json. The shop itself is on hard-felt.com.
+
+One switch, and it is not here: `shop.open` in the team's product list, copied by the blog into its data/shop.json and
+from there by `i18n/shop_import.py` into this repository's shop.json. While it is shut, shop.json holds no product and
+the page holds nothing between its two merch marks: no heading, no name, no picture, no link.
+"""
+
+import hashlib
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SHOP = "https://hard-felt.com/shop/"
+MARKS = re.compile(r"(<!-- merch -->\n).*?(<!-- /merch -->\n)", flags=re.DOTALL)
+ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def data() -> dict:
+    """shop.json."""
+    return json.loads((ROOT / "shop.json").read_text(encoding="utf-8"))
+
+
+def products() -> list[dict]:
+    """What is on sale; nothing while the shop is shut."""
+    shop = data()
+    return shop["products"] if shop.get("open") is True else []
+
+
+def section() -> str:
+    """The merch section, or nothing."""
+    items = products()
+    if not items:
+        return ""
+    cards = []
+    for p in items:
+        if not ID.fullmatch(p["id"]):
+            message = f"shop.json: odd id {p['id']!r}"
+            raise ValueError(message)
+        title, image = html.escape(p["title"]), p["image"]
+        cards.append(
+            f'    <li><a href="{SHOP}{p["id"]}/">'
+            f'<img src="/assets/merch/{html.escape(image["src"])}" width="{int(image["width"])}" '
+            f'height="{int(image["height"])}" loading="lazy" decoding="async" alt="">'
+            f'<span class="name">{title}</span></a></li>\n'
+        )
+    version = hashlib.sha256((ROOT / "merch.css").read_bytes()).hexdigest()[:8]
+    return (
+        f'<link rel="stylesheet" href="/merch.css?v={version}">\n'
+        '<section id="merch" class="merch">\n'
+        "  <h2>Merch</h2>\n"
+        "  <p>Souvenirs from our journey to the singularity.</p>\n"
+        f"  <ul>\n{''.join(cards)}  </ul>\n"
+        f'  <p><a class="merch-all" href="{SHOP}#latent-heinzels">All band merch in the shop</a></p>\n'
+        "</section>\n"
+    )
+
+
+def filled(page: str) -> str:
+    """The English main page with the section between its marks.
+
+    Raises:
+        ValueError: When the page has lost its marks.
+    """
+    page, count = MARKS.subn(lambda m: m.group(1) + section() + m.group(2), page)
+    if count != 1:
+        message = "index.html: the two merch marks are missing"
+        raise ValueError(message)
+    return page
+
+
+def localised(page: str, language: str) -> str:
+    """Links that lead to the shop in the page's own language."""
+    return page.replace(f'href="{SHOP}', f'href="https://hard-felt.com/{language}/shop/')

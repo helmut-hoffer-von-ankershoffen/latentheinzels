@@ -32,3 +32,11 @@ Preview it locally:
 ```sh
 python3 -m http.server
 ```
+
+## Merch
+
+`i18n/merch.py` writes the merch section of the main page between `<!-- merch -->` and `<!-- /merch -->`, from
+`shop.json`, in the four languages; it links to the band's line in the shop on hard-felt.com. The switch is the shop's,
+not this repository's: `python3 -I i18n/shop_import.py <checkout of heinzel-hard-felt>` copies what that site shows of
+the band, then build, check, push. While the shop is shut, `shop.json` holds nothing and the page shows nothing.
+

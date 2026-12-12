@@ -1,0 +1,9 @@
+/* The merch section of the main page; loaded only while the shop is open. */
+.merch { display: grid; gap: 16px; }
+.merch h2 { color: var(--lamp); }
+.merch p { margin: 0; color: var(--dim); }
+.merch ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 20px; }
+.merch li a { display: grid; gap: 10px; align-content: start; padding: 12px; background: var(--pane); border-bottom: 3px solid var(--lamp); border-radius: 4px; text-decoration: none; }
+.merch li img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+.merch .name { font-weight: 700; }
+.merch .merch-all { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 4px; background: var(--lamp); color: var(--night); font-weight: 700; text-decoration: none; }

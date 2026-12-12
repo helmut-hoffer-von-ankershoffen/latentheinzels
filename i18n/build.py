@@ -13,6 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder out
+sys.dont_write_bytecode = True
+import merch  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://latent-heinzels.com"
 PAGES = ("", "imprint/", "privacy/", "artwork/")
@@ -331,7 +335,7 @@ def built(source: str, language: str, path: str, translator: Translator) -> str:
     body = translated_body(SCRIPT.sub("<!--script-->", source), translator)
     for script in scripts:
         body = body.replace("<!--script-->", script, 1)
-    page = moved(body, language, path)
+    page = merch.localised(moved(body, language, path), language)
     if re.search("suno", page, flags=re.IGNORECASE):
         message = f"/{language}/{path}: the platform is named"
         raise BuildError(message)
@@ -586,6 +590,7 @@ def searchable(page: str, language: str, path: str, cover: str) -> str:
 def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
     """Every translated page, and what each language lacks."""
     sources = {path: (ROOT / path / "index.html").read_text(encoding="utf-8") for path in PAGES}
+    sources[""] = merch.filled(sources[""])
     names = set().union(*(names_in(source) for source in sources.values()))
     pages, missing = {ROOT / SHARE / "index.html": share_page(sources[""], "")}, {}
     pages[ROOT / ARTWORK / "index.html"] = artwork_ld(sources[ARTWORK], "")
