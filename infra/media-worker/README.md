@@ -14,7 +14,7 @@ what is live.
   `If-Unmodified-Since` and `If-Range` (`304`, `412`).
 - CORS for any origin (`Access-Control-Allow-Origin: *`, exposed range and validator headers), and `OPTIONS` preflight
   (`204`).
-- Answers only for the two addresses below. Any other host or path gets `404`.
+- Answers only for the three addresses below. Any other host or path gets `404`.
 
 ## Configuration
 
@@ -24,9 +24,14 @@ what is live.
 | Main module | `worker.mjs` (ES module) |
 | Compatibility date | `2026-01-01` |
 | Binding | R2 bucket `latentheinzels-media` as `ALBUMS` |
-| Routes (zone `heinzel.team`) | `https://latentheinzels.heinzel.team/media/*` and `https://latent-heinzels.heinzel.team/media/*` |
+| Routes | zone `heinzel.team`: `latentheinzels.heinzel.team/media/*` and `latent-heinzels.heinzel.team/media/*`; zone `latent-heinzels.com`: `latent-heinzels.com/media/*` |
 
-## Both addresses
+## The addresses
+
+The site moved to `latent-heinzels.com` on 2026-12-12. Pages on `latent-heinzels.heinzel.team` answer `301` to the
+same path and query on `latent-heinzels.com`, except `/media/`, which keeps answering there directly: released apps
+hardcode `https://latent-heinzels.heinzel.team/media/`. `/media/` also answers on `latent-heinzels.com`.
+
 
 The site moved from `latentheinzels.heinzel.team` to `latent-heinzels.heinzel.team` on 2026-11-29. Pages on the old
 address answer `301` to the same path and query on the new one (a redirect rule in the zone's
@@ -39,6 +44,11 @@ are widely installed. Retire them together: remove `https://latentheinzels.heinz
 `/media/*` route, and drop the `/media/` exception from the redirect rule.
 
 ## Deploy
+
+Since 2026-12-12 it is deployed with the `cf` CLI from a scratch folder holding `worker.mjs` and a
+`cloudflare.config.ts` (made by `cf migrate` from a `wrangler.jsonc` with the name, compatibility date, the R2 binding
+`ALBUMS` and all three routes, `workersDev: false`), with Wrangler as a dev dependency: `cf deploy --no-provision`.
+List all three routes, or the missing ones are removed. The API steps below still work.
 
 Upload `worker.mjs` as a new version, then deploy that version, with the Cloudflare API (the `cf` CLI's account, or
 the Cloudflare MCP tools):
@@ -58,7 +68,8 @@ Routes are zone settings (`/zones/{zone_id}/workers/routes`). Uploading a versio
 | Version | Date | Change |
 | --- | --- | --- |
 | `321bcd85-f453-4b6a-b36e-6e54c0041fe2` | 2026-11-26 | First version, old address only |
-| `65cf5c9a-3edd-4c72-a2b4-64f410681a37` | 2026-11-29 | Accepts both addresses (this source) |
+| `65cf5c9a-3edd-4c72-a2b4-64f410681a37` | 2026-11-29 | Accepts both addresses |
+| `b1c14985-ce16-43ab-92a9-9815f25a64ee` | 2026-12-12 | Accepts `latent-heinzels.com` too (this source) |
 
 To roll back, deploy an earlier version with step 2. Rolling back to `321bcd85` brings `404` back for media on the new
 address, which the site's own films use.

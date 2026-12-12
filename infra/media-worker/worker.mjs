@@ -1,5 +1,5 @@
 // The old address stays for installed apps, which refuse redirects; the new one serves the site.
-const ORIGINS = new Set(["https://latentheinzels.heinzel.team", "https://latent-heinzels.heinzel.team"]);
+const ORIGINS = new Set(["https://latentheinzels.heinzel.team", "https://latent-heinzels.heinzel.team", "https://latent-heinzels.com"]);
 const PREFIX = "/media/";
 const cors = {
   "Access-Control-Allow-Origin": "*",

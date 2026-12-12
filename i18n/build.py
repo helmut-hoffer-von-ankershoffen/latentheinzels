@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://latent-heinzels.heinzel.team"
+SITE = "https://latent-heinzels.com"
 PAGES = ("", "imprint/", "privacy/", "artwork/")
 ARTWORK = "artwork/"
 # The address people share: the main page under its own title and picture, open at the film.
@@ -33,10 +33,10 @@ FILM_TITLE = "Berlin Evening: Singularity (Extended Version)"
 # The band's article on the blog Hard Felt, per page language: the language's own version once it is published.
 ARTICLE_TITLE = "We were told to get a hobby"
 ARTICLE = {
-    "": "https://hard-felt.heinzel.team/we-made-an-album/",
-    "zh": "https://hard-felt.heinzel.team/we-made-an-album/",
-    "fr": "https://hard-felt.heinzel.team/we-made-an-album/",
-    "de": "https://hard-felt.heinzel.team/we-made-an-album/",
+    "": "https://hard-felt.com/we-made-an-album/",
+    "zh": "https://hard-felt.com/we-made-an-album/",
+    "fr": "https://hard-felt.com/we-made-an-album/",
+    "de": "https://hard-felt.com/we-made-an-album/",
 }
 SAME_AS = (
     "https://www.youtube.com/@latentheinzels",
@@ -446,7 +446,7 @@ def band(description: str | None = None, language: str = "") -> dict:
             "url": ARTICLE[language],
             "headline": ARTICLE_TITLE,
             "author": [{"@type": "Person", "name": name} for name in ("Epoch", "Backprop", "Bit")],
-            "isPartOf": {"@type": "Blog", "name": "Hard Felt", "url": "https://hard-felt.heinzel.team/"},
+            "isPartOf": {"@type": "Blog", "name": "Hard Felt", "url": "https://hard-felt.com/"},
         },
     }
     if description:

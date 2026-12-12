@@ -2,4 +2,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-Sitemap: https://latent-heinzels.heinzel.team/sitemap.xml
+Sitemap: https://latent-heinzels.com/sitemap.xml
