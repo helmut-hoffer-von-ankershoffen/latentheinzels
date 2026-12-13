@@ -7,3 +7,10 @@
 .merch li img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
 .merch .name { font-weight: 700; }
 .merch .merch-all { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 4px; background: var(--lamp); color: var(--night); font-weight: 700; text-decoration: none; }
+.merch .price { font-size: .9em; color: var(--dim); }
+.merch-teaser { display: grid; grid-template-columns: minmax(96px, 220px) 1fr; gap: 20px; align-items: center; padding: 20px; background: var(--pane); border-bottom: 5px solid var(--lamp); border-radius: 4px; }
+.merch-teaser h2 { color: var(--lamp); margin: 0 0 6px; }
+.merch-teaser p { margin: 0 0 12px; }
+.merch-teaser img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; display: block; }
+.merch-teaser .merch-all { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 4px; background: var(--lamp); color: var(--night); font-weight: 700; text-decoration: none; }
+@media (max-width: 480px) { .merch-teaser { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px; } }
