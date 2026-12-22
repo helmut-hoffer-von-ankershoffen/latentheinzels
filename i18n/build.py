@@ -38,9 +38,9 @@ FILM_TITLE = "Berlin Evening: Singularity (Extended Version)"
 ARTICLE_TITLE = "We were told to get a hobby"
 ARTICLE = {
     "": "https://hard-felt.com/we-made-an-album/",
-    "zh": "https://hard-felt.com/we-made-an-album/",
-    "fr": "https://hard-felt.com/we-made-an-album/",
-    "de": "https://hard-felt.com/we-made-an-album/",
+    "zh": "https://hard-felt.com/zh/we-made-an-album/",
+    "fr": "https://hard-felt.com/fr/we-made-an-album/",
+    "de": "https://hard-felt.com/de/we-made-an-album/",
 }
 SAME_AS = (
     "https://www.youtube.com/@latentheinzels",
@@ -318,6 +318,7 @@ def moved(page: str, language: str, path: str) -> str:
     new = old.replace(' aria-current="page"', "")
     new = new.replace(f'data-lang="{language}"', f'data-lang="{language}" aria-current="page"')
     page = page.replace("\0", new)
+    page = page.replace(f'href="{ARTICLE[""]}"', f'href="{ARTICLE[language]}"')
     address = f'<link rel="canonical" href="{SITE}/'
     page = page.replace(f'{address}{path}">', f'{address}{language}/{path}">')
     # Search Console's tag stands on the start page only.

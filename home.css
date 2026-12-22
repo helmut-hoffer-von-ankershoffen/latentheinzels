@@ -61,3 +61,4 @@ footer p { max-width: 70ch; }
 .elsewhere .instagram { border-bottom-color: var(--rose); }
 .elsewhere .youtube { border-bottom-color: #ff3b3b; }
 @media (max-width: 900px) { .elsewhere .links { grid-template-columns: minmax(0, 1fr); } }
+.films a { display: inline-block; padding: 10px 0; color: var(--lamp); }
