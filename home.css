@@ -45,20 +45,4 @@ footer p { max-width: 70ch; }
   .featured-play .version { font-size: 14px; }
   .tile.playing { min-width: 0; }
 }
-/* Hard Felt, Instagram and YouTube, each with its own mark. The whole card is the link. */
-.elsewhere > h2 { justify-self: start; background: var(--night); }
-.elsewhere .links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.elsewhere .link { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: 16px; padding: 22px; background: var(--pane); border-bottom: 5px solid var(--lamp); border-radius: 4px; }
-.elsewhere .link img { width: 56px; height: auto; margin-top: 2px; }
-.elsewhere .link div { display: grid; gap: 8px; }
-.elsewhere .link h3 a { min-height: 0; display: inline; text-decoration: none; }
-.elsewhere .link h3 a::after { content: ""; position: absolute; inset: 0; }
-.elsewhere .link h3 a:hover, .elsewhere .link h3 a:focus-visible { text-decoration: underline; }
-.elsewhere .link p { color: var(--dim); font-size: 16px; line-height: 1.45; }
-.elsewhere .link p a { position: relative; z-index: 1; }
-.elsewhere .handle { color: var(--fg); font-weight: 700; }
-.elsewhere .hard-felt { border-bottom-color: #f3ede0; }
-.elsewhere .instagram { border-bottom-color: var(--rose); }
-.elsewhere .youtube { border-bottom-color: #ff3b3b; }
-@media (max-width: 900px) { .elsewhere .links { grid-template-columns: minmax(0, 1fr); } }
 .films a { display: inline-block; padding: 10px 0; color: var(--lamp); }

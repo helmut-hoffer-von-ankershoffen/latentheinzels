@@ -46,3 +46,16 @@
     if (open) show(open.button, open.panel);
   }, { signal });
 });
+
+// The groups of the cast are closed at first. A link to one of them, from anywhere, opens its group.
+(window.sitePage || (init => init()))(signal => {
+  const reveal = () => {
+    const who = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const group = who && who.closest("details.cast");
+    if (!group || group.open) return;
+    group.open = true;
+    who.scrollIntoView();
+  };
+  reveal();
+  addEventListener("hashchange", reveal, { signal });
+});

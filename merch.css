@@ -13,4 +13,5 @@
 .merch-teaser p { margin: 0 0 12px; }
 .merch-teaser img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; display: block; }
 .merch-teaser .merch-all { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 4px; background: var(--lamp); color: var(--night); font-weight: 700; text-decoration: none; }
+@media (max-width: 640px) { .merch ul { grid-template-columns: 1fr 1fr; gap: 10px; } .merch li a { padding: 8px; gap: 6px; } .merch .name { font-size: 15px; line-height: 1.25; } }
 @media (max-width: 480px) { .merch-teaser { grid-template-columns: 96px 1fr; gap: 14px; padding: 14px; } }

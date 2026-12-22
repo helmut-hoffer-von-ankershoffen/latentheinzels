@@ -1,5 +1,5 @@
-// The film docks into a small corner player whenever its own place is out of view, from the first moment of a visit:
-// paused on its first picture with a play mark until someone presses it, then playing with sound. It never plays
+// Once somebody has played the film, it docks into a small corner player whenever its own place is out of view.
+// Before that the bar's one button is enough. It never plays
 // muted. The same video element moves on screen, never in the document, so it plays on without a break. Its picture's
 // place stays, so nothing on the page jumps. It never covers the bar, the page's top links or the top button.
 (() => {
@@ -17,6 +17,7 @@
   const backLabel = () => back.dataset.label || firstLabel;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let away = !visual;
+  let begun = !film.paused; // nobody has played it yet: no second player in the corner
   let closed = false; // for this page: closing undocks and the film stays in its place
   let docked = false;
   let ratio = 0; // how much of the film's own place is on screen
@@ -105,7 +106,7 @@
 
   function update() {
     const playingMuted = !film.paused && film.muted;
-    if (closed || yielded || playingMuted || !(away || wanted)) {
+    if (!begun || closed || yielded || playingMuted || !(away || wanted)) {
       set(false);
       return;
     }
@@ -146,6 +147,7 @@
     wasMuted = film.muted;
     update();
   });
+  film.addEventListener("playing", () => { begun = true; });
   for (const type of ["play", "playing", "pause", "ended", "emptied"]) film.addEventListener(type, update);
   film.addEventListener("play", () => {
     yielded = false;
