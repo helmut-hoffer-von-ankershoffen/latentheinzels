@@ -29,7 +29,7 @@ import about  # noqa: E402  the page /about/ of the calm site
 RELEASED = "2026-12-23"  # as in home/albums.json
 SITE = os.environ.get("NIGHT_SITE", "https://latent-heinzels.com")  # a test page has its own address
 ADDRESSES = json.loads((HERE / "addresses.json").read_text(encoding="utf-8"))
-INNER = re.compile(r"(/(?:(?:de|fr|zh)/)?)(stay-close|play|2027|bets|about|press|\d\d?)/((?:\d\d?/)?)(?=[?#]|$)")  # a page, never a file: /about/about.css stays
+INNER = re.compile(r"(/(?:(?:de|fr|zh)/)?)(stay-close|play|2027|bets|about|press|midnight|\d\d?)/((?:\d\d?/)?)(?=[?#]|$)")  # a page, never a file: /about/about.css stays
 
 
 def real(path: str) -> str:
@@ -1214,6 +1214,7 @@ class Night:
 
 
 PREVIEW = bool(os.environ.get("NIGHT_DRAFTS"))
+MIDNIGHT = PREVIEW  # /midnight/ and its line on the start page: only at the private address until Helmut has seen it. Then: True, and "midnight": "midnight/" in addresses.json and home/albums.json
 GOOGLE = {"script-src 'self'": "script-src 'self' https://www.googletagmanager.com", "img-src 'self' data:": "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
           "connect-src 'self'": "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"}
 
@@ -1391,9 +1392,47 @@ class Simple(Night):
             raise SystemExit(f'the pictures of assets/choose have changed: const V = "{pictures}" in choose.js')
         for path, page in super().pages():
             yield path, self.asked(path, page)
+        if MIDNIGHT:
+            for lang in LANGS:
+                yield f"{self.base(lang)}midnight/", self.midnight(lang)
         for lang in LANGS:
             for n in range(1, 15):
                 yield f"{self.base(lang)}play/{n}/", self.asked(lang, self.page(lang, f"play/{n}"))
+
+    def midnight(self, lang):
+        """One press before midnight, and the set drops on it (midnight.js). A page of its own, without the bar, the menu and Google's question: it asks nothing and counts nothing."""
+        self.use(lang)
+        all_ = json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))
+        w, ui, b = all_[lang], self.ui[lang], self.base(lang)
+        page = self.head(lang, "midnight/", f'{w["title"]} · Stay Close', w["say"], "assets/night/card-7.jpg")
+        page = re.sub(r'<link rel="stylesheet"[^>]*>\n?|<script src=[^>]*></script>\n?', "", page).replace("media-src 'self'", "media-src 'self' blob:", 1)
+        page = page.replace("</head>", "".join(f'<link rel="stylesheet" href="/{f}{self.v.get(f, "")}">\n' for f in ("place.css", "night.css", "midnight.css")) + f'<script src="/midnight.js{self.v.get("midnight.js", "")}" defer></script>\n</head>', 1)
+        films = []
+        for t in self.tracks:
+            files = dict(re.findall(r' data-((?:long-|poster-)?(?:wide|tall)[a-z-]*)="([^"]*)"', self.film(lang, t["n"])))
+            music, c = self.media["music"][str(t["n"])], self.content(t["n"])
+            films.append({"at": self.media["marks"][t["n"] - 1], "first": music["first"], "film": c.get("film_from", 0), "long": bool(c.get("long")), "files": files})
+        block = {"lang": ui["lang"], "title": TITLE, "set": {"src": self.media["src"], "length": self.media["length"], "at": all_["at"], "quiet": all_["quiet"]}, "films": films, "cities": all_["cities"][lang],
+                 "words": {k: w[k] for k in ("until", "until_", "until_time", "until_time_", "when", "press", "go_on")} | {k: ui[k] for k in ("full_on", "full_off")}}
+        data = json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        say = "".join(f"<span>{esc(x)}</span> " for x in self.sentences(w["say"])).strip()
+        return page + f'''<body class="midnight">
+<main id="main" class="mn">
+<a class="mn-home" href="{b}stay-close/" lang="en">{TITLE}</a>
+<div class="mn-in"><h1>{say}</h1>
+<p class="mn-when" hidden></p>
+<p class="mn-until"></p><b class="mn-clock" role="timer"></b>
+<div class="mn-hand"><button class="mn-press" type="button">{w["press"]}</button>
+<fieldset><label><input type="radio" name="way" value="movie" checked>{w["movie"]}</label><label><input type="radio" name="way" value="music">{w["music"]}</label></fieldset></div>
+<noscript><p>{ui["nojs"]}</p><audio controls preload="none" src="{self.media["src"]}"></audio></noscript></div>
+<div class="mn-film" aria-hidden="true"></div>
+<div class="mn-over"><b class="mn-clock" aria-hidden="true"></b><button class="mn-full" type="button" hidden></button><button class="mn-stop" type="button">{w["stop"]}</button></div>
+<audio preload="none" loop></audio><audio preload="none" loop></audio>
+</main>
+<script type="application/json" id="midnight">{data}</script>
+</body>
+</html>
+'''
 
     def asked(self, path, page):
         """The site's own question about Google Analytics, word for word as on its other pages, with its own script. Nothing of Google loads before a yes; the
@@ -1552,7 +1591,7 @@ class Simple(Night):
 <a class="half" href="{b}play/" tabindex="-1" aria-hidden="true"></a><a class="half" href="{b}1/" tabindex="-1" aria-hidden="true"></a>
 <a class="way" href="{b}play/"><b>{w["movie_go"]}</b><small>{w["movie_more"].format(m=self.minutes(0))}</small></a><a class="way" href="{b}1/"><b>{w["explore_go"]}</b><small>{w["explore_more"]}</small></a></div>
 <div class="cv-text"><noscript><p>{w["nojs"]}</p><audio controls preload="none" src="{self.media["src"]}"></audio></noscript>
-<p class="cv-big"><a href="{b}2027/">{w["year_line"]}</a><br>{w["close_line_"]}</p>
+{f'<p class="cv-tonight" hidden><a href="{b}midnight/">{json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))[lang]["tonight"]}</a></p>' if MIDNIGHT else ""}<p class="cv-big"><a href="{b}2027/">{w["year_line"]}</a><br>{w["close_line_"]}</p>
 <a class="cv-tease" href="{b}2027/">{self.face("", "author-0.webp", 56)}<span><b>{w["tease"]}</b> <span>{w["tease_more"]}</span></span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M19 2l6 6-6 6"/></svg></a>
 <div class="cv-two"><p><b>{w["count_line"]}</b></p><p>{ask}</p></div>
 <p class="cv-soft">{soft}</p>
@@ -1866,7 +1905,7 @@ def write(kind: str, out: Path, media: Path) -> None:
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
-        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", "consent.js", "choose.css", "choose.js", *(() if PREVIEW else ("analytics.js",)))
+        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", *(("midnight.js", "midnight.css") if MIDNIGHT else ()), "consent.js", "choose.css", "choose.js", *(() if PREVIEW else ("analytics.js",)))
     files = tuple(f for f in files if (ROOT / f).exists())
     if kind == "site":  # the only kind there is
         night.v = {f: "?v=" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8] for f in files}

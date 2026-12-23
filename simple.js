@@ -232,6 +232,12 @@
     const end = new IntersectionObserver(q => bill.classList.toggle("done", q[q.length - 1].isIntersecting || q[q.length - 1].boundingClientRect.top < 0), { rootMargin: "0px 0px -92px 0px" }); end.observe(foot);
     signal.addEventListener("abort", () => end.disconnect());
   }
+  // On 31 December, by the visitor's own calendar, the start page has a line that leads to /midnight/.
+  function tonight() {
+    const day = new Date();
+    const line = document.querySelector(".cv-tonight");
+    if (line) line.hidden = !(day.getMonth() === 11 && day.getDate() === 31);
+  }
   // The bar at the foot of every page stays while pages change: its line is made once.
   const foot = document.querySelector(".nb-line.wt-line");
   if (foot && window.nightSeek && window.night?.film) {
@@ -241,5 +247,5 @@
     addEventListener("resize", tick);
     tick();
   }
-  (window.sitePage || (init => init(new AbortController().signal)))(signal => { melbourne(signal); tokyo(signal); shorts(signal); });
+  (window.sitePage || (init => init(new AbortController().signal)))(signal => { melbourne(signal); tokyo(signal); shorts(signal); tonight(); });
 })();

@@ -377,7 +377,7 @@
   }
   // Something else has the screen: a window, a sheet, a drawer, the movie's controls, the painted sign at the beginning of a track, the one who points to
   // the play button (nudge.js).
-  const taken_up = stage => Boolean($("dialog[open], .nudge") || busy || document.hidden
+  const taken_up = stage => Boolean($("dialog[open], .nudge, .wt-point") || performance.now() < (window.nightHint || 0) || busy || document.hidden
     || (stage && (!stage.matches(".runs") || stage.matches(".ctl") || $(".named, .dark, .wt-end:not([hidden]), .wt-drawer:not([inert]), .wt-sheet:not([hidden]), [data-open]", stage))));
 
   // The beats since the first one of the track, by the music. Where none plays, by the film: it is cut to the same beat.

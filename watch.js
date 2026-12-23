@@ -170,26 +170,29 @@
     listen($(".wt-share"), "click", event => share(event.currentTarget));
     listen($(".wt-info"), "click", () => info(true));
     listen($(".wt-full"), "click", whole);
-    // The large button over the round sign: always there in a window; in full screen it goes with the pointer after three quiet seconds, and any movement brings both back.
+    // Whoever does not move his hand for four seconds sees the film and the round sign, nothing else: the line, the large button, the band's name and the pointer go
+    // (the owner, 23 December 2026). Any movement brings them back; while the film stands or the drawer is open they stay.
     let leaves = 0;
     const wake = event => {
       box.classList.remove("unwatched");
       if (event?.pointerType !== "touch") box.classList.add("handled"); // the band's name, the way home, stands there as long as a hand is at the mouse
       clearTimeout(leaves);
-      leaves = setTimeout(() => { box.classList.remove("handled"); if (night.full.on() && !open()) box.classList.add("unwatched"); }, 3000);
+      leaves = setTimeout(() => { box.classList.remove("handled"); if (film.playing() && !open()) box.classList.add("unwatched"); else wake({ pointerType: "touch" }); }, 4000);
     };
     for (const type of ["pointermove", "pointerdown", "keydown", "fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, wake, { signal, passive: true });
+    wake({ pointerType: "touch" });
     // Once in a visit, some seconds after the painted sign has gone, Guardrail's own hand points to it. A press on the hand is a press on the button.
     const ONCE = "stay-close-pointed";
     const pointed = change => { try { if (change) sessionStorage.setItem(ONCE, "1"); return sessionStorage.getItem(ONCE) === "1"; } catch { return Boolean(change); } };
     let seen_ = 0;
     const looks = setInterval(() => {
       if (pointed()) { clearInterval(looks); return; }
-      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .consent:not([hidden]) button:not([hidden])")?.offsetParent;
+      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .ph-print") && !document.querySelector(".consent")?.getBoundingClientRect().height;
       seen_ = free ? seen_ + 1 : 0;
       if (seen_ < 8) return; // four seconds
       pointed(true);
       clearInterval(looks);
+      window.nightHint = performance.now() + 40000; // one hint at a time: "Take a picture" waits (photo.js) until some while after the hand has gone
       const hand = document.createElement("button");
       Object.assign(hand, { type: "button", className: "wt-point", tabIndex: -1, innerHTML: '<span><img alt="" width="420" height="401"></span>' });
       hand.setAttribute("aria-hidden", "true");
@@ -197,12 +200,13 @@
       picture.src = night.asset("/assets/choose/point.webp");
       picture.decode().then(() => {
         box.append(hand);
+        box.classList.add("pointed"); // as long as the hand is there, the button is
         void hand.offsetWidth;
         hand.classList.add("on");
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const beat = 60000 / 129;
         const taps = still ? null : hand.firstElementChild.animate([{ transform: "none", easing: "cubic-bezier(.4, 0, 1, .7)" }, { offset: .4, transform: "translate(7px, -7px)", easing: "cubic-bezier(0, .5, .4, 1)" }, { transform: "none" }], { duration: beat, delay: 1500, iterations: 12 });
-        const away = () => { taps?.cancel(); hand.classList.remove("on"); setTimeout(() => hand.remove(), 1200); };
+        const away = () => { taps?.cancel(); hand.classList.remove("on"); setTimeout(() => { hand.remove(); box.classList.remove("pointed"); }, 1200); };
         const later = setTimeout(away, 1500 + beat * 13);
         hand.addEventListener("click", () => { clearTimeout(later); away(); whole(); });
         for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => { clearTimeout(later); away(); }, { signal, once: true });

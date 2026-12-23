@@ -72,7 +72,7 @@
      "claim": "On the Black Friday weekend of 2027 AI agents place at least 1 of every 2,000 orders in the shops that Triple Whale counts.",
      "probability": 75,
      "settled_by": "",
-     "if_silent": "In 2026 it was 1 of 6,150 by its first count. No count, no bet."
+     "if_silent": "In 2026 it was about 1 of 5,600. No count, no bet."
     },
     {
      "claim": "On the same weekend and in the same count it is fewer than 1 of 100 orders.",
@@ -206,7 +206,7 @@
   {
    "n": 8,
    "question": "Will AI take your job in 2027?",
-   "bet": "Bet 8: fewer young people work in the jobs that AI does best. The big wave of unemployment is not there yet.",
+   "bet": "Bet 8: fewer young people work in the jobs that AI touches most. The big wave of unemployment is not there yet.",
    "sides": [
     "Andrew Yang",
     "Goldman Sachs"

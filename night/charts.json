@@ -793,10 +793,10 @@
     "zh": "年份越远，AI研究者越觉得会有一个能感觉到什么的AI。"
    },
    "unit": {
-    "en": "How likely is it that such an AI exists by then? The middle answer of 582 AI researchers, asked in May 2024.",
-    "de": "Wie wahrscheinlich gibt es bis dahin eine solche KI? Die mittlere Antwort von 582 KI-Forschern, gefragt im Mai 2024.",
-    "fr": "Quelle est la probabilité qu’une telle IA existe d’ici là ? La réponse centrale de 582 chercheurs en IA, interrogés en mai 2024.",
-    "zh": "到那时有这样一个AI的可能性多大？582位AI研究者所给答案的中位数，2024年5月调查。"
+    "en": "How likely is it that such an AI exists by then? The middle answer in a survey of 582 AI researchers, May 2024.",
+    "de": "Wie wahrscheinlich gibt es bis dahin eine solche KI? Die mittlere Antwort in einer Umfrage unter 582 KI-Forschern, Mai 2024.",
+    "fr": "Quelle est la probabilité qu’une telle IA existe d’ici là ? La réponse centrale d’une enquête auprès de 582 chercheurs en IA, mai 2024.",
+    "zh": "到那时有这样一个AI的可能性多大？2024年5月对582位AI研究者的调查，取中位数。"
    },
    "phrase": {
     "en": "{v} percent",
@@ -844,10 +844,10 @@
     }
    ],
    "note": {
-    "en": "838 people who are no researchers were asked as well. Their middle answers: 5, 30 and 60 percent. These are opinions; nobody has measured a feeling.",
-    "de": "Gefragt wurden auch 838 Leute, die keine Forscher sind. Ihre mittleren Antworten: 5, 30 und 60 Prozent. Das sind Meinungen; gemessen hat ein Gefühl noch niemand.",
-    "fr": "On a aussi interrogé 838 personnes qui ne sont pas chercheurs. Leurs réponses centrales : 5, 30 et 60 %. Ce sont des avis ; personne n’a mesuré un sentiment.",
-    "zh": "还问了838个不做研究的人，中位数是5%、30%和60%。这些都是看法；没有人量过感觉。"
+    "en": "825 people who are no researchers were asked as well. Their middle answers: 5, 30 and 60 percent. These are opinions; nobody has measured a feeling.",
+    "de": "Gefragt wurden auch 825 Leute, die keine Forscher sind. Ihre mittleren Antworten: 5, 30 und 60 Prozent. Das sind Meinungen; gemessen hat ein Gefühl noch niemand.",
+    "fr": "On a aussi interrogé 825 personnes qui ne sont pas chercheurs. Leurs réponses centrales : 5, 30 et 60 %. Ce sont des avis ; personne n’a mesuré un sentiment.",
+    "zh": "还问了825个不做研究的人，中位数是5%、30%和60%。这些都是看法；没有人量过感觉。"
    },
    "sources": [
     {
@@ -857,7 +857,7 @@
       "fr": "enquête auprès de chercheurs en IA, arXiv 2506.11945",
       "zh": "AI研究者调查，arXiv 2506.11945"
      },
-     "url": "https://arxiv.org/abs/2506.11945v1"
+     "url": "https://arxiv.org/pdf/2506.11945v2"
     }
    ]
   },
@@ -1044,7 +1044,7 @@
       "fr": "Week-end du Black Friday 2026, boutiques comptées par Triple Whale",
       "zh": "2026年黑色星期五周末，Triple Whale 统计的网店"
      },
-     "value": 1.6,
+     "value": 1.8,
      "kind": "measured",
      "source": 0
     },
@@ -1096,15 +1096,15 @@
     }
    ],
    "note": {
-    "en": "Triple Whale’s first count: 5,708 of 35,114,181 orders from 27 to 30 November 2026, one of 6,150. Bain: 0.4 percent of all online purchases.",
-    "de": "Die erste Zählung von Triple Whale: 5.708 von 35.114.181 Bestellungen vom 27. bis 30. November 2026, eine von 6.150. Bain: 0,4 Prozent aller Online-Käufe.",
-    "fr": "Premier comptage de Triple Whale : 5 708 commandes sur 35 114 181 du 27 au 30 novembre 2026, une sur 6 150. Bain : 0,4 % de tous les achats en ligne.",
-    "zh": "Triple Whale 的初次统计：2026年11月27日至30日，35,114,181笔订单里有5,708笔，每6,150笔有一笔。Bain：占全部网购的0.4%。"
+    "en": "Triple Whale’s count of the whole weekend: 6,288 of 35.1 million orders from 27 to 30 November 2026, about one of 5,600. Bain: 0.4 percent of all online purchases.",
+    "de": "Triple Whales Zählung des ganzen Wochenendes: 6.288 von 35,1 Millionen Bestellungen vom 27. bis 30. November 2026, etwa eine von 5.600. Bain: 0,4 Prozent aller Online-Käufe.",
+    "fr": "Comptage de Triple Whale pour tout le week-end : 6 288 commandes sur 35,1 millions du 27 au 30 novembre 2026, environ une sur 5 600. Bain : 0,4 % de tous les achats en ligne.",
+    "zh": "Triple Whale 对整个周末的统计：2026年11月27日至30日，3510万笔订单里有6,288笔，大约每5,600笔有一笔。Bain：占全部网购的0.4%。"
    },
    "sources": [
     {
-     "name": "Search Engine Journal",
-     "url": "https://www.searchenginejournal.com/more-than-half-of-shoppers-used-ai-on-black-friday-but-ai-agents-only-placed-1-order-in-6150/600426/"
+     "name": "Triple Whale",
+     "url": "https://www.triplewhale.com/blog/agentic-commerce-black-friday-2026"
     },
     {
      "name": "Bain",
@@ -1772,10 +1772,10 @@
    },
    "skip": 3,
    "title": {
-    "en": "Power from fusion: the first one says 2028, the last one not before 2050.",
-    "de": "Strom aus Fusion: Der Erste sagt 2028, der Letzte nicht vor 2050.",
-    "fr": "Du courant de fusion : le premier dit 2028, le dernier pas avant 2050.",
-    "zh": "核聚变的电：最早的说2028年，最晚的说2050年以前不会有。"
+    "en": "A fusion power station: the first one says 2028, the last one not before 2050.",
+    "de": "Ein Fusionskraftwerk: Der Erste sagt 2028, der Letzte nicht vor 2050.",
+    "fr": "Une centrale à fusion : le premier dit 2028, le dernier pas avant 2050.",
+    "zh": "核聚变电站：最早的说2028年，最晚的说2050年以前不会有。"
    },
    "unit": {
     "en": "Every line begins on New Year’s Eve 2027. The longer it is, the further away the date.",
@@ -2897,10 +2897,10 @@
     "zh": "在从没见过的人家里，机器人三张床铺好两张；收拾玩具，五次只成两次。"
    },
    "unit": {
-    "en": "The robot of the maker Figure in 30 homes, September 2026: so many of 140 tries worked",
-    "de": "Der Roboter des Herstellers Figure in 30 Wohnungen, September 2026: So viele von 140 Versuchen gelangen",
-    "fr": "Le robot du fabricant Figure dans 30 maisons, septembre 2026 : essais réussis sur 140",
-    "zh": "制造商 Figure 的机器人，在30户人家里，2026年9月：140次里成了多少次"
+    "en": "The robot of the maker Figure in 30 homes, reported in September 2026: so many of 140 tries worked",
+    "de": "Der Roboter des Herstellers Figure in 30 Wohnungen, berichtet im September 2026: So viele von 140 Versuchen gelangen",
+    "fr": "Le robot du fabricant Figure dans 30 maisons, résultats publiés en septembre 2026 : essais réussis sur 140",
+    "zh": "制造商 Figure 的机器人，在30户人家里，2026年9月公布：140次里成了多少次"
    },
    "max": 140,
    "phrase": {
@@ -3470,10 +3470,10 @@
     "zh": "100个人里有97个，分不出AI做的歌和真人的歌。"
    },
    "unit": {
-    "en": "A blind test with 9,000 people in 8 countries, two songs by AI and one real one, paid for by Deezer",
-    "de": "Ein Blindtest mit 9.000 Leuten in 8 Ländern, zwei Songs von KI und ein echter, bezahlt von Deezer",
-    "fr": "Un test à l’aveugle avec 9 000 personnes dans 8 pays, deux chansons d’IA et une vraie, payé par Deezer",
-    "zh": "盲听测试：8个国家9,000人，两首AI的歌，一首真人的歌，Deezer 出的钱"
+    "en": "A blind test in November 2025 with 9,000 people in 8 countries, two songs by AI and one real one, paid for by Deezer",
+    "de": "Ein Blindtest vom November 2025 mit 9.000 Leuten in 8 Ländern, zwei Songs von KI und ein echter, bezahlt von Deezer",
+    "fr": "Un test à l’aveugle de novembre 2025 avec 9 000 personnes dans 8 pays, deux chansons d’IA et une vraie, payé par Deezer",
+    "zh": "2025年11月的盲听测试：8个国家9,000人，两首AI的歌，一首真人的歌，Deezer 出的钱"
    },
    "sets": [
     {
@@ -3728,10 +3728,10 @@
     "zh": "我们的赌。"
    },
    "title": {
-    "en": "In Europe four places want to begin soon. In December 2026 no stranger could order such a ride in any of them.",
-    "de": "In Europa wollen vier Orte bald anfangen. Im Dezember 2026 konnte dort noch kein Fremder so eine Fahrt bestellen.",
-    "fr": "En Europe, quatre endroits veulent bientôt commencer. En décembre 2026, le public ne pouvait encore commander une telle course dans aucun d’eux.",
-    "zh": "欧洲有四个地方想很快开始。2026年12月，还没有一个地方能让普通人叫到这样的车。"
+    "en": "In Europe several places want to begin soon, among them these four. In December 2026 no stranger could order such a ride in any of them.",
+    "de": "In Europa wollen mehrere Orte bald anfangen, darunter diese vier. Im Dezember 2026 konnte dort noch kein Fremder so eine Fahrt bestellen.",
+    "fr": "En Europe, plusieurs endroits veulent bientôt commencer, dont ces quatre-là. En décembre 2026, le public ne pouvait encore commander une telle course dans aucun d’eux.",
+    "zh": "欧洲有好几个地方想很快开始，这里列出四个。2026年12月，还没有一个地方能让普通人叫到这样的车。"
    },
    "head": [
     {
@@ -3783,10 +3783,10 @@
       "zh": "瑞士东部"
      },
      {
-      "en": "Tests planned for 2026, with a person in the car",
-      "de": "Tests für 2026 geplant, mit einer Person im Auto",
-      "fr": "Des tests prévus pour 2026, avec une personne dans la voiture",
-      "zh": "计划在2026年测试，车里有人"
+      "en": "Tests since June 2026, with a person in the car",
+      "de": "Tests seit Juni 2026, mit einer Person im Auto",
+      "fr": "Des tests depuis juin 2026, avec une personne dans la voiture",
+      "zh": "2026年6月起测试，车里有人"
      },
      [
       {
@@ -3909,10 +3909,10 @@
    },
    "skip": 2,
    "title": {
-    "en": "The last people on the Moon brought back 115 kilograms of it, a robot in 2024 almost two.",
-    "de": "Die letzten Menschen auf dem Mond brachten 115 Kilogramm von ihm mit, ein Roboter 2024 fast zwei.",
-    "fr": "Les derniers humains sur la Lune en ont rapporté 115 kilos, un robot en 2024 presque deux.",
-    "zh": "最后一批登月的人带回了115公斤月球样品，2024年一台机器人带回将近两公斤。"
+    "en": "The last people on the Moon brought back about 110 kilograms of it, a robot in 2024 almost two.",
+    "de": "Die letzten Menschen auf dem Mond brachten etwa 110 Kilogramm von ihm mit, ein Roboter 2024 fast zwei.",
+    "fr": "Les derniers humains sur la Lune en ont rapporté environ 110 kilos, un robot en 2024 presque deux.",
+    "zh": "最后一批登月的人带回了大约110公斤月球样品，2024年一台机器人带回将近两公斤。"
    },
    "unit": {
     "en": "Stones and dust brought back from the Moon",
@@ -3926,7 +3926,7 @@
     "fr": "{v} kilos",
     "zh": "{v}公斤"
    },
-   "max": 115,
+   "max": 110.5,
    "points": [
     {
      "label": {
@@ -3935,7 +3935,7 @@
       "fr": "des humains, Apollo 17, décembre 1972",
       "zh": "人，阿波罗17号，1972年12月"
      },
-     "value": 115,
+     "value": 110.5,
      "kind": "measured",
      "source": 0
     },
@@ -3953,8 +3953,8 @@
    ],
    "sources": [
     {
-     "name": "Wikipedia, Apollo 17",
-     "url": "https://en.wikipedia.org/wiki/Apollo_17"
+     "name": "NASA, Johnson Space Center",
+     "url": "https://ntrs.nasa.gov/citations/20090011852"
     },
     {
      "name": {
