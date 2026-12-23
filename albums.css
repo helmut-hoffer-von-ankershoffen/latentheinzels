@@ -2,16 +2,16 @@
 #stay-close { --ground: #0b0a0a; --deep: #0b0a0a; --ink: #f5ebe2; --soft: #b3a89f; --accent: #efcdb8; }
 #electric-snow { --ground: #0c1431; --deep: #1c2a57; --ink: #eef1fb; --soft: #aab4d6; --accent: #f2b860; }
 .strip .e1 img, .strip .e1 video { object-position: 0% 50%; }
-.strip .e2 img, .strip .e2 video { object-position: 35% 50%; }
+.strip .e2 img, .strip .e2 video { object-position: 41% 50%; }
 .strip .e3 img, .strip .e3 video { object-position: 33% 50%; }
-.strip .e4 img, .strip .e4 video { object-position: 25% 50%; }
-.strip .e5 img, .strip .e5 video { object-position: 100% 50%; }
+.strip .e4 img, .strip .e4 video { object-position: 66% 50%; }
+.strip .e5 img, .strip .e5 video { object-position: 50% 50%; }
 .strip .e6 img, .strip .e6 video { object-position: 11% 50%; }
 .strip .e7 img, .strip .e7 video { object-position: 80% 50%; }
 .strip .e8 img, .strip .e8 video { object-position: 94% 50%; }
 .strip .e9 img, .strip .e9 video { object-position: 52% 50%; }
-.strip .e10 img, .strip .e10 video { object-position: 50% 50%; }
-.strip .e11 img, .strip .e11 video { object-position: 89% 50%; }
+.strip .e10 img, .strip .e10 video { object-position: 48% 50%; }
+.strip .e11 img, .strip .e11 video { object-position: 49% 50%; }
 .strip .e12 img, .strip .e12 video { object-position: 52% 50%; }
 .strip .e13 img, .strip .e13 video { object-position: 77% 50%; }
-.strip .e14 img, .strip .e14 video { object-position: 60% 50%; }
+.strip .e14 img, .strip .e14 video { object-position: 50% 50%; }

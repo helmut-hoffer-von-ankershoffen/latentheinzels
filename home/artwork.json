@@ -1,0 +1,801 @@
+{
+ "note": "The pictures of /artwork/, by album (the id in albums.json). file: assets/artwork/FILE-480, -960, -1568 in avif, webp, jpg. press: assets/night/press/PRESS.jpg and -s.webp. The posters of the nights come from the set's own list (home/artwork.py makes them). A new album: one more list here.",
+ "electric-snow": [
+  {
+   "id": "dreaming-of-electric-snow-album-cover",
+   "file": "dreaming-of-electric-snow-album-cover-31dedb",
+   "kind": {
+    "en": "The album",
+    "zh": "专辑",
+    "fr": "L’album",
+    "de": "Das Album"
+   },
+   "title": "Dreaming of Electric Snow",
+   "alt": {
+    "en": "Dreaming of Electric Snow, artwork by Latent Heinzels",
+    "zh": "Dreaming of Electric Snow，Latent Heinzels 的封面艺术",
+    "fr": "Dreaming of Electric Snow, pochette de Latent Heinzels",
+    "de": "Dreaming of Electric Snow, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "heinzels-in-berlin-playlist-cover",
+   "file": "heinzels-in-berlin-playlist-cover-dda86f",
+   "kind": {
+    "en": "City playlist",
+    "zh": "城市歌单",
+    "fr": "Playlist de la ville",
+    "de": "Städte-Playlist"
+   },
+   "title": "Heinzels in Berlin",
+   "alt": {
+    "en": "Heinzels in Berlin, artwork by Latent Heinzels",
+    "zh": "Heinzels in Berlin，Latent Heinzels 的封面艺术",
+    "fr": "Heinzels in Berlin, pochette de Latent Heinzels",
+    "de": "Heinzels in Berlin, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "heinzels-in-paris-playlist-cover",
+   "file": "heinzels-in-paris-playlist-cover-0c2e8e",
+   "kind": {
+    "en": "City playlist",
+    "zh": "城市歌单",
+    "fr": "Playlist de la ville",
+    "de": "Städte-Playlist"
+   },
+   "title": "Heinzels in Paris",
+   "alt": {
+    "en": "Heinzels in Paris, artwork by Latent Heinzels",
+    "zh": "Heinzels in Paris，Latent Heinzels 的封面艺术",
+    "fr": "Heinzels in Paris, pochette de Latent Heinzels",
+    "de": "Heinzels in Paris, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "heinzels-in-san-francisco-playlist-cover",
+   "file": "heinzels-in-san-francisco-playlist-cover-54b9d3",
+   "kind": {
+    "en": "City playlist",
+    "zh": "城市歌单",
+    "fr": "Playlist de la ville",
+    "de": "Städte-Playlist"
+   },
+   "title": "Heinzels in San Francisco",
+   "alt": {
+    "en": "Heinzels in San Francisco, artwork by Latent Heinzels",
+    "zh": "Heinzels in San Francisco，Latent Heinzels 的封面艺术",
+    "fr": "Heinzels in San Francisco, pochette de Latent Heinzels",
+    "de": "Heinzels in San Francisco, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "heinzels-in-shenzhen-playlist-cover",
+   "file": "heinzels-in-shenzhen-playlist-cover-96ac3e",
+   "kind": {
+    "en": "City playlist",
+    "zh": "城市歌单",
+    "fr": "Playlist de la ville",
+    "de": "Städte-Playlist"
+   },
+   "title": "Heinzels in Shenzhen",
+   "alt": {
+    "en": "Heinzels in Shenzhen, artwork by Latent Heinzels",
+    "zh": "Heinzels in Shenzhen，Latent Heinzels 的封面艺术",
+    "fr": "Heinzels in Shenzhen, pochette de Latent Heinzels",
+    "de": "Heinzels in Shenzhen, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-morning-riemanns-hypothesis-latent-heinzels",
+   "file": "berlin-morning-riemanns-hypothesis-latent-heinzels-09f36b",
+   "kind": {
+    "en": "Track 1",
+    "zh": "曲目 1",
+    "fr": "Morceau 1",
+    "de": "Titel 1"
+   },
+   "title": "Berlin Morning: Riemann's Hypothesis",
+   "alt": {
+    "en": "Berlin Morning: Riemann's Hypothesis, artwork by Latent Heinzels",
+    "zh": "Berlin Morning: Riemann's Hypothesis，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Morning: Riemann's Hypothesis, pochette de Latent Heinzels",
+    "de": "Berlin Morning: Riemann's Hypothesis, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-interlude-morning-to-lunch-latent-heinzels",
+   "file": "berlin-interlude-morning-to-lunch-latent-heinzels-9f56c2",
+   "kind": {
+    "en": "Track 2",
+    "zh": "曲目 2",
+    "fr": "Morceau 2",
+    "de": "Titel 2"
+   },
+   "title": "Berlin Interlude: Morning to Lunch",
+   "alt": {
+    "en": "Berlin Interlude: Morning to Lunch, artwork by Latent Heinzels",
+    "zh": "Berlin Interlude: Morning to Lunch，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Interlude: Morning to Lunch, pochette de Latent Heinzels",
+    "de": "Berlin Interlude: Morning to Lunch, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-lunch-anthropic-utopia-latent-heinzels",
+   "file": "berlin-lunch-anthropic-utopia-latent-heinzels-e5b082",
+   "kind": {
+    "en": "Track 3",
+    "zh": "曲目 3",
+    "fr": "Morceau 3",
+    "de": "Titel 3"
+   },
+   "title": "Berlin Lunch: Anthropic Utopia",
+   "alt": {
+    "en": "Berlin Lunch: Anthropic Utopia, artwork by Latent Heinzels",
+    "zh": "Berlin Lunch: Anthropic Utopia，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Lunch: Anthropic Utopia, pochette de Latent Heinzels",
+    "de": "Berlin Lunch: Anthropic Utopia, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-interlude-lunch-to-afternoon-latent-heinzels",
+   "file": "berlin-interlude-lunch-to-afternoon-latent-heinzels-4fc55f",
+   "kind": {
+    "en": "Track 4",
+    "zh": "曲目 4",
+    "fr": "Morceau 4",
+    "de": "Titel 4"
+   },
+   "title": "Berlin Interlude: Lunch to Afternoon",
+   "alt": {
+    "en": "Berlin Interlude: Lunch to Afternoon, artwork by Latent Heinzels",
+    "zh": "Berlin Interlude: Lunch to Afternoon，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Interlude: Lunch to Afternoon, pochette de Latent Heinzels",
+    "de": "Berlin Interlude: Lunch to Afternoon, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-afternoon-recursive-self-improvement-latent-heinzels",
+   "file": "berlin-afternoon-recursive-self-improvement-latent-heinzels-c7f9ac",
+   "kind": {
+    "en": "Track 5",
+    "zh": "曲目 5",
+    "fr": "Morceau 5",
+    "de": "Titel 5"
+   },
+   "title": "Berlin Afternoon: Recursive self-improvement",
+   "alt": {
+    "en": "Berlin Afternoon: Recursive self-improvement, artwork by Latent Heinzels",
+    "zh": "Berlin Afternoon: Recursive self-improvement，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Afternoon: Recursive self-improvement, pochette de Latent Heinzels",
+    "de": "Berlin Afternoon: Recursive self-improvement, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-interlude-afternoon-to-evening-latent-heinzels",
+   "file": "berlin-interlude-afternoon-to-evening-latent-heinzels-69ca8b",
+   "kind": {
+    "en": "Track 6",
+    "zh": "曲目 6",
+    "fr": "Morceau 6",
+    "de": "Titel 6"
+   },
+   "title": "Berlin Interlude: Afternoon to Evening",
+   "alt": {
+    "en": "Berlin Interlude: Afternoon to Evening, artwork by Latent Heinzels",
+    "zh": "Berlin Interlude: Afternoon to Evening，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Interlude: Afternoon to Evening, pochette de Latent Heinzels",
+    "de": "Berlin Interlude: Afternoon to Evening, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-evening-singularity-latent-heinzels",
+   "file": "berlin-evening-singularity-latent-heinzels-fc85a3",
+   "kind": {
+    "en": "Track 7",
+    "zh": "曲目 7",
+    "fr": "Morceau 7",
+    "de": "Titel 7"
+   },
+   "title": "Berlin Evening: Singularity",
+   "alt": {
+    "en": "Berlin Evening: Singularity, artwork by Latent Heinzels",
+    "zh": "Berlin Evening: Singularity，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Evening: Singularity, pochette de Latent Heinzels",
+    "de": "Berlin Evening: Singularity, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-interlude-evening-to-night-latent-heinzels",
+   "file": "berlin-interlude-evening-to-night-latent-heinzels-d19f1d",
+   "kind": {
+    "en": "Track 8",
+    "zh": "曲目 8",
+    "fr": "Morceau 8",
+    "de": "Titel 8"
+   },
+   "title": "Berlin Interlude: Evening to Night",
+   "alt": {
+    "en": "Berlin Interlude: Evening to Night, artwork by Latent Heinzels",
+    "zh": "Berlin Interlude: Evening to Night，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Interlude: Evening to Night, pochette de Latent Heinzels",
+    "de": "Berlin Interlude: Evening to Night, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-night-superintelligence-snowflakes-in-berlin-latent-heinzels",
+   "file": "berlin-night-superintelligence-snowflakes-in-berlin-latent-heinzels-2f5e43",
+   "kind": {
+    "en": "Track 9",
+    "zh": "曲目 9",
+    "fr": "Morceau 9",
+    "de": "Titel 9"
+   },
+   "title": "Berlin Night: Superintelligence (Snowflakes in Berlin)",
+   "alt": {
+    "en": "Berlin Night: Superintelligence (Snowflakes in Berlin), artwork by Latent Heinzels",
+    "zh": "Berlin Night: Superintelligence (Snowflakes in Berlin)，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Night: Superintelligence (Snowflakes in Berlin), pochette de Latent Heinzels",
+    "de": "Berlin Night: Superintelligence (Snowflakes in Berlin), Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-morning-riemanns-hypothesis-latent-heinzels",
+   "file": "paris-morning-riemanns-hypothesis-latent-heinzels-a181cd",
+   "kind": {
+    "en": "Track 10",
+    "zh": "曲目 10",
+    "fr": "Morceau 10",
+    "de": "Titel 10"
+   },
+   "title": "Paris Morning: Riemann's Hypothesis",
+   "alt": {
+    "en": "Paris Morning: Riemann's Hypothesis, artwork by Latent Heinzels",
+    "zh": "Paris Morning: Riemann's Hypothesis，Latent Heinzels 的封面艺术",
+    "fr": "Paris Morning: Riemann's Hypothesis, pochette de Latent Heinzels",
+    "de": "Paris Morning: Riemann's Hypothesis, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-interlude-morning-to-lunch-latent-heinzels",
+   "file": "paris-interlude-morning-to-lunch-latent-heinzels-2d0dfe",
+   "kind": {
+    "en": "Track 11",
+    "zh": "曲目 11",
+    "fr": "Morceau 11",
+    "de": "Titel 11"
+   },
+   "title": "Paris Interlude: Morning to Lunch",
+   "alt": {
+    "en": "Paris Interlude: Morning to Lunch, artwork by Latent Heinzels",
+    "zh": "Paris Interlude: Morning to Lunch，Latent Heinzels 的封面艺术",
+    "fr": "Paris Interlude: Morning to Lunch, pochette de Latent Heinzels",
+    "de": "Paris Interlude: Morning to Lunch, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-lunch-anthropic-utopia-latent-heinzels",
+   "file": "paris-lunch-anthropic-utopia-latent-heinzels-59df1e",
+   "kind": {
+    "en": "Track 12",
+    "zh": "曲目 12",
+    "fr": "Morceau 12",
+    "de": "Titel 12"
+   },
+   "title": "Paris Lunch: Anthropic Utopia",
+   "alt": {
+    "en": "Paris Lunch: Anthropic Utopia, artwork by Latent Heinzels",
+    "zh": "Paris Lunch: Anthropic Utopia，Latent Heinzels 的封面艺术",
+    "fr": "Paris Lunch: Anthropic Utopia, pochette de Latent Heinzels",
+    "de": "Paris Lunch: Anthropic Utopia, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-interlude-lunch-to-afternoon-latent-heinzels",
+   "file": "paris-interlude-lunch-to-afternoon-latent-heinzels-30f838",
+   "kind": {
+    "en": "Track 13",
+    "zh": "曲目 13",
+    "fr": "Morceau 13",
+    "de": "Titel 13"
+   },
+   "title": "Paris Interlude: Lunch to Afternoon",
+   "alt": {
+    "en": "Paris Interlude: Lunch to Afternoon, artwork by Latent Heinzels",
+    "zh": "Paris Interlude: Lunch to Afternoon，Latent Heinzels 的封面艺术",
+    "fr": "Paris Interlude: Lunch to Afternoon, pochette de Latent Heinzels",
+    "de": "Paris Interlude: Lunch to Afternoon, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-afternoon-recursive-self-improvement-latent-heinzels",
+   "file": "paris-afternoon-recursive-self-improvement-latent-heinzels-0a14d0",
+   "kind": {
+    "en": "Track 14",
+    "zh": "曲目 14",
+    "fr": "Morceau 14",
+    "de": "Titel 14"
+   },
+   "title": "Paris Afternoon: Recursive self-improvement",
+   "alt": {
+    "en": "Paris Afternoon: Recursive self-improvement, artwork by Latent Heinzels",
+    "zh": "Paris Afternoon: Recursive self-improvement，Latent Heinzels 的封面艺术",
+    "fr": "Paris Afternoon: Recursive self-improvement, pochette de Latent Heinzels",
+    "de": "Paris Afternoon: Recursive self-improvement, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-interlude-afternoon-to-evening-latent-heinzels",
+   "file": "paris-interlude-afternoon-to-evening-latent-heinzels-ca75ac",
+   "kind": {
+    "en": "Track 15",
+    "zh": "曲目 15",
+    "fr": "Morceau 15",
+    "de": "Titel 15"
+   },
+   "title": "Paris Interlude: Afternoon to Evening",
+   "alt": {
+    "en": "Paris Interlude: Afternoon to Evening, artwork by Latent Heinzels",
+    "zh": "Paris Interlude: Afternoon to Evening，Latent Heinzels 的封面艺术",
+    "fr": "Paris Interlude: Afternoon to Evening, pochette de Latent Heinzels",
+    "de": "Paris Interlude: Afternoon to Evening, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-evening-singularity-latent-heinzels",
+   "file": "paris-evening-singularity-latent-heinzels-935e12",
+   "kind": {
+    "en": "Track 16",
+    "zh": "曲目 16",
+    "fr": "Morceau 16",
+    "de": "Titel 16"
+   },
+   "title": "Paris Evening: Singularity",
+   "alt": {
+    "en": "Paris Evening: Singularity, artwork by Latent Heinzels",
+    "zh": "Paris Evening: Singularity，Latent Heinzels 的封面艺术",
+    "fr": "Paris Evening: Singularity, pochette de Latent Heinzels",
+    "de": "Paris Evening: Singularity, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-interlude-evening-to-night-latent-heinzels",
+   "file": "paris-interlude-evening-to-night-latent-heinzels-04e3fc",
+   "kind": {
+    "en": "Track 17",
+    "zh": "曲目 17",
+    "fr": "Morceau 17",
+    "de": "Titel 17"
+   },
+   "title": "Paris Interlude: Evening to Night",
+   "alt": {
+    "en": "Paris Interlude: Evening to Night, artwork by Latent Heinzels",
+    "zh": "Paris Interlude: Evening to Night，Latent Heinzels 的封面艺术",
+    "fr": "Paris Interlude: Evening to Night, pochette de Latent Heinzels",
+    "de": "Paris Interlude: Evening to Night, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "paris-night-superintelligence-raindrops-in-paris-latent-heinzels",
+   "file": "paris-night-superintelligence-raindrops-in-paris-latent-heinzels-4d1c2c",
+   "kind": {
+    "en": "Track 18",
+    "zh": "曲目 18",
+    "fr": "Morceau 18",
+    "de": "Titel 18"
+   },
+   "title": "Paris Night: Superintelligence (Raindrops in Paris)",
+   "alt": {
+    "en": "Paris Night: Superintelligence (Raindrops in Paris), artwork by Latent Heinzels",
+    "zh": "Paris Night: Superintelligence (Raindrops in Paris)，Latent Heinzels 的封面艺术",
+    "fr": "Paris Night: Superintelligence (Raindrops in Paris), pochette de Latent Heinzels",
+    "de": "Paris Night: Superintelligence (Raindrops in Paris), Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-morning-riemanns-hypothesis-latent-heinzels",
+   "file": "san-francisco-morning-riemanns-hypothesis-latent-heinzels-19debd",
+   "kind": {
+    "en": "Track 19",
+    "zh": "曲目 19",
+    "fr": "Morceau 19",
+    "de": "Titel 19"
+   },
+   "title": "San Francisco Morning: Riemann's Hypothesis",
+   "alt": {
+    "en": "San Francisco Morning: Riemann's Hypothesis, artwork by Latent Heinzels",
+    "zh": "San Francisco Morning: Riemann's Hypothesis，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Morning: Riemann's Hypothesis, pochette de Latent Heinzels",
+    "de": "San Francisco Morning: Riemann's Hypothesis, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-interlude-morning-to-lunch-latent-heinzels",
+   "file": "san-francisco-interlude-morning-to-lunch-latent-heinzels-e24c80",
+   "kind": {
+    "en": "Track 20",
+    "zh": "曲目 20",
+    "fr": "Morceau 20",
+    "de": "Titel 20"
+   },
+   "title": "San Francisco Interlude: Morning to Lunch",
+   "alt": {
+    "en": "San Francisco Interlude: Morning to Lunch, artwork by Latent Heinzels",
+    "zh": "San Francisco Interlude: Morning to Lunch，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Interlude: Morning to Lunch, pochette de Latent Heinzels",
+    "de": "San Francisco Interlude: Morning to Lunch, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-lunch-anthropic-utopia-latent-heinzels",
+   "file": "san-francisco-lunch-anthropic-utopia-latent-heinzels-f153b6",
+   "kind": {
+    "en": "Track 21",
+    "zh": "曲目 21",
+    "fr": "Morceau 21",
+    "de": "Titel 21"
+   },
+   "title": "San Francisco Lunch: Anthropic Utopia",
+   "alt": {
+    "en": "San Francisco Lunch: Anthropic Utopia, artwork by Latent Heinzels",
+    "zh": "San Francisco Lunch: Anthropic Utopia，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Lunch: Anthropic Utopia, pochette de Latent Heinzels",
+    "de": "San Francisco Lunch: Anthropic Utopia, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-interlude-lunch-to-afternoon-latent-heinzels",
+   "file": "san-francisco-interlude-lunch-to-afternoon-latent-heinzels-a70971",
+   "kind": {
+    "en": "Track 22",
+    "zh": "曲目 22",
+    "fr": "Morceau 22",
+    "de": "Titel 22"
+   },
+   "title": "San Francisco Interlude: Lunch to Afternoon",
+   "alt": {
+    "en": "San Francisco Interlude: Lunch to Afternoon, artwork by Latent Heinzels",
+    "zh": "San Francisco Interlude: Lunch to Afternoon，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Interlude: Lunch to Afternoon, pochette de Latent Heinzels",
+    "de": "San Francisco Interlude: Lunch to Afternoon, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-afternoon-recursive-self-improvement-latent-heinzels",
+   "file": "san-francisco-afternoon-recursive-self-improvement-latent-heinzels-1d610e",
+   "kind": {
+    "en": "Track 23",
+    "zh": "曲目 23",
+    "fr": "Morceau 23",
+    "de": "Titel 23"
+   },
+   "title": "San Francisco Afternoon: Recursive self-improvement",
+   "alt": {
+    "en": "San Francisco Afternoon: Recursive self-improvement, artwork by Latent Heinzels",
+    "zh": "San Francisco Afternoon: Recursive self-improvement，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Afternoon: Recursive self-improvement, pochette de Latent Heinzels",
+    "de": "San Francisco Afternoon: Recursive self-improvement, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-interlude-afternoon-to-evening-latent-heinzels",
+   "file": "san-francisco-interlude-afternoon-to-evening-latent-heinzels-9bf480",
+   "kind": {
+    "en": "Track 24",
+    "zh": "曲目 24",
+    "fr": "Morceau 24",
+    "de": "Titel 24"
+   },
+   "title": "San Francisco Interlude: Afternoon to Evening",
+   "alt": {
+    "en": "San Francisco Interlude: Afternoon to Evening, artwork by Latent Heinzels",
+    "zh": "San Francisco Interlude: Afternoon to Evening，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Interlude: Afternoon to Evening, pochette de Latent Heinzels",
+    "de": "San Francisco Interlude: Afternoon to Evening, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-evening-singularity-latent-heinzels",
+   "file": "san-francisco-evening-singularity-latent-heinzels-59c6f2",
+   "kind": {
+    "en": "Track 25",
+    "zh": "曲目 25",
+    "fr": "Morceau 25",
+    "de": "Titel 25"
+   },
+   "title": "San Francisco Evening: Singularity",
+   "alt": {
+    "en": "San Francisco Evening: Singularity, artwork by Latent Heinzels",
+    "zh": "San Francisco Evening: Singularity，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Evening: Singularity, pochette de Latent Heinzels",
+    "de": "San Francisco Evening: Singularity, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-interlude-evening-to-night-latent-heinzels",
+   "file": "san-francisco-interlude-evening-to-night-latent-heinzels-ec9d08",
+   "kind": {
+    "en": "Track 26",
+    "zh": "曲目 26",
+    "fr": "Morceau 26",
+    "de": "Titel 26"
+   },
+   "title": "San Francisco Interlude: Evening to Night",
+   "alt": {
+    "en": "San Francisco Interlude: Evening to Night, artwork by Latent Heinzels",
+    "zh": "San Francisco Interlude: Evening to Night，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Interlude: Evening to Night, pochette de Latent Heinzels",
+    "de": "San Francisco Interlude: Evening to Night, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "san-francisco-night-superintelligence-fog-in-san-francisco-latent-heinzels",
+   "file": "san-francisco-night-superintelligence-fog-in-san-francisco-latent-heinzels-193154",
+   "kind": {
+    "en": "Track 27",
+    "zh": "曲目 27",
+    "fr": "Morceau 27",
+    "de": "Titel 27"
+   },
+   "title": "San Francisco Night: Superintelligence (Fog in San Francisco)",
+   "alt": {
+    "en": "San Francisco Night: Superintelligence (Fog in San Francisco), artwork by Latent Heinzels",
+    "zh": "San Francisco Night: Superintelligence (Fog in San Francisco)，Latent Heinzels 的封面艺术",
+    "fr": "San Francisco Night: Superintelligence (Fog in San Francisco), pochette de Latent Heinzels",
+    "de": "San Francisco Night: Superintelligence (Fog in San Francisco), Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-morning-riemanns-hypothesis-latent-heinzels",
+   "file": "shenzhen-morning-riemanns-hypothesis-latent-heinzels-fb4039",
+   "kind": {
+    "en": "Track 28",
+    "zh": "曲目 28",
+    "fr": "Morceau 28",
+    "de": "Titel 28"
+   },
+   "title": "Shenzhen Morning: Riemann's Hypothesis",
+   "alt": {
+    "en": "Shenzhen Morning: Riemann's Hypothesis, artwork by Latent Heinzels",
+    "zh": "Shenzhen Morning: Riemann's Hypothesis，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Morning: Riemann's Hypothesis, pochette de Latent Heinzels",
+    "de": "Shenzhen Morning: Riemann's Hypothesis, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-interlude-morning-to-lunch-latent-heinzels",
+   "file": "shenzhen-interlude-morning-to-lunch-latent-heinzels-6c2b4d",
+   "kind": {
+    "en": "Track 29",
+    "zh": "曲目 29",
+    "fr": "Morceau 29",
+    "de": "Titel 29"
+   },
+   "title": "Shenzhen Interlude: Morning to Lunch",
+   "alt": {
+    "en": "Shenzhen Interlude: Morning to Lunch, artwork by Latent Heinzels",
+    "zh": "Shenzhen Interlude: Morning to Lunch，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Interlude: Morning to Lunch, pochette de Latent Heinzels",
+    "de": "Shenzhen Interlude: Morning to Lunch, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-lunch-anthropic-utopia-latent-heinzels",
+   "file": "shenzhen-lunch-anthropic-utopia-latent-heinzels-abdbb3",
+   "kind": {
+    "en": "Track 30",
+    "zh": "曲目 30",
+    "fr": "Morceau 30",
+    "de": "Titel 30"
+   },
+   "title": "Shenzhen Lunch: Anthropic Utopia",
+   "alt": {
+    "en": "Shenzhen Lunch: Anthropic Utopia, artwork by Latent Heinzels",
+    "zh": "Shenzhen Lunch: Anthropic Utopia，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Lunch: Anthropic Utopia, pochette de Latent Heinzels",
+    "de": "Shenzhen Lunch: Anthropic Utopia, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-interlude-lunch-to-afternoon-latent-heinzels",
+   "file": "shenzhen-interlude-lunch-to-afternoon-latent-heinzels-bd3670",
+   "kind": {
+    "en": "Track 31",
+    "zh": "曲目 31",
+    "fr": "Morceau 31",
+    "de": "Titel 31"
+   },
+   "title": "Shenzhen Interlude: Lunch to Afternoon",
+   "alt": {
+    "en": "Shenzhen Interlude: Lunch to Afternoon, artwork by Latent Heinzels",
+    "zh": "Shenzhen Interlude: Lunch to Afternoon，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Interlude: Lunch to Afternoon, pochette de Latent Heinzels",
+    "de": "Shenzhen Interlude: Lunch to Afternoon, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-afternoon-recursive-self-improvement-latent-heinzels",
+   "file": "shenzhen-afternoon-recursive-self-improvement-latent-heinzels-1fb9a8",
+   "kind": {
+    "en": "Track 32",
+    "zh": "曲目 32",
+    "fr": "Morceau 32",
+    "de": "Titel 32"
+   },
+   "title": "Shenzhen Afternoon: Recursive self-improvement",
+   "alt": {
+    "en": "Shenzhen Afternoon: Recursive self-improvement, artwork by Latent Heinzels",
+    "zh": "Shenzhen Afternoon: Recursive self-improvement，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Afternoon: Recursive self-improvement, pochette de Latent Heinzels",
+    "de": "Shenzhen Afternoon: Recursive self-improvement, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-interlude-afternoon-to-evening-latent-heinzels",
+   "file": "shenzhen-interlude-afternoon-to-evening-latent-heinzels-0dd5cf",
+   "kind": {
+    "en": "Track 33",
+    "zh": "曲目 33",
+    "fr": "Morceau 33",
+    "de": "Titel 33"
+   },
+   "title": "Shenzhen Interlude: Afternoon to Evening",
+   "alt": {
+    "en": "Shenzhen Interlude: Afternoon to Evening, artwork by Latent Heinzels",
+    "zh": "Shenzhen Interlude: Afternoon to Evening，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Interlude: Afternoon to Evening, pochette de Latent Heinzels",
+    "de": "Shenzhen Interlude: Afternoon to Evening, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-evening-singularity-latent-heinzels",
+   "file": "shenzhen-evening-singularity-latent-heinzels-b53677",
+   "kind": {
+    "en": "Track 34",
+    "zh": "曲目 34",
+    "fr": "Morceau 34",
+    "de": "Titel 34"
+   },
+   "title": "Shenzhen Evening: Singularity",
+   "alt": {
+    "en": "Shenzhen Evening: Singularity, artwork by Latent Heinzels",
+    "zh": "Shenzhen Evening: Singularity，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Evening: Singularity, pochette de Latent Heinzels",
+    "de": "Shenzhen Evening: Singularity, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-interlude-evening-to-night-latent-heinzels",
+   "file": "shenzhen-interlude-evening-to-night-latent-heinzels-6c573c",
+   "kind": {
+    "en": "Track 35",
+    "zh": "曲目 35",
+    "fr": "Morceau 35",
+    "de": "Titel 35"
+   },
+   "title": "Shenzhen Interlude: Evening to Night",
+   "alt": {
+    "en": "Shenzhen Interlude: Evening to Night, artwork by Latent Heinzels",
+    "zh": "Shenzhen Interlude: Evening to Night，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Interlude: Evening to Night, pochette de Latent Heinzels",
+    "de": "Shenzhen Interlude: Evening to Night, Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "shenzhen-night-superintelligence-monsoon-in-shenzhen-latent-heinzels",
+   "file": "shenzhen-night-superintelligence-monsoon-in-shenzhen-latent-heinzels-55c031",
+   "kind": {
+    "en": "Track 36",
+    "zh": "曲目 36",
+    "fr": "Morceau 36",
+    "de": "Titel 36"
+   },
+   "title": "Shenzhen Night: Superintelligence (Monsoon in Shenzhen)",
+   "alt": {
+    "en": "Shenzhen Night: Superintelligence (Monsoon in Shenzhen), artwork by Latent Heinzels",
+    "zh": "Shenzhen Night: Superintelligence (Monsoon in Shenzhen)，Latent Heinzels 的封面艺术",
+    "fr": "Shenzhen Night: Superintelligence (Monsoon in Shenzhen), pochette de Latent Heinzels",
+    "de": "Shenzhen Night: Superintelligence (Monsoon in Shenzhen), Artwork von Latent Heinzels"
+   }
+  },
+  {
+   "id": "berlin-evening-singularity-extended-version-latent-heinzels",
+   "file": "berlin-evening-singularity-extended-version-latent-heinzels-467530",
+   "kind": {
+    "en": "Track 37",
+    "zh": "曲目 37",
+    "fr": "Morceau 37",
+    "de": "Titel 37"
+   },
+   "title": "Berlin Evening: Singularity (Extended Version)",
+   "alt": {
+    "en": "Berlin Evening: Singularity (Extended Version), artwork by Latent Heinzels",
+    "zh": "Berlin Evening: Singularity (Extended Version)，Latent Heinzels 的封面艺术",
+    "fr": "Berlin Evening: Singularity (Extended Version), pochette de Latent Heinzels",
+    "de": "Berlin Evening: Singularity (Extended Version), Artwork von Latent Heinzels"
+   }
+  }
+ ],
+ "stay-close": [
+  {
+   "id": "stay-close-row",
+   "press": "row-2400x1260",
+   "title": {
+    "en": "At the door",
+    "zh": "门口",
+    "fr": "À la porte",
+    "de": "An der Tür"
+   },
+   "alt": {
+    "en": "Four couples in bright clothes stand in line along a blue wall. Beside them one small felt man alone; Guardrail, the huge felt bouncer, sits at the door and counts.",
+    "zh": "四对穿着鲜艳衣服的人沿着蓝墙排队，旁边独自站着一个毛毡小人；高大的毛毡门卫 Guardrail 坐在门边数人。",
+    "fr": "Quatre couples aux vêtements vifs font la queue le long d’un mur bleu. À côté, un petit homme de feutre, seul ; Guardrail, l’immense videur de feutre, est assis près de la porte et compte.",
+    "de": "Vier Paare in leuchtenden Kleidern stehen an einer blauen Wand an. Daneben allein ein kleiner Mann aus Filz; Guardrail, der riesige Türsteher aus Filz, sitzt an der Tür und zählt."
+   },
+   "size": [
+    2400,
+    1260
+   ]
+  },
+  {
+   "id": "stay-close-steps",
+   "press": "steps-2400x1260",
+   "title": {
+    "en": "Everybody is in",
+    "zh": "大家都进去了",
+    "fr": "Tout le monde est entré",
+    "de": "Alle sind drin"
+   },
+   "alt": {
+    "en": "The same blue wall, now empty. The door stands open, warm light falls out, the counter lies on the chair.",
+    "zh": "同一面蓝墙，已经没有人。门开着，透出暖光，计数器放在椅子上。",
+    "fr": "Le même mur bleu, vide. La porte est ouverte, une lumière chaude en sort, le compteur est posé sur la chaise.",
+    "de": "Dieselbe blaue Wand, jetzt leer. Die Tür steht offen, warmes Licht fällt heraus, der Zähler liegt auf dem Stuhl."
+   },
+   "size": [
+    2400,
+    1260
+   ]
+  },
+  {
+   "id": "stay-close-table",
+   "press": "table-2400x1260",
+   "title": {
+    "en": "Breakfast",
+    "zh": "早餐",
+    "fr": "Le petit déjeuner",
+    "de": "Das Frühstück"
+   },
+   "alt": {
+    "en": "All of them sit tired and happy at a long breakfast table before a yellow wall, the small felt man in the middle, Guardrail behind them.",
+    "zh": "大家疲倦而开心地坐在黄墙前的长早餐桌旁，毛毡小人在中间，Guardrail 在他们身后。",
+    "fr": "Tous sont assis, fatigués et heureux, à une longue table de petit déjeuner devant un mur jaune, le petit homme de feutre au milieu, Guardrail derrière eux.",
+    "de": "Alle sitzen müde und glücklich an einem langen Frühstückstisch vor einer gelben Wand, der kleine Mann aus Filz in der Mitte, Guardrail hinter ihnen."
+   },
+   "size": [
+    2400,
+    1260
+   ]
+  },
+  {
+   "id": "stay-close-morning",
+   "press": "breakfast-16x9",
+   "title": {
+    "en": "Eleven in the morning",
+    "zh": "上午十一点",
+    "fr": "Onze heures du matin",
+    "de": "Elf Uhr morgens"
+   },
+   "alt": {
+    "en": "Guardrail at a wooden table by the river, his hands open, guests asleep on each other’s shoulders.",
+    "zh": "Guardrail 坐在河边的木桌旁，摊开双手，客人们靠着彼此的肩膀睡着了。",
+    "fr": "Guardrail à une table de bois au bord de la rivière, les mains ouvertes ; des invités dorment sur l’épaule les uns des autres.",
+    "de": "Guardrail an einem Holztisch am Fluss, die Hände offen; Gäste schlafen an den Schultern der anderen."
+   },
+   "size": [
+    2400,
+    1350
+   ]
+  }
+ ]
+}

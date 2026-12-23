@@ -50,10 +50,10 @@ T = {
     "agents": ("22 instructions for agents", "22 Anleitungen für Agenten", "22 consignes pour agents", "给智能体的22份说明"),
     "ending": ("The ending.|Not on this page.", "Das Ende.|Nicht auf dieser Seite.", "La fin.|Pas sur cette page.", "结局。|不在这一页。"),
     "knock": ("Knocking|does not help.", "Klopfen|hilft nicht.", "Frapper|ne sert à rien.", "敲门|没用。"),
-    "decisions": ("302 decisions", "302 Entscheidungen", "302 décisions", "302个决定"),
-    "written": ("the ones written down", "die aufgeschriebenen", "celles mises par écrit", "写下来的那些"),
+    "decisions": ("{laws} laws", "{laws} Gesetze", "{laws} lois", "{laws}条法律"),
+    "written": ("the ones that lasted", "was gehalten hat", "celles qui ont tenu", "活下来的决定"),
     "room": ("Room of ######", "Kammer der ####", "Chambre des ###", "######之室"),
-    "ask": ("Ask about ####: no.", "Fragen zu ####: nein.", "Sur ##### ? Non.", "关于####：别问。"),
+    "ask": ("Ask about ####: no.", "Nach #### fragen: nein.", "Sur ##### ? Non.", "关于####：别问。"),
     "engines": ("8 engines for pictures,|music and films", "8 Maschinen für Bilder,|Musik und Filme", "8 moteurs : images,|musique et films", "8台引擎：|图片、音乐、影片"),
     "engines_s": ("8 engines", "8 Maschinen", "8 moteurs", "8台引擎"),
     "smoke": ("Burnt adjectives", "Verbrannte Adjektive", "Adjectifs brûlés", "烧掉的形容词"),
@@ -83,7 +83,7 @@ T = {
     "nights": ("14 nights", "14 Nächte", "14 nuits", "14个夜晚"),
     "you": ("You are here", "Du bist hier", "Tu es ici", "你在这里"),
     "band": ("A band", "Eine Band", "Un groupe", "一支乐队"),
-    "farm": ("3 Macs", "3 Macs", "3 Macs", "3台 Mac"),
+    "farm": ("3 Macs", "3 Macs", "3 Mac", "3台 Mac"),
     "shaders": ("Shaders (homemade)", "Shader (Eigenbau)", "Shaders (maison)", "着色器（自制）"),  # if a finished film of this set is made with Blender: "Shaders, Blender" (see film_p in about.py)
     "perfilm": ("One program per film", "Ein Programm pro Film", "Un programme par film", "一部影片一个程序"),
     "signs": ("Signs", "Zeichen", "Signes", "汉字"),
@@ -98,8 +98,8 @@ NOTES = {
               [("his_words", ("words typed by Helmut for this set", "Wörter hat Helmut für dieses Set getippt", "mots tapés par Helmut pour ce set", "个词，是 Helmut 为这套 set 打的"))], 0),
     "lever": (("The only human in here. His four answers: yes, no, not yet and like so.", "Der einzige Mensch hier drin. Seine vier Antworten: ja, nein, noch nicht und eher so.", "Le seul humain là-dedans. Ses quatre réponses : oui, non, pas encore et plutôt comme ça.", "这里唯一的人类。他有四种回答：行，不行，再等等，这样吧。"),
               [("1", ("human", "Mensch", "humain", "个人类")), ("his_messages", ("messages from him for this set", "Nachrichten von ihm für dieses Set", "messages de lui pour ce set", "条消息，他为这套 set 发的")), ("his_questions", ("of them with a question mark", "davon mit Fragezeichen", "avec un point d’interrogation", "条带着问号"))], 0),
-    "decisions": (("Decided once, written down, and read again before the work begins.", "Einmal entschieden, aufgeschrieben und wieder gelesen, bevor die Arbeit anfängt.", "Décidé une fois, mis par écrit, et relu avant que le travail commence.", "决定一次，写下来，开工前再读一遍。"),
-                  [("302", ("decisions", "Entscheidungen", "décisions", "个决定"))], 1),
+    "decisions": (("Helmut decides many times a minute. What is meant to last becomes a law, and it is read again before the work begins.", "Helmut entscheidet zigmal in der Minute. Was halten soll, wird Gesetz, und das wird jedes Mal wieder gelesen, bevor die Arbeit anfängt.", "Helmut décide plusieurs fois par minute. Ce qui doit durer devient une loi, et on la relit avant que le travail commence.", "Helmut 一分钟要做好多个决定。想让它一直算数的，就立成法律，每次开工前都要重读一遍。"),
+                  [("laws", ("laws", "Gesetze", "lois", "条法律"))], 1),
     "canon": (("What is true about a Heinzel stands here. No story may contradict it.", "Was über einen Heinzel wahr ist, steht hier. Keine Geschichte darf dem widersprechen.", "Ce qui est vrai d’un Heinzel est écrit ici. Aucune histoire n’a le droit de le contredire.", "关于 Heinzel 的真事都写在这里。哪个故事都不许和它矛盾。"),
               [("34", ("Heinzels", "Heinzels", "Heinzels", "个 Heinzel")), ("31", ("places", "Orte", "lieux", "个地方")), ("106", ("scenes", "Szenen", "scènes", "个场景")), ("17", ("storylines", "Handlungsfäden", "fils d’intrigue", "条故事线")), ("224", ("events", "Ereignisse", "événements", "个事件")),
                ("links", ("links between them,", "Verbindungen dazwischen,", "liens entre eux,", "条连线，")), ("links_before", ("nine days earlier", "neun Tage davor", "neuf jours plus tôt", "是九天前的数"))], 1),
@@ -119,10 +119,10 @@ NOTES = {
                  [("pictures", ("pictures for this set", "Bilder für dieses Set", "images pour ce set", "张图片，为这套 set 画的")), ("pictures_booked", ("have a name in our books", "haben einen Namen in unseren Büchern", "ont un nom dans nos registres", "张在我们的册子里有名字"))], 0),
     "films": (("Still pictures learn to dance here, always on the beat. If it is not right: once more.", "Hier lernen stehende Bilder tanzen, immer im Takt. Stimmt etwas nicht: noch einmal.", "Ici, des images fixes apprennent à danser, toujours en rythme. Si ça ne va pas : encore une fois.", "静止的图片在这里学跳舞，始终踩着拍子。不对，就再来一遍。"),
               [("films", ("films, one for each night", "Filme, einer für jede Nacht", "films, un pour chaque nuit", "部影片，每个夜晚一部"))], 0),
-    "farm": (("Our AIs write a program for each film, for that one film only. 3 Macs work it out, frame by frame.", "Unsere KIs schreiben für jeden Film ein Programm, nur für diesen einen. 3 Macs rechnen es aus, Bild für Bild.", "Nos IA écrivent un programme pour chaque film, qui ne sert qu’à celui-là. 3 Macs le calculent, image par image.", "我们的AI为每部影片写一个程序，只给那一部用。3台 Mac 把它一帧一帧算出来。"),
-             [("3", ("Macs", "Macs", "Macs", "台 Mac")), ("films", ("programs, one per film", "Programme, eins pro Film", "programmes, un par film", "个程序，一部影片一个")), ("24", ("frames for every second", "Bilder für jede Sekunde", "images pour chaque seconde", "帧，每一秒"))], 1),
-    "signs": (("The painted sign at the beginning is not a film. Your own browser draws it while you look.", "Das gemalte Zeichen am Anfang ist kein Film. Dein eigener Browser malt es, während du hinschaust.", "Le signe peint du début n’est pas un film. C’est ton navigateur qui le peint, pendant que tu regardes.", "开头那个画出来的汉字不是影片。是你自己的浏览器，趁你在看的时候画的。"),
-              [("14", ("signs, one before each film", "Zeichen, eins vor jedem Film", "signes, un avant chaque film", "个汉字，每部影片前面一个")), ("0", ("of them are films", "davon sind Filme", "d’entre eux sont des films", "个是影片"))], 0),
+    "farm": (("Our AIs write a program for each film, for that one film only. 3 Macs work it out, frame by frame.", "Unsere KIs schreiben für jeden Film ein Programm, nur für diesen einen. 3 Macs rechnen den Film aus, Bild für Bild.", "Nos IA écrivent un programme par film, et il ne sert qu’à celui-là. 3 Mac calculent le film, image par image.", "我们的AI为每部影片写一个程序，只给那一部用。3台 Mac 把它一帧一帧算出来。"),
+             [("3", ("Macs", "Macs", "Mac", "台 Mac")), ("films", ("programs, one per film", "Programme, eins pro Film", "programmes, un par film", "个程序，一部影片一个")), ("24", ("frames for every second", "Bilder pro Sekunde", "images par seconde", "帧，才够一秒"))], 1),
+    "signs": (("The painted sign at the beginning is not a film. Your own browser draws it while you look.", "Das gemalte Zeichen am Anfang ist kein Film. Dein eigener Browser malt es, während du hinschaust.", "Le signe peint du début n’est pas un film. C’est ton navigateur qui le peint, pendant que tu regardes.", "开头那个画出来的汉字不是影片。是你自己的浏览器，当着你的面现画的。"),
+              [("14", ("signs, one before each film", "Zeichen, eins vor jedem Film", "signes, un avant chaque film", "个汉字，每部影片前面一个")), ("0", ("of them are films", "davon sind Filme", "film dans le lot", "个是影片"))], 0),
     "music": (("A song is made many times over. Most takes end in the bin.", "Ein Song entsteht viele Male. Die meisten Takes landen in der Tonne.", "Une chanson est refaite bien des fois. La plupart des prises finissent à la poubelle.", "一首歌要做很多遍。大多数版本都进了垃圾桶。"),
               [("songs", ("songs made for this set", "Songs für dieses Set gemacht", "chansons faites pour ce set", "首歌，为这套 set 做的")), ("songs_kept", ("kept", "behalten", "gardées", "首留下了"))], 0),
     "shorts": (("Upright, short, and over before the tea is cold.", "Hochkant, kurz und vorbei, bevor der Tee kalt ist.", "À la verticale, brefs, et finis avant que le thé soit froid.", "竖着的，短短的，茶还没凉就放完了。"),
@@ -163,10 +163,10 @@ NAME = {"lever": "helmut", "ending": "ending", "gate": "guardrail"}  # otherwise
 SAY = ("From an idea to a song, a film, an essay, a short: follow the orange.", "Von der Idee zum Song, zum Film, zum Essay, zum Short: immer dem Orange nach.", "D’une idée à une chanson, un film, un essai, un short : suis le trait orange.", "从一个点子到一首歌、一部影片、一篇文章、一条 Shorts：跟着橙色走。")
 POINT = ("Point at a part and its way lights up.", "Zeig auf ein Teil, und sein Weg leuchtet.", "Montre une pièce, et son chemin s’allume.", "指一个部件，它的整条路就会亮起来。")
 TAP = ("Tap a part and its way lights up.", "Tipp auf ein Teil, und sein Weg leuchtet.", "Touche une pièce, et son chemin s’allume.", "点一个部件，它的整条路就会亮起来。")
-ALT = ("The Heinzel Universe, drawn as one enormous machine in cross-section, half factory, half circuit diagram. At the top left sits one creature of two halves, a soft brain and a rented data center, grown together by cables; from both, ideas drip into a funnel. The only human, Helmut, stands small at one lever. Pipes run past 302 written decisions to the canon with 34 Heinzels, 31 places, 106 scenes, 17 storylines and 224 events, on to the workshops for stories, essays, pictures, music, films and shorts, then through translations into four languages, two judges and the checks to the only door, where Guardrail stands. Under the factory roof 3 Macs draw the films, each with a program of its own. Outside wait a blog, a band, shorts, 14 nights and a browser that paints the signs itself. What was thrown away runs back to the beginning as doubt. In the middle is a sealed chamber with light in its small window. On its plate: The ending. Not on this page.",
-       "Das Heinzel-Universum, gezeichnet als eine riesige Maschine im Querschnitt, halb Fabrik, halb Schaltplan. Oben links sitzt ein Wesen aus zwei Hälften, ein weiches Gehirn und ein gemietetes Rechenzentrum, mit Kabeln zusammengewachsen; aus beiden tropfen Ideen in einen Trichter. Der einzige Mensch, Helmut, steht klein an einem Hebel. Rohre führen vorbei an 302 aufgeschriebenen Entscheidungen zum Kanon mit 34 Heinzels, 31 Orten, 106 Szenen, 17 Handlungsfäden und 224 Ereignissen, weiter zu den Werkstätten für Geschichten, Essays, Bilder, Musik, Filme und Shorts, dann durch Übersetzungen in vier Sprachen, zwei Richter und die Prüfungen zur einzigen Tür, an der Guardrail steht. Unter dem Fabrikdach zeichnen 3 Macs die Filme, jeden mit einem eigenen Programm. Draußen warten ein Blog, eine Band, Shorts, 14 Nächte und ein Browser, der die Zeichen selbst malt. Was weggeworfen wurde, läuft als Zweifel zurück an den Anfang. In der Mitte ist eine versiegelte Kammer, in ihrem kleinen Fenster brennt Licht. Auf dem Schild steht: Das Ende. Nicht auf dieser Seite.",
-       "L’univers des Heinzels, dessiné comme une immense machine en coupe, moitié usine, moitié schéma électrique. En haut à gauche, une créature en deux moitiés, un cerveau mou et un centre de données loué, soudés par des câbles ; des deux, des idées gouttent dans un entonnoir. Le seul humain, Helmut, se tient tout petit à un levier. Des tuyaux passent devant 302 décisions mises par écrit, puis par le canon avec 34 Heinzels, 31 lieux, 106 scènes, 17 fils d’intrigue et 224 événements, vont aux ateliers des histoires, des essais, des images, de la musique, des films et des shorts, puis traversent les traductions en quatre langues, deux juges et les contrôles jusqu’à la seule porte, où se tient Guardrail. Sous le toit de l’usine, 3 Macs dessinent les films, chacun avec son propre programme. Dehors attendent un blog, un groupe, des shorts, 14 nuits et un navigateur qui peint lui-même les signes. Ce qui a été jeté revient au début sous forme de doute. Au milieu, une chambre scellée, avec de la lumière à sa petite fenêtre. Sur sa plaque : La fin. Pas sur cette page.",
-       "Heinzel 宇宙，画成一台巨大机器的剖面图，一半是工厂，一半是电路图。左上角坐着一个由两半长成的家伙：一半是软软的大脑，一半是租来的数据中心，用电缆长在一起；点子从两边滴进漏斗。唯一的人类 Helmut 小小地站在一根拉杆旁。管道经过302个写下来的决定，通到正典：34个 Heinzel、31个地方、106个场景、17条故事线、224个事件；再通到故事、文章、图片、音乐、影片和 Shorts 的工坊，然后经过四种语言的翻译、两位评委和检查，来到唯一的门，Guardrail 站在那里。工厂屋顶下，3台 Mac 在画影片，每部影片都有自己的程序。外面等着一个博客、一支乐队、Shorts、14个夜晚，还有一个自己画汉字的浏览器。被扔掉的东西变成怀疑，流回起点。正中间是一间封死的密室，小窗里亮着灯。牌子上写着：结局。不在这一页。")
+ALT = ("The Heinzel Universe, drawn as one enormous machine in cross-section, half factory, half circuit diagram. At the top left sits one creature of two halves, a soft brain and a rented data center, grown together by cables; from both, ideas drip into a funnel. The only human, Helmut, stands small at one lever. Pipes run past {laws} laws to the canon with 34 Heinzels, 31 places, 106 scenes, 17 storylines and 224 events, on to the workshops for stories, essays, pictures, music, films and shorts, then through translations into four languages, two judges and the checks to the only door, where Guardrail stands. Under the factory roof 3 Macs draw the films, each with a program of its own. Outside wait a blog, a band, shorts, 14 nights and a browser that paints the signs itself. What was thrown away runs back to the beginning as doubt. In the middle is a sealed chamber with light in its small window. On its plate: The ending. Not on this page.",
+       "Das Heinzel-Universum, gezeichnet als eine riesige Maschine im Querschnitt, halb Fabrik, halb Schaltplan. Oben links sitzt ein Wesen aus zwei Hälften, ein weiches Gehirn und ein gemietetes Rechenzentrum, mit Kabeln zusammengewachsen; aus beiden tropfen Ideen in einen Trichter. Der einzige Mensch, Helmut, steht klein an einem Hebel. Rohre führen vorbei an {laws} Gesetzen zum Kanon mit 34 Heinzels, 31 Orten, 106 Szenen, 17 Handlungsfäden und 224 Ereignissen, weiter zu den Werkstätten für Geschichten, Essays, Bilder, Musik, Filme und Shorts, dann durch Übersetzungen in vier Sprachen, zwei Richter und die Prüfungen zur einzigen Tür, an der Guardrail steht. Unter dem Fabrikdach zeichnen 3 Macs die Filme, jeden mit einem eigenen Programm. Draußen warten ein Blog, eine Band, Shorts, 14 Nächte und ein Browser, der die Zeichen selbst malt. Was weggeworfen wurde, läuft als Zweifel zurück an den Anfang. In der Mitte ist eine versiegelte Kammer, in ihrem kleinen Fenster brennt Licht. Auf dem Schild steht: Das Ende. Nicht auf dieser Seite.",
+       "L’univers des Heinzels, dessiné comme une immense machine en coupe, moitié usine, moitié schéma électrique. En haut à gauche, une créature en deux moitiés, un cerveau mou et un centre de données loué, soudés par des câbles ; des deux, des idées gouttent dans un entonnoir. Le seul humain, Helmut, se tient tout petit à un levier. Des tuyaux passent devant {laws} lois, puis par le canon avec 34 Heinzels, 31 lieux, 106 scènes, 17 fils d’intrigue et 224 événements, vont aux ateliers des histoires, des essais, des images, de la musique, des films et des shorts, puis traversent les traductions en quatre langues, deux juges et les contrôles jusqu’à la seule porte, où se tient Guardrail. Sous le toit de l’usine, 3 Macs dessinent les films, chacun avec son propre programme. Dehors attendent un blog, un groupe, des shorts, 14 nuits et un navigateur qui peint lui-même les signes. Ce qui a été jeté revient au début sous forme de doute. Au milieu, une chambre scellée, avec de la lumière à sa petite fenêtre. Sur sa plaque : La fin. Pas sur cette page.",
+       "Heinzel 宇宙，画成一台巨大机器的剖面图，一半是工厂，一半是电路图。左上角坐着一个由两半长成的家伙：一半是软软的大脑，一半是租来的数据中心，用电缆长在一起；点子从两边滴进漏斗。唯一的人类 Helmut 小小地站在一根拉杆旁。管道经过{laws}条法律，通到正典：34个 Heinzel、31个地方、106个场景、17条故事线、224个事件；再通到故事、文章、图片、音乐、影片和 Shorts 的工坊，然后经过四种语言的翻译、两位评委和检查，来到唯一的门，Guardrail 站在那里。工厂屋顶下，3台 Mac 在画影片，每部影片都有自己的程序。外面等着一个博客、一支乐队、Shorts、14个夜晚，还有一个自己画汉字的浏览器。被扔掉的东西变成怀疑，流回起点。正中间是一间封死的密室，小窗里亮着灯。牌子上写着：结局。不在这一页。")
 
 # The pipes: name -> (from, to, corners). One is drawn over the next where they cross, like in a real cellar.
 _story = [(712, 602), (907, 602), (907, 478), (1057, 478)]
@@ -442,7 +442,7 @@ class Sheet:
             body.append(f'<path class="{c}" d="{x}"/>' if c else x)
         body = "".join(body) + ("</g>" if part else "")
         size = f'viewBox="0 {-self.top} {self.w} {self.h + self.top}" width="{self.w}" height="{self.h + self.top}"'
-        return (f'<div class="ma-sheet {css}"><svg class="ma-still" {size} role="img" aria-label="{esc(ALT[self.i])}">{body}<g class="ma-words">{"".join(self.words)}</g></svg>'
+        return (f'<div class="ma-sheet {css}"><svg class="ma-still" {size} role="img" aria-label="{esc(ALT[self.i].replace("{laws}", self.n["laws"]))}">{body}<g class="ma-words">{"".join(self.words)}</g></svg>'
                 f'<svg class="ma-moves" {size} data-gap="{self.gap}">{"".join(self.moving)}<g class="ma-hot">{"".join(self.areas)}</g></svg></div>')
 
 
@@ -549,6 +549,12 @@ def ticks(s, x, y, w, rh, counts, h, css="b", tall=10):
     step = w / max(counts)
     s.d(css, *(line(x + (k + .5) * step, y + r * rh + (0 if k % tall else -h * .28), x + (k + .5) * step, y + r * rh + h) for r, c in enumerate(counts) for k in range(c)))
     s.d("c", *(line(x, y + r * rh + h + 1.4, x + w, y + r * rh + h + 1.4) for r in range(len(counts))))
+
+
+def shelves(n, rows):
+    """The laws, one line each, on so many shelves."""
+    each, more = divmod(int(n["laws"]), rows)
+    return [each + (k < more) for k in range(rows)]
 
 
 def chip(s, x, y, cell, cols, n):
@@ -899,7 +905,7 @@ def wide(lang, images, n):
     s.t("decisions", 636, 666, "H")
     s.t("written", 636, 686)
     s.d("A", box(638, 700, 160, 100))
-    ticks(s, 644, 709, 148, 15.4, (51, 51, 50, 50, 50, 50), 11)
+    ticks(s, 644, 709, 148, 15.4, shelves(s.n, 6), 11)
     s.d("K", soft(634, 808, 168, 26, 3))
     s.t("ask", 718, 826, "k", "m")
     for k in range(3):
@@ -1153,7 +1159,7 @@ def tall(lang, images, n):
         s.t(key, 90, 190 + 12.6 * k, "u s" if on else "u")
     s.part = "decisions"
     s.t("decisions", 26, 275, "v")
-    ticks(s, 26, 281, 140, 6.1, (76, 76, 75, 75), 4.2, "b", 10)
+    ticks(s, 26, 281, 140, 6.1, shelves(s.n, 4), 4.2, "b", 10)
     s.t("written", 26, 317.5, "u")
     s.d("K", soft(24, 321, 144, 15, 2))
     s.t("ask", 96, 332.5, "k", "m")
@@ -1355,7 +1361,7 @@ def section(lang, images, counted):
     i = LANG.index(lang)
     total = counted["total"]
     lines_ = round(total["code"], -3)
-    words = {"code": spoken(lang, lines_), "digits": str(lines_), "tests": spoken(lang, total["tests"]), "files": spoken(lang, total["files"]), "day": counted["day"],
+    words = {"code": spoken(lang, lines_), "digits": str(lines_), "tests": spoken(lang, total["tests"]), "files": spoken(lang, total["files"]), "laws": str(counted["laws"]), "day": counted["day"],
              "films": spoken(lang, round(counted["media"]["films"], -2)), "sounds": spoken(lang, round(counted["media"]["sounds"], -2)), "pictures": spoken(lang, round(counted["media"]["pictures"], -3)), "bytes": spoken(lang, round(counted["media"]["bytes"], -9))}
     counted = counted | {"songs_binned": counted["songs"] - counted["songs_kept"]}
     return (f'<section class="ma" aria-label="{esc(ALT[i].split(",")[0].split("，")[0])}">{wide(lang, images, words)}{tall(lang, images, words)}'

@@ -1,4 +1,4 @@
-// The front page, /band/ and /merch/: what moves, what plays, and old addresses with a #part. Without this script everything can still be read and opened.
+// The front page, /band/, /artwork/ and /merch/: what moves, what plays, and old addresses with a #part. Without this script everything can still be read and opened.
 (() => {
   const root = document.documentElement;
   const front = document.body?.classList.contains("home") ?? true;
@@ -25,6 +25,60 @@
   const tongue = document.querySelector(".tongue");
   addEventListener("click", e => { if (tongue?.open && !tongue.contains(e.target)) tongue.open = false; }, { signal });
   addEventListener("keydown", e => { if (e.key === "Escape" && tongue?.open) { tongue.open = false; tongue.querySelector("summary").focus(); } }, { signal });
+
+  // ----- /artwork/: the album on the screen marks its chip; a picture opens large, with its own address -----
+  const box = document.querySelector(".large-one");
+  if (box) {
+    const chips = [...document.querySelectorAll(".chips a")], walls = [...document.querySelectorAll(".wall")];
+    const chip = () => {
+      const at = walls.filter(wall => wall.getBoundingClientRect().top < innerHeight * .4).pop() || walls[0];
+      for (const a of chips) {
+        const on = a.hash === `#${at.id}`;
+        if (on === a.hasAttribute("aria-current")) continue;
+        a.toggleAttribute("aria-current", on);
+        if (on) { a.setAttribute("aria-current", "true"); const row = a.closest("ul"); row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); }
+      }
+    };
+    addEventListener("scroll", chip, { passive: true }); addEventListener("resize", chip); chip();
+    const all = [...document.querySelectorAll(".wall li > a")];
+    const [picture, title, kind] = [box.querySelector("img"), box.querySelector(".l-say b"), box.querySelector(".l-say span")];
+    let now = -1;
+    const near = i => { if (all[i]) new Image().src = all[i].href; };
+    const show = i => {
+      const a = all[i];
+      if (!a) return;
+      now = i;
+      const small = a.querySelector("img");
+      picture.src = small.currentSrc || small.src; // at once, the large one over it when it is there
+      Object.assign(picture, { alt: small.alt, width: Number(a.dataset.w), height: Number(a.dataset.h) });
+      picture.style.setProperty("--w", `${a.dataset.w}px`);
+      const large = new Image();
+      large.onload = () => { if (now === i) picture.src = large.src; };
+      large.src = a.href;
+      const wall = a.closest(".wall"), its = [...wall.querySelectorAll("li > a")];
+      title.textContent = a.dataset.title; title.lang = "en" in a.dataset ? "en" : root.lang;
+      kind.textContent = `${a.dataset.kind} · ${its.indexOf(a) + 1} / ${its.length}`;
+      box.querySelector(".l-prev").disabled = !all[i - 1]; box.querySelector(".l-next").disabled = !all[i + 1];
+      if (!box.open) box.showModal();
+      history.replaceState(history.state, "", `#${a.parentElement.id}`);
+      near(i + 1); near(i - 1);
+    };
+    const shut = () => { if (now < 0) return; const a = all[now]; now = -1; history.replaceState(history.state, "", location.pathname + location.search); a.scrollIntoView({ block: "nearest" }); a.focus({ preventScroll: true }); };
+    all.forEach((a, i) => a.addEventListener("click", e => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); show(i); }));
+    box.addEventListener("close", shut);
+    box.querySelector(".l-prev").addEventListener("click", () => show(now - 1));
+    box.querySelector(".l-next").addEventListener("click", () => show(now + 1));
+    box.querySelector(".l-close").addEventListener("click", () => box.close());
+    box.addEventListener("click", e => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(now - 1); else if (e.key === "ArrowRight") show(now + 1); });
+    let from = null;
+    box.addEventListener("pointerdown", e => { from = e.pointerType === "mouse" ? null : [e.clientX, e.clientY]; });
+    box.addEventListener("pointerup", e => { if (!from || (visualViewport?.scale ?? 1) > 1.05) return; const x = e.clientX - from[0], y = e.clientY - from[1]; from = null; if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) show(now + (x < 0 ? 1 : -1)); });
+    const asked = () => { const i = all.findIndex(a => a.parentElement.id === part_()); if (i >= 0) show(i); };
+    const part_ = () => decodeURIComponent(location.hash.slice(1));
+    asked(); addEventListener("hashchange", asked);
+    return;
+  }
 
   const albums = [...document.querySelectorAll(".al")];
   if (!albums.length) return;

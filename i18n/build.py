@@ -23,11 +23,11 @@ from addresses import CITIES, old, path as address_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://latent-heinzels.com"
-# The front page, the band and the merch are built by home/build.py, the set's pages by night/build.py; this builds the others.
+# The front page, the band, the artwork and the merch are built by home/build.py, the set's pages by night/build.py; this builds the others.
 # Every address comes from the table in home/albums.json.
 MAIN = address_of("snow")
-PAGES = (MAIN, address_of("imprint"), address_of("privacy"), address_of("artwork"))
-BY_HOME = (address_of("home"), address_of("band"), address_of("merch"))
+PAGES = (MAIN, address_of("imprint"), address_of("privacy"))
+BY_HOME = (address_of("home"), address_of("band"), address_of("artwork"), address_of("merch"))
 CITY = {city: address_of("city", city=city) for city in CITIES}
 ARTWORK = address_of("artwork")
 # The address people share: the main page under its own title and picture, open at the film.
@@ -384,64 +384,14 @@ def built(source: str, language: str, path: str, translator: Translator) -> str:
     return page
 
 
-ARTWORK_LD = re.compile(r'<script type="application/ld\+json" id="artwork-ld">.*?</script>', flags=re.DOTALL)
-SLIDE = re.compile(
-    r'<li class="slide" id="([^"]+)">.*?<img src="([^"]+)-960\.jpg"[^>]*alt="([^"]*)">'
-    r'.*?<strong class="title">([^<]+)</strong>',
-    flags=re.DOTALL,
-)
+def artwork_images() -> list[str]:
+    """The large files of the pictures on /artwork/ (home/artwork.json; the nights' posters by their numbers)."""
+    art = json.loads((ROOT / "home/artwork.json").read_text(encoding="utf-8"))
+    return ["/assets/artwork/stay-close-cover-1568.webp", *(f"/assets/night/press/{p['press']}.jpg" for p in art["stay-close"]), *(f"/assets/artwork/stay-close-{n:02}-780.webp" for n in range(1, 15)),
+            *(f"/assets/artwork/{p['file']}-1568.jpg" for name, its in art.items() if name not in ("note", "stay-close") for p in its)]
 
 
-def artwork_images(page: str) -> list[dict[str, str]]:
-    """Each picture on an artwork page: its address, file stem, alt text and title."""
-    return [
-        {"slug": slug, "stem": stem, "alt": html.unescape(alt), "title": html.unescape(title)}
-        for slug, stem, alt, title in SLIDE.findall(page)
-    ]
-
-
-def artwork_ld(page: str, folder: str) -> str:
-    """The page's ImageGallery data, in the page's own language, from its pictures.
-
-    Raises:
-        BuildError: When the page has no place for it or no picture.
-    """
-    images = artwork_images(page)
-    if not images or not ARTWORK_LD.search(page):
-        message = f"/{folder}{ARTWORK}: no pictures or no place for their data"
-        raise BuildError(message)
-    holder = {"@type": "Person", "@id": "https://helmut.hoffer-von-ankershoffen.me/#person", "name": "Helmut Hoffer von Ankershoffen", "url": "https://helmut.hoffer-von-ankershoffen.me/"}
-    band = {"@type": "MusicGroup", "name": "Latent Heinzels", "url": f"{SITE}/"}
-    data = {
-        "@context": "https://schema.org",
-        "@type": "ImageGallery",
-        "url": f"{SITE}/{folder}{ARTWORK}",
-        "copyrightHolder": holder,
-        "copyrightYear": 2026,
-        "associatedMedia": [
-            {
-                "@type": "ImageObject",
-                "@id": f"{SITE}/{folder}{ARTWORK}#{image['slug']}",
-                "name": image["title"],
-                "contentUrl": f"{SITE}{image['stem']}-1568.jpg",
-                "thumbnailUrl": f"{SITE}{image['stem']}-480.jpg",
-                "width": 1568,
-                "height": 1568,
-                "creator": band,
-                "creditText": "Latent Heinzels",
-                "copyrightHolder": holder,
-                "copyrightNotice": "© 2026 Helmut Hoffer von Ankershoffen",
-                "license": f"{SITE}/LICENSE",
-                "acquireLicensePage": f"{SITE}/{folder}imprint/",
-            }
-            for image in images
-        ],
-    }
-    block = '<script type="application/ld+json" id="artwork-ld">' + json.dumps(data, ensure_ascii=False) + "</script>"
-    return ARTWORK_LD.sub(lambda _: block, page, count=1)
-
-
-def sitemap(images: list[dict[str, str]]) -> str:
+def sitemap(images: list[str]) -> str:
     """Every public page in every language, each with its alternates. The previews under options/ are not in it."""
     folders = {"en": "", **{tag: f"{language}/" for language, tag in LANGUAGES.items()}}
     entries = []
@@ -455,7 +405,7 @@ def sitemap(images: list[dict[str, str]]) -> str:
             for tag, url in [*links, ("x-default", f"{SITE}/{path}")]
         )
         pictures = "".join(
-            f"    <image:image><image:loc>{SITE}{image['stem']}-1568.jpg</image:loc></image:image>\n"
+            f"    <image:image><image:loc>{SITE}{image}</image:loc></image:image>\n"
             for image in (images if path == ARTWORK else [])
         )
         entries += [f"  <url>\n    <loc>{url}</loc>\n{shared}{pictures}  </url>\n" for _, url in links]
@@ -640,10 +590,8 @@ def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
     names = set().union(*(names_in(source) for source in sources.values()))
     pages, missing = {ROOT / SHARE / "index.html": share_page(sources[MAIN], "")}, {}
     pages |= {ROOT / CITY[city] / "index.html": city_page(sources[MAIN], city) for city in CITIES}
-    pages[ROOT / ARTWORK / "index.html"] = artwork_ld(sources[ARTWORK], "")
     for path, source in sources.items():
-        if path != ARTWORK:
-            pages[ROOT / path / "index.html"] = source
+        pages[ROOT / path / "index.html"] = source
     for language in LANGUAGES:
         strings = {}
         # A feature may bring its strings in a file of its own, such as de.analytics.json.
@@ -652,20 +600,20 @@ def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
         translator = Translator(strings, names)
         for path, source in sources.items():
             page = built(source, language, path, translator)
-            pages[ROOT / language / path / "index.html"] = artwork_ld(page, f"{language}/") if path == ARTWORK else page
+            pages[ROOT / language / path / "index.html"] = page
         main_page = pages[ROOT / language / MAIN / "index.html"]
         pages[ROOT / language / SHARE / "index.html"] = share_page(main_page, f"{language}/")
         pages |= {ROOT / language / CITY[city] / "index.html": city_page(main_page, city) for city in CITIES}
         if translator.missing:
             missing[language] = translator.missing
-    cover = found(r'<meta property="og:image" content="([^"]+)"', sources[ARTWORK]) or f"{SITE}/{CARD_PICTURE[0]}"
+    cover = f"{SITE}{next(x for x in artwork_images() if 'album-cover' in x)}"
     for file, text in pages.items():
         parts = file.parent.relative_to(ROOT).parts
         language = parts[0] if parts and parts[0] in LANGUAGES else ""
         rest = parts[1:] if language else parts
         pages[file] = searchable(text, language, "".join(f"{part}/" for part in rest), cover)
     pages |= {ROOT / folder / was / "index.html": forward_page(folder, new) for folder in ("", *(f"{x}/" for x in LANGUAGES)) for was, new in old().items()}
-    pages[ROOT / "sitemap.xml"] = sitemap(artwork_images(sources[ARTWORK]))
+    pages[ROOT / "sitemap.xml"] = sitemap(artwork_images())
     return pages, missing
 
 

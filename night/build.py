@@ -753,10 +753,11 @@ class Night:
         one = "" if c.get("wide") else "-tall"
         other = "-tall" if c.get("tall") else one
         v = f'?v={c.get("v", "")}'
+        wide, tall = (f"film-{n}{one}.mp4{v}", f"film-{n}{other}.mp4{v}") if not c.get("long") else (f"film-{n}-s.mp4?v={c['s']}", f"film-{n}-tall-s.mp4?v={c['s']}")
         said = f'<div class="over">{story}</div>' if story else ""
         across = "" if c.get("tall") else " across"
-        return (f'<section class="film{across}" id="film-{n}"><h3 class="sr">{w["film"]}</h3><div class="stick"><button class="zoom" type="button" aria-label="{w["zoom_name"]}" aria-pressed="false"><video muted loop playsinline preload="none" data-loop="{n}" data-wide="/media/night/film-{n}{one}.mp4{v}" '
-                f'data-tall="/media/night/film-{n}{other}.mp4{v}"{self.small(n)} data-poster-wide="/assets/night/film-{n}{one}.jpg{v}" data-poster-tall="/assets/night/film-{n}{other}.jpg{v}"></video></button></div>{said}</section>\n')
+        return (f'<section class="film{across}" id="film-{n}"><h3 class="sr">{w["film"]}</h3><div class="stick"><button class="zoom" type="button" aria-label="{w["zoom_name"]}" aria-pressed="false"><video muted loop playsinline preload="none" data-loop="{n}" data-wide="/media/night/{wide}" '
+                f'data-tall="/media/night/{tall}"{self.small(n)} data-poster-wide="/assets/night/film-{n}{one}.jpg{v}" data-poster-tall="/assets/night/film-{n}{other}.jpg{v}"></video></button></div>{said}</section>\n')
 
     def small(self, n):
         """The light loop for the scroll, larger for a large screen; and, where a film is as long as its song, the whole film for the movie (data-long-...)."""
@@ -765,8 +766,10 @@ class Night:
             return ""
         tall = "-tall" if c.get("tall") else ""
         # -s for every browser, -h (HEVC, half the weight) for those that know it, iPhones above all
+        if c.get("long"):  # four sizes: Full HD and upright in HEVC, both in H.264 (films-new/take.py says who gets what)
+            return "".join(f' data{as_}-{name}="/media/night/film-{n}{of}{end}.mp4?v={c["s"]}"' for as_, of in (("", ""), ("-long", "-long")) for name, end in (("wide-s", "-s"), ("tall-s", "-tall-s"), ("tall-h", "-tall-h"), *([("wide-l-h", "-lh")] if c.get("l") else [])))
         return "".join("".join(f' data{as_}-wide-{k}="/media/night/film-{n}{of}-{k}.mp4?v={c["s"]}" data{as_}-tall-{k}="/media/night/film-{n}{of}{tall}-{k}.mp4?v={c["s"]}"' for k in ("s", "h") if k == "s" or c.get("h")) + (
-            "".join(f' data{as_}-wide-l-{k}="/media/night/film-{n}{of}-l{k}.mp4?v={c["s"]}"' for k in "hs") if c.get("l") else "") for as_, of in (("", ""), ("-long", "-long"))[: 2 if c.get("long") else 1])
+            "".join(f' data{as_}-wide-l-{k}="/media/night/film-{n}{of}-l{k}.mp4?v={c["s"]}"' for k in "hs") if c.get("l") else "") for as_, of in (("", ""),))
 
     def film_end(self, lang, n):
         """One screen without a word, where a place has it."""
@@ -1151,7 +1154,7 @@ class Night:
 
     def numbers(self, lang, folded=False):
         """How it was made, in numbers: one block, taken out by links.json, "numbers": false."""
-        text = self.told(lang, "numbers")
+        text = about.press_numbers(lang)  # the numbers of the page about the making: one source
         if not text or not self.night["links"].get("numbers", True):
             return ""
         title, _, rest = text.partition("\n")
@@ -1298,7 +1301,7 @@ class Simple(Night):
         sheet, script, film = (f"{f}{self.v.get(f, '')}" for f in ("simple.css", "simple.js", "watch.js"))
         if re.fullmatch(r"([1-9]|1[0-4])/", a[1]):  # /13/?t=93 is the movie at this second: before anything is drawn, so without defer
             page = page.replace('<meta name="theme-color"', f'<script src="/second.js{self.v.get("second.js", "")}" data-to="{self.base(a[0])}play/{a[1]}"></script>\n<meta name="theme-color"', 1)
-        page = page.replace("</head>", f'<link rel="stylesheet" href="/nudge.css{self.v.get("nudge.css", "")}">\n<script src="/nudge.js{self.v.get("nudge.js", "")}" defer></script>\n</head>')  # who points to Play
+        page = page.replace("</head>", f'<link rel="stylesheet" href="/nudge.css{self.v.get("nudge.css", "")}">\n<script src="/nudge.js{self.v.get("nudge.js", "")}" defer></script>\n<link rel="stylesheet" href="/scroll.css{self.v.get("scroll.css", "")}">\n<script src="/scroll.js{self.v.get("scroll.js", "")}" defer></script>\n</head>')  # who points to Play
         return page.replace("</head>", f'<link rel="stylesheet" href="/{sheet}">\n<script src="/seek.js{self.v.get("seek.js", "")}" defer></script>\n<script src="/{script}" defer></script>\n<script src="/{film}" defer></script>\n</head>')
 
     def preview(self, lang, key):
@@ -1857,7 +1860,7 @@ def write(kind: str, out: Path, media: Path) -> None:
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
-        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "second.js", "nudge.js", "nudge.css", "consent.js", "choose.css", "choose.js", *(() if PREVIEW else ("analytics.js",)))
+        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", "consent.js", "choose.css", "choose.js", *(() if PREVIEW else ("analytics.js",)))
     files = tuple(f for f in files if (ROOT / f).exists())
     if kind == "site":  # the only kind there is
         night.v = {f: "?v=" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8] for f in files}

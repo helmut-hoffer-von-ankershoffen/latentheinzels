@@ -41,7 +41,14 @@
    "37 tracks in four cities"
   ],
   "out": "Out now on {}",
-  "out_and": " and "
+  "out_and": " and ",
+  "artwork": "Artwork",
+  "art_line": "The pictures of Latent Heinzels, album by album.",
+  "prev": "Previous picture",
+  "next": "Next picture",
+  "close": "Close",
+  "cover": "The cover",
+  "track_at": "Track {n} · {place}"
  },
  "zh": {
   "title": "Latent Heinzels：毛毡小精灵乐队",
@@ -85,7 +92,14 @@
    "四座城市，37首曲子"
   ],
   "out": "现已上线：{}",
-  "out_and": "、"
+  "out_and": "、",
+  "artwork": "艺术作品",
+  "art_line": "Latent Heinzels 的全部图片，按专辑排列。",
+  "prev": "上一张",
+  "next": "下一张",
+  "close": "关闭",
+  "cover": "封面",
+  "track_at": "曲目 {n} · {place}"
  },
  "fr": {
   "title": "Latent Heinzels : de petits personnages en feutre",
@@ -129,7 +143,14 @@
    "37 morceaux dans quatre villes"
   ],
   "out": "Disponible sur {}",
-  "out_and": " et "
+  "out_and": " et ",
+  "artwork": "Artwork",
+  "art_line": "Les images de Latent Heinzels, album par album.",
+  "prev": "Image précédente",
+  "next": "Image suivante",
+  "close": "Fermer",
+  "cover": "La pochette",
+  "track_at": "Morceau {n} · {place}"
  },
  "de": {
   "title": "Latent Heinzels: kleine Leute aus Filz",
@@ -173,6 +194,13 @@
    "37 Tracks in vier Städten"
   ],
   "out": "Jetzt auf {}",
-  "out_and": " und "
+  "out_and": " und ",
+  "artwork": "Artwork",
+  "art_line": "Die Bilder der Latent Heinzels, Album für Album.",
+  "prev": "Voriges Bild",
+  "next": "Nächstes Bild",
+  "close": "Schließen",
+  "cover": "Das Cover",
+  "track_at": "Track {n} · {place}"
  }
 }

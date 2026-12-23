@@ -45,7 +45,7 @@
 .mk-log li > :not(.mk-said) { margin-top: 24px; }
 .is-hello .mk-r p { font: 900 88px/.9 var(--cap); font-stretch: 62%; padding-top: 0; }
 .mk-gone { aspect-ratio: 16 / 9; border: 1.5px solid #5c5450; }
-.mk-sign a { max-width: 434px; }
+.mk-sign a { max-width: 434px; } .mk-felt img { max-width: min(434px, 100%); } .mk-day { margin-top: 96px !important; } .mk-day + .mk-log { margin-top: 48px !important; }
 .mk-small { display: flex; justify-content: space-between; align-items: flex-end; padding: 40px 24px 0; background: var(--sky); }
 .mk-small img { width: auto; height: 150px; }
 .mk-small img + img { margin-left: 0; }

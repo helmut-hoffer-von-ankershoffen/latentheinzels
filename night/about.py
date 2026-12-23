@@ -13,6 +13,7 @@ import re
 import shutil
 from pathlib import Path
 
+import figures  # noqa: E402  the block of numbers on the press page
 import machine as machine_  # noqa: E402  the drawing of the Universe
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ WORDS = {
         "h1": ["One human.", "A great many Heinzels."],
         "tale": "In an old Cologne tale, small people did everybody’s work at night, until somebody wanted to see them. Then they were gone.",
         "here": "They are the band [Latent Heinzels] and the editorial team of [Hard Felt]: felt outside, AI inside. And there is one human: Helmut Hoffer von Ankershoffen contributes ideas, taste, budget, and decides. The Heinzels write, play and paint. Two species, human and AI, made this interactive DJ set together, for New Year’s Eve 2026.",
-        "evening": "The evening it began", "listen": "Listen, {s} seconds", "stop": "Stop",
+        "evening": "The evening it began", "day": "The day after", "shave": "The felt one, after the shave.", "all": "The whole set on SoundCloud", "listen": "Listen, {s} seconds", "stop": "Stop",
         "beach": "A crowd on the beach in Honolulu. Nobody was there. The voices are made from a few sung notes of a machine.",
         "and": "The end of track {n}, {place}.", "first": "{place}, the first midnight on Earth.",
         "who": "Who is who", "row": "Four generated human couples. Heinzels: Otto alone, and Guardrail, who counts them all. The stool is too small for him.",
@@ -43,13 +44,13 @@ WORDS = {
                 "film-7": "A dark hall, hundreds of raised arms.", "film-8": "A mirror ball as big as a house in a snowy yard. A man sleeps in a deck chair. Small Heinzels sweep around him, Guardrail sits beside him.",
                 "strokes": "Orange brush strokes that come closer and closer together.", "row": "Four couples in orange, blue, pink and green stand before a dark blue wall. After a gap stands Otto, alone. Guardrail sits at the door on a very small stool.",
                 "table": "The same people the morning after at a long table before a yellow wall, their jackets swapped, asleep on each other’s shoulders. Guardrail wears a pink scarf. One chair is empty.",
-                "small": "Three small Heinzels with a broom, a glass and a plate."},
+                "small": "Three small Heinzels with a broom, a glass and a plate.", "felt": "Helmut made of felt: a black cap, dark sunglasses, a large round nose, short stubble."},
     },
     "de": {
         "h1": ["Ein Mensch.", "Sehr viele Heinzels."],
         "tale": "In einer alten Kölner Sage nahmen kleine Leute nachts allen die Arbeit ab, bis jemand sie sehen wollte. Da waren sie weg.",
         "here": "Sie sind die Band [Latent Heinzels] und die Redaktion von [Hard Felt]: außen Filz, innen KI. Und ein Mensch: Helmut Hoffer von Ankershoffen steuert Ideen, Geschmack, Budget bei und entscheidet. Die Heinzels schreiben, spielen und malen. Zwei Spezies, Mensch und KI, haben dieses interaktive DJ-Set zusammen gemacht, für Silvester 2026.",
-        "evening": "Der Abend, an dem es anfing", "listen": "Hören, {s} Sekunden", "stop": "Stopp",
+        "evening": "Der Abend, an dem es anfing", "day": "Der Tag danach", "shave": "Der aus Filz, nach der Rasur.", "all": "Das ganze Set auf SoundCloud", "listen": "Hören, {s} Sekunden", "stop": "Stopp",
         "beach": "Viele Menschen am Strand von Honolulu. Niemand war dort. Die Stimmen sind aus ein paar gesungenen Tönen einer Maschine gemacht.",
         "and": "Das Ende von Track {n}, {place}.", "first": "{place}, die erste Mitternacht der Erde.",
         "who": "Wer ist wer", "row": "Vier generierte Menschenpaare. Heinzels: Otto allein, und Guardrail, der alle zählt. Der Hocker ist zu klein für ihn.",
@@ -58,7 +59,7 @@ WORDS = {
         "prompt": "Der Prompt", "prompt_p": "Ein Prompt ist das, was man einer Maschine schreibt. Diesen hat eine Maschine geschrieben, für die nächste.",
         "take": "Der Klang", "raw": "Der erste Take", "done": "Der fertige Track", "take_p": "Achtzehn Sekunden vom ersten Take, achtzehn vom fertigen Track. Drück erst das eine, dann das andere. Dazwischen hat Helmut sehr viel Musik gehört.",
         "mix": "Ein kommerzieller KI-Musikdienst macht die Songs. Es ging in Runden, bei einem Track bis zu acht: Helmut hat zugehört und gesagt, was fehlt, und daraus sind die nächsten Songs entstanden. Unsere KIs haben die vierzehn Songs auf ein Tempo gebracht und ineinander gemischt. Dazugetan haben sie nichts. Am Mischpult war kein Mensch.",
-        "film": "Der Film", "film_p": "In diesen Filmen steckt kein generiertes Video. Für diesen hier haben wir es versucht, sechsmal, und alles weggeworfen. Die Menschen, die Heinzels und die Räume hat ein Bildgenerator gemacht, als stehende Bilder. Dann haben unsere KIs für jeden Track ein Programm geschrieben, nur für diesen einen Film. Es schneidet die Bilder aus, stellt sie in die Tiefe und lässt sie tanzen. Kamera, Licht, Nebel, Wasser und Glas rechnet es Bild für Bild aus, 24 Mal in der Sekunde, immer im Takt. Das gemalte Zeichen am Anfang ist nicht einmal ein Film: Dein eigener Browser malt es, während du hinschaust.",
+        "film": "Der Film", "film_p": "In diesen Filmen steckt kein generiertes Video. Für diesen hier haben wir es versucht, sechsmal, und alles weggeworfen. Die Menschen, die Heinzels und die Räume hat ein Bildgenerator gemacht, als stehende Bilder. Dann haben unsere KIs für jeden Track ein Programm geschrieben, nur für diesen einen Film. Es schneidet die Bilder aus, staffelt sie in die Tiefe und lässt sie tanzen. Kamera, Licht, Nebel, Wasser und Glas rechnet es Bild für Bild aus, 24 Mal in der Sekunde, immer im Takt. Das gemalte Zeichen am Anfang ist nicht einmal ein Film: Dein eigener Browser malt es, während du hinschaust.",
         "short": "Der Short", "short_p": "Guardrail findet etwas für ihn zu tun.", "whole": "Den ganzen Track hören", "see": "Den Film ansehen",
         "numbers": "In Zahlen", "human": "Mensch", "ais": "KIs, jede für eine einzige Aufgabe gestartet", "songs": "Songs für vierzehn Tracks. {kept} sind geblieben. Allein der Track über Arbeit brauchte {work}.",
         "pictures": "Bilder. {booked} haben einen Namen in unseren Büchern. Die anderen sind noch da.", "wow": "war seine kürzeste Nachricht. Er schickte {n}.", "all_numbers": "Alle Zahlen",
@@ -67,13 +68,13 @@ WORDS = {
                 "film-7": "Eine dunkle Halle, Hunderte erhobene Arme.", "film-8": "Eine Discokugel, groß wie ein Haus, in einem verschneiten Hof. Ein Mann schläft im Liegestuhl. Kleine Heinzels fegen um ihn herum, Guardrail sitzt neben ihm.",
                 "strokes": "Orange Pinselstriche, die immer enger beieinanderstehen.", "row": "Vier Paare in Orange, Blau, Pink und Grün stehen vor einer dunkelblauen Wand. Nach einer Lücke steht Otto, allein. Guardrail sitzt an der Tür auf einem sehr kleinen Hocker.",
                 "table": "Dieselben Leute am Morgen danach an einem langen Tisch vor einer gelben Wand, die Jacken getauscht, an den Schultern der anderen eingeschlafen. Guardrail trägt einen rosa Schal. Ein Stuhl ist leer.",
-                "small": "Drei kleine Heinzels mit Besen, Glas und Teller."},
+                "small": "Drei kleine Heinzels mit Besen, Glas und Teller.", "felt": "Helmut aus Filz: schwarze Kappe, dunkle Sonnenbrille, große runde Nase, kurze Stoppeln."},
     },
     "fr": {
         "h1": ["Un humain.", "Beaucoup de Heinzels."],
         "tale": "Dans un vieux conte de Cologne, de petits êtres faisaient la nuit le travail de tout le monde, jusqu’à ce que quelqu’un veuille les voir. Alors ils sont partis.",
         "here": "Aujourd’hui, ils forment le groupe [Latent Heinzels] et la rédaction de [Hard Felt] : du feutre dehors, de l’IA dedans. Et un humain : Helmut Hoffer von Ankershoffen apporte les idées, le goût, le budget, et décide. Les Heinzels écrivent, jouent et peignent. Deux espèces, l’humain et l’IA, ont fait ce DJ set interactif ensemble, pour la Saint-Sylvestre 2026.",
-        "evening": "Le soir où tout a commencé", "listen": "Écouter, {s} secondes", "stop": "Arrêter",
+        "evening": "Le soir où tout a commencé", "day": "Le lendemain", "shave": "Celui en feutre, après le rasage.", "all": "Le set entier sur SoundCloud", "listen": "Écouter, {s} secondes", "stop": "Arrêter",
         "beach": "Une foule sur la plage d’Honolulu. Personne n’y était. Les voix sont faites de quelques notes chantées par une machine.",
         "and": "La fin du morceau {n}, {place}.", "first": "{place}, le premier minuit de la Terre.",
         "who": "Qui est qui", "row": "Quatre couples humains générés. Heinzels : Otto seul, et Guardrail, qui compte tout le monde. Le tabouret est trop petit pour lui.",
@@ -91,13 +92,13 @@ WORDS = {
                 "film-7": "Une salle sombre, des centaines de bras levés.", "film-8": "Une boule à facettes grande comme une maison dans une cour enneigée. Un homme dort dans une chaise longue. De petits Heinzels balaient autour de lui, Guardrail est assis à côté.",
                 "strokes": "Des coups de pinceau orange, de plus en plus serrés.", "row": "Quatre couples en orange, bleu, rose et vert devant un mur bleu nuit. Après un vide, Otto, tout seul. Guardrail est assis près de la porte sur un tout petit tabouret.",
                 "table": "Les mêmes, le lendemain matin, à une longue table devant un mur jaune, les vestes échangées, endormis sur l’épaule des autres. Guardrail porte une écharpe rose. Une chaise est vide.",
-                "small": "Trois petits Heinzels avec un balai, un verre et une assiette."},
+                "small": "Trois petits Heinzels avec un balai, un verre et une assiette.", "felt": "Helmut en feutre : casquette noire, lunettes de soleil, gros nez rond, barbe très courte."},
     },
     "zh": {
         "h1": ["一个人。", "一大群 Heinzel。"],
         "tale": "科隆有个老故事：一群小精灵夜里替大家把活都干了，直到有人想看看他们。从那以后，他们就不见了。",
         "here": "他们是乐队 [Latent Heinzels]，也是 [Hard Felt] 的编辑部：外面是羊毛毡，里面是AI。还有一个人：Helmut Hoffer von Ankershoffen 出点子、出品味、出预算，最后由他决定。Heinzel 们写作、演奏、画画。人类和AI，两个物种，一起做了这套2026年跨年夜的互动 DJ set。",
-        "evening": "一切开始的那个晚上", "listen": "听{s}秒", "stop": "停",
+        "evening": "一切开始的那个晚上", "day": "第二天", "shave": "毛毡做的那个，刮过胡子以后。", "all": "整套 set，在 SoundCloud 上听", "listen": "听{s}秒", "stop": "停",
         "beach": "檀香山海滩上的一群人。其实谁也不在那里。这些声音，是用一台机器唱出的几个音做成的。",
         "and": "第{n}首的结尾，{place}。", "first": "{place}，地球上的第一个午夜。",
         "who": "谁是谁", "row": "四对AI生成的人类情侣。Heinzel：独自一人的 Otto，和负责数人头的 Guardrail。凳子对他来说太小了。",
@@ -106,7 +107,7 @@ WORDS = {
         "prompt": "提示词", "prompt_p": "提示词，就是写给机器的话。这一段是一台机器写给下一台机器的。",
         "take": "声音", "raw": "第一次的录音", "done": "完成的曲子", "take_p": "第一次的录音放十八秒，完成的曲子放十八秒。先按一个，再按另一个。在这两者之间，Helmut 听了很多很多音乐。",
         "mix": "歌是用一个商业的AI音乐服务做的。一轮一轮地做，有一首做了八轮：Helmut 听，说出缺了什么，再据此做出下一批。我们的AI把十四首歌调到同一个速度，一首接一首地混在一起。它们什么都没有加。混音时没有人动手。",
-        "film": "影片", "film_p": "这些影片里没有一段AI生成的视频。为这一部我们试过，试了六次，全扔了。人、Heinzel 和房间出自图片生成器，都是静止的图片。然后，我们的AI为每首曲子写了一个程序，只给那一部影片用。它把图片剪下来，按远近摆好，让它们跳起舞来。镜头、光、雾、水和玻璃，都由它一帧一帧算出来，每秒24帧，始终踩在拍子上。开头那个画出来的汉字，连影片都不算：是你自己的浏览器，趁你在看的时候画的。",
+        "film": "影片", "film_p": "这些影片里没有一段AI生成的视频。上面这一部，我们试过六次，全扔了。人、Heinzel 和房间出自图片生成器，都是静止的图片。然后，我们的AI为每首曲子写了一个程序，只给那一部影片用。它把图里的东西抠出来，按远近摆好，让它们跳起舞来。镜头、光、雾、水和玻璃，都由它一帧一帧算出来，每秒24帧，始终踩在拍子上。开头那个画出来的汉字，连影片都不算：是你自己的浏览器，当着你的面现画的。",
         "short": "Short", "short_p": "Guardrail 给他找了点事做。", "whole": "听整首曲子", "see": "看影片",
         "numbers": "用数字说", "human": "个人", "ais": "个AI，每个都只为一件活启动", "songs": "首歌，为了十四首曲子。留下了{kept}首。光是讲工作的那一首，就做了{work}首。",
         "pictures": "张图片。{booked}张在我们的账本里有名字。其余的也还在。", "wow": "是他最短的一条消息。他一共发了{n}条。", "all_numbers": "全部数字",
@@ -114,7 +115,7 @@ WORDS = {
         "alt": {"film-1": "夜里的海滩。Guardrail 拿着计数器站在沙地上，两个人坐在白色的花园椅上。", "film-13": "夜里的海滩上，人们裹着毯子，海面上空放着烟花。", "film-7": "昏暗的大厅，几百只举起的手臂。",
                 "film-8": "积雪的院子里，一颗像房子那么大的镜面球。一个男人在躺椅上睡着了，小小的 Heinzel 在他身边扫地，Guardrail 坐在旁边。", "strokes": "橙色的笔触，一道比一道靠得更近。",
                 "row": "深蓝色的墙前站着四对情侣，分别穿着橙、蓝、粉、绿。空了一段，是独自站着的 Otto。Guardrail 坐在门边一张很小的凳子上。",
-                "table": "第二天早上，还是这些人，坐在黄墙前的长桌旁，外套互相换了，靠在彼此肩上睡着了。Guardrail 围着粉色围巾。一把椅子空着。", "small": "三个小 Heinzel，拿着扫帚、玻璃杯和盘子。"},
+                "table": "第二天早上，还是这些人，坐在黄墙前的长桌旁，外套互相换了，靠在彼此肩上睡着了。Guardrail 围着粉色围巾。一把椅子空着。", "small": "三个小 Heinzel，拿着扫帚、玻璃杯和盘子。", "felt": "毛毡做的 Helmut：黑色鸭舌帽，墨镜，又大又圆的鼻子，短短的胡茬。"},
     },
 }
 
@@ -184,17 +185,14 @@ SAID = {
 
 # The moments of the evening: how the English line in night.json begins, what is shown beside it, and whose face stands at the answer.
 MOMENTS = (("It's midnight all the time", "first", 12), ("Those people that focus", "", 10), ("Just be a good human", "good", 14), ("“Three, two, one", "and", 7),
-           ("No, we don't have an audience", "hello", 1), ("Are you kidding me?", "", 2), ("I personally err", "ten", 3), ("What is this?!", "gone", 0), ("I will now go to sleep", "small", 8))
+           ("I personally err", "ten", 3), ("What is this?!", "gone", 0), ("I will now go to sleep", "small", 8))
+# The day after: what he wrote on 23 December, when the set went online (19:38) and his felt figure came into the films.
+DAY = (("Do you have questions for me?", "", 6), ("I don’t have such a long beard", "shave", 10))
 SECONDS = {"beach": 15, "and": 12, "take": 18}
 
 
 # Lines Helmut has tidied himself since that evening. (The page does not say that the chat is printed word for word.)
 TIDIED = {
-    "No, we don't have an audience": {
-        "en": "We haven’t started building our audience yet. So this must work for whoever finds us first.",
-        "de": "Wir haben noch gar nicht angefangen, unser Publikum aufzubauen. Also muss das hier für die funktionieren, die uns als Erste finden.",
-        "fr": "Nous n’avons pas encore commencé à construire notre public. Il faut donc que ça marche pour les premiers qui nous trouveront.",
-        "zh": "我们还没开始建立自己的听众。所以，这必须能打动最先发现我们的人。"},
     "Those people that focus": {
         "en": "The people who focus on transforming and 10x’ing themselves might miss the point.",
         "de": "Wer sich nur noch transformieren und ver-10x-en will, verpasst vielleicht, worum es geht.",
@@ -223,6 +221,28 @@ MORE = {
            "hearts": "颗心，到现在为止。其中一颗可以是你的。", "counted": "根据我们自己的日志，统计于2026年12月{d}日{t}。之后工作还在继续。", "excerpt": "摘录", "making": "制作过程，附提示词摘录", "change": "隐私，以及更改你的选择",
            "keep": "只保存你允许的。如果你同意，Google Analytics 会统计你的访问：Google 会得到你的 IP 地址，并设置 Cookie。如果你拒绝，这些都不会加载。点一颗心，大家都能看到的数字就加一，不含是谁点的任何信息。我们也统计照片被拍下、内容被分享、夜晚被探索和电影被打开播放的次数：只有数字，不含是谁。你的心、你的照片和停下的位置，都只留在你自己的浏览器里。"},
 }
+
+
+# True together with the new film 12 (track 12, the ride home), which has eighteen clips from an AI that makes films (nine scenes of five seconds, each wide and tall): then the first sentences on the films change by themselves.
+CLIPS_IN_FILMS = False
+NO_CLIPS = {"en": "There is no generated video in these films. We tried it for this one, six times, and threw it away.", "de": "In diesen Filmen steckt kein generiertes Video. Für diesen hier haben wir es versucht, sechsmal, und alles weggeworfen.",
+            "fr": "Il n’y a aucune vidéo générée dans ces films. Pour celui-ci, on a essayé, six fois, et tout jeté.", "zh": "这些影片里没有一段AI生成的视频。上面这一部，我们试过六次，全扔了。"}
+FEW_CLIPS = {"en": "There is generated video in only one of these films: the two people in the car, in number 12. Nine scenes of five seconds, each made from one of our own pictures. We tried it for Sisyphos, too, six times, and threw it away.",
+             "de": "Generiertes Video steckt nur in einem dieser Filme: die beiden im Auto, in Nummer 12. Neun Szenen zu fünf Sekunden, jede aus einem unserer eigenen Bilder gemacht. Für Sisyphos haben wir es auch versucht, sechsmal, und alles weggeworfen.",
+             "fr": "Il n’y a de la vidéo générée que dans un seul de ces films : les deux personnes dans la voiture, au numéro 12. Neuf scènes de cinq secondes, chacune faite à partir d’une de nos images. Pour Sisyphos aussi, on a essayé, six fois, et on a tout jeté.",
+             "zh": "这些影片里，只有一部用了AI生成的视频：第12部，车里的那两个人。九个场景，每个五秒，都是用我们自己的图片做的。Sisyphos 那一部我们也试过六次，全扔了。"}
+SOUNDCLOUD = "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light"  # the whole set, public since 23 December 2026, 20:16
+
+
+def film_p(lang):
+    text = WORDS[lang]["film_p"]
+    if NO_CLIPS[lang] not in text:
+        raise SystemExit(f"about {lang}: the sentence on generated video reads differently now")
+    return text.replace(NO_CLIPS[lang], FEW_CLIPS[lang]) if CLIPS_IN_FILMS else text
+
+
+def press_numbers(lang):
+    return figures.text(lang, counts(), CLIPS_IN_FILMS, machine_.spoken)
 
 
 def counts():
@@ -261,21 +281,36 @@ ANSWERS = {
 }
 # A moment that is not in the evening's log of night.json: its time, his words, the answer.
 LATER = {
-    "Are you kidding me?": ("23:02", {
-        "en": ("Are you kidding me? A post on X costs money?", "For machines it does. For you it is free. You press the button."),
-        "de": ("Soll das ein Witz sein? Ein Post auf X kostet Geld?", "Für Maschinen schon. Für dich ist er kostenlos. Du drückst den Knopf."),
-        "fr": ("C’est une blague ? Un post sur X, ça coûte de l’argent ?", "Pour les machines, oui. Pour toi, c’est gratuit. C’est toi qui appuies sur le bouton."),
-        "zh": ("你在开玩笑吗？在 X 上发个帖子还要钱？", "机器发要钱，你发不要钱。按钮你来按。")}),
+    "Do you have questions for me?": ("23 19:37", {
+        "en": ("Do you have questions for me?", "Yes. Is the site live?"),
+        "de": ("Habt ihr Fragen an mich?", "Ja. Ist die Seite online?"),
+        "fr": ("Vous avez des questions pour moi ?", "Oui. Est-ce que le site est en ligne ?"),
+        "zh": ("你们有问题要问我吗？", "有。网站上线了吗？")}),
+    "Why do you ask me?": ("23 19:41", {
+        "en": ("Why do you ask me? Check yourself.", "We checked. It had been live for three minutes."),
+        "de": ("Warum fragt ihr mich? Schaut selbst nach.", "Haben wir. Sie war seit drei Minuten online."),
+        "fr": ("Pourquoi vous me demandez ça ? Vérifiez vous-mêmes.", "On a vérifié. Il était en ligne depuis trois minutes."),
+        "zh": ("为什么问我？自己去查。", "查了。已经上线三分钟了。")}),
+    "I don’t have such a long beard": ("23 19:42", {
+        "en": ("I don’t have such a long beard. I have a three-day beard.", "We had given the felt one Santa’s. It was 23 December."),
+        "de": ("So einen langen Bart habe ich nicht. Ich habe einen Dreitagebart.", "Der aus Filz hatte den vom Weihnachtsmann. Es war der 23. Dezember."),
+        "fr": ("Je n’ai pas une barbe aussi longue. J’ai une barbe de trois jours.", "Celui en feutre avait celle du père Noël. On était le 23 décembre."),
+        "zh": ("我的胡子没那么长。我就三天没刮。", "毛毡做的那个，粘的是圣诞老人的胡子。那天是12月23日。")}),
+    "There is still some noise": ("23 14:36", {
+        "en": ("There is still some noise, or footsteps, or somebody snoring. Or somebody sniffing?", "It was in the recording. Nobody was in the recording."),
+        "de": ("Da ist immer noch ein Geräusch, oder Schritte, oder jemand schnarcht. Oder zieht jemand die Nase hoch?", "Es war auf der Aufnahme. Auf der Aufnahme war niemand."),
+        "fr": ("Il y a encore un bruit, ou des pas, ou quelqu’un qui ronfle. Ou quelqu’un qui renifle ?", "C’était dans l’enregistrement. Il n’y avait personne dans l’enregistrement."),
+        "zh": ("还有杂音，像脚步声，又像有人打呼噜。要不就是有人在吸鼻子？", "声音在录音里。录音里没有人。")}),
 }
-# What the set stands on. Counted in our repository on the evening of 22 December 2026: these numbers do not change any more.
+# What the set stands on. Counted in our repository on the evening of 22 December 2026 (the laws on the 23rd: 306); 23 hours: from 20:34 on the 22nd until 19:38 on the 23rd.
 GROUND = {
-    "en": ("This was not one prompt", "Stay Close Until We See the Light is one chapter of the [Heinzel Universe]. The set itself came together in a few days. The universe took a month before that, day and night: 34 Heinzels with faces, habits and stories, 31 places, a band with an album, a blog that writes itself, the tools behind it all, and many thousands of decisions by Helmut, more than 250 of them written down. Countless human hours and billions of tokens went into that groundwork.",
+    "en": ("This was not one prompt", "Stay Close Until We See the Light is one chapter of the [Heinzel Universe]. From the first sentence to going online, the set itself took 23 hours. The universe took a month before that, day and night: 34 Heinzels with faces, habits and stories, 31 places, a band with an album, a blog that writes itself, the tools behind it all, and many thousands of decisions by Helmut, more than 300 of which became laws. Countless human hours and billions of tokens went into that groundwork.",
            "Type “make me a DJ set” into an AI and you get a DJ set. You do not get Guardrail."),
-    "de": ("Das war nicht ein Prompt", "Stay Close Until We See the Light ist ein Kapitel des [Heinzel-Universums]. Das Set selbst ist in wenigen Tagen entstanden. Das Universum brauchte davor einen Monat, Tag und Nacht: 34 Heinzels mit Gesichtern, Eigenheiten und Geschichten, 31 Orte, eine Band mit einem Album, ein Blog, das sich selbst schreibt, die Werkzeuge hinter all dem und viele tausend Entscheidungen von Helmut, mehr als 250 davon aufgeschrieben. Unzählige Stunden eines Menschen und Milliarden von Token stecken in diesem Fundament.",
+    "de": ("Das war nicht ein Prompt", "Stay Close Until We See the Light ist ein Kapitel des [Heinzel-Universums]. Das Set selbst hat vom ersten Satz bis ins Netz 23 Stunden gebraucht. Das Universum brauchte davor einen Monat, Tag und Nacht: 34 Heinzels mit Gesichtern, Eigenheiten und Geschichten, 31 Orte, eine Band mit einem Album, ein Blog, das sich selbst schreibt, die Werkzeuge hinter all dem und viele tausend Entscheidungen von Helmut, von denen mehr als 300 zu Gesetzen wurden. Unzählige Stunden Menschenarbeit und Milliarden Token stecken in diesem Fundament.",
            "Schreib einer KI „Mach mir ein DJ-Set“, und du bekommst ein DJ-Set. Guardrail bekommst du nicht."),
-    "fr": ("Ce n’était pas un seul prompt", "Stay Close Until We See the Light est un chapitre de [l’univers des Heinzels]. Le set lui-même est né en quelques jours. Avant cela, il a fallu un mois à l’univers, jour et nuit : 34 Heinzels avec leurs visages, leurs manies et leurs histoires, 31 lieux, un groupe avec un album, un blog qui s’écrit tout seul, les outils derrière tout ça, et des milliers et des milliers de décisions de Helmut, dont plus de 250 mises par écrit. Ces fondations ont coûté d’innombrables heures humaines et des milliards de tokens.",
+    "fr": ("Ce n’était pas un seul prompt", "Stay Close Until We See the Light est un chapitre de [l’univers des Heinzels]. De la première phrase à la mise en ligne, le set lui-même a pris 23 heures. Avant cela, il a fallu un mois à l’univers, jour et nuit : 34 Heinzels avec leurs visages, leurs manies et leurs histoires, 31 lieux, un groupe avec un album, un blog qui s’écrit tout seul, les outils derrière tout ça, et des milliers et des milliers de décisions de Helmut, dont plus de 300 sont devenues des lois. Ces fondations ont coûté d’innombrables heures humaines et des milliards de tokens.",
            "Écris « fais-moi un DJ set » à une IA, et tu auras un DJ set. Tu n’auras pas Guardrail."),
-    "zh": ("这不是一句提示词", "Stay Close Until We See the Light 是 [Heinzel 宇宙]的一章。这套 set 本身几天就成形了。在那之前，这个宇宙日夜不停地建了一个月：34个有面孔、有习惯、有故事的 Heinzel，31个地方，一支出过专辑的乐队，一个自己写自己的博客，背后所有的工具，还有 Helmut 做过的成千上万个决定，其中写下来的有250多个。这个地基里，有一个人数不清的时间，和几十亿个 token。",
+    "zh": ("这不是一句提示词", "Stay Close Until We See the Light 是 [Heinzel 宇宙]的一章。从第一句话到上线，这套 set 本身只用了23个小时。在那之前，这个宇宙日夜不停地建了一个月：34个有面孔、有习惯、有故事的 Heinzel，31个地方，一支出过专辑的乐队，一个自己会写文章的博客，背后所有的工具，还有 Helmut 做过的成千上万个决定，其中300多个成了法律。打这个地基，用掉了人的无数个小时，还有几十亿个 token。",
            "对AI说一句“给我做一套 DJ set”，你会得到一套 DJ set。但你得不到 Guardrail。"),
 }
 # Every fact in here is public on our two sites already; nothing of the private Universe.
@@ -321,7 +356,8 @@ def clock_fr(time):
 
 def when(lang, time):
     """The day beside the hour: the evening of the 22nd, and after midnight the 23rd."""
-    day = 23 if time < "12:00" else 22
+    day, _, time = time.rpartition(" ")  # "23 19:37": a day of its own
+    day = day or (23 if time < "12:00" else 22)
     return {"en": f"{day} December, {time}", "de": f"{day}. Dezember, {time}", "fr": f"{day} décembre, {clock_fr(time)}", "zh": f"12月{day}日 {time}"}[lang]
 
 
@@ -419,8 +455,13 @@ def moment(night, lang, w, start, show, face, log):
     elif show == "small":
         three = "".join(f'<img src="/assets/night/art/fig-{f}.webp" width="{x}" height="360" loading="lazy" decoding="async" alt="">' for f, x in (("broom", 211), ("glass", 190), ("plate", 308)))
         media = f'<div class="mk-small" role="img" aria-label="{esc(w["alt"]["small"])}">{three}</div>'
+    elif show == "shave":
+        media = f'<figure class="mk-felt">{img("felt-helmut.webp", 900, 900, w["alt"]["felt"])}<figcaption>{w["shave"]}</figcaption></figure>'
     own = night.own(lang, q, a)
     said_ = chat("helmut", his(lang, q, own), "mk-q", own) + (chat(face, a, "mk-r", own) if face is not None else "")
+    if start == "Do you have questions for me?":
+        _, q2, a2 = log("Why do you ask me?")
+        said_ += chat("helmut", his(lang, q2, own), "mk-q mk-q2", own) + chat(face, a2, "mk-r", own)
     if show == "gone":  # he asked once more, three minutes later
         _, q2, a2 = log("Is that real data about me?")
         said_ += chat("helmut", his(lang, q2, own), "mk-q mk-q2", own) + chat(4, a2, "mk-r", own)
@@ -463,8 +504,8 @@ def body(night, lang):
 <div class="mk-g mk-lead"><p>{w["tale"]}</p><p>{here}</p></div></div></section>
 '''
     # ----- the evening -----
-    moments = "".join(moment(night, lang, w, *x, log) for x in MOMENTS)
-    out += f'<section class="mk-night"><div class="mk-in"><h2>{w["evening"]}</h2><p class="mk-sub"{night.own(lang, texts["made_head"])}>{esc(texts["made_head"])}</p><ol class="mk-log">{moments}</ol></div></section>\n'
+    moments, after = ("".join(moment(night, lang, w, *x, log) for x in some) for some in (MOMENTS, DAY))
+    out += f'<section class="mk-night"><div class="mk-in"><h2>{w["evening"]}</h2><p class="mk-sub"{night.own(lang, texts["made_head"])}>{esc(texts["made_head"])}</p><ol class="mk-log">{moments}</ol><h2 class="mk-day">{w["day"]}</h2><ol class="mk-log">{after}</ol></div></section>\n'
 
     # ----- who is who -----
     def cell(n):
@@ -482,7 +523,7 @@ def body(night, lang):
 '''
     # ----- the Universe, as much of it as is public -----
     title_, night_, visit, peas = UNIVERSE[lang]
-    machine = f'</div></section>\n{machine_.section(lang, drawn, counts() | {"shorts": sum(len(night.content(k).get("about") or []) for k in range(15))})}\n<section class="mk-sky mk-universe mk-after"><div class="mk-in mk-g">'  # the drawing takes the whole width
+    machine = f'</div></section>\n{machine_.section(lang, drawn, counts() | {"shorts": sum(len(night.content(k).get("about") or []) for k in range(1, 15))})}\n<section class="mk-sky mk-universe mk-after"><div class="mk-in mk-g">'  # the drawing takes the whole width
     doors = {"hf": f"https://hard-felt.com/{home}", "shorts": f"https://hard-felt.com/{home}shorts/", "lh": f"https://latent-heinzels.com/{home}"}
     visit = re.sub(r"\[(\w+)\|(.*?)\]", lambda m: f'<a href="{doors[m[1]]}" target="_blank" rel="noopener">{m[2]}</a>', visit)
     out += f'<section class="mk-sky mk-universe" id="universe"><div class="mk-in mk-g"><h2>{title_}</h2><p>{night_}</p>{machine}<p class="mk-large">{peas}</p><p class="mk-visit">{visit}</p></div></section>\n'
@@ -499,19 +540,19 @@ def body(night, lang):
     title = night.tracks[7]["title"]
     # the words this track was really made from (round eight, 23 December 2026)
     music = "deep minimal club techno, dry, hypnotic, rolling bass, one-chord groove, long low note, sparse dark stab, … sparse low voice, Berlin after-hours"
-    music_ = {"en": music, "de": "tiefer, minimaler Club-Techno, trocken, hypnotisch, rollender Bass, ein einziger Akkord, ein langer tiefer Ton, selten ein dunkler Akzent, … selten eine tiefe Stimme, Berliner After-Hour",
-              "fr": "techno de club profonde et minimale, sèche, hypnotique, basse qui roule, un seul accord, une longue note grave, de rares accents sombres, … parfois une voix grave, after berlinois",
-              "zh": "深沉极简的俱乐部 Techno，干，催眠，滚动的贝斯，只有一个和弦，一个长长的低音，少量暗色的点缀，……偶尔一个低沉的人声，柏林夜店散场后的场子"}[lang]
-    went, dark = log("No more Heinzels"), log("I find the Sisyphos")
+    music_ = {"en": music, "de": "tiefer, minimaler Club-Techno, trocken, hypnotisch, rollender Bass, ein einziger Akkord, ein langer tiefer Ton, selten ein kurzer, dunkler Akkord, … selten eine tiefe Stimme, Berliner After-Hour",
+              "fr": "techno club deep et minimale, sèche, hypnotique, basse qui roule, groove sur un seul accord, une longue note grave, de rares accents sombres, … parfois une voix grave, after berlinois",
+              "zh": "深沉极简的俱乐部 Techno，干，催眠，滚动的贝斯，只有一个和弦，一个长长的低音，稀疏的暗色短和弦，……偶尔一个低沉的人声，柏林夜店散场后的场子"}[lang]
+    went, noise = log("No more Heinzels"), log("There is still some noise")
     out += f'''<section class="mk-night"><div class="mk-in"><h2>{w["track"]}</h2><p class="mk-sub"><a href="{b}8/" lang="en">{esc(title)}</a></p><ol class="mk-steps">
 {step(w["idea"], f'<p>{w["idea_p"]}</p><div class="mk-two"><div class="mk-letter"{own8}>{"".join(f"<p>{esc(x)}</p>" for x in letter)}</div><a href="{b}8/"><img src="/assets/night/art/08-front.webp" width="546" height="700" loading="lazy" decoding="async" alt="{esc(title)}"></a></div>')}
 {step(f"{w['prompt']} <small>{MORE[lang]['excerpt']}</small>", f'<p>{w["prompt_p"]}</p>{prompt(music, music_)}')}
-{step(w["take"], f'<div class="mk-talk">{chat("helmut", his(lang, dark[1]), "mk-q")}{chat(12, dark[2], "mk-r")}</div>{sound(w, "take", "take-raw", "take-done")}<p>{w["take_p"]}</p><p>{w["mix"]}</p><p>{asked["Which AI made the music?"][1][2]}</p>')}
-{step(w["film"], f'{prompt(picture, picture_, " mk-less")}<a href="{b}play/8/">{still("film-8", w["alt"]["film-8"], "(min-width: 900px) 1010px, 100vw")}</a><div class="mk-talk">{chat("helmut", his(lang, went[1]), "mk-q")}{chat(8, went[2], "mk-r")}</div><p>{w["film_p"]}</p>')}
+{step(w["take"], f'<div class="mk-talk">{chat("helmut", his(lang, noise[1]), "mk-q")}{chat(1, noise[2], "mk-r")}</div>{sound(w, "take", "take-raw", "take-done")}<p>{w["take_p"]}</p><p>{w["mix"]}</p><p>{asked["Which AI made the music?"][1][2]}</p><p class="mk-go"><a href="{SOUNDCLOUD}" target="_blank" rel="noopener">{w["all"]}</a></p>')}
+{step(w["film"], f'{prompt(picture, picture_, " mk-less")}<a href="{b}play/8/">{still("film-8", w["alt"]["film-8"], "(min-width: 900px) 1010px, 100vw")}</a><div class="mk-talk">{chat("helmut", his(lang, went[1]), "mk-q")}{chat(8, went[2], "mk-r")}</div><p>{film_p(lang)}</p>')}
 {step(w["short"], f'<div class="mk-short"><div class="clips"><ul>{film}</ul></div><div><p>{w["short_p"]}</p><p class="mk-go"><a href="{b}8/">{w["whole"]}</a></p><p class="mk-go"><a href="{b}play/8/">{w["see"]}</a></p></div></div>' if film else "")}
 </ol></div></section>
 '''
-    # ----- numbers: every AI is one hat, in rows of 87 (nine of them) or, on a phone, of 27 (twenty-nine) -----
+    # ----- numbers: every AI is one hat, in rows of 87 or, on a phone, of 27 -----
     n_, m = counts(), MORE[lang]
     hats = ""
     for css, c in (("mk-broad", 87), ("mk-high", 27)):
@@ -521,7 +562,7 @@ def body(night, lang):
                  + (f'<rect y="{full * 16}" width="{left * 16}" height="16" fill="url(#hat-{css})"/>' if left else "") + "</svg>")
     lines = -(-n_["songs"] // 37)
     bars = "".join(f'<path class="{css}" d="{"".join(f"M{i % 37 * 10 + 3} {i // 37 * 24 + 2}v18" for i in some)}"/>' for css, some in (("on", range(n_["songs_kept"])), ("", range(n_["songs_kept"], n_["songs"]))))
-    big = lambda x: f'<b class="mk-big">{x}</b>'  # noqa: E731
+    big = lambda x: f'<b class="mk-big">{machine_.spoken(lang, x) if isinstance(x, int) else x}</b>'  # noqa: E731
     out += f'''<section class="mk-sky"><div class="mk-in"><h2>{w["numbers"]}</h2>
 <div class="mk-g mk-one"><div>{big(1)}{small("helmut").replace(chr(34) + "Helmut" + chr(34), chr(34) * 2).replace("48", "64")}<p>{w["human"]}</p></div><div>{big(n_["agents"])}{hats}<p>{w["ais"]}</p></div></div>
 <div class="mk-g mk-three"><div>{big(n_["songs"])}<svg viewBox="0 0 370 {lines * 24}" aria-hidden="true">{bars}</svg><p>{w["songs"].format(kept=n_["songs_kept"], work=n_["work"])}</p></div><div>{big(n_["pictures"])}<p>{w["pictures"].format(booked=n_["pictures_booked"])}</p></div><div>{big("WOW!")}<p>{w["wow"].format(n=n_["his_messages"])}</p></div></div>
