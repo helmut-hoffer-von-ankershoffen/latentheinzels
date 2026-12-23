@@ -3,6 +3,8 @@
  "set": "stay-close-until-we-see-the-light/",
  "pages": {
   "stay-close": "",
+  "explore": "explore/",
+  "list": "nights/",
   "play": "movie/",
   "2027": "2027/",
   "bets": "bets/",

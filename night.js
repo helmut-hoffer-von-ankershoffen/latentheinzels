@@ -68,7 +68,7 @@
   let stop_ = null; // the part of the page on the screen
   const here = () => Number(stop_?.dataset.n ?? document.body.dataset.n ?? 0);
   const kind = () => stop_?.dataset.stop || document.body.dataset.start || "";
-  const section = key => $(`main > [data-stop="${key}"]`);
+  const section = key => $(key === "explore" ? ".t00 .cv-text" : `main > [data-stop="${key}"]`); // "explore": the words under the two buttons of the start, with an address of their own
   const opening = () => calm && kind() === "stay-close" && !filming() && scrollY < innerHeight * .55; // as long as the cover is what one sees
   const filming = () => Boolean($(".stage:not([hidden])"));
   // Chrome on an iPhone keeps the page away from the camera's side by itself and still names that distance: it must not be kept twice (simple.css, .boxed).
@@ -435,7 +435,7 @@
     }
     for (const [css, key] of [[".nb-stay-close", "stay-close"], [".nb-all", "list"], [".nb-2027", "2027"], [".nb-about", "about"]]) {
       const tab = $(css.replace("2027", "\\32 027"), bar);
-      if (kind() === key) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current");
+      if ((kind() === "explore" ? "stay-close" : kind()) === key) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current");
     }
     const tongue = $(".nb-lang", bar);
     if (!tongue || !stop_) return; // on a page beside the night the links are as they were built
@@ -675,7 +675,7 @@
     }
     button?.focus({ preventScroll: true });
   }
-  const line_ = () => night.stops[kind() === "list" ? "stay-close" : kind()]?.[1] || "";
+  const line_ = () => night.stops[kind()]?.[1] || "";
   const link = (path, hash = "") => `${location.origin}${path}${hash}`;
   function shareBox() {
     const box = $(".share-box");
@@ -1034,7 +1034,7 @@
     const box = $(".m-here", list);
     const n = here();
     if (box) box.hidden = !n;
-    for (const a of all(".m-main a", list)) if (calm ? owns(new URL(a.href))?.key === kind() : new URL(a.href).pathname === address(kind())) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    for (const a of all(".m-main a", list)) if (calm ? owns(new URL(a.href))?.key === (kind() === "explore" ? "stay-close" : kind()) : new URL(a.href).pathname === address(kind())) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     for (const row of all("li[data-n]", list)) {
       const on = Number(row.dataset.n) === n;
       if (on) $("a", row).setAttribute("aria-current", "page"); else $("a", row).removeAttribute("aria-current");
@@ -1095,9 +1095,10 @@
     button = hit(".love");
     if (button) { love(button); return; }
     button = hit(".share");
+    if (calm && button && kind() === "about") { send(document.title, $('meta[name="description"]')?.content || "", link(location.pathname), button); return; } // the section one is reading
     if (calm && button) {
       const place_ = Number(button.dataset.n ?? here());
-      const key = place_ ? String(place_) : "stay-close";
+      const key = place_ ? String(place_) : ["explore", "list"].includes(kind()) ? kind() : "stay-close"; // what one sees is what one shares
       $(".all[open]")?.close();
       const [title, text] = night.stops[key] || night.stops["stay-close"];
       send(title, text, link(address(key)), button);
@@ -1202,7 +1203,7 @@
   const heightOf = at => { const part = at && section(at[0]); return part ? Math.max(0, Math.round(topOf(part) + at[1])) : null; };
   // A page is called by its key: "stay-close", 8, "play/8", "2027". Its address comes from the table (night/addresses.json), and an address says which page it is.
   const address = (key, base = night.base) => {
-    const [page, n] = String(key === "list" ? "stay-close" : key).split("/");
+    const [page, n] = String(key).split("/");
     return `${base}${night.folder}${night.pages[page] ?? `${page}/`}${n ? `${n}/` : ""}`;
   };
   const keyOf = path => {
@@ -1225,6 +1226,8 @@
     if (given) { const box = given.getBoundingClientRect(); if (box.top <= line_at && box.bottom > line_at) return given.nextElementSibling; }
     let best = null;
     for (const part of all("main > [data-stop]")) if (part.getBoundingClientRect().top <= line_at) best = part;
+    const words_ = calm && best?.classList.contains("t00") && scrollY > 40 ? section("explore") : null;
+    if (words_ && words_.getBoundingClientRect().top <= line_at) return words_;
     return best || $("main > [data-stop]");
   }
   function settle() {
@@ -1236,7 +1239,7 @@
     const key = kind();
     document.body.dataset.n = String(n);
     write();
-    document.title = night.stops[key === "list" ? "stay-close" : key]?.[0] || document.title;
+    if (key !== "about" || !owns(new URL(location.href))?.part) document.title = night.stops[key]?.[0] || document.title; // a section of the making-of has a title of its own
     if (n > 0 && !calm && !seen().includes(n)) { store.set(SEEN, [...seen(), n]); dispatchEvent(new Event("night:hearts")); }
     here_();
     show();
@@ -1251,8 +1254,8 @@
     const n = here();
     const key = kind();
     const now_ = owns(new URL(location.href));
-    if (filming() || (now_?.key === key && !location.search)) return;
-    history.replaceState({ ...history.state, at: spot_() }, "", address(key) + (kept_.get(n) || (key === "list" ? "#list" : "")));
+    if (filming() || (now_?.key === key && !location.search && !(key === "list" && location.hash))) return; // /#list, as it was posted once, becomes /nights/
+    history.replaceState({ ...history.state, at: spot_() }, "", address(key) + (kept_.get(n) || ""));
   }
   let frame = 0;
   addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; settle(); shrink(); }); }, { passive: true });
@@ -1307,10 +1310,10 @@
       if (kind() === "list") quiet = true; // already there: only to its top
     }
     unfold(goal);
-    const lift = part ? 52 : 0;
+    const lift = part && !goal.matches("section") ? 52 : 0; // a section with a ground of its own begins at the edge
     const top = Math.max(0, Math.round(topOf(goal) - lift));
     const at = [key, Math.round(top - topOf(section(key)))];
-    const url = address(key) + (part ? `#${part}` : key === "list" ? "#list" : kept_.get(Number(key)) || "");
+    const url = address(key) + (part ? (key === "about" && night.parts?.[part] ? `${part}/` : `#${part}`) : kept_.get(Number(key)) || "");
     // A tap in the menu: its own entry becomes the way there, so one step back leads to where one was.
     if (history.state?.over) history.replaceState({ ...history.state, over: undefined, at }, "", url);
     else if (!quiet) { history.replaceState({ ...history.state, at: spot_() }, ""); history.pushState({ ...history.state, at }, "", url); }
@@ -1363,6 +1366,9 @@
     const film_ = /^play(?:\/([1-9]|1[0-4]))?$/.exec(key);
     if (film_) return section("1") ? { key: "play", track: Number(film_[1] || url.searchParams.get("track")) || 0 } : null;
     // The front page of the band is not a part of the night.
+    // A section of the making-of: /making-of/diagram/
+    const [, room] = /^about\/([a-z-]+)$/.exec(key) || [];
+    if (room) return section("about") ? { key: "about", part: document.getElementById(room) ? room : "" } : null;
     if (!key || !section(key)) return null;
     let part = url.hash.slice(1);
     // /8/#essay is /8/#essay-8
@@ -1402,12 +1408,11 @@
       if (!started()) start(place()); else if (!playing()) audio.play().catch(() => {});
       store.set(WAY, "page");
       byHand = performance.now();
-      const words_ = $(".t00 .cv-text");
-      if (words_) {
-        words_.scrollIntoView({ behavior: still.matches ? "instant" : "smooth", block: "start" });
+      if (section("explore")) {
+        jump("explore");
         // A browser that does not glide (or was stopped by the bar's change of height) goes there at once.
         const from_ = scrollY;
-        setTimeout(() => { if (Math.abs(scrollY - from_) < 8) words_.scrollIntoView({ behavior: "instant", block: "start" }); }, 350);
+        setTimeout(() => { if (Math.abs(scrollY - from_) < 8) scrollTo({ top: topOf(section("explore")), behavior: "instant" }); }, 350);
       } else jump(goal.key);
       return;
     }
@@ -1489,7 +1494,7 @@
     const place_ = () => {
       const given = $("main > .pair.given");
       moving = Math.max(moving, performance.now() + 700); // landing is not reading on: the bar stays
-      scrollTo({ top: given ? topOf(given) : heightOf(at) ?? topOf(part || home) - (part ? 52 : 0), behavior: "instant" });
+      scrollTo({ top: given ? topOf(given) : heightOf(at) ?? topOf(part || home) - (part && !part.matches("section") ? 52 : 0), behavior: "instant" });
     };
     place_();
     // Letters, numbers and pictures above may still come and push. Until somebody touches the page it stays where the address says.
@@ -2037,7 +2042,7 @@
     if (n === 6) window.star06?.attach(audio, night.tracks[5].at + night.tracks[5].first);
   }
   // For ticket.js: the half somebody came with, the place in the set, and one sound at a time.
-  window.night = { say, status, now, clock, here, stop, playing, play: () => audio.play().catch(() => {}), place: () => (started() || kept !== null ? place() : null),
+  window.night = { get base() { return night.base; }, get folder() { return night.folder; }, get pages() { return night.pages; }, get parts() { return night.parts; }, get stops() { return night.stops; }, say, status, now, clock, here, stop, playing, play: () => audio.play().catch(() => {}), place: () => (started() || kept !== null ? place() : null),
     half: () => half, forget: () => { half = null; }, data: () => night, track: () => night.tracks[indexAt(place())].n, midnight: () => night.tracks[midnight().i].n, loved, seen, asset };
   // The torn half of a place stands in its address as long as somebody is there.
   window.night.keep = (n, hash) => { if (hash) kept_.set(n, hash); else kept_.delete(n); if (here() === n) history.replaceState(history.state, "", address(kind()) + (hash || "")); };

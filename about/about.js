@@ -53,6 +53,22 @@
     const named = () => { const row = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (row && row.matches?.(".mk details")) { row.open = true; row.scrollIntoView({ block: "start", behavior: "instant" }); } };
     addEventListener("hashchange", named, { signal });
     named();
+    // Every section has an address of its own: it follows the reader, so that a copied or shared link opens where he is.
+    const { parts = {}, base = "/", folder = "", pages = {} } = window.night || {};
+    const home = `${base}${folder}${pages.about || ""}`;
+    const title = window.night?.stops?.about?.[0] || document.title;
+    let there = 0;
+    const follow = () => {
+      there = 0;
+      if (!location.pathname.startsWith(home) || location.hash || document.querySelector("dialog[open]")) return;
+      const line = innerHeight * .38;
+      const now = scrollY < 40 ? "" : Object.keys(parts).filter(id => { const node = document.getElementById(id); return node && node.getBoundingClientRect().top <= line; }).pop() || "";
+      const to = home + (now ? `${now}/` : "");
+      if (to === location.pathname) return;
+      history.replaceState(history.state, "", to);
+      document.title = now ? parts[now] : title;
+    };
+    addEventListener("scroll", () => { clearTimeout(there); there = setTimeout(follow, 180); }, { signal, passive: true });
   }
   // The small faces under a finger: the first tap says the name, the second goes there, one elsewhere takes the name away. A mouse and the keyboard have it from the style sheet.
   function names(signal) {

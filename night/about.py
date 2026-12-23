@@ -186,8 +186,8 @@ SAID = {
 # The moments of the evening: how the English line in night.json begins, what is shown beside it, and whose face stands at the answer.
 MOMENTS = (("It's midnight all the time", "first", 12), ("Those people that focus", "", 10), ("Just be a good human", "good", 14), ("“Three, two, one", "and", 7),
            ("I personally err", "ten", 3), ("What is this?!", "gone", 0), ("I will now go to sleep", "small", 8))
-# The day after: what he wrote on 23 December, when the set went online (19:38) and his felt figure came into the films.
-DAY = (("Do you have questions for me?", "", 6), ("I don’t have such a long beard", "shave", 10))
+# The day after: what he wrote on 23 December, when his felt figure came into the films. The shoe: 21:29; the film with it was online at 23:05.
+DAY = (("I don’t have such a long beard", "shave", 10), ("When we were dancing there", "shoe", 6))
 SECONDS = {"beach": 15, "and": 12, "take": 18}
 
 
@@ -281,16 +281,11 @@ ANSWERS = {
 }
 # A moment that is not in the evening's log of night.json: its time, his words, the answer.
 LATER = {
-    "Do you have questions for me?": ("23 19:37", {
-        "en": ("Do you have questions for me?", "Yes. Is the site live?"),
-        "de": ("Habt ihr Fragen an mich?", "Ja. Ist die Seite online?"),
-        "fr": ("Vous avez des questions pour moi ?", "Oui. Est-ce que le site est en ligne ?"),
-        "zh": ("你们有问题要问我吗？", "有。网站上线了吗？")}),
-    "Why do you ask me?": ("23 19:41", {
-        "en": ("Why do you ask me? Check yourself.", "We checked. It had been live for three minutes."),
-        "de": ("Warum fragt ihr mich? Schaut selbst nach.", "Haben wir. Sie war seit drei Minuten online."),
-        "fr": ("Pourquoi vous me demandez ça ? Vérifiez vous-mêmes.", "On a vérifié. Il était en ligne depuis trois minutes."),
-        "zh": ("为什么问我？自己去查。", "查了。已经上线三分钟了。")}),
+    "When we were dancing there": ("23 21:29", {
+        "en": ("When we were dancing there, one of her high heels fell into the water. I jumped into the water and saved it.", "We had a film about Bar 25. Now it had a story."),
+        "de": ("Als wir da tanzten, fiel einer ihrer High Heels ins Wasser. Ich bin hineingesprungen und habe ihn gerettet.", "Wir hatten einen Film über die Bar 25. Jetzt hatte er eine Geschichte."),
+        "fr": ("Pendant qu’on dansait là-bas, un de ses talons hauts est tombé dans l’eau. J’ai sauté dans l’eau et je l’ai sauvé.", "On avait un film sur le Bar 25. Maintenant, il avait une histoire."),
+        "zh": ("我们在那儿跳舞的时候，她的一只高跟鞋掉进了水里。我跳下水，把它救了上来。", "我们本来有一部关于 Bar 25 的片子。现在它有了故事。")}),
     "I don’t have such a long beard": ("23 19:42", {
         "en": ("I don’t have such a long beard. I have a three-day beard.", "We had given the felt one Santa’s. It was 23 December."),
         "de": ("So einen langen Bart habe ich nicht. Ich habe einen Dreitagebart.", "Der aus Filz hatte den vom Weihnachtsmann. Es war der 23. Dezember."),
@@ -455,13 +450,14 @@ def moment(night, lang, w, start, show, face, log):
     elif show == "small":
         three = "".join(f'<img src="/assets/night/art/fig-{f}.webp" width="{x}" height="360" loading="lazy" decoding="async" alt="">' for f, x in (("broom", 211), ("glass", 190), ("plate", 308)))
         media = f'<div class="mk-small" role="img" aria-label="{esc(w["alt"]["small"])}">{three}</div>'
+    elif show == "shoe":
+        alt, later = {"en": ("Helmut in felt, with cap and sunglasses, comes up out of the river and holds up a red high heel.", "Bar 25, 96 minutes later."), "de": ("Helmut aus Filz, mit Kappe und Sonnenbrille, taucht aus dem Fluss auf und hält einen roten High Heel hoch.", "Bar 25, 96 Minuten später."),
+                      "fr": ("Helmut en feutre, casquette et lunettes noires, sort de la rivière et brandit un talon haut rouge.", "Bar 25, 96 minutes plus tard."), "zh": ("毛毡做的 Helmut 戴着帽子和墨镜，从河里冒出来，手里举着一只红色高跟鞋。", "Bar 25，96分钟后。")}[lang]
+        media = f'<figure><a href="{b}14/">{still("film-14", alt)}</a><figcaption><a href="{b}14/">{later}</a></figcaption></figure>'
     elif show == "shave":
         media = f'<figure class="mk-felt">{img("felt-helmut.webp", 900, 900, w["alt"]["felt"])}<figcaption>{w["shave"]}</figcaption></figure>'
     own = night.own(lang, q, a)
     said_ = chat("helmut", his(lang, q, own), "mk-q", own) + (chat(face, a, "mk-r", own) if face is not None else "")
-    if start == "Do you have questions for me?":
-        _, q2, a2 = log("Why do you ask me?")
-        said_ += chat("helmut", his(lang, q2, own), "mk-q mk-q2", own) + chat(face, a2, "mk-r", own)
     if show == "gone":  # he asked once more, three minutes later
         _, q2, a2 = log("Is that real data about me?")
         said_ += chat("helmut", his(lang, q2, own), "mk-q mk-q2", own) + chat(4, a2, "mk-r", own)
@@ -472,7 +468,7 @@ def moment(night, lang, w, start, show, face, log):
     return f'<li class="mk-g{" is-" + show if show else ""}{"" if media else " mk-alone"}"><div class="mk-said"><time>{when(lang, time)}</time>{said_}</div>{media}</li>'
 
 
-def body(night, lang):
+def body(night, lang):  # the ids of its sections are PARTS
     w, w_, b = WORDS[lang], night.ui[lang], night.base(lang)
     texts, source = night.night, night.source
     join = "" if lang == "zh" else " "
@@ -505,7 +501,7 @@ def body(night, lang):
 '''
     # ----- the evening -----
     moments, after = ("".join(moment(night, lang, w, *x, log) for x in some) for some in (MOMENTS, DAY))
-    out += f'<section class="mk-night"><div class="mk-in"><h2>{w["evening"]}</h2><p class="mk-sub"{night.own(lang, texts["made_head"])}>{esc(texts["made_head"])}</p><ol class="mk-log">{moments}</ol><h2 class="mk-day">{w["day"]}</h2><ol class="mk-log">{after}</ol></div></section>\n'
+    out += f'<section class="mk-night"><div class="mk-in"><h2 id="evening">{w["evening"]}</h2><p class="mk-sub"{night.own(lang, texts["made_head"])}>{esc(texts["made_head"])}</p><ol class="mk-log">{moments}</ol><h2 class="mk-day" id="day-after">{w["day"]}</h2><ol class="mk-log">{after}</ol></div></section>\n'
 
     # ----- who is who -----
     def cell(n):
@@ -517,8 +513,8 @@ def body(night, lang):
                 f'<p class="mk-self">{said(night, lang, n)}</p>{f"<p>{w['teller']}</p>" if large else ""}<p class="mk-tags"><a href="{b}{essay}">{esc(tags)}</a></p></li>')
 
     ground = GROUND[lang]
-    out += f'<section class="mk-sky mk-ground"><div class="mk-in"><h2>{ground[0]}</h2><p class="mk-sub">{re.sub(r"\[(.*?)\]", r'<a href="#universe">\1</a>', ground[1])}</p><p class="mk-large">{re.sub(r"DJ[- ][Ss]et", lambda m: f'<span class="mk-nb">{m[0]}</span>', ground[2])}</p></div></section>\n'
-    out += f'''<section class="mk-wall"><div class="mk-on">{wall("row", w["alt"]["row"])}<div class="mk-in"><h2>{w["who"]}</h2><p class="mk-sub">{w["row"]}</p></div></div>
+    out += f'<section class="mk-sky mk-ground"><div class="mk-in"><h2 id="not-one-prompt">{ground[0]}</h2><p class="mk-sub">{re.sub(r"\[(.*?)\]", r'<a href="#universe">\1</a>', ground[1])}</p><p class="mk-large">{re.sub(r"DJ[- ][Ss]et", lambda m: f'<span class="mk-nb">{m[0]}</span>', ground[2])}</p></div></section>\n'
+    out += f'''<section class="mk-wall" id="who-is-who"><div class="mk-on">{wall("row", w["alt"]["row"])}<div class="mk-in"><h2>{w["who"]}</h2><p class="mk-sub">{w["row"]}</p></div></div>
 <div class="mk-in mk-class"><p class="mk-sub">{w["intro"]}</p><ol>{"".join(cell(n) for n in (4, 0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))}</ol></div></section>
 '''
     # ----- the Universe, as much of it as is public -----
@@ -544,7 +540,7 @@ def body(night, lang):
               "fr": "techno club deep et minimale, sèche, hypnotique, basse qui roule, groove sur un seul accord, une longue note grave, de rares accents sombres, … parfois une voix grave, after berlinois",
               "zh": "深沉极简的俱乐部 Techno，干，催眠，滚动的贝斯，只有一个和弦，一个长长的低音，稀疏的暗色短和弦，……偶尔一个低沉的人声，柏林夜店散场后的场子"}[lang]
     went, noise = log("No more Heinzels"), log("There is still some noise")
-    out += f'''<section class="mk-night"><div class="mk-in"><h2>{w["track"]}</h2><p class="mk-sub"><a href="{b}8/" lang="en">{esc(title)}</a></p><ol class="mk-steps">
+    out += f'''<section class="mk-night"><div class="mk-in"><h2 id="one-track">{w["track"]}</h2><p class="mk-sub"><a href="{b}8/" lang="en">{esc(title)}</a></p><ol class="mk-steps">
 {step(w["idea"], f'<p>{w["idea_p"]}</p><div class="mk-two"><div class="mk-letter"{own8}>{"".join(f"<p>{esc(x)}</p>" for x in letter)}</div><a href="{b}8/"><img src="/assets/night/art/08-front.webp" width="546" height="700" loading="lazy" decoding="async" alt="{esc(title)}"></a></div>')}
 {step(f"{w['prompt']} <small>{MORE[lang]['excerpt']}</small>", f'<p>{w["prompt_p"]}</p>{prompt(music, music_)}')}
 {step(w["take"], f'<div class="mk-talk">{chat("helmut", his(lang, noise[1]), "mk-q")}{chat(1, noise[2], "mk-r")}</div>{sound(w, "take", "take-raw", "take-done")}<p>{w["take_p"]}</p><p>{w["mix"]}</p><p>{asked["Which AI made the music?"][1][2]}</p><p class="mk-go"><a href="{SOUNDCLOUD}" target="_blank" rel="noopener">{w["all"]}</a></p>')}
@@ -563,7 +559,7 @@ def body(night, lang):
     lines = -(-n_["songs"] // 37)
     bars = "".join(f'<path class="{css}" d="{"".join(f"M{i % 37 * 10 + 3} {i // 37 * 24 + 2}v18" for i in some)}"/>' for css, some in (("on", range(n_["songs_kept"])), ("", range(n_["songs_kept"], n_["songs"]))))
     big = lambda x: f'<b class="mk-big">{machine_.spoken(lang, x) if isinstance(x, int) else x}</b>'  # noqa: E731
-    out += f'''<section class="mk-sky"><div class="mk-in"><h2>{w["numbers"]}</h2>
+    out += f'''<section class="mk-sky"><div class="mk-in"><h2 id="numbers">{w["numbers"]}</h2>
 <div class="mk-g mk-one"><div>{big(1)}{small("helmut").replace(chr(34) + "Helmut" + chr(34), chr(34) * 2).replace("48", "64")}<p>{w["human"]}</p></div><div>{big(n_["agents"])}{hats}<p>{w["ais"]}</p></div></div>
 <div class="mk-g mk-three"><div>{big(n_["songs"])}<svg viewBox="0 0 370 {lines * 24}" aria-hidden="true">{bars}</svg><p>{w["songs"].format(kept=n_["songs_kept"], work=n_["work"])}</p></div><div>{big(n_["pictures"])}<p>{w["pictures"].format(booked=n_["pictures_booked"])}</p></div><div>{big("WOW!")}<p>{w["wow"].format(n=n_["his_messages"])}</p></div></div>
 <div class="mk-g mk-more"><div>{big(many(lang, n_["tokens"]))}<p>{m["tokens"].format(written=many(lang, n_["written"]))}</p></div><div class="mk-hearts" hidden><button class="love" type="button" aria-pressed="false" data-n="0" data-named><i class="heart" aria-hidden="true"></i><b class="mk-big"></b></button><p>{m["hearts"]}</p></div></div>
@@ -580,7 +576,7 @@ def body(night, lang):
     making_h, making = re.search(r"<summary>(.*?)</summary>(.*)</details>", making, flags=re.DOTALL).groups()
     row = lambda q, a, key="", own="": f'<details{f" id={chr(34)}{key}{chr(34)}" if key else ""}><summary>{q}</summary><div class="mk-a"{own}>{a}</div></details>'  # noqa: E731
     paras = lambda *x: "".join(f"<p>{y}</p>" for y in x)  # noqa: E731
-    out += f'''<section class="mk-sky mk-know"><div class="mk-in mk-g"><h2>{w["ask"]}</h2><div class="mk-rows">
+    out += f'''<section class="mk-sky mk-know"><div class="mk-in mk-g"><h2 id="good-to-know">{w["ask"]}</h2><div class="mk-rows">
 {row(esc(clubs[0]), paras(*clubs[1]))}
 {row(esc(asked["Which AI made the music?"][0]), paras(*asked["Which AI made the music?"][1]))}
 {row(esc(bets[0]), paras(bets[1][0], settled, f'<a href="{b}bets/" target="_blank">{w_["bets_h16"]}</a>'))}
@@ -597,12 +593,29 @@ def body(night, lang):
     return f'<div class="mk stop" id="about" data-n="0" data-stop="about">\n{out}</div>\n'
 
 
+# Every section of the page has an address of its own, to be shared (the owner, 23 December 2026: "the sections on the about page should have their own urls as well so we can share, e.g. the awesome diagram"):
+# /making-of/diagram/. The same page, opened there, with a title and a picture of its own; for search engines it stays one page.
+PARTS = ("evening", "day-after", "not-one-prompt", "who-is-who", "universe", "diagram", "one-track", "numbers", "good-to-know")
+DIAGRAM = {"en": ("How the machine works", "One human, a great many Heinzels, three Macs: how a sentence becomes a night. The whole machine in one drawing."), "de": ("So arbeitet die Maschine", "Ein Mensch, sehr viele Heinzels, drei Macs: wie aus einem Satz eine Nacht wird. Die ganze Maschine in einer Zeichnung."),
+           "fr": ("Comment marche la machine", "Un humain, une foule de Heinzels, trois Mac : comment une phrase devient une nuit. Toute la machine en un dessin."), "zh": ("这台机器怎么运转", "一个人，一大群 Heinzel，三台 Mac：一句话怎样变成一个夜晚。整台机器，一张图。")}
+
+
+def parts(night, lang):
+    """The sections by their addresses: heading and line for a link in a messenger."""
+    w, end = WORDS[lang], {"en": "The making of Stay Close", "de": "Making-of Stay Close", "fr": "Le making-of de Stay Close", "zh": "Stay Close 幕后"}[lang]
+    plain = lambda x: re.sub(r"\[(?:\w+\|)?(.*?)\]", r"\1", re.sub(r"<[^>]+>", "", x))  # noqa: E731
+    first = lambda x: " ".join(night.sentences(plain(x))[:2]) if lang != "zh" else "".join(night.sentences(plain(x))[:2])  # noqa: E731
+    of = {"evening": (w["evening"], night.night["made_head"]), "day-after": (w["day"], LATER["When we were dancing there"][1][lang][0]), "not-one-prompt": (GROUND[lang][0], first(GROUND[lang][1])), "who-is-who": (w["who"], w["intro"]),
+          "universe": (UNIVERSE[lang][0], first(UNIVERSE[lang][1])), "diagram": DIAGRAM[lang], "one-track": (w["track"], w["idea_p"]), "numbers": (w["numbers"], f'{machine_.spoken(lang, counts()["agents"])} {plain(w["ais"])}'), "good-to-know": (w["ask"], w["tale"])}
+    return {k: (f"{of[k][0]} · {end}", plain(of[k][1])) for k in PARTS}
+
+
 HAT = "M2.5 13.2C4.6 10.6 5.6 6.4 7.4 3.2 8.5 1.3 11.6 1 12.6 2.9 13.2 4.1 12.3 5.2 11.3 4.7 10.8 4.4 11 3.9 10.5 3.7 9.8 3.5 9.7 4.6 9.9 5.6 10.4 8.6 11.6 11.4 13.5 13.2 10 14.4 6 14.4 2.5 13.2Z"
 
 
-def page(night, lang):
-    title, line = night.preview(lang, "about")
-    head = night.head(lang, "about/", title, line, "assets/night/card-0.jpg").replace(
+def page(night, lang, part=""):
+    title, line = parts(night, lang)[part] if part else night.preview(lang, "about")
+    head = night.head(lang, f"about/{part}/" if part else "about/", title, line, f"assets/night/card-making-{part}.jpg" if part else "assets/night/card-0.jpg").replace(
         "</head>", f'<link rel="stylesheet" href="{address("about.css")}">\n<script src="{address("about.js")}" defer></script>\n<link rel="stylesheet" href="{address("machine.css")}">\n<script src="{address("machine.js")}" defer></script>\n</head>')
     return "".join([head, '<body class="calm" data-n="0" data-start="about" data-only="about">\n', re.sub(r'<p class="n-draft">.*?</p>\n', "", night.top(lang)).replace('href="#list"', 'href="#main"'), '<main id="main">\n', body(night, lang), "</main>\n",
                     night.foot(lang), night.view(lang), night.bar(lang, "about", 0), "</body>\n</html>\n"])

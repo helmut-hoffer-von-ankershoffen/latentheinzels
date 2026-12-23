@@ -10,7 +10,7 @@ if (/[?&]clear(&|=|$)/.test(location.search)) {
 // simply loads the next page. Nothing here is stored.
 (() => {
   // The pages this applies to, in every language. Everything else is an ordinary link.
-  const PAGES = /^\/(?:(?:zh|fr|de)\/)?(?:dreaming-of-electric-snow\/(?:singularity\/)?|(?:imprint|privacy)\/|stay-close-until-we-see-the-light\/(?:(?:(?:movie\/)?(?:[1-9]|1[0-4])|movie|2027|making-of)\/)?)$/; // not the front page, the band, the artwork and the merch: they load by themselves
+  const PAGES = /^\/(?:(?:zh|fr|de)\/)?(?:dreaming-of-electric-snow\/(?:singularity\/)?|(?:artwork|imprint|privacy)\/|stay-close-until-we-see-the-light\/(?:(?:(?:movie\/)?(?:[1-9]|1[0-4])|movie|explore|nights|2027|making-of(?:\/[a-z-]+)?)\/)?)$/; // not the front page, the band and the merch: they load by themselves
   // What stays on screen from page to page, and the stylesheets that draw it.
   const SHELL = [".film-dock", ".film-cue", ".film-bar", ".share-status", ".night-bar", ".night-says", ".night-link"];
   const SHELL_SHEETS = ["/shell.css", "/dock.css", "/share.css", "/night-bar.css"];

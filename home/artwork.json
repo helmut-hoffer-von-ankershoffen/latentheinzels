@@ -1,5 +1,5 @@
 {
- "note": "The pictures of /artwork/, by album (the id in albums.json). file: assets/artwork/FILE-480, -960, -1568 in avif, webp, jpg. press: assets/night/press/PRESS.jpg and -s.webp. The posters of the nights come from the set's own list (home/artwork.py makes them). A new album: one more list here.",
+ "note": "The pictures of /artwork/, by album (the id in albums.json). file: assets/artwork/FILE-480, -960, -1568 in avif, webp, jpg. press: assets/night/press/PRESS.jpg and -s.webp. The posters of the nights come from the set's own list (home/artwork.py makes them). A new album: one more list here. stay-close-films: the shots of the fourteen films, night by night; at: the second in the film, home/artwork.py takes the sharpest picture next to it (run it again when a film changes and look at every picture). stay-close-page: what the page says in its head and under the album.",
  "electric-snow": [
   {
    "id": "dreaming-of-electric-snow-album-cover",
@@ -797,5 +797,1051 @@
     1350
    ]
   }
- ]
+ ],
+ "stay-close-films": [
+  {
+   "n": 1,
+   "shots": [
+    {
+     "id": "white-chairs",
+     "file": "stay-close-until-we-see-the-light-we-re-not-alone-kiritimati-white-chairs",
+     "at": 52.12,
+     "title": {
+      "en": "White chairs",
+      "de": "Weiße Stühle",
+      "fr": "Chaises blanches",
+      "zh": "白椅子"
+     },
+     "alt": {
+      "en": "Rings of white plastic chairs on deep blue, smaller and smaller towards the middle.",
+      "de": "Ringe aus weißen Plastikstühlen auf tiefem Blau, zur Mitte hin immer kleiner.",
+      "fr": "Des anneaux de chaises en plastique blanc sur un bleu profond, de plus en plus petits vers le centre.",
+      "zh": "深蓝底色上一圈圈白色塑料椅，越往中心越小。"
+     }
+    },
+    {
+     "id": "atoll-in-the-atoll",
+     "file": "stay-close-until-we-see-the-light-we-re-not-alone-kiritimati-atoll-in-the-atoll",
+     "at": 95.88,
+     "title": {
+      "en": "An atoll in an atoll",
+      "de": "Ein Atoll im Atoll",
+      "fr": "Un atoll dans l’atoll",
+      "zh": "环礁里的环礁"
+     },
+     "alt": {
+      "en": "A ring-shaped island from above at night; in its turquoise lagoon lies the next ring, and in that one another.",
+      "de": "Eine ringförmige Insel von oben bei Nacht; in ihrer türkisen Lagune liegt der nächste Ring, darin noch einer.",
+      "fr": "Une île en anneau vue du ciel, la nuit ; dans son lagon turquoise, un autre anneau, et dans celui-ci encore un.",
+      "zh": "夜里从空中俯瞰的环形岛屿，碧绿的潟湖里又有一圈岛，里面还有一圈。"
+     }
+    },
+    {
+     "id": "through-the-backrest",
+     "file": "stay-close-until-we-see-the-light-we-re-not-alone-kiritimati-through-the-backrest",
+     "at": 188.17,
+     "title": {
+      "en": "Through the backrest",
+      "de": "Durch die Lehne",
+      "fr": "À travers le dossier",
+      "zh": "穿过椅背"
+     },
+     "alt": {
+      "en": "A white plastic chair before rings of coloured lamps; through the opening in its back stands the same chair again.",
+      "de": "Ein weißer Plastikstuhl vor Ringen aus bunten Lampen; in der Öffnung seiner Lehne steht derselbe Stuhl noch einmal.",
+      "fr": "Une chaise en plastique blanc devant des anneaux de lampes colorées ; dans l’ouverture du dossier, la même chaise encore une fois.",
+      "zh": "彩灯圆环前的一把白色塑料椅，椅背的空洞里又是同一把椅子。"
+     }
+    },
+    {
+     "id": "heinzel-of-lamps",
+     "file": "stay-close-until-we-see-the-light-we-re-not-alone-kiritimati-heinzel-of-lamps",
+     "at": 234.0,
+     "title": {
+      "en": "One made of lamps",
+      "de": "Einer aus Lampen",
+      "fr": "Celui fait de lampes",
+      "zh": "灯串做的小人"
+     },
+     "alt": {
+      "en": "A small gnome drawn in strings of lamps stands on dark water, dancers of light behind him.",
+      "de": "Ein kleiner Wichtel, aus Lichterketten gezeichnet, steht auf dunklem Wasser, hinter ihm Tänzer aus Licht.",
+      "fr": "Un petit lutin dessiné en guirlandes de lampes, debout sur l’eau noire, des danseurs de lumière derrière lui.",
+      "zh": "灯串勾出的小矮人站在黑色水面上，身后是光线勾出的舞者。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "shots": [
+    {
+     "id": "kiss-with-felt-hats",
+     "file": "stay-close-until-we-see-the-light-can-i-pay-for-your-drink-melbourne-kiss-with-felt-hats",
+     "at": 123.75,
+     "title": {
+      "en": "The kiss in the rain of notes",
+      "de": "Der Kuss im Geldregen",
+      "fr": "Le baiser sous la pluie de billets",
+      "zh": "钞票雨里的吻"
+     },
+     "alt": {
+      "en": "A couple in tall felt hats kisses in a red bar while banknotes fall; two small Heinzels watch over the edge of the table.",
+      "de": "Ein Paar mit hohen Filzhüten küsst sich in einer roten Bar, Geldscheine fallen; zwei kleine Heinzel schauen über die Tischkante.",
+      "fr": "Un couple coiffé de hauts chapeaux de feutre s’embrasse dans un bar rouge sous une pluie de billets ; deux petits Heinzels regardent par-dessus la table.",
+      "zh": "红色酒吧里，一对戴着高毡帽的情侣在接吻，钞票纷纷落下，两个毛毡小人从桌边探头看。"
+     }
+    },
+    {
+     "id": "whale-in-the-bar",
+     "file": "stay-close-until-we-see-the-light-can-i-pay-for-your-drink-melbourne-whale-in-the-bar",
+     "at": 135.79,
+     "title": {
+      "en": "The whale in the bar",
+      "de": "Der Wal in der Bar",
+      "fr": "La baleine dans le bar",
+      "zh": "酒吧里的鲸鱼"
+     },
+     "alt": {
+      "en": "The bar is under water: a large felt whale swims past the table, a small Heinzel stares over his glass.",
+      "de": "Die Bar steht unter Wasser: ein großer Filzwal schwimmt am Tisch vorbei, ein kleiner Heinzel staunt über sein Glas hinweg.",
+      "fr": "Le bar est sous l’eau : une grande baleine de feutre passe devant la table, un petit Heinzel la fixe par-dessus son verre.",
+      "zh": "酒吧沉在水下，一头大毛毡鲸鱼从桌边游过，一个毛毡小人隔着酒杯看呆了。"
+     }
+    },
+    {
+     "id": "four-on-a-banknote",
+     "file": "stay-close-until-we-see-the-light-can-i-pay-for-your-drink-melbourne-four-on-a-banknote",
+     "at": 195.79,
+     "title": {
+      "en": "Four on a banknote",
+      "de": "Vier auf einem Geldschein",
+      "fr": "Quatre sur un billet",
+      "zh": "钞票上的四个"
+     },
+     "alt": {
+      "en": "Four small Heinzels, cross, startled, sceptical and happy, look over a banknote with the bar printed in its middle.",
+      "de": "Vier kleine Heinzel, grimmig, erschrocken, skeptisch und froh, schauen über einen Geldschein, in dessen Mitte die Bar gedruckt ist.",
+      "fr": "Quatre petits Heinzels, fâché, surpris, sceptique et ravi, regardent par-dessus un billet où le bar est imprimé au milieu.",
+      "zh": "四个毛毡小人从一张钞票上方探出头，一个生气，一个吃惊，一个怀疑，一个高兴；钞票中央印着那家酒吧。"
+     }
+    },
+    {
+     "id": "eggs-in-the-morning",
+     "file": "stay-close-until-we-see-the-light-can-i-pay-for-your-drink-melbourne-eggs-in-the-morning",
+     "at": 207.92,
+     "title": {
+      "en": "Eggs in the morning",
+      "de": "Eier am Morgen",
+      "fr": "Des œufs au matin",
+      "zh": "早晨的煎蛋"
+     },
+     "alt": {
+      "en": "Morning light in the bar: four guests and a Heinzel eat on the sofa, fried eggs on toast stand on a table full of banknotes.",
+      "de": "Morgenlicht in der Bar: vier Gäste und ein Heinzel essen auf dem Sofa, auf dem Tisch voller Geldscheine stehen Spiegeleier auf Toast.",
+      "fr": "Lumière du matin dans le bar : quatre invités et un Heinzel mangent sur le canapé, des œufs au plat sur toast trônent sur une table couverte de billets.",
+      "zh": "晨光照进酒吧，四位客人和一个毛毡小人坐在沙发上吃早餐，铺满钞票的桌上放着煎蛋吐司。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "shots": [
+    {
+     "id": "lederhosen-alone",
+     "file": "stay-close-until-we-see-the-light-bounce-tokyo-lederhosen-alone",
+     "at": 91.83,
+     "title": {
+      "en": "Lederhosen, alone",
+      "de": "Lederhose, allein",
+      "fr": "Culotte de peau, seule",
+      "zh": "独舞的皮短裤"
+     },
+     "alt": {
+      "en": "Empty lederhosen with braces dance alone in the spotlight and lift a leg; a small Heinzel stands beside them.",
+      "de": "Eine leere Lederhose mit Trägern tanzt allein im Licht und hebt ein Bein; daneben steht ein kleiner Heinzel.",
+      "fr": "Une culotte de peau vide, à bretelles, danse seule sous le projecteur et lève la jambe ; un petit Heinzel à côté.",
+      "zh": "一条带背带的空皮短裤在聚光灯下独自跳舞，抬起一条腿，旁边站着一个毛毡小人。"
+     }
+    },
+    {
+     "id": "silver-trousers",
+     "file": "stay-close-until-we-see-the-light-bounce-tokyo-silver-trousers",
+     "at": 120.17,
+     "title": {
+      "en": "Silver trousers",
+      "de": "Silberne Hosen",
+      "fr": "Pantalons d’argent",
+      "zh": "银色长裤"
+     },
+     "alt": {
+      "en": "Empty silver trousers dance on a mirror floor in pink and turquoise light, more of them hang from the ceiling.",
+      "de": "Leere silberne Hosen tanzen auf einem Spiegelboden in rosa und türkisem Licht, weitere hängen von der Decke.",
+      "fr": "Des pantalons argentés vides dansent sur un sol miroir, dans une lumière rose et turquoise ; d’autres pendent du plafond.",
+      "zh": "粉色和青绿色灯光下，空荡荡的银色长裤在镜面地板上跳舞，天花板上还倒挂着几条。"
+     }
+    },
+    {
+     "id": "all-trousers-one-floor",
+     "file": "stay-close-until-we-see-the-light-bounce-tokyo-all-trousers-one-floor",
+     "at": 228.12,
+     "title": {
+      "en": "All of them on one floor",
+      "de": "Alle auf einer Tanzfläche",
+      "fr": "Tous sur la même piste",
+      "zh": "全体上场"
+     },
+     "alt": {
+      "en": "Two floors of a club full of dancers and dancing trousers, a mirror ball, a felt whale, and Guardrail, the felt bouncer, with his camera in front.",
+      "de": "Zwei Etagen eines Clubs voller Tänzer und tanzender Hosen, eine Discokugel, ein Filzwal und vorn Guardrail, der Türsteher aus Filz, mit seiner Kamera.",
+      "fr": "Deux étages d’un club pleins de danseurs et de pantalons qui dansent, une boule à facettes, une baleine de feutre et, devant, Guardrail, le videur de feutre, avec son appareil photo.",
+      "zh": "两层楼的夜店挤满舞者和跳舞的裤子，有镜球和毛毡鲸鱼，前面是拿着相机的毛毡门卫 Guardrail。"
+     }
+    },
+    {
+     "id": "nobody-in-the-jeans",
+     "file": "stay-close-until-we-see-the-light-bounce-tokyo-nobody-in-the-jeans",
+     "at": 238.21,
+     "title": {
+      "en": "Nobody in the jeans",
+      "de": "Niemand in der Jeans",
+      "fr": "Personne dans le jean",
+      "zh": "牛仔裤里没有人"
+     },
+     "alt": {
+      "en": "A small Heinzel stands on a dark dance floor and looks up at a pair of jeans that stands there with nobody in it.",
+      "de": "Ein kleiner Heinzel steht auf der dunklen Tanzfläche und schaut zu einer Jeans auf, die dort steht, ohne dass jemand darin ist.",
+      "fr": "Un petit Heinzel, sur une piste sombre, lève les yeux vers un jean qui tient debout sans personne dedans.",
+      "zh": "昏暗的舞池里，一个毛毡小人抬头看着一条自己站着、里面却没有人的牛仔裤。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "shots": [
+    {
+     "id": "one-eye-in-the-fog",
+     "file": "stay-close-until-we-see-the-light-whisper-shanghai-one-eye-in-the-fog",
+     "at": 49.71,
+     "title": {
+      "en": "One eye in the fog",
+      "de": "Ein Auge im Nebel",
+      "fr": "Un œil dans le brouillard",
+      "zh": "雾中独眼"
+     },
+     "alt": {
+      "en": "A tall shaggy monster with one glowing green eye like a lens stands in the fog of a tunnel; red beams come from two more eyes.",
+      "de": "Ein hohes zotteliges Monster mit einem grün glühenden Auge wie ein Objektiv steht im Nebel eines Tunnels; aus zwei weiteren Augen kommen rote Strahlen.",
+      "fr": "Un grand monstre hirsute à l’œil unique, vert et brillant comme un objectif, dans le brouillard d’un tunnel ; deux autres yeux lancent des rayons rouges.",
+      "zh": "隧道的雾里站着一只高大蓬乱的怪物，独眼像镜头一样发着绿光，另外两只眼睛射出红色光束。"
+     }
+    },
+    {
+     "id": "inside-the-ear",
+     "file": "stay-close-until-we-see-the-light-whisper-shanghai-inside-the-ear",
+     "at": 163.39,
+     "title": {
+      "en": "Inside the ear",
+      "de": "Im Inneren des Ohrs",
+      "fr": "À l’intérieur de l’oreille",
+      "zh": "耳朵里面"
+     },
+     "alt": {
+      "en": "Deep inside an ear: a ball of white light in the dark, thin bright threads run out from it to all sides.",
+      "de": "Tief im Inneren eines Ohrs: eine Kugel aus weißem Licht im Dunkeln, von ihr laufen dünne helle Fäden nach allen Seiten.",
+      "fr": "Au plus profond d’une oreille : une boule de lumière blanche dans le noir, de fins fils brillants en partent de tous côtés.",
+      "zh": "耳朵深处，黑暗中有一团白光，细细的亮线向四面八方伸展。"
+     }
+    },
+    {
+     "id": "ear-in-the-sky",
+     "file": "stay-close-until-we-see-the-light-whisper-shanghai-ear-in-the-sky",
+     "at": 131.75,
+     "title": {
+      "en": "The ear in the sky",
+      "de": "Das Ohr am Himmel",
+      "fr": "L’oreille dans le ciel",
+      "zh": "天上的耳朵"
+     },
+     "alt": {
+      "en": "A huge stone ear hangs in the night sky, small lights fly into it, a felt whale swims past, below people look up.",
+      "de": "Ein riesiges steinernes Ohr hängt am Nachthimmel, kleine Lichter fliegen hinein, ein Filzwal schwimmt vorbei, unten schauen Leute hinauf.",
+      "fr": "Une immense oreille de pierre dans le ciel nocturne, de petites lumières y entrent, une baleine de feutre passe ; en bas, on lève les yeux.",
+      "zh": "夜空中悬着一只巨大的石耳朵，点点光亮飞进去，一头毛毡鲸鱼游过，下面的人抬头望着。"
+     }
+    },
+    {
+     "id": "smile-you-are-data",
+     "file": "stay-close-until-we-see-the-light-whisper-shanghai-smile-you-are-data",
+     "at": 165.79,
+     "title": {
+      "en": "Smile, you are data",
+      "de": "Lächle, du bist Daten",
+      "fr": "Souriez, vous êtes des données",
+      "zh": "笑一个，你是数据"
+     },
+     "alt": {
+      "en": "A crowd dances in a tunnel with raised arms; in front a man in a white T-shirt that says: Smile, you are data.",
+      "de": "Eine Menge tanzt mit erhobenen Armen in einem Tunnel; vorn ein Mann im weißen T-Shirt mit den Worten: Smile, you are data.",
+      "fr": "Une foule danse les bras levés dans un tunnel ; devant, un homme en t-shirt blanc où l’on lit : Smile, you are data.",
+      "zh": "人群在隧道里举手跳舞，前面的男人穿着白色 T 恤，上面写着“Smile, you are data”。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "shots": [
+    {
+     "id": "between-the-speakers",
+     "file": "stay-close-until-we-see-the-light-summit-goa-between-the-speakers",
+     "at": 47.92,
+     "title": {
+      "en": "Between the speakers",
+      "de": "Zwischen den Boxen",
+      "fr": "Entre les enceintes",
+      "zh": "音箱之间"
+     },
+     "alt": {
+      "en": "Two small Heinzels dance on a red hill, seen through the gap between two walls of huge black speakers.",
+      "de": "Zwei kleine Heinzel tanzen auf einem roten Hügel, gesehen durch die Lücke zwischen zwei Wänden aus riesigen schwarzen Boxen.",
+      "fr": "Deux petits Heinzels dansent sur une colline rouge, vus entre deux murs d’énormes enceintes noires.",
+      "zh": "透过两面巨大黑色音箱墙之间的缝隙，看见两个毛毡小人在红土山坡上跳舞。"
+     }
+    },
+    {
+     "id": "dancers-from-above",
+     "file": "stay-close-until-we-see-the-light-summit-goa-dancers-from-above",
+     "at": 100.04,
+     "title": {
+      "en": "Dancers from above",
+      "de": "Tänzer von oben",
+      "fr": "Les danseuses vues du ciel",
+      "zh": "俯瞰舞者"
+     },
+     "alt": {
+      "en": "Women in wide patterned skirts, seen from above, turn in rings like a kaleidoscope.",
+      "de": "Frauen in weiten gemusterten Röcken, von oben gesehen, drehen sich in Ringen wie in einem Kaleidoskop.",
+      "fr": "Des femmes en larges jupes à motifs, vues d’en haut, tournent en anneaux comme dans un kaléidoscope.",
+      "zh": "从上方俯瞰，穿着花纹大裙子的女人们一圈圈旋转，像万花筒。"
+     }
+    },
+    {
+     "id": "planet-of-dancers",
+     "file": "stay-close-until-we-see-the-light-summit-goa-planet-of-dancers",
+     "at": 212.17,
+     "title": {
+      "en": "A planet of dance floors",
+      "de": "Ein Planet aus Tanzflächen",
+      "fr": "Une planète de pistes de danse",
+      "zh": "舞池星球"
+     },
+     "alt": {
+      "en": "A small planet covered in palms and glowing dance floors floats in black space, others beside it.",
+      "de": "Ein kleiner Planet voller Palmen und leuchtender Tanzflächen schwebt im schwarzen All, andere neben ihm.",
+      "fr": "Une petite planète couverte de palmiers et de pistes lumineuses flotte dans l’espace noir, d’autres à côté.",
+      "zh": "漆黑的太空里漂浮着一颗小星球，上面长满棕榈树和发光的舞池，旁边还有别的星球。"
+     }
+    },
+    {
+     "id": "planet-on-a-finger",
+     "file": "stay-close-until-we-see-the-light-summit-goa-planet-on-a-finger",
+     "at": 243.92,
+     "title": {
+      "en": "He holds it",
+      "de": "Er hält ihn",
+      "fr": "Il la tient",
+      "zh": "他托着它"
+     },
+     "alt": {
+      "en": "A Heinzel on a plastic chair balances a small glowing planet on his hand, dancers under palms around him.",
+      "de": "Ein Heinzel auf einem Plastikstuhl balanciert einen kleinen leuchtenden Planeten auf der Hand, um ihn Tänzer unter Palmen.",
+      "fr": "Un Heinzel sur une chaise en plastique tient en équilibre une petite planète lumineuse, des danseurs sous les palmiers autour de lui.",
+      "zh": "一个毛毡小人站在塑料椅上，手上托着一颗发光的小星球，周围的人在棕榈树下跳舞。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "shots": [
+    {
+     "id": "a-hundred-round-the-sun",
+     "file": "stay-close-until-we-see-the-light-fusion-tbilisi-a-hundred-round-the-sun",
+     "at": 104.21,
+     "title": {
+      "en": "A small sun",
+      "de": "Eine kleine Sonne",
+      "fr": "Un petit soleil",
+      "zh": "小太阳"
+     },
+     "alt": {
+      "en": "A crowd of small Heinzels dances in an empty swimming pool; in the middle some of them hold up a glowing ball like a sun.",
+      "de": "Viele kleine Heinzel tanzen in einem leeren Schwimmbecken; in der Mitte halten einige eine glühende Kugel wie eine Sonne hoch.",
+      "fr": "Une foule de petits Heinzels danse dans une piscine vide ; au milieu, certains portent une boule brillante comme un soleil.",
+      "zh": "一群毛毡小人在空泳池里跳舞，中间几个托着一颗像太阳一样发光的球。"
+     }
+    },
+    {
+     "id": "foam-and-whale",
+     "file": "stay-close-until-we-see-the-light-fusion-tbilisi-foam-and-whale",
+     "at": 157.2,
+     "title": {
+      "en": "Foam, and a whale",
+      "de": "Schaum und ein Wal",
+      "fr": "De la mousse et une baleine",
+      "zh": "泡沫与鲸鱼"
+     },
+     "alt": {
+      "en": "A felt whale leaps out of a pool full of foam behind a glowing ball; people and small Heinzels dance in the foam.",
+      "de": "Ein Filzwal springt hinter einer glühenden Kugel aus einem Becken voller Schaum; Leute und kleine Heinzel tanzen im Schaum.",
+      "fr": "Une baleine de feutre bondit d’une piscine pleine de mousse derrière une boule brillante ; des gens et de petits Heinzels dansent dans la mousse.",
+      "zh": "一头毛毡鲸鱼从满是泡沫的泳池里跃起，前面是一颗发光的球；人们和毛毡小人在泡沫里跳舞。"
+     }
+    },
+    {
+     "id": "dance-with-a-star",
+     "file": "stay-close-until-we-see-the-light-fusion-tbilisi-dance-with-a-star",
+     "at": 218.12,
+     "title": {
+      "en": "Alone with a star",
+      "de": "Allein mit einem Stern",
+      "fr": "Seul avec une étoile",
+      "zh": "独自与星共舞"
+     },
+     "alt": {
+      "en": "One Heinzel in a red coat dances alone in the empty pool, a glowing star in his raised hand.",
+      "de": "Ein Heinzel im roten Mantel tanzt allein im leeren Becken, einen leuchtenden Stern in der erhobenen Hand.",
+      "fr": "Un Heinzel en manteau rouge danse seul dans la piscine vide, une étoile brillante dans sa main levée.",
+      "zh": "穿红大衣的毛毡小人独自在空泳池里跳舞，高举的手里握着一颗发光的星。"
+     }
+    },
+    {
+     "id": "a-glowing-idea",
+     "file": "stay-close-until-we-see-the-light-fusion-tbilisi-a-glowing-idea",
+     "at": 238.5,
+     "title": {
+      "en": "A warm idea",
+      "de": "Eine warme Idee",
+      "fr": "Une idée lumineuse",
+      "zh": "发光的念头"
+     },
+     "alt": {
+      "en": "The hat of a smiling Heinzel flies off, in his head stands a ring of coloured yarn and sends out rays; in his hands he holds a small sun.",
+      "de": "Der Hut eines lächelnden Heinzels fliegt davon, in seinem Kopf steht ein Ring aus bunter Wolle und sendet Strahlen aus; in den Händen hält er eine kleine Sonne.",
+      "fr": "Le chapeau d’un Heinzel souriant s’envole ; dans sa tête, un anneau de laine colorée lance des rayons ; il tient un petit soleil dans ses mains.",
+      "zh": "微笑的毛毡小人帽子飞了出去，脑袋里立着一圈彩色毛线，射出光束，双手捧着一颗小太阳。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "shots": [
+    {
+     "id": "the-hand-counts",
+     "file": "stay-close-until-we-see-the-light-three-two-one-and-johannesburg-the-hand-counts",
+     "at": 36.08,
+     "title": {
+      "en": "The hand counts",
+      "de": "Die Hand zählt",
+      "fr": "La main compte",
+      "zh": "倒数的手"
+     },
+     "alt": {
+      "en": "A giant white hand rises over a crowd and shows two fingers, white lasers left and right.",
+      "de": "Eine riesige weiße Hand ragt über eine Menge und zeigt zwei Finger, links und rechts weiße Laser.",
+      "fr": "Une main blanche géante s’élève au-dessus de la foule et montre deux doigts, des lasers blancs de chaque côté.",
+      "zh": "一只巨大的白手从人群上方升起，竖着两根手指，两侧是白色激光。"
+     }
+    },
+    {
+     "id": "windows-of-the-tower",
+     "file": "stay-close-until-we-see-the-light-three-two-one-and-johannesburg-windows-of-the-tower",
+     "at": 45.25,
+     "title": {
+      "en": "The windows of the tower",
+      "de": "Die Fenster des Turms",
+      "fr": "Les fenêtres de la tour",
+      "zh": "塔楼的窗"
+     },
+     "alt": {
+      "en": "In the lit windows of a round tower dance the shadows of people, below them a crowd in red light holds up phones.",
+      "de": "In den erleuchteten Fenstern eines runden Turms tanzen die Schatten von Menschen, darunter hält eine Menge im roten Licht Telefone hoch.",
+      "fr": "Aux fenêtres éclairées d’une tour ronde dansent des ombres ; en bas, dans une lumière rouge, la foule lève ses téléphones.",
+      "zh": "圆形塔楼亮着灯的窗户里人影在跳舞，下面红光中的人群举着手机。"
+     }
+    },
+    {
+     "id": "whale-and-hands",
+     "file": "stay-close-until-we-see-the-light-three-two-one-and-johannesburg-whale-and-hands",
+     "at": 80.21,
+     "title": {
+      "en": "Everybody wants to touch him",
+      "de": "Alle wollen ihn anfassen",
+      "fr": "Tout le monde veut la toucher",
+      "zh": "人人都想摸一下"
+     },
+     "alt": {
+      "en": "A huge blue felt whale swims through fog over a crowd, many hands reach up to it.",
+      "de": "Ein riesiger blauer Filzwal schwimmt durch Nebel über einer Menge, viele Hände strecken sich nach ihm.",
+      "fr": "Une immense baleine de feutre bleue nage dans la brume au-dessus de la foule, des mains se tendent vers elle.",
+      "zh": "一头巨大的蓝色毛毡鲸鱼在雾中从人群上方游过，许多手伸向它。"
+     }
+    },
+    {
+     "id": "the-eye-opens",
+     "file": "stay-close-until-we-see-the-light-three-two-one-and-johannesburg-the-eye-opens",
+     "at": 125.21,
+     "title": {
+      "en": "The eye opens",
+      "de": "Das Auge geht auf",
+      "fr": "L’œil s’ouvre",
+      "zh": "睁开的眼"
+     },
+     "alt": {
+      "en": "An eye as high as a house, blue, in white porcelain full of glowing cracks, looks over a crowd.",
+      "de": "Ein haushohes blaues Auge in weißem Porzellan voller leuchtender Risse blickt über eine Menge.",
+      "fr": "Un œil bleu haut comme une maison, dans une porcelaine blanche parcourue de fissures lumineuses, regarde la foule.",
+      "zh": "一只房子那么高的蓝眼睛，嵌在布满发光裂纹的白瓷里，俯视着人群。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "shots": [
+    {
+     "id": "day-off-at-the-stone",
+     "file": "stay-close-until-we-see-the-light-sisyphos-is-out-of-work-berlin-day-off-at-the-stone",
+     "at": 149.88,
+     "title": {
+      "en": "Day off",
+      "de": "Freier Tag",
+      "fr": "Jour de congé",
+      "zh": "休息日"
+     },
+     "alt": {
+      "en": "An old man rests barefoot in a deckchair before a giant mirror ball; Guardrail stands beside him, two small Heinzels bring a drink.",
+      "de": "Ein alter Mann ruht barfuß im Liegestuhl vor einer riesigen Discokugel; neben ihm steht Guardrail, zwei kleine Heinzel bringen etwas zu trinken.",
+      "fr": "Un vieil homme se repose pieds nus dans un transat devant une boule à facettes géante ; Guardrail est à côté, deux petits Heinzels apportent à boire.",
+      "zh": "巨大的镜球前，一位老人光着脚躺在躺椅上休息，旁边站着 Guardrail，两个毛毡小人端来饮料。"
+     }
+    },
+    {
+     "id": "blue-morning",
+     "file": "stay-close-until-we-see-the-light-sisyphos-is-out-of-work-berlin-blue-morning",
+     "at": 178.0,
+     "title": {
+      "en": "Blue morning",
+      "de": "Blauer Morgen",
+      "fr": "Matin bleu",
+      "zh": "蓝色清晨"
+     },
+     "alt": {
+      "en": "First light over a snowy yard: the old man sleeps in his deckchair, Guardrail sits next to him, behind them the mirror ball.",
+      "de": "Erstes Licht über einem verschneiten Hof: der alte Mann schläft im Liegestuhl, Guardrail sitzt daneben, hinter ihnen die Discokugel.",
+      "fr": "Premières lueurs sur une cour enneigée : le vieil homme dort dans son transat, Guardrail est assis à côté, la boule à facettes derrière eux.",
+      "zh": "积雪的院子迎来第一缕晨光，老人在躺椅上睡着了，Guardrail 坐在旁边，身后是镜球。"
+     }
+    },
+    {
+     "id": "a-night-in-every-tile",
+     "file": "stay-close-until-we-see-the-light-sisyphos-is-out-of-work-berlin-a-night-in-every-tile",
+     "at": 201.75,
+     "title": {
+      "en": "A night in every tile",
+      "de": "Eine Nacht in jeder Kachel",
+      "fr": "Une nuit dans chaque facette",
+      "zh": "每块镜片里都有一夜"
+     },
+     "alt": {
+      "en": "The tiles of the mirror ball from very near; in some of them the same yard is seen again, small.",
+      "de": "Die Kacheln der Discokugel von ganz nah; in einigen ist derselbe Hof noch einmal zu sehen, klein.",
+      "fr": "Les facettes de la boule vues de tout près ; dans certaines, on revoit la même cour, en petit.",
+      "zh": "镜球的镜片近景，有几块里又映出同一个院子，小小的。"
+     }
+    },
+    {
+     "id": "on-the-telephone",
+     "file": "stay-close-until-we-see-the-light-sisyphos-is-out-of-work-berlin-on-the-telephone",
+     "at": 241.92,
+     "title": {
+      "en": "He is on the telephone",
+      "de": "Er telefoniert",
+      "fr": "Il est au téléphone",
+      "zh": "他在打电话"
+     },
+     "alt": {
+      "en": "The old man leans against a lamp post and laughs into a telephone, his deckchair is empty, Guardrail waits.",
+      "de": "Der alte Mann lehnt an einem Laternenpfahl und lacht ins Telefon, sein Liegestuhl ist leer, Guardrail wartet.",
+      "fr": "Le vieil homme, adossé à un lampadaire, rit au téléphone ; son transat est vide, Guardrail attend.",
+      "zh": "老人靠着灯柱笑着打电话，躺椅空着，Guardrail 在一旁等。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "shots": [
+    {
+     "id": "guardrail-between-two",
+     "file": "stay-close-until-we-see-the-light-can-they-kiss-london-guardrail-between-two",
+     "at": 10.17,
+     "title": {
+      "en": "He is in the way",
+      "de": "Er steht im Weg",
+      "fr": "Il gêne",
+      "zh": "他挡在中间"
+     },
+     "alt": {
+      "en": "Two people in coats lean towards each other under red and blue light; between them, unmoved, stands Guardrail.",
+      "de": "Zwei Menschen in Mänteln beugen sich im roten und blauen Licht zueinander; dazwischen steht ungerührt Guardrail.",
+      "fr": "Deux personnes en manteau se penchent l’une vers l’autre dans une lumière rouge et bleue ; entre elles, impassible, Guardrail.",
+      "zh": "红蓝灯光下，两个穿大衣的人彼此靠近，中间站着无动于衷的 Guardrail。"
+     }
+    },
+    {
+     "id": "inside-a-kiss",
+     "file": "stay-close-until-we-see-the-light-can-they-kiss-london-inside-a-kiss",
+     "at": 30.12,
+     "title": {
+      "en": "Inside a kiss",
+      "de": "Im Inneren eines Kusses",
+      "fr": "À l’intérieur d’un baiser",
+      "zh": "一个吻的内部"
+     },
+     "alt": {
+      "en": "A look down a turning spiral of red and blue molecules.",
+      "de": "Blick hinab in eine sich drehende Spirale aus roten und blauen Molekülen.",
+      "fr": "Vue plongeante dans une spirale de molécules rouges et bleues.",
+      "zh": "俯视由红色和蓝色分子组成的旋转螺旋。"
+     }
+    },
+    {
+     "id": "heinzels-kiss",
+     "file": "stay-close-until-we-see-the-light-can-they-kiss-london-heinzels-kiss",
+     "at": 45.75,
+     "title": {
+      "en": "Two Heinzels",
+      "de": "Zwei Heinzel",
+      "fr": "Deux Heinzels",
+      "zh": "两个毛毡小人"
+     },
+     "alt": {
+      "en": "Two Heinzels in felt hats kiss with closed eyes, their big round noses touch.",
+      "de": "Zwei Heinzel mit Filzhüten küssen sich mit geschlossenen Augen, ihre dicken runden Nasen berühren sich.",
+      "fr": "Deux Heinzels en chapeau de feutre s’embrassent les yeux fermés, leurs gros nez ronds se touchent.",
+      "zh": "两个戴毡帽的毛毡小人闭着眼接吻，圆圆的大鼻子碰在一起。"
+     }
+    },
+    {
+     "id": "kiss-in-a-drop",
+     "file": "stay-close-until-we-see-the-light-can-they-kiss-london-kiss-in-a-drop",
+     "at": 158.12,
+     "title": {
+      "en": "In every drop",
+      "de": "In jedem Tropfen",
+      "fr": "Dans chaque goutte",
+      "zh": "每一滴里"
+     },
+     "alt": {
+      "en": "Two women about to kiss inside a drop of water, round them float red, blue and pink balls and more drops with couples.",
+      "de": "Zwei Frauen kurz vor dem Kuss in einem Wassertropfen, ringsum schweben rote, blaue und rosa Kugeln und weitere Tropfen mit Paaren.",
+      "fr": "Deux femmes sur le point de s’embrasser dans une goutte d’eau ; autour flottent des boules rouges, bleues et roses et d’autres gouttes avec des couples.",
+      "zh": "水滴里两个女人正要接吻，四周漂浮着红、蓝、粉色的球，还有更多装着情侣的水滴。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "shots": [
+    {
+     "id": "the-robot-leads",
+     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-the-robot-leads",
+     "at": 78.08,
+     "title": {
+      "en": "The robot leads",
+      "de": "Der Roboter führt",
+      "fr": "Le robot mène",
+      "zh": "机器人带路"
+     },
+     "alt": {
+      "en": "A white robot leads us by the hand into a tunnel of turquoise and green light.",
+      "de": "Ein weißer Roboter führt uns an der Hand in einen Tunnel aus türkisem und grünem Licht.",
+      "fr": "Un robot blanc nous mène par la main dans un tunnel de lumière turquoise et verte.",
+      "zh": "一个白色机器人牵着我们的手，走进青绿色的光隧道。"
+     }
+    },
+    {
+     "id": "all-hands",
+     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-all-hands",
+     "at": 93.75,
+     "title": {
+      "en": "All hands",
+      "de": "Alle Hände",
+      "fr": "Toutes les mains",
+      "zh": "所有的手"
+     },
+     "alt": {
+      "en": "Hands of people, of robots and of felt reach from all sides into the middle of a dark tunnel.",
+      "de": "Hände von Menschen, von Robotern und aus Filz greifen von allen Seiten in die Mitte eines dunklen Tunnels.",
+      "fr": "Des mains humaines, robotiques et de feutre se tendent de tous côtés vers le centre d’un tunnel sombre.",
+      "zh": "人的手、机器人的手、毛毡的手，从四面八方伸向黑暗隧道的中央。"
+     }
+    },
+    {
+     "id": "hand-in-fin",
+     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-hand-in-fin",
+     "at": 133.96,
+     "title": {
+      "en": "Hand in fin",
+      "de": "Hand in Flosse",
+      "fr": "La main dans la nageoire",
+      "zh": "牵着鲸鳍"
+     },
+     "alt": {
+      "en": "A hand holds the fin of a blue felt whale that flies through space, coloured nebulae behind it.",
+      "de": "Eine Hand hält die Flosse eines blauen Filzwals, der durch das All fliegt, dahinter bunte Nebel.",
+      "fr": "Une main tient la nageoire d’une baleine de feutre bleue qui vole dans l’espace, des nébuleuses colorées derrière.",
+      "zh": "一只手牵着蓝色毛毡鲸鱼的鳍，它在太空中飞翔，身后是彩色星云。"
+     }
+    },
+    {
+     "id": "two-hands-of-stars",
+     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-two-hands-of-stars",
+     "at": 145.92,
+     "title": {
+      "en": "Nearly",
+      "de": "Fast",
+      "fr": "Presque",
+      "zh": "差一点"
+     },
+     "alt": {
+      "en": "Two giant hands of fire and blue light reach for each other among the stars; a Heinzel flies past.",
+      "de": "Zwei riesige Hände aus Feuer und blauem Licht greifen zwischen den Sternen nacheinander; ein Heinzel fliegt vorbei.",
+      "fr": "Deux mains géantes, de feu et de lumière bleue, se cherchent parmi les étoiles ; un Heinzel passe en volant.",
+      "zh": "星空中，一只火焰的巨手和一只蓝光的巨手伸向彼此，一个毛毡小人飞过。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "shots": [
+    {
+     "id": "the-knitting-dj",
+     "file": "stay-close-until-we-see-the-light-the-perfect-song-at-output-new-york-the-knitting-dj",
+     "at": 53.96,
+     "title": {
+      "en": "The knitting DJ",
+      "de": "Der strickende DJ",
+      "fr": "Le DJ qui tricote",
+      "zh": "织毛线的 DJ"
+     },
+     "alt": {
+      "en": "A Heinzel at the turntables knits a long red scarf that runs down over the desk.",
+      "de": "Ein Heinzel an den Plattentellern strickt einen langen roten Schal, der über das Pult läuft.",
+      "fr": "Un Heinzel aux platines tricote une longue écharpe rouge qui coule sur le pupitre.",
+      "zh": "唱机前的毛毡小人在织一条长长的红围巾，围巾一直垂过台面。"
+     }
+    },
+    {
+     "id": "the-sleeping-dj",
+     "file": "stay-close-until-we-see-the-light-the-perfect-song-at-output-new-york-the-sleeping-dj",
+     "at": 74.0,
+     "title": {
+      "en": "The sleeping DJ",
+      "de": "Der schlafende DJ",
+      "fr": "Le DJ qui dort",
+      "zh": "睡着的 DJ"
+     },
+     "alt": {
+      "en": "A Heinzel in a dressing gown and a sleep mask dozes on a pillow at the decks, a glowing sheep jumps over the record.",
+      "de": "Ein Heinzel im Morgenmantel mit Schlafmaske schlummert auf einem Kissen am Pult, ein leuchtendes Schaf springt über die Platte.",
+      "fr": "Un Heinzel en robe de chambre, masque sur les yeux, somnole sur un oreiller aux platines ; un mouton lumineux saute par-dessus le disque.",
+      "zh": "穿睡袍、戴眼罩的毛毡小人枕着枕头在唱机前打盹，一只发光的羊跳过唱片。"
+     }
+    },
+    {
+     "id": "the-cat-at-the-decks",
+     "file": "stay-close-until-we-see-the-light-the-perfect-song-at-output-new-york-the-cat-at-the-decks",
+     "at": 97.92,
+     "title": {
+      "en": "The cat at the decks",
+      "de": "Die Katze am Pult",
+      "fr": "Le chat aux platines",
+      "zh": "打碟的猫"
+     },
+     "alt": {
+      "en": "A grey felt cat with one yellow eye stands up in its box at the decks and throws up its paws.",
+      "de": "Eine graue Filzkatze mit einem gelben Auge steht in ihrer Kiste am Pult auf und reißt die Pfoten hoch.",
+      "fr": "Un chat de feutre gris à l’œil jaune se dresse dans sa boîte aux platines et lève les pattes.",
+      "zh": "灰色毛毡猫睁着一只黄眼睛，从唱机前的盒子里站起来，高举双爪。"
+     }
+    },
+    {
+     "id": "all-djs-at-one-desk",
+     "file": "stay-close-until-we-see-the-light-the-perfect-song-at-output-new-york-all-djs-at-one-desk",
+     "at": 190.21,
+     "title": {
+      "en": "All of them at one desk",
+      "de": "Alle an einem Pult",
+      "fr": "Tous derrière le même pupitre",
+      "zh": "全体 DJ"
+     },
+     "alt": {
+      "en": "The DJs of the night sing together at one desk, small felt people with hats, headphones, a fan, a cup of tea and wild grey curls.",
+      "de": "Die DJs der Nacht singen zusammen an einem Pult, kleine Leute aus Filz mit Hüten, Kopfhörern, Fächer, Teetasse und wilden grauen Locken.",
+      "fr": "Les DJ de la nuit chantent ensemble derrière un pupitre, petits personnages de feutre avec chapeaux, casques, éventail, tasse de thé et boucles grises en bataille.",
+      "zh": "当晚的 DJ 们挤在一张台子后一起唱歌，都是戴帽子的毛毡小人，有的戴耳机，有的拿扇子，有的端着茶，还有一头乱蓬蓬的灰卷发。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "shots": [
+    {
+     "id": "heart-on-the-window",
+     "file": "stay-close-until-we-see-the-light-drive-me-home-from-the-endup-san-francisco-heart-on-the-window",
+     "at": 46.08,
+     "title": {
+      "en": "A heart on the window",
+      "de": "Ein Herz auf der Scheibe",
+      "fr": "Un cœur sur la vitre",
+      "zh": "车窗上的心"
+     },
+     "alt": {
+      "en": "A couple on the back seat of a car at night, a finger has drawn a heart on the fogged window, beside them a Heinzel plays on a small console.",
+      "de": "Ein Paar nachts auf der Rückbank eines Autos, ein Finger hat ein Herz auf die beschlagene Scheibe gemalt, daneben spielt ein Heinzel auf einer kleinen Konsole.",
+      "fr": "Un couple la nuit sur la banquette arrière, un doigt a dessiné un cœur sur la vitre embuée ; à côté, un Heinzel joue sur une petite console.",
+      "zh": "夜里车后座上的一对情侣，起雾的车窗上有手指画的一颗心，旁边的毛毡小人在玩掌机。"
+     }
+    },
+    {
+     "id": "cucumbers-at-night",
+     "file": "stay-close-until-we-see-the-light-drive-me-home-from-the-endup-san-francisco-cucumbers-at-night",
+     "at": 197.25,
+     "title": {
+      "en": "Cucumbers",
+      "de": "Gurken",
+      "fr": "Concombres",
+      "zh": "黄瓜片"
+     },
+     "alt": {
+      "en": "The two sleep in white bathrobes with slices of cucumber on their eyes, so does the Heinzel; nobody is at the wheel.",
+      "de": "Die beiden schlafen in weißen Bademänteln mit Gurkenscheiben auf den Augen, der Heinzel auch; am Steuer sitzt niemand.",
+      "fr": "Les deux dorment en peignoir blanc, des rondelles de concombre sur les yeux, le Heinzel aussi ; personne au volant.",
+      "zh": "两人穿着白浴袍睡着了，眼睛上贴着黄瓜片，毛毡小人也一样；驾驶座上没有人。"
+     }
+    },
+    {
+     "id": "the-whale-looks-in",
+     "file": "stay-close-until-we-see-the-light-drive-me-home-from-the-endup-san-francisco-the-whale-looks-in",
+     "at": 213.96,
+     "title": {
+      "en": "The whale looks in",
+      "de": "Der Wal schaut herein",
+      "fr": "La baleine regarde",
+      "zh": "鲸鱼往里看"
+     },
+     "alt": {
+      "en": "A felt whale floats behind the car and looks in while the couple sleeps on each other’s shoulders.",
+      "de": "Ein Filzwal schwebt hinter dem Auto und schaut herein, während das Paar aneinandergelehnt schläft.",
+      "fr": "Une baleine de feutre flotte derrière la voiture et regarde à l’intérieur ; le couple dort, tête contre tête.",
+      "zh": "一头毛毡鲸鱼漂在车后往里看，情侣正靠着彼此熟睡。"
+     }
+    },
+    {
+     "id": "a-heart-into-the-next-car",
+     "file": "stay-close-until-we-see-the-light-drive-me-home-from-the-endup-san-francisco-a-heart-into-the-next-car",
+     "at": 241.92,
+     "title": {
+      "en": "Through the heart",
+      "de": "Durch das Herz",
+      "fr": "À travers le cœur",
+      "zh": "穿过那颗心"
+     },
+     "alt": {
+      "en": "The couple holds each other on the back seat; through a heart in the window the next car is seen, and in it the next.",
+      "de": "Das Paar hält sich auf der Rückbank im Arm; durch ein Herz in der Scheibe sieht man das nächste Auto und darin das nächste.",
+      "fr": "Le couple s’enlace à l’arrière ; à travers un cœur dans la vitre, on voit la voiture suivante, et dans celle-ci encore une.",
+      "zh": "情侣在后座相拥，透过车窗上的心形能看到下一辆车，里面又是下一辆。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "shots": [
+    {
+     "id": "waiting-for-midnight",
+     "file": "stay-close-until-we-see-the-light-fireworks-over-waikiki-honolulu-waiting-for-midnight",
+     "at": 5.83,
+     "title": {
+      "en": "Waiting for midnight",
+      "de": "Warten auf Mitternacht",
+      "fr": "En attendant minuit",
+      "zh": "等待午夜"
+     },
+     "alt": {
+      "en": "A couple under a blanket sits on a dark beach by torchlight, seen from behind; Guardrail on the right, two small Heinzels on the left.",
+      "de": "Ein Paar unter einer Decke sitzt im Fackelschein am dunklen Strand, von hinten gesehen; rechts Guardrail, links zwei kleine Heinzel.",
+      "fr": "Un couple sous une couverture, de dos, sur une plage sombre à la lueur des torches ; Guardrail à droite, deux petits Heinzels à gauche.",
+      "zh": "火把照亮的黑暗沙滩上，一对情侣裹着毯子坐着，背对我们，右边是 Guardrail，左边是两个毛毡小人。"
+     }
+    },
+    {
+     "id": "dolphins-and-stars",
+     "file": "stay-close-until-we-see-the-light-fireworks-over-waikiki-honolulu-dolphins-and-stars",
+     "at": 66.21,
+     "title": {
+      "en": "Dolphins",
+      "de": "Delfine",
+      "fr": "Dauphins",
+      "zh": "海豚"
+     },
+     "alt": {
+      "en": "Dolphins leap through the starry sky above a dark bay, water drops round them, the lights of the city behind.",
+      "de": "Delfine springen über einer dunklen Bucht durch den Sternenhimmel, um sie Wassertropfen, dahinter die Lichter der Stadt.",
+      "fr": "Des dauphins bondissent dans le ciel étoilé au-dessus d’une baie sombre, des gouttes autour d’eux, les lumières de la ville derrière.",
+      "zh": "海豚跃过漆黑海湾上的星空，水珠四溅，身后是城市的灯火。"
+     }
+    },
+    {
+     "id": "whale-over-the-bay",
+     "file": "stay-close-until-we-see-the-light-fireworks-over-waikiki-honolulu-whale-over-the-bay",
+     "at": 101.88,
+     "title": {
+      "en": "He has let go",
+      "de": "Er hebt ab",
+      "fr": "Elle s’envole",
+      "zh": "升空"
+     },
+     "alt": {
+      "en": "A felt whale rises over the bay of a lit city at night, blue lines glow in the water.",
+      "de": "Ein Filzwal steigt nachts über der Bucht einer erleuchteten Stadt auf, im Wasser leuchten blaue Linien.",
+      "fr": "Une baleine de feutre s’élève la nuit au-dessus de la baie d’une ville illuminée, des lignes bleues brillent dans l’eau.",
+      "zh": "夜晚，一头毛毡鲸鱼从灯火通明的城市海湾上升起，水里泛着蓝色光线。"
+     }
+    },
+    {
+     "id": "rocket-leaves-the-earth",
+     "file": "stay-close-until-we-see-the-light-fireworks-over-waikiki-honolulu-rocket-leaves-the-earth",
+     "at": 229.79,
+     "title": {
+      "en": "One flies on",
+      "de": "Eine fliegt weiter",
+      "fr": "L’une continue",
+      "zh": "有一枚继续飞"
+     },
+     "alt": {
+      "en": "A small rocket with a red felt hat flies away from the Earth, on which the lights of midnight glow.",
+      "de": "Eine kleine Rakete mit rotem Filzhut fliegt von der Erde weg, auf der die Lichter der Mitternacht glühen.",
+      "fr": "Une petite fusée au chapeau de feutre rouge s’éloigne de la Terre où brillent les lumières de minuit.",
+      "zh": "一枚戴红毡帽的小火箭飞离地球，地球上闪着午夜的灯火。"
+     }
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "shots": [
+    {
+     "id": "crazy-paradise",
+     "file": "stay-close-until-we-see-the-light-breakfast-at-bar-25-berlin-crazy-paradise",
+     "at": 30.0,
+     "title": {
+      "en": "Crazy Paradise",
+      "de": "Crazy Paradise",
+      "fr": "Crazy Paradise",
+      "zh": "Crazy Paradise"
+     },
+     "alt": {
+      "en": "A long breakfast table by a wooden hut with the sign Crazy Paradise: guests in sequins and fur, a felt crab with a broom, a cat beside the coffee pot.",
+      "de": "Ein langer Frühstückstisch an einer Holzhütte mit dem Schild Crazy Paradise: Gäste in Pailletten und Pelz, eine Filzkrabbe mit Besen, ein Kater neben der Kaffeekanne.",
+      "fr": "Une longue table de petit déjeuner devant une cabane en bois à l’enseigne Crazy Paradise : invités en paillettes et fourrure, un crabe de feutre avec un balai, un chat près de la cafetière.",
+      "zh": "木屋前的长早餐桌，招牌上写着 Crazy Paradise，客人们穿着亮片和皮草，一只毛毡螃蟹拿着扫帚，咖啡壶旁坐着一只猫。"
+     }
+    },
+    {
+     "id": "the-hare-never-stops",
+     "file": "stay-close-until-we-see-the-light-breakfast-at-bar-25-berlin-the-hare-never-stops",
+     "at": 109.96,
+     "title": {
+      "en": "The hare never stops",
+      "de": "Der Hase hört nie auf",
+      "fr": "Le lièvre ne s’arrête jamais",
+      "zh": "停不下来的兔子"
+     },
+     "alt": {
+      "en": "Morning sun: half the breakfast table has fallen asleep, a Heinzel in a knitted hare costume runs across it.",
+      "de": "Morgensonne: der halbe Frühstückstisch ist eingeschlafen, ein Heinzel im gestrickten Hasenkostüm rennt darüber.",
+      "fr": "Soleil du matin : la moitié de la table s’est endormie, un Heinzel en costume de lièvre tricoté la traverse en courant.",
+      "zh": "晨光里，早餐桌上一半人已经睡着，一个穿针织兔子装的毛毡小人从桌上跑过。"
+     }
+    },
+    {
+     "id": "the-tomcat-dances",
+     "file": "stay-close-until-we-see-the-light-breakfast-at-bar-25-berlin-the-tomcat-dances",
+     "at": 138.12,
+     "title": {
+      "en": "The tomcat",
+      "de": "Der Kater",
+      "fr": "Le matou",
+      "zh": "公猫"
+     },
+     "alt": {
+      "en": "A tabby tomcat with a red scarf dances upright on the table, two shadows dance on the wall behind him.",
+      "de": "Ein getigerter Kater mit rotem Halstuch tanzt aufrecht auf dem Tisch, hinter ihm tanzen zwei Schatten an der Wand.",
+      "fr": "Un matou tigré au foulard rouge danse debout sur la table, deux ombres dansent sur le mur derrière lui.",
+      "zh": "系着红领巾的虎斑公猫直立在桌上跳舞，身后墙上有两个影子也在跳。"
+     }
+    },
+    {
+     "id": "the-whale-has-breakfast",
+     "file": "stay-close-until-we-see-the-light-breakfast-at-bar-25-berlin-the-whale-has-breakfast",
+     "at": 213.75,
+     "title": {
+      "en": "The whale is out",
+      "de": "Der Wal ist draußen",
+      "fr": "La baleine est sortie",
+      "zh": "鲸鱼出来了"
+     },
+     "alt": {
+      "en": "A felt whale lies on the breakfast table by the river in a rain of confetti, a felt crab with a broom looks on.",
+      "de": "Ein Filzwal liegt im Konfettiregen auf dem Frühstückstisch am Fluss, eine Filzkrabbe mit Besen schaut zu.",
+      "fr": "Une baleine de feutre est posée sur la table du petit déjeuner au bord de la rivière, sous une pluie de confettis ; un crabe de feutre avec un balai la regarde.",
+      "zh": "河边的早餐桌上躺着一头毛毡鲸鱼，彩纸纷飞，一只拿扫帚的毛毡螃蟹在旁边看着。"
+     }
+    }
+   ]
+  }
+ ],
+ "stay-close-page": {
+  "title": {
+   "en": "Stay Close Until We See the Light: artwork of 14 nights · Latent Heinzels",
+   "de": "Stay Close Until We See the Light: Artwork aus 14 Nächten · Latent Heinzels",
+   "fr": "Stay Close Until We See the Light : images de 14 nuits · Latent Heinzels",
+   "zh": "Stay Close Until We See the Light：十四个夜晚的画面 · Latent Heinzels"
+  },
+  "line": {
+   "en": "Painted signs and film shots from 14 New Year’s Eves: trousers that dance alone, a whale in the bar, two kissing Heinzels. Artwork by Latent Heinzels.",
+   "de": "Gemalte Zeichen und Filmbilder aus 14 Silvesternächten: Hosen, die allein tanzen, ein Wal in der Bar, zwei küssende Heinzel. Artwork der Latent Heinzels.",
+   "fr": "Signes peints et images de film de 14 réveillons : des pantalons qui dansent seuls, une baleine dans le bar, deux Heinzels qui s’embrassent.",
+   "zh": "十四个跨年夜的手绘字与影片画面：自己跳舞的裤子、酒吧里的鲸鱼、接吻的毛毡小人。Latent Heinzels 的艺术作品。"
+  },
+  "say": {
+   "en": "Fourteen cities, fourteen New Year’s Eves, one painted sign for each. The other pictures are from that night’s film.",
+   "de": "Vierzehn Städte, vierzehn Silvesternächte, für jede ein gemaltes Zeichen. Die anderen Bilder sind aus dem Film der Nacht.",
+   "fr": "Quatorze villes, quatorze réveillons, un signe peint pour chacun. Les autres images viennent du film de cette nuit-là.",
+   "zh": "十四座城市，十四个跨年夜，每晚一个手绘的字。其余画面都来自当晚的影片。"
+  },
+  "card": "stay-close-until-we-see-the-light-can-they-kiss-london-heinzels-kiss",
+  "credit": "Made with human creativity and AI"
+ }
 }

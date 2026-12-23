@@ -30,7 +30,7 @@ import roll  # noqa: E402  the closing credits
 RELEASED = "2026-12-23"  # as in home/albums.json
 SITE = os.environ.get("NIGHT_SITE", "https://latent-heinzels.com")  # a test page has its own address
 ADDRESSES = json.loads((HERE / "addresses.json").read_text(encoding="utf-8"))
-INNER = re.compile(r"(/(?:(?:de|fr|zh)/)?)(stay-close|play|2027|bets|about|press|midnight|\d\d?)/((?:\d\d?/)?)(?=[?#]|$)")  # a page, never a file: /about/about.css stays
+INNER = re.compile(r"(/(?:(?:de|fr|zh)/)?)(stay-close|explore|list|play|2027|bets|about|press|midnight|\d\d?)/((?:(?:\d\d?|" + "|".join(about.PARTS) + r")/)?)(?=[?#]|$)")  # a page, never a file: /about/about.css stays
 
 
 def real(path: str) -> str:
@@ -65,7 +65,7 @@ def forward(path: str) -> str:
 def known() -> None:
     """nav.js changes between these pages without a reload, so it has to know their addresses."""
     pages = re.compile(re.search(r"const PAGES = /(.*?)/;", (ROOT / "nav.js").read_text(encoding="utf-8"))[1].replace(r"\/", "/"))
-    for key in ("stay-close", "play", "2027", "about", *map(str, range(1, 15)), *(f"play/{n}" for n in range(1, 15))):
+    for key in ("stay-close", "explore", "list", "play", "2027", "about", *(f"about/{x}" for x in about.PARTS), *map(str, range(1, 15)), *(f"play/{n}" for n in range(1, 15))):
         if not pages.match(real(f"/de/{key}/")):
             raise SystemExit(f"nav.js, PAGES does not know {real(f'/{key}/')} (night/addresses.json)")
 
@@ -441,11 +441,11 @@ class Night:
                 "d_essay d_clip d_second second_play now_mid now_just h h0 min min1 wait silence fail this_plays go_on_here into copied copied_still stop clip stays mine yours yours_name torn "
                 "short_like hearts_n that_was next_shorts message message_name hear_half n_of to_first start next prev plays_mark give give_to to love loved share share_page share_second link_copied turn_on on off of_track forgotten morning here_mark go_to c_essay who give menu_here love_where moment_copied share_start share_from share_at given_away").split()
         music = self.media["music"]
-        block = {"base": self.base(lang), "folder": ADDRESSES["set"], "pages": ADDRESSES["pages"], "lang": w["lang"], "set": {k: self.media[k] for k in ("src", "light", "length", "silence")},
+        block = {"base": self.base(lang), "folder": ADDRESSES["set"], "pages": ADDRESSES["pages"], **({"parts": {k: v[0] for k, v in about.parts(self, lang).items()}} if SIMPLE else {}), "lang": w["lang"], "set": {k: self.media[k] for k in ("src", "light", "length", "silence")},
                  "title": TITLE, "band": w["band"], "bases": [self.base(o) for o in LANGS], "words": {k: w[k] for k in keys},
                  "land": f"land.js{self.v.get('land.js', '')}", "globe": f"globe.js{self.v.get('globe.js', '')}", "moves": {n: [s + self.v.get(s, "") for s in ("place.js", f"{int(n):02}.js") if (ROOT / s).exists()] for n in map(str, range(1, 15)) if (ROOT / f"{int(n):02}.js").exists()},
                  "nights": self.nights(lang),
-                 "stops": {k: list(self.preview(lang, k)) for k in ("stay-close", "2027", "about", "play", *map(str, range(1, 15)))},
+                 "stops": {k: list(self.preview(lang, k)) for k in ("stay-close", *(("explore", "list") if SIMPLE else ()), "2027", "about", "play", *map(str, range(1, 15)))},
                  "tracks": [{"n": t["n"], "at": self.media["marks"][t["n"] - 1], "title": t["title"], "place": self.place(t, lang), "tz": t["tz"], "spot": self.names["spot"][t["n"] - 1],
                              "bpm": music[str(t["n"])]["bpm"], "first": music[str(t["n"])]["first"], "loop": music[str(t["n"])]["loop"], "film": self.content(t["n"]).get("film_from", 0), **self.long(t["n"])}
                             for t in self.tracks]}
@@ -535,7 +535,7 @@ class Night:
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(self.names["card_alt"].get(n[1] if n else "0" if path in ("stay-close/", "") else "", line))}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{address(lang)}">
+<link rel="canonical" href="{re.sub(r"(?<=/about/)[a-z-]+/$", "", address(lang).replace("/explore/", "/stay-close/"))}">
 {links}<link rel="alternate" hreflang="x-default" href="{address("en")}">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -612,8 +612,8 @@ class Night:
 <a class="nb-away" href="{b}1/" hidden></a>
 <div class="nb-line" aria-hidden="true"><i></i></div>
 <button class="nb-mini" type="button" hidden><i class="mark" aria-hidden="true"></i><b lang="en"></b></button><div class="nb-row"><button class="nb-play" type="button" hidden><i class="mark" aria-hidden="true"></i><span><b>{w["play_all"]}</b><small>{w["set_long"].format(m=self.minutes(0))}</small></span></button>
-<div class="nb-where"{"" if n else " data-first"}><a class="nb-prev" {back}>←</a><a class="nb-count" href="{b}stay-close/#list">{w["n_of"].format(n=n) if n else ""}</a><a class="nb-next" {on}><span>{"" if n else w["to_first"]}</span>→</a></div><a class="nb-menu" href="{b}stay-close/#list">{w["menu"]}</a></div>
-<nav class="nb-tabs" aria-label="{w["bar"]}">{tab("stay-close", w["tab_start"])}<a class="nb-all" href="{b}stay-close/#list">{w["tab_all"]}</a>{tab("2027", w["tab_2027"], f' aria-label="{w["tab_2027_say"]}"')}{tab("about", w["tab_about"])}{tongue}</nav>
+<div class="nb-where"{"" if n else " data-first"}><a class="nb-prev" {back}>←</a><a class="nb-count" href="{b}list/">{w["n_of"].format(n=n) if n else ""}</a><a class="nb-next" {on}><span>{"" if n else w["to_first"]}</span>→</a></div><a class="nb-menu" href="{b}list/">{w["menu"]}</a></div>
+<nav class="nb-tabs" aria-label="{w["bar"]}">{tab("stay-close", w["tab_start"])}<a class="nb-all" href="{b}list/">{w["tab_all"]}</a>{tab("2027", w["tab_2027"], f' aria-label="{w["tab_2027_say"]}"')}{tab("about", w["tab_about"])}{tongue}</nav>
 </section>
 <p class="night-says" role="status"></p>
 <dialog class="night-link" aria-label="{w["share_h"]}"><p>{w["copy_fail"]}</p><input type="text" readonly aria-label="{w["copy_fail"]}"><button type="button">{w["close"]}</button></dialog>
@@ -623,7 +623,7 @@ class Night:
 <nav class="m-main" aria-label="{w["menu"]}"><a href="{b}stay-close/">{w["tab_start"]}</a><a href="{b}2027/">{w["tab_2027"]}</a><a href="{b}about/">{w["tab_about"]}</a><a href="{b}play/">{w["tab_play"]}</a></nav>
 <nav class="m-here" hidden><h3></h3><div class="m-parts"></div><div class="m-ways"><a class="m-prev" href="#main"></a><a class="m-next" href="#main"></a></div></nav>
 <h3>{w["all"]}</h3><ol>{rows}</ol>
-<p class="to-globe"><a href="{b}stay-close/#list" data-globe>{w["on_globe"]}</a></p>
+<p class="to-globe"><a href="{b}list/" data-globe>{w["on_globe"]}</a></p>
 <div class="m-more"><button class="share" type="button">{w["share"]}</button><div class="m-lang" aria-label="{w["langs"]}">{tongues}</div><button class="show-all" type="button" aria-pressed="false"><span>{w["show_all"]}</span> <b>{w["off"]}</b></button>{self.turn(lang)}<p class="m-out">{out}</p></div></dialog>
 <script type="application/json" id="night">{self.data(lang)}</script>
 '''
@@ -1210,8 +1210,10 @@ class Night:
             for n in range(15):
                 yield f"{self.base(lang)}bets/{n}/", self.bets(lang, n)
             yield f"{self.base(lang)}0/", self.page(lang, "2027")  # the essays call the opening one number 0
-            for start in ("stay-close", "2027", "about", "play", *map(str, range(1, 15))):
+            for start in ("stay-close", *(("explore", "list") if SIMPLE else ()), "2027", "about", "play", *map(str, range(1, 15))):
                 yield f"{self.base(lang)}{start}/", self.page(lang, start)
+            for part in about.PARTS if SIMPLE else ():
+                yield f"{self.base(lang)}about/{part}/", about.page(self, lang, part)
 
 
 PREVIEW = bool(os.environ.get("NIGHT_DRAFTS"))
@@ -1315,14 +1317,16 @@ class Simple(Night):
         if key.startswith("play/"):  # the film, from this track on
             title, line = super().preview(lang, key[5:])
             return f'{self.ui[lang]["movie"]}: {title}', line
-        title, line = super().preview(lang, key)
         w = self.ui[lang]
         space = "" if lang == "zh" else " "
+        if key in ("explore", "list"):  # two places of the start with an address of their own, to be shared (the owner, 23 December 2026)
+            return (f'{w["year_line"]}{space}{w["close_line_"]}', space.join((w["count_line"], w["art_line"]))) if key == "explore" else (w["list_title"], w["list_line"])
+        title, line = super().preview(lang, key)
         return title, space.join((w["year_line"], w["close_line_"], w["count_line"], w["art_line"])) if key == "stay-close" else line
 
     def bar(self, lang, page, n):
         page_ = self.without(super().bar(lang, page, n), r'<dialog class="share-box".*?</dialog>\n', r'<nav class="m-here".*?</nav>\n', r'<p class="to-globe">.*?</p>\n', r'<button class="show-all".*?</button>',
-                            r'<a href="[^"]*play/">[^<]*</a>(?=</nav>)').replace(f'<h3>{self.ui[lang]["all"]}</h3>', f'<h3><a href="{self.base(lang)}stay-close/#list">{self.ui[lang]["all"]}</a></h3>', 1).replace("</nav>\n</section>", f"</nav>\n{self.hands(lang, n, ' nb-hands', True)}{self.two(lang, n or 1)}\n</section>", 1).replace('<div class="m-more"><button class="share" type="button">' + self.ui[lang]["share"] + "</button>", '<div class="m-more">' + self.hands(lang, n, " m-hands", True), 1).replace(f'<div class="all-top"><h2>{self.ui[lang]["menu"]}</h2><button type="button">{self.ui[lang]["close"]}</button>', f'<div class="all-top"><h2>{self.ui[lang]["menu"]}</h2><button class="cross" type="button" aria-label="{self.ui[lang]["close"]}">{self.CROSS}</button>', 1).replace('<div class="nb-line" aria-hidden="true"><i></i></div>', self.seek(lang, " nb-line"), 1)
+                            r'<a href="[^"]*play/">[^<]*</a>(?=</nav>)').replace(f'<h3>{self.ui[lang]["all"]}</h3>', f'<h3><a href="{self.base(lang)}list/">{self.ui[lang]["all"]}</a></h3>', 1).replace("</nav>\n</section>", f"</nav>\n{self.hands(lang, n, ' nb-hands', True)}{self.two(lang, n or 1)}\n</section>", 1).replace('<div class="m-more"><button class="share" type="button">' + self.ui[lang]["share"] + "</button>", '<div class="m-more">' + self.hands(lang, n, " m-hands", True), 1).replace(f'<div class="all-top"><h2>{self.ui[lang]["menu"]}</h2><button type="button">{self.ui[lang]["close"]}</button>', f'<div class="all-top"><h2>{self.ui[lang]["menu"]}</h2><button class="cross" type="button" aria-label="{self.ui[lang]["close"]}">{self.CROSS}</button>', 1).replace('<div class="nb-line" aria-hidden="true"><i></i></div>', self.seek(lang, " nb-line"), 1)
         # Three groups: the set and its two ways; this night, on the colour of its card (night.js paints it); the site.
         piece = lambda rx: re.search(rx, page_, flags=re.DOTALL)[0]  # noqa: E731
         w, play, two = self.ui[lang], piece(r'<button class="nb-play".*?</button>'), piece(r'<div class="two".*?</div>')
@@ -1348,7 +1352,7 @@ class Simple(Night):
                        f'<i class="heart" hidden></i>{"".join(f"""<span class="tg g{k}">{esc(tag)}</span>""" for k, tag in enumerate(self.topics[str(t["n"])][lang][:2], 1))}</a></li>' for t in self.tracks)
         path = f"{n}/" if n else f"{page}/"
         tongues = "".join(f'<a href="{self.base(o)}{path}" lang="{self.ui[o]["lang"]}" hreflang="{self.ui[o]["lang"]}" aria-label="{self.ui[o]["lang_name"]}"{here if o == lang else ""}><b>{self.ui[o]["short"]}</b></a>' for o in LANGS)
-        return f'''<dialog class="all" aria-label="{w["menu"]}"><div class="all-top"><nav class="m-main" aria-label="{w["menu"]}">{tab("stay-close", w["tab_start"])}<a href="{b}stay-close/#list">{w["tab_all"]}</a>{tab("2027", w["tab_2027"], f' aria-label="{w["tab_2027_say"]}"')}{tab("about", w["tab_about"])}</nav><button class="cross" type="button" aria-label="{w["close"]}">{self.CROSS}</button></div>
+        return f'''<dialog class="all" aria-label="{w["menu"]}"><div class="all-top"><nav class="m-main" aria-label="{w["menu"]}">{tab("stay-close", w["tab_start"])}<a href="{b}list/">{w["tab_all"]}</a>{tab("2027", w["tab_2027"], f' aria-label="{w["tab_2027_say"]}"')}{tab("about", w["tab_about"])}</nav><button class="cross" type="button" aria-label="{w["close"]}">{self.CROSS}</button></div>
 {self.ups(lang)}
 <ol>{rows}</ol>
 <div class="m-more">{self.hands(lang, n, " m-hands", True)}<div class="m-lang" role="group" aria-label="{w["langs"]}">{tongues}</div><button class="turn" type="button" aria-pressed="true"><span>{w["turn_on"]}</span> <b>{w["on"]}</b></button>{self.full(lang, "m-full", True)}</div>
@@ -1368,11 +1372,11 @@ class Simple(Night):
         film = start.removeprefix("play/") if start.startswith("play/") else ""
         title, line = self.preview(lang, start)
         beside = start in ("2027", "about")
-        only = "" if start in ("stay-close", "play") else f' data-track="{film}"' if film else f' data-only="{start}"'
+        only = "" if start in ("stay-close", "explore", "play") else f' data-track="{film}"' if film else f' data-only="{start}"'
         main = [self.opening(lang)] if start == "2027" else [self.about(lang), self.goat(lang)] if beside else [
             self.cover(lang), self.list(lang), *(self.track(lang, k, k == n) for k in range(1, 15)), self.ways_out(lang)]
         foot = self.foot(lang) if beside else self.without(self.foot(lang), r'<nav class="chan".*?</nav>\n')
-        return "".join([self.head(lang, f"{start}/", title, line, f"assets/night/card-{film or n}.jpg"), f'<body class="calm" data-n="{n}" data-start="{"play" if film else start}"{only}>\n', self.top(lang),
+        return "".join([self.head(lang, f"{start}/", title, line, f"assets/night/card-{dict(explore='explore', list='nights').get(start, film or n)}.jpg"), f'<body class="calm" data-n="{n}" data-start="{"play" if film else start}"{only}>\n', self.top(lang),
                         "" if beside else self.stage(lang), '<main id="main">\n', *main, "</main>\n", foot, self.view(lang), "" if beside else self.large_globe(lang), self.bar(lang, start, n), "</body>\n</html>\n"])
 
     def top(self, lang):
@@ -1594,9 +1598,9 @@ class Simple(Night):
         human = w["by_human"].format(name=f'<a href="{b}about/">Helmut Hoffer von Ankershoffen</a>')  # his full name: here and in the copyright line, nowhere else
         return f'''<section class="tr t00 plain stop" id="start" data-n="0" data-stop="stay-close"><div class="in">
 <div class="ways"><h1 class="cover" lang="en"><img src="/assets/night/art/00-front.webp" width="{a[0]}" height="{a[1]}" alt="{TITLE}"></h1>
-<a class="half" href="{b}play/" tabindex="-1" aria-hidden="true"></a><a class="half" href="{b}1/" tabindex="-1" aria-hidden="true"></a>
-<a class="way" href="{b}play/"><b>{w["movie_go"]}</b><small>{w["movie_more"].format(m=self.minutes(0))}</small></a><a class="way" href="{b}1/"><b>{w["explore_go"]}</b><small>{w["explore_more"]}</small></a></div>
-<div class="cv-text"><noscript><p>{w["nojs"]}</p><audio controls preload="none" src="{self.media["src"]}"></audio></noscript>
+<a class="half" href="{b}play/" tabindex="-1" aria-hidden="true"></a><a class="half" href="{b}explore/" tabindex="-1" aria-hidden="true"></a>
+<a class="way" href="{b}play/"><b>{w["movie_go"]}</b><small>{w["movie_more"].format(m=self.minutes(0))}</small></a><a class="way" href="{b}explore/"><b>{w["explore_go"]}</b><small>{w["explore_more"]}</small></a></div>
+<div class="cv-text" id="explore" data-n="0" data-stop="explore"><noscript><p>{w["nojs"]}</p><audio controls preload="none" src="{self.media["src"]}"></audio></noscript>
 {f'<p class="cv-tonight" hidden><a href="{b}midnight/">{json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))[lang]["tonight"]}</a></p>' if MIDNIGHT else ""}<p class="cv-big"><a href="{b}2027/">{w["year_line"]}</a><br>{w["close_line_"]}</p>
 <a class="cv-tease" href="{b}2027/">{self.face("", "author-0.webp", 56)}<span><b>{w["tease"]}</b> <span>{w["tease_more"]}</span></span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M19 2l6 6-6 6"/></svg></a>
 <div class="cv-two"><p><b>{w["count_line"]}</b></p><p>{ask}</p></div>

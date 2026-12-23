@@ -3,11 +3,13 @@
 .more-way.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .4s, transform .4s; }
 .more-way button { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 24px; background: rgba(12,10,11,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); color: var(--topic, #ff9440); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .more-way button[hidden] { display: none; }
+.more-way.says .down { display: flex; align-items: center; gap: 10px; width: auto; padding: 0 16px 0 20px; background: #f3efe6; color: #0b0a0a; box-shadow: 0 6px 30px rgba(0,0,0,.45); }
+.more-way.says .down::before { content: attr(data-say); font: 700 17px/1 var(--text); white-space: nowrap; }
 .more-way.on button { pointer-events: auto; }
 .more-way svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: more-way .9302326s infinite; } /* one dip to every second beat, 129 to the minute */
 .more-way .up svg { rotate: 180deg; }
 @keyframes more-way { 0%, 100% { transform: translateY(-3px); animation-timing-function: ease-in; } 45% { transform: translateY(4px); animation-timing-function: ease-out; } }
-@media (hover: hover) { .more-way button:hover { background: rgba(60,56,58,.85); } }
+@media (hover: hover) { .more-way button:hover { background: rgba(60,56,58,.85); } .more-way.says .down:hover { background: #fff; } }
 @media (min-width: 861px) and (min-height: 521px) { .more-way button { width: 48px; height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .more-way, .more-way.on { transition: none; } .more-way svg { animation: none; } }
 @media print { .more-way { display: none; } }

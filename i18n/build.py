@@ -11,7 +11,9 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder out
@@ -388,7 +390,14 @@ def artwork_images() -> list[str]:
     """The large files of the pictures on /artwork/ (home/artwork.json; the nights' posters by their numbers)."""
     art = json.loads((ROOT / "home/artwork.json").read_text(encoding="utf-8"))
     return ["/assets/artwork/stay-close-cover-1568.webp", *(f"/assets/night/press/{p['press']}.jpg" for p in art["stay-close"]), *(f"/assets/artwork/stay-close-{n:02}-780.webp" for n in range(1, 15)),
-            *(f"/assets/artwork/{p['file']}-1568.jpg" for name, its in art.items() if name not in ("note", "stay-close") for p in its)]
+            *(f"/assets/artwork/{s['file']}-1920.jpg" for night in art["stay-close-films"] for s in night["shots"]),
+            *(f"/assets/artwork/{p['file']}-1568.jpg" for name, its in art.items() if name != "note" and not name.startswith("stay-close") for p in its)]
+
+
+def day_of(*paths: str) -> str:
+    """The day these files last changed, by Git; nothing outside a checkout."""
+    git = lambda *a: subprocess.run(["git", *a, "--", *paths], cwd=ROOT, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    return date.today().isoformat() if git("status", "--porcelain") else git("log", "-1", "--format=%cs")
 
 
 def sitemap(images: list[str]) -> str:
@@ -396,7 +405,7 @@ def sitemap(images: list[str]) -> str:
     folders = {"en": "", **{tag: f"{language}/" for language, tag in LANGUAGES.items()}}
     entries = []
     # the set's pages stand in the languages they are translated into
-    named = [address_of(key) for key in ("set", "movie", "essay", "making", "bets", "press")] + [address_of("night", n=n) for n in range(1, 15)]
+    named = [address_of(key) for key in ("set", "nights", "movie", "essay", "making", "bets", "press")] + [address_of("night", n=n) for n in range(1, 15)]
     of_set = [path for path in named if (ROOT / path / "index.html").exists()]
     for path in (*BY_HOME, MAIN, SHARE, *CITY.values(), *PAGES[1:], *of_set):
         links = [(tag, f"{SITE}/{folder}{path}") for tag, folder in folders.items() if path not in of_set or (ROOT / folder / path / "index.html").exists()]
@@ -408,7 +417,10 @@ def sitemap(images: list[str]) -> str:
             f"    <image:image><image:loc>{SITE}{image}</image:loc></image:image>\n"
             for image in (images if path == ARTWORK else [])
         )
-        entries += [f"  <url>\n    <loc>{url}</loc>\n{shared}{pictures}  </url>\n" for _, url in links]
+        # the artwork page alone says when it last changed: today when its list or its pictures wait to be committed, else the day they were
+        day = day_of("home/artwork.json", "assets/artwork") if path == ARTWORK else ""
+        changed = f"    <lastmod>{day}</lastmod>\n" if day else ""
+        entries += [f"  <url>\n    <loc>{url}</loc>\n{changed}{shared}{pictures}  </url>\n" for _, url in links]
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"'

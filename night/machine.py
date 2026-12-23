@@ -1364,6 +1364,6 @@ def section(lang, images, counted):
     words = {"code": spoken(lang, lines_), "digits": str(lines_), "tests": spoken(lang, total["tests"]), "files": spoken(lang, total["files"]), "laws": str(counted["laws"]), "day": counted["day"],
              "films": spoken(lang, round(counted["media"]["films"], -2)), "sounds": spoken(lang, round(counted["media"]["sounds"], -2)), "pictures": spoken(lang, round(counted["media"]["pictures"], -3)), "bytes": spoken(lang, round(counted["media"]["bytes"], -9))}
     counted = counted | {"songs_binned": counted["songs"] - counted["songs_kept"]}
-    return (f'<section class="ma" aria-label="{esc(ALT[i].split(",")[0].split("，")[0])}">{wide(lang, images, words)}{tall(lang, images, words)}'
+    return (f'<section class="ma" id="diagram" aria-label="{esc(ALT[i].split(",")[0].split("，")[0])}">{wide(lang, images, words)}{tall(lang, images, words)}'
             f'<div class="ma-more"><div class="ma-in"><p class="ma-say" aria-live="polite" data-point="{esc(POINT[i])}" data-tap="{esc(TAP[i])}">{esc(SAY[i])}</p><div class="ma-now"></div><button class="ma-close" type="button" aria-label="{CLOSE[i]}" hidden>×</button></div></div>'
             f'<details class="ma-list"><summary>{LIST[i]}</summary><ul>{"".join(note(lang, part, counted, words) for part in NOTES)}</ul></details></section>')

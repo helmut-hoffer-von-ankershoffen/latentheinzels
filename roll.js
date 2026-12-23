@@ -61,6 +61,7 @@
         for (const line of lines) put([part(line.toUpperCase(), size, PEACH, { weight: 900, narrow: true, x: vw / 2, align: "center" })], size * .87, { title: true });
         y += 1.6;
         put([part(item.by, wide ? 3 : 3.6, GOLD, { x: vw / 2, align: "center" })], 4.4, { title: true });
+        y = Math.max(y, (vh + y) / 2 - (wide ? 8 : 7)); // the title stands alone: what follows begins below the window
       } else if (k === "head") {
         y += wide ? 9 : 8;
         const size = fit(a.toUpperCase(), wide ? 6 : 7, room, true);
@@ -414,6 +415,7 @@
         const swell = 1 + .14 * Math.exp(-Math.max(0, since) * 9);
         pen.save(); pen.translate((vw - 3 - width / 2) * u, (wide ? 4.6 : 5.6) * u); pen.globalAlpha = 1 - ease(away_ / .6); pen.scale(swell, swell); pen.fillStyle = "#1d1b1a"; pen.fillRect((-width / 2 - .8) * u, -size * .92 * u, (width + 1.6) * u, size * 1.2 * u); pen.fillStyle = PAPER; pen.fillText(text, (-width / 2) * u, 0); pen.restore();
       }
+      if (t < 1.5) { pen.fillStyle = `rgba(0,0,0,${1 - ease((t - .3) / 1.2)})`; pen.fillRect(0, 0, W, H); } // out of black
       if (t >= STOP - 1) figure("snail", snailBack(t), vh - .4, wide ? 6 : 6.4, { squash: 1 + .02 * Math.sin(t * 3) });
       if (t >= SWEEP - 1) { const stands = t >= LOOK; const x = broomAt(t); lamp(x, vh - 10, 26, .42); figure("broom", x, vh - .2 - (stands ? 0 : Math.abs(Math.sin(((t - SWEEP) * Math.PI) / BEAT)) * .4), wide ? 17 : 17, { flip: stands ? t < LOOK + BEAT * 1.5 : true, turn: stands ? 0 : Math.sin(((t - SWEEP) * Math.PI) / BEAT) * .05 }); }
     }

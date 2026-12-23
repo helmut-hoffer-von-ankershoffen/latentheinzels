@@ -48,7 +48,7 @@ def policy():
     for a, b in {}.items() if nb.PREVIEW else nb.GOOGLE.items():
         page = page.replace(a, b, 1)
     return page
-for mine, its in (("set", "stay-close/"), ("night", "8/"), ("movie", "play/"), ("essay", "2027/"), ("bets", "bets/"), ("making", "about/"), ("press", "press/")):
+for mine, its in (("set", "stay-close/"), ("night", "8/"), ("movie", "play/"), ("explore", "explore/"), ("nights", "list/"), ("essay", "2027/"), ("bets", "bets/"), ("making", "about/"), ("press", "press/")):
     if "/" + path(mine, n=8) != nb.real("/" + its):
         raise SystemExit(f'home/albums.json says /{path(mine, n=8)}, the set says {nb.real("/" + its)} (night/addresses.json)')
 
@@ -184,7 +184,7 @@ class Pages:
             if way["go"] == "film":
                 out += f'<button class="way play" type="button" data-loud="{esc(album["play"]["film"])}" data-pause="{w["pause"]}" aria-pressed="false" hidden>{text}</button>'
             else:
-                to, more_ = {"movie": (at(lang, "movie"), self.movie()), "nights": (at(lang, "night", n=1), ""), "album": (here, "")}[way["go"]]
+                to, more_ = {"movie": (at(lang, "movie"), self.movie()), "nights": (at(lang, "explore"), ""), "album": (here, "")}[way["go"]]
                 out += f'<a class="way" href="{to}"{more_}>{text}</a>'
         return f'<div class="ways">{out}</div>'
 
@@ -264,34 +264,64 @@ class Pages:
             own = lambda f: f"/assets/artwork/{f}{mark(f'assets/artwork/{f}')}"  # noqa: E731
             big = [{"id": "stay-close-cover", "small": own("stay-close-cover-720.webp"), "large": own("stay-close-cover-1568.webp"), "size": (1568, 1568), "kind": w["cover"], "title": album["name"], "alt": f'{album["name"]}, {w["cover"]}', "own": True}]
             big += [{"id": p["id"], "small": press(p["press"] + "-s.webp"), "large": press(p["press"] + ".jpg"), "size": p["size"], "kind": album["name"], "title": p["title"][lang], "alt": p["alt"][lang]} for p in ART["stay-close"]]
-            nights = [{"id": f'stay-close-{t["n"]}', "small": own(f'stay-close-{t["n"]:02}-390.webp'), "large": own(f'stay-close-{t["n"]:02}-780.webp'), "size": (780, 1000), "kind": w["track_at"].format(n=t["n"], place=self.night.place(t, lang)), "title": t["title"], "alt": f'{t["title"]}, {self.night.place(t, lang)}', "own": True} for t in self.night.tracks]
-            return [("a-big", big), ("a-posters", nights)]
+            shots = {x["n"]: x["shots"] for x in ART["stay-close-films"]}
+            nights = []
+            for t in self.night.tracks:
+                n, place = t["n"], self.night.place(t, lang)
+                if len(shots.get(n, [])) < 2:
+                    raise SystemExit(f"home/artwork.json: night {n} has fewer than two shots")
+                kind = w["track_at"].format(n=n, place=place)
+                poster = {"id": f"stay-close-{n}", "small": own(f"stay-close-{n:02}-390.webp"), "large": own(f"stay-close-{n:02}-780.webp"), "size": (780, 1000), "kind": kind, "title": t["title"], "alt": f'{t["title"]}, {place}', "own": True}
+                its = [{"id": f'night-{n}-{s["id"]}', "file": s["file"], "small": own(f'{s["file"]}-960.webp'), "large": own(f'{s["file"]}-1920.jpg'), "size": (1920, 1080), "kind": f'{t["title"]}, {place}', "title": s["title"][lang], "alt": s["alt"][lang]} for s in shots[n]]
+                nights.append(("a-night", [poster, *its], {"n": n, "title": t["title"], "place": place, "address": at(lang, "night", n=n)}))
+            return [("a-big", big), *nights]
         at_ = lambda p, w_, kind: f'/assets/artwork/{p["file"]}-{w_}.{kind}'  # noqa: E731
         return [("a-squares", [{"id": p["id"], "small": at_(p, 480, "webp"), "large": at_(p, 1568, "webp"), "size": (1568, 1568), "kind": p["kind"][lang], "title": p["title"], "alt": p["alt"][lang], "own": True} for p in ART.get(album["id"], [])])]
 
     def artwork(self, lang):
-        w = WORDS[lang]
+        w, says = WORDS[lang], {k: v[lang] if isinstance(v, dict) else v for k, v in ART["stay-close-page"].items()}
         shown = [(a, self.pictures(a, lang)) for a in self.albums if a["id"] in ART]
         chips = "".join(f'<li><a href="#{a["id"]}" lang="en">{nb.kept(a["name"])}</a></li>' for a, _ in shown)
+        own = lambda f: f"/assets/artwork/{f}{mark(f'assets/artwork/{f}')}"  # noqa: E731
         shelves, first = "", True
         for a, groups in shown:
             inner = ""
-            for css, its in groups:
+            for css, its, *night in groups:
                 cells = ""
                 for p in its:
                     x, y = p["size"]
+                    picture = f'<img src="{esc(p["small"])}" width="{x}" height="{y}" {"fetchpriority=" + chr(34) + "high" + chr(34) if first else "" if css == "a-big" and its.index(p) < 3 and a is shown[0][0] else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async" alt="{esc(p["alt"])}">'
+                    say = ""
+                    if p.get("file"):  # a shot from a film: three sizes, three formats, and its words below it
+                        sizes = 'sizes="(min-width: 1000px) 32vw, 50vw"'
+                        row = lambda kind: ", ".join(f'{own(f"{p['file']}-{k}.{kind}")} {k}w' for k in (480, 960, 1920))  # noqa: B023, E731
+                        picture = (f'<picture><source type="image/avif" srcset="{row("avif")}" {sizes}><source type="image/webp" srcset="{row("webp")}" {sizes}>'
+                                   f'<img src="{own(p["file"] + "-960.jpg")}" srcset="{row("jpg")}" {sizes} width="{x}" height="{y}" loading="lazy" decoding="async" alt="{esc(p["alt"])}"></picture>')
+                        say = f'<p><b>{nb.kept(p["title"])}</b> <span>{esc(p["kind"])}</span></p>'
                     cells += (f'<li id="{p["id"]}"><a href="{esc(p["large"])}" data-w="{x}" data-h="{y}" data-kind="{esc(p["kind"])}" data-title="{esc(p["title"])}"{" data-en" if p.get("own") else ""}>'
-                              f'<img src="{esc(p["small"])}" width="{x}" height="{y}" {"fetchpriority=" + chr(34) + "high" + chr(34) if first else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async" alt="{esc(p["alt"])}"></a></li>')
+                              f'{picture}</a>{say}</li>')
                     first = False
-                inner += f'<ul class="{css}">{cells}</ul>'
-            shelves += f'<section class="wall" id="{a["id"]}"><h2 lang="en">{nb.kept(a["name"])}</h2>{inner}</section>\n'
+                if night:
+                    n = night[0]
+                    inner += f'<section class="a-night" id="night-{n["n"]}"><h3><a href="{n["address"]}"><b lang="en">{nb.kept(n["title"])}</b> <span>{esc(n["place"])}</span></a></h3><ul>{cells}</ul></section>'
+                else:
+                    inner += f'<ul class="{css}">{cells}</ul>'
+            line = f'<p class="a-say">{says["say"]}</p>' if a["id"] == "stay-close" else ""
+            shelves += f'<section class="wall" id="{a["id"]}"><h2 lang="en">{nb.kept(a["name"])}</h2>{line}{inner}</section>\n'
         arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'  # noqa: E731
         box = f'''<dialog class="large-one" aria-label="{w["artwork"]}"><img alt=""><p class="l-say" aria-live="polite"><b></b><span></span></p>
 <button class="l-prev" type="button" aria-label="{w["prev"]}">{arrow("M15 5l-7 7 7 7")}</button><button class="l-next" type="button" aria-label="{w["next"]}">{arrow("M9 5l7 7-7 7")}</button><button class="l-close" type="button" aria-label="{w["close"]}">{arrow("M6 6l12 12M18 6 6 18")}</button></dialog>
 '''
         main = f'<section class="opening"><h1>{w["artwork"]}</h1><p class="felt">{w["art_line"]}</p></section>\n<nav class="chips" aria-label="{w["albums"]}"><ul>{chips}</ul></nav>\n{shelves}{box}'
-        graph = [*self.graph(lang, "artwork", ""), self.gallery(lang, shown)]
-        return self.page(lang, "artwork", f'{w["artwork"]} · Latent Heinzels', w["art_line"], "assets/artwork/stay-close-cover-1568.webp", graph, "art", main)
+        gallery = self.gallery(lang, [(a, [group[:2] for group in groups]) for a, groups in shown])
+        album = {"@type": "MusicAlbum", "name": "Stay Close Until We See the Light", "url": f'{SITE}{at(lang, "set")}'}
+        for thing, p in zip(gallery["associatedMedia"], [p for _, groups in shown for group in groups for p in group[1]], strict=True):
+            if p.get("file"):
+                thing |= {"caption": p["alt"], "creditText": says["credit"], "encodingFormat": "image/jpeg", "isPartOf": album, "representativeOfPage": p["file"] == says["card"]}
+        card = f'assets/artwork/{says["card"]}-1920.webp'
+        page = self.page(lang, "artwork", says["title"], says["line"], card, [*self.graph(lang, "artwork", ""), gallery], "art", main)
+        page = page.replace(f'content="{SITE}/{card}"', f'content="{SITE}/{card[:-5]}.jpg"', 1)  # a card is read by more places as jpg
+        return page if nb.PREVIEW else page.replace('<meta name="referrer"', '<meta name="robots" content="max-image-preview:large">\n<meta name="referrer"', 1)
 
     def gallery(self, lang, shown):
         holder = {"@type": "Person", "@id": "https://helmut.hoffer-von-ankershoffen.me/#person", "name": "Helmut Hoffer von Ankershoffen", "url": "https://helmut.hoffer-von-ankershoffen.me/"}

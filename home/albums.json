@@ -2,7 +2,7 @@
  "note": "The front page is made from this file: one entry per album, the newest first. One more album is one more entry; its colours, type, picture and movement stand in it. \"ways\": the two buttons. \"out\": the album on the channels; an empty address is not shown, so put it in when it is really out. Addresses stand only here (home/addresses.py).",
  "addresses": {
   "home": "", "band": "band/", "merch": "merch/", "artwork": "artwork/", "imprint": "imprint/", "privacy": "privacy/",
-  "set": "stay-close-until-we-see-the-light/", "night": "stay-close-until-we-see-the-light/{n}/", "movie": "stay-close-until-we-see-the-light/movie/", "essay": "stay-close-until-we-see-the-light/2027/", "bets": "stay-close-until-we-see-the-light/bets/", "making": "stay-close-until-we-see-the-light/making-of/", "press": "stay-close-until-we-see-the-light/press/",
+  "set": "stay-close-until-we-see-the-light/", "night": "stay-close-until-we-see-the-light/{n}/", "explore": "stay-close-until-we-see-the-light/explore/", "nights": "stay-close-until-we-see-the-light/nights/", "movie": "stay-close-until-we-see-the-light/movie/", "essay": "stay-close-until-we-see-the-light/2027/", "bets": "stay-close-until-we-see-the-light/bets/", "making": "stay-close-until-we-see-the-light/making-of/", "press": "stay-close-until-we-see-the-light/press/",
   "snow": "dreaming-of-electric-snow/", "city": "dreaming-of-electric-snow/{city}/", "film": "dreaming-of-electric-snow/singularity/"
  },
  "old": {"electric-snow/": "snow", "singularity/": "film"},
