@@ -224,7 +224,7 @@ MORE = {
 
 
 # True together with the new film 12 (track 12, the ride home), which has eighteen clips from an AI that makes films (nine scenes of five seconds, each wide and tall): then the first sentences on the films change by themselves.
-CLIPS_IN_FILMS = False
+CLIPS_IN_FILMS = False  # build.py sets it: True as soon as the long film 12 is in
 NO_CLIPS = {"en": "There is no generated video in these films. We tried it for this one, six times, and threw it away.", "de": "In diesen Filmen steckt kein generiertes Video. Für diesen hier haben wir es versucht, sechsmal, und alles weggeworfen.",
             "fr": "Il n’y a aucune vidéo générée dans ces films. Pour celui-ci, on a essayé, six fois, et tout jeté.", "zh": "这些影片里没有一段AI生成的视频。上面这一部，我们试过六次，全扔了。"}
 FEW_CLIPS = {"en": "There is generated video in only one of these films: the two people in the car, in number 12. Nine scenes of five seconds, each made from one of our own pictures. We tried it for Sisyphos, too, six times, and threw it away.",

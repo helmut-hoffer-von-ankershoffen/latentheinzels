@@ -1857,6 +1857,7 @@ def aside(page: str) -> str:
 def write(kind: str, out: Path, media: Path) -> None:
     import hashlib
     night = (Simple if SIMPLE else Night)(media_of(media))
+    about.CLIPS_IN_FILMS = bool(night.content(12).get("long"))  # the long film of San Francisco has eighteen generated clips: the making-of says so as soon as it is in
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
