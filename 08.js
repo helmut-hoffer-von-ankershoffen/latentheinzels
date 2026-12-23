@@ -15,7 +15,7 @@ const hit=(b,la,lo,o)=>{const c=Math.cos(la),sa=Math.sin(la),u=c*Math.cos(lo),v=
 const sprite=[.30,.46,.66].map(e=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),im=g.createImageData(64,64);for(let j=0;j<64;j++)for(let i=0;i<64;i++){const m=Math.max(Math.abs(i-31.5),Math.abs(j-31.5))/12,r=Math.hypot(i-31.5,j-31.5)/12,d=m*.75+r*.25,t=Math.min(1,Math.max(0,(1+e/2-d)/e)),p=(j*64+i)*4;im.data[p]=im.data[p+1]=im.data[p+2]=255;im.data[p+3]=255*Math.min(1,t*t*(3-2*t)+.075*Math.max(0,1-r/2.6)**1.5)}g.putImageData(im,0,0);return c});
 const cv=document.createElement('canvas');cv.className='fleck';cv.setAttribute('aria-hidden','true');const g=cv.getContext('2d');const mq=matchMedia('(min-width:861px) and (min-height:521px),(min-width:961px)');
 let wide,S,X0,lit,ready=0,on=false,last=0,mode='',until=0,audio=null,start=0,beat=-1,clock=0,raf=0,quiet=0,gone=0,pause=0,drawn=0;
-const set=()=>{wide=mq.matches;const w=wide?1200:Math.min(780,Math.max(480,Math.round((wall.clientWidth||390)*Math.min(2,devicePixelRatio||1))));cv.width=w;cv.height=Math.round(wide?w*.7:w/.78);S=wide?1.3*w/1600:w/780;X0=wide?-18*w/1600:0;ready=0;const im=new Image();im.onload=()=>{lit=im;ready=1;draw();if(!cv.isConnected)wall.append(cv);requestAnimationFrame(()=>cv.classList.add('on'))};im.src=(wall.dataset.art||'art/')+(wide?'08-l-d.webp':'08-l-p.webp')};
+const set=()=>{wide=mq.matches;const w=wide?1200:Math.min(780,Math.max(480,Math.round((wall.clientWidth||390)*Math.min(2,devicePixelRatio||1))));cv.width=w;cv.height=Math.round(wide?w*.7:w/.78);S=wide?1.3*w/1600:w/780;X0=wide?-18*w/1600:0;ready=0;const im=new Image();im.onload=()=>{lit=im;ready=1;draw();if(!cv.isConnected)wall.append(cv);(window.signFrame||requestAnimationFrame)(()=>cv.classList.add('on'))};im.src=(wall.dataset.art||'art/')+(wide?'08-l-d.webp':'08-l-p.webp')};
 const nearest=(x,v)=>PER*(v>=0?Math.ceil(x/PER-.12):Math.floor(x/PER+.12));
 const go=(m,s)=>{mode=m;until=clock+s;if(m==='rest')for(const r of rows)r.T=nearest(r.x,r.v||r.V)};
 function step(dt){
@@ -35,8 +35,8 @@ function draw(){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-o
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-in';g.drawImage(lit,0,0,cv.width,cv.height)}
 function frame(t){raf=0;if(!on)return;const dt=Math.min(.05,(t-last)/1e3||0);last=t;if(ready){clock+=dt;for(let k=0;k<2;k++)step(dt/2);
  // draw only what the eye can see: nothing while every fleck stands still, half the pictures while they merely wander, all of them on the kick (1,100 flecks a picture make a phone warm)
- let v=0;for(const r of rows)v=Math.max(v,Math.abs(r.v));gone+=v*dt;pause+=dt;if(gone*900*S>.2&&(mode==='kick'||v>.5||pause>.030)){draw();drawn++;gone=pause=0}}raf=requestAnimationFrame(frame)}
-const run=v=>{on=v&&!document.hidden;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ let v=0;for(const r of rows)v=Math.max(v,Math.abs(r.v));gone+=v*dt;pause+=dt;if(gone*900*S>.2&&(mode==='kick'||v>.5||pause>.030)){draw();drawn++;gone=pause=0}}raf=(window.signFrame||requestAnimationFrame)(frame)}
+const run=v=>{on=v&&!document.hidden;if(on&&!raf){last=performance.now();raf=(window.signFrame||requestAnimationFrame)(frame)}};
 let seen=false;const ac=new AbortController(),sig={signal:ac.signal},io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run(seen)});io.observe(wall);addEventListener('visibilitychange',()=>run(seen),sig);mq.addEventListener('change',set,sig);set();
 window.fence08={attach(a,s=0){audio=a;start=s;beat=-1},rest(){go('rest',6)},get mode(){return mode},get playing(){return audio&&[audio,start]},stop(){io.disconnect();ac.abort();run(false);cancelAnimationFrame(raf);cv.remove()}};
 if(before&&before.playing)window.fence08.attach(...before.playing); // started again: keep the sound

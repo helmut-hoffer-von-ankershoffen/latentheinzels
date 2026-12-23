@@ -79,7 +79,7 @@
     button.setAttribute("aria-label", tile.dataset.play || `Play ${title}`);
     // A button's label hides the picture's alt text, so the picture also describes the button.
     button.setAttribute("aria-describedby", `${cover.querySelector("img").id} play-note`);
-    badge.textContent = "▶";
+    badge.textContent = "▶︎";
     badge.setAttribute("aria-hidden", "true");
     button.append(...cover.childNodes);
     cover.replaceWith(button);
@@ -97,7 +97,7 @@
     const button = element("button", "play-all");
     button.type = "button";
     button.setAttribute("aria-describedby", "play-note");
-    const mark = element("span", "", "▶");
+    const mark = element("span", "", "▶︎");
     mark.setAttribute("aria-hidden", "true");
     button.append(mark, day.dataset.label || "Play the whole playlist", element("span", "sr", day.dataset.after || `: ${title}`));
     slot.append(button);

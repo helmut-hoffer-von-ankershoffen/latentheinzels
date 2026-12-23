@@ -312,7 +312,13 @@
     if (!still && cameras.size) turning = requestAnimationFrame(turn);
   }
   const wake = () => { if (!turning && cameras.size) turn(); };
-  setInterval(wake, 300);
+  // At the upper edge of a film the button would stand half behind the bar: it shows once all of it is above.
+  function stand() {
+    const edge = $(".night-bar")?.getBoundingClientRect().top ?? innerHeight;
+    for (const camera of cameras) camera.parentElement.classList.toggle("ph-above", camera.parentElement.getBoundingClientRect().top <= edge - 8);
+  }
+  addEventListener("scroll", stand, { passive: true });
+  setInterval(() => { wake(); stand(); }, 300);
 
   function button() {
     const spot = document.createElement("div");

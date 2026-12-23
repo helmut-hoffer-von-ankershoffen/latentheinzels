@@ -40,9 +40,14 @@ def real(path: str) -> str:
     return m[1] + ADDRESSES["set"] + ADDRESSES["pages"].get(key, f"{key}/") + m[3] + path[m.end():]
 
 
+# An iPhone draws these signs as small blue pictures unless the sign for "as text" follows them.
+AS_TEXT = re.compile("[\u2194-\u2199\u21a9\u21aa\u25b6\u25c0\u2600\u2601\u260e\u2611\u2660\u2663\u2665\u2666\u267b\u26a0\u2702\u2708\u2709\u270f\u2712\u2714\u2716\u2764\u27a1\u2b05-\u2b07\u203c\u2049\u2139](?![\ufe0e\ufe0f])")
+
+
 def placed(page: str) -> str:
     """The very last step: every link, canonical address and language link gets its real address. The band's own site is this site, under any host."""
     page = re.sub(r'(<a\b[^>]*href=")https://latent-heinzels\.com(?=/)', r"\1", page)
+    page = AS_TEXT.sub("\\g<0>\ufe0e", page)
     return re.sub(rf'(\b(?:href|content|data-to)="(?:{re.escape(SITE)})?)(/[^"]*)', lambda m: m[1] + real(m[2]), page)
 
 

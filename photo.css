@@ -2,10 +2,11 @@
 .ph-spot { position: sticky; z-index: 2; bottom: calc(var(--bar, 64px) + 14px + env(safe-area-inset-bottom)); display: flex; justify-content: flex-end; height: 0; padding-right: max(14px, env(safe-area-inset-right)); pointer-events: none; }
 .ph-btn svg { display: grid; place-items: center; width: 48px; height: 48px; }
 .ph-cam, .ph-btn svg { padding: 0; border: 0; border-radius: 24px; background: rgba(12,10,11,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); color: #fff; cursor: pointer; }
-.ph-cam { display: block; flex: none; width: 48px; height: 48px; margin-top: -48px; pointer-events: auto; transform-origin: 100% 100%; transition: background .2s, scale .15s; }
+.ph-cam { display: block; flex: none; width: 48px; height: 48px; margin-top: -48px; pointer-events: auto; transform-origin: 100% 100%; transition: background .2s, scale .15s, opacity .2s; }
 .ph-cam svg { display: block; width: 48px; height: 48px; box-sizing: border-box; padding: 11.5px; }
 .ph-cam svg, .ph-btn svg, .ph-hint svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ph-cam:active { scale: .9; }
+.film .ph-spot:not(.ph-above) .ph-cam:not(:focus-visible) { opacity: 0; pointer-events: none; } /* half behind the bar (photo.js, stand) */
 @media (hover: hover) { .ph-cam:hover, .ph-btn:hover svg { background: rgba(60,56,58,.75); } }
 /* in the movie: over the controls when they are there; before the first press there is nothing to photograph */
 .stage .ph-spot { position: absolute; z-index: 3; right: 0; bottom: calc(20px + env(safe-area-inset-bottom)); transition: bottom .25s; }

@@ -966,6 +966,14 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar[data-tight~="6"] { --pad: 4px; --cell: 82px; --name: 104px; --way: 28px; } .calm .night-bar[data-tight~="6"] .nb-play { width: 150px; gap: 7px; padding-left: 10px; } .calm .night-bar[data-tight~="6"] .nb-hands button { min-width: 34px; padding: 0 4px; }
   .watch .two a { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 100px; }
 }
+/* phones: there the pointer never shows the other one, so both ways carry their earplug: blue the movie, red the nights */
+@media (max-width: 719px), (max-height: 520px) and (max-width: 960px) {
+  .calm .two .plug, .watch .two .plug { display: block; height: 13px; visibility: visible; }
+  .calm .night-bar .two a, .watch .wt-2 .two a { display: flex; align-items: center; justify-content: center; gap: 4px; }
+}
+@media (max-width: 430px) { .watch .wt-2 .two { grid-template-columns: auto auto; } .watch .wt-2 .two a { min-width: 0; gap: 3px; padding: 0 6px; font-size: 14px; } .watch .wt-2 .two .plug { height: 11px; } }
+@media (max-width: 384px) { .watch .wt-2 .two a:not([aria-current]) .plug { display: none; } }
+@media (max-width: 374px) { .calm .night-bar .two .plug, .watch .wt-2 .two .plug { display: none; } }
 /* ----- under the headline of the start: the way to the essay on the year, on its own orange ----- */
 .calm .t00 .cv-tease { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 14px 16px; background: #ff8a4c; color: #0a0809; text-decoration: none; }
 .cv-tease > span { flex: 1 1 auto; min-width: 0; font: 500 16px/22px var(--text); text-wrap: pretty; } .cv-tease b { display: block; margin-bottom: 2px; font: 700 19px/24px var(--text); } .cv-tease > .face { width: 56px; height: 56px; }

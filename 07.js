@@ -48,7 +48,7 @@ const step=dt=>{t+=dt;const y0=y,lim=Math.min(end,innerHeight*(wide.matches?.9:.
  for(let i=beads.length-1;i>=0;i--){const b=beads[i],o=b.y;if(t<b.hang)b.y=Math.min(6*U,b.y+5*U*dt);else{b.v+=(U*(34+30*Math.sin(b.y/(b.f*4*U))+Math.min(260,(y-b.y)/U*.14))-b.v)*Math.min(1,dt*3);b.y+=b.v*dt}
   if(b.y>y-radius()*1.6){vol=Math.min(1.35,vol+.3);beads.splice(i,1)}draw(o-24*U,Math.max(b.y,o)+2*U)}
  if(y!==y0||mode==='hang')draw(y0-60*U,y+3*U);was.y=y;was.vol=vol};
-const gone=()=>{if(cv.isConnected)return false;live=false;ro.disconnect();io.disconnect();return true},frame=now=>{raf=0;if(!live||gone())return;const dt=Math.min(.05,(now-last)/1e3||0);last=now;step(dt);raf=requestAnimationFrame(frame)};
-const ro=new ResizeObserver(()=>{gone()||size()}),io=new IntersectionObserver(q=>{if(gone())return;live=q[q.length-1].isIntersecting&&!calm;if(live){last=performance.now();raf=raf||requestAnimationFrame(frame)}});
+const gone=()=>{if(cv.isConnected)return false;live=false;ro.disconnect();io.disconnect();return true},frame=now=>{raf=0;if(!live||gone())return;const dt=Math.min(.05,(now-last)/1e3||0);last=now;step(dt);raf=(window.signFrame||requestAnimationFrame)(frame)};
+const ro=new ResizeObserver(()=>{gone()||size()}),io=new IntersectionObserver(q=>{if(gone())return;live=q[q.length-1].isIntersecting&&!calm;if(live){last=performance.now();raf=raf||(window.signFrame||requestAnimationFrame)(frame)}});
 size();ro.observe(sec.querySelector('.in'));io.observe(cv);cv.step=step;
 })();

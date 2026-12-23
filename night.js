@@ -1524,6 +1524,12 @@
     const { video, n } = film_;
     const track = night.tracks[n - 1];
     if (track && "whole" in video.dataset) { along_(film_, track); return; }
+    // In the movie a short loop stands with the music, too, and goes on with it.
+    if ("stage" in video.dataset && started() && !still.matches && !("held" in video.dataset)) {
+      film_.stands = !playing();
+      if (film_.stands) { if (!video.paused) video.pause(); return; }
+      if (video.paused) video.play().catch(() => {});
+    }
     if (!track || !playing() || night.tracks[indexAt(place())] !== track || video.paused || video.seeking || video.readyState < 2) { if (video.playbackRate !== 1) video.playbackRate = 1; return; }
     const speed = track.bpm / 129;
     // 64 bars, or a short one of a few bars that goes round by itself
@@ -1565,7 +1571,7 @@
     if (Math.abs(off) > .35) { film_.jumped = true; video.playbackRate = 1; video.currentTime = Math.min(end, want_ + (film_.ahead ?? .1)); } else video.playbackRate = Math.abs(off) < .03 ? 1 : 1 + Math.max(-.08, Math.min(.08, off * .5));
   }
   // Somebody jumps, stops or goes on: at once, not at the next look.
-  for (const type of ["playing", "pause", "seeking", "seeked"]) audio.addEventListener(type, () => { for (const film_ of films) if (film_.video.isConnected && "whole" in film_.video.dataset) step_(film_); });
+  for (const type of ["playing", "pause", "seeking", "seeked"]) audio.addEventListener(type, () => { for (const film_ of films) if (film_.video.isConnected && ("whole" in film_.video.dataset || "stage" in film_.video.dataset)) step_(film_); });
   const large = matchMedia("(min-aspect-ratio: 1/1)");
   let films = [];
   // In the scroll 32 bars, sharp enough for a phone's screen: HEVC for whoever knows it, at half the weight, H.264 for the others.
@@ -1990,6 +1996,9 @@
 
   // ----- the places that move: the art director's scripts, one for a place, run anew on every visit of their page -----
 
+  // Pause in the movie holds the painted sign as well: its scripts ask for their next picture here (place.js, 06, 07, 08, 10).
+  const halts = () => filming() && started() && !playing();
+  window.signFrame = draw => requestAnimationFrame(function wait(now) { if (halts()) requestAnimationFrame(wait); else draw(now); });
   async function move(n = here()) {
     const files = night.moves[n];
     if (!files || still.matches) return;
