@@ -270,3 +270,20 @@
   history.replaceState({ ...history.state, site: 0 }, "");
   document.body.append(live);
 })();
+
+// The year in the footer: "2026" until the visitor's own clock reaches 2027, then "2026–2027", and so on. Without this script the footer says 2026,
+// which is right. A page change brings a new footer, so the mark is set again whenever the body is rebuilt.
+(() => {
+  const mark = () => {
+    const year = new Date().getFullYear(), text = year > 2026 ? "2026\u2013" + year : "2026";
+    for (const span of document.querySelectorAll("footer .yr")) if (span.textContent !== text) span.textContent = text;
+  };
+  // Wake up at the next New Year's midnight (at the latest every hour, so a changed clock or a sleeping laptop is caught up).
+  const wake = () => setTimeout(() => {
+    mark();
+    wake();
+  }, Math.max(1000, Math.min(new Date(new Date().getFullYear() + 1, 0, 1) - new Date() + 50, 3600000)));
+  mark();
+  wake();
+  new MutationObserver(mark).observe(document.body, { childList: true });
+})();
