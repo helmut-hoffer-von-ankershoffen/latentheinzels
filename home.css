@@ -46,3 +46,8 @@ footer p { max-width: 70ch; }
   .tile.playing { min-width: 0; }
 }
 .films a { display: inline-block; padding: 10px 0; color: var(--lamp); }
+/* About: the human and Helmi, his Heinzel, an equal pair (owner, 23 December 2026) */
+.pair { display: flex; justify-content: center; gap: clamp(12px, 4vw, 40px); }
+.pair figure { flex: 0 1 200px; min-width: 0; margin: 0; }
+.pair img { width: 100%; border-radius: 50%; }
+.pair figcaption { margin-top: 10px; color: var(--dim); font-size: 16px; line-height: 1.4; text-align: center; text-wrap: balance; }
