@@ -1,0 +1,90 @@
+/* One bar, in the same place on every page. nav.js keeps it on screen while pages change, and this sheet with it. */
+.night-bar { position: fixed; z-index: 12; inset: auto 0 0; transition: transform .22s ease-out; background: #ece6e1; color: #0a0809; font: 700 16px/1.15 Archivo, "Helvetica Neue", Arial, sans-serif; font-stretch: 82%; padding-bottom: env(safe-area-inset-bottom); }
+.night-bar *, .night-says, .night-link { box-sizing: border-box; }
+.night-bar [hidden] { display: none !important; }
+.night-bar a { color: inherit; }
+.night-bar button { font: inherit; color: inherit; border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation; }
+.night-bar :focus-visible { outline: 3px solid #b3200c; outline-offset: -3px; }
+.nb-line { height: 4px; background: #0a0809; }
+.nb-line i { display: block; width: 0; height: 4px; background: #f23a2a; }
+/* scrolling on: the line stays, and from the first place on the triangle with the name of the track */
+.bar-small .night-bar { transform: translateY(calc(100% - 4px)); }
+.night-bar .nb-mini { display: none; align-items: center; gap: 12px; width: 100%; height: 44px; padding: 0 16px; background: #0a0809; color: #ece6e1; text-align: left; }
+.nb-mini .mark { flex: none; width: 16px; height: 18px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.nb-mini[aria-pressed="true"] .mark { clip-path: none; background: linear-gradient(90deg, currentColor 36%, transparent 36% 64%, currentColor 64%); }
+.nb-mini b { font-size: 17px; line-height: 1.2; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-small .night-bar.has-mini { transform: none; }
+.bar-small .night-bar.has-mini .nb-row { display: none; }
+.bar-small .night-bar.has-mini .nb-mini { display: flex; }
+.nb-menu { display: grid; place-items: center; background: #ece6e1; color: #0a0809 !important; font-size: 18px; font-weight: 800; text-decoration: none; }
+.nb-row { display: grid; grid-template-columns: minmax(0, 1fr) 104px; height: 56px; background: #0a0809; color: #ece6e1; }
+.nb-play { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 8px 0 14px; background: none; text-align: left; }
+.nb-play .mark { flex: none; width: 22px; height: 24px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.nb-play[aria-pressed="true"] .mark { clip-path: none; background: linear-gradient(90deg, currentColor 36%, transparent 36% 64%, currentColor 64%); }
+.nb-play span { display: grid; gap: 2px; min-width: 0; }
+.nb-play b { font-size: 18px; line-height: 1; white-space: nowrap; }
+.nb-play small { font-size: 15px; line-height: 1.1; font-weight: 500; color: #cfc7c2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.nb-where { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: stretch; background: #221c1a; }
+.nb-where a { display: grid; place-items: center; text-decoration: none; font-size: 22px; }
+.nb-where .nb-count { font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nb-where a[data-off] { visibility: hidden; }
+.nb-where .nb-next span:empty { display: none; }
+.nb-where[data-first] { grid-template-columns: 1fr; }
+.nb-where[data-first] .nb-prev, .nb-where[data-first] .nb-count { display: none; }
+.nb-where[data-first] .nb-next { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.nb-where[data-first] .nb-next span { font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.nb-tabs { display: grid; grid-template-columns: 1fr 1.35fr 1fr 1fr .8fr; height: 44px; }
+.nb-tabs > a, .nb-lang summary { display: grid; place-items: center; height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+.nb-tabs > a[aria-current] { background: #0a0809; color: #ece6e1; text-decoration: none; box-shadow: inset 0 0 0 3px #ece6e1; }
+.nb-lang { position: relative; }
+.nb-lang summary { list-style: none; cursor: pointer; font: inherit; text-transform: none; letter-spacing: 0; min-height: 0; margin: 0; padding: 0; border: 0; }
+.nb-lang summary::-webkit-details-marker { display: none; }
+.nb-lang div { position: absolute; right: 0; bottom: 100%; min-width: 190px; background: #ece6e1; box-shadow: 0 0 0 3px #0a0809; }
+.nb-lang div a { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 0 16px; text-decoration: none; border-top: 1px solid #c9c0ba; }
+.nb-lang div a b { min-width: 26px; }
+.nb-lang div a[aria-current], .nb-lang div a:hover { background: #0a0809; color: #ece6e1; }
+/* the music is in another place than the page: that, and the way there */
+.nb-away { display: grid; align-items: center; min-height: 44px; padding: 0 14px; background: #f4b69c; color: #0a0809; }
+.night-says { position: fixed; z-index: 13; inset: auto 0 calc(60px + env(safe-area-inset-bottom)); margin: 0; padding: 14px 16px; background: #b3200c; color: #fff; font: 700 17px/1.3 Archivo, "Helvetica Neue", Arial, sans-serif; }
+.night-says:empty { display: none; }
+.night-link { width: min(100vw - 32px, 460px); padding: 18px; border: 0; background: #ece6e1; color: #0a0809; font: 400 17px/1.4 Archivo, "Helvetica Neue", Arial, sans-serif; color-scheme: light; }
+.night-link::backdrop { background: rgb(0 0 0 / .8); }
+.night-link input { width: 100%; min-height: 48px; margin: 10px 0; padding: 0 10px; border: 1px solid #0a0809; background: #fff; color: #0a0809; font: inherit; }
+.night-link button { min-height: 48px; padding: 0 16px; background: #0a0809; color: #ece6e1; font-weight: 700; border: 0; }
+::view-transition-group(root) { animation-duration: .5s; }
+.night-bar { view-transition-name: night-bar; }
+@media (max-width: 719px), (max-width: 960px) and (max-height: 520px) { .nb-where, .nb-tabs { display: none !important; } .night-bar { background: #0a0809; } }
+@media (prefers-reduced-motion: reduce) { .night-bar { transition: none; } }
+@media (min-width: 720px) and (min-height: 521px), (min-width: 961px) {
+  .nb-menu { display: none; }
+  .night-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 18px; }
+  .nb-line, .nb-away { grid-column: 1 / 3; }
+  .nb-row { grid-template-columns: minmax(0, 1fr) 240px; height: 60px; }
+  .nb-play { padding-left: 24px; }
+  .nb-tabs { grid-template-columns: repeat(5, auto); height: 60px; }
+  .nb-tabs > a, .nb-lang summary { height: 60px; padding: 0 20px; }
+  .night-says { inset: auto 0 64px; }
+  :root { --bar: 64px; }
+}
+/* on a wide window where the music is stands in the bar, not as a strip across the page; where it is a strip, the page's end stays clear of it */
+:root:has(.nb-away:not([hidden])) { --bar: 104px; }
+@media (min-width: 1200px) and (min-height: 521px) {
+  :root:has(.nb-away:not([hidden])) { --bar: 64px; }
+  .night-bar { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .nb-line { grid-column: 1 / 4; }
+  .nb-row { grid-column: 1; grid-row: 2; }
+  .nb-away { grid-column: 2; grid-row: 2; height: 60px; min-height: 0; padding: 0 20px; white-space: nowrap; }
+  .nb-tabs { grid-column: 3; grid-row: 2; }
+}
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
+  .nb-play { padding-left: max(14px, env(safe-area-inset-left)); }
+  .nb-row { grid-template-columns: minmax(0, 1fr) calc(104px + env(safe-area-inset-right)); }
+  .nb-menu { padding-right: env(safe-area-inset-right); }
+  /* on its side a phone has little height: one thin bar, and where the music is stands in it, not above it */
+  .nb-row { height: 44px; }
+  .nb-play b { font-size: 16px; }
+  .nb-play small { font-size: 14px; }
+  .nb-play .mark { width: 18px; height: 20px; }
+  .nb-away { position: absolute; z-index: 1; top: 4px; right: calc(104px + env(safe-area-inset-right)); height: 44px; min-height: 0; max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-small .night-bar.has-mini .nb-away { right: env(safe-area-inset-right); }
+}

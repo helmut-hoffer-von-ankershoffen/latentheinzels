@@ -1,0 +1,388 @@
+{
+ "title": "Sixteen bets on 2027",
+ "from": "Stay Close Until We See the Light",
+ "bets": [
+  {
+   "n": 0,
+   "question": "Will 2027 be ten years long?",
+   "bet": "",
+   "sides": [
+    "AI Futures Project",
+    "Arvind Narayanan"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 METR gives a named AI model a 50 percent time horizon of at least 167 hours, a person's working month, on the collection of computer tasks on which it gave 40 hours in November 2026, or on the one that replaces it.",
+     "probability": 70,
+     "settled_by": "https://metr.org/blog/",
+     "if_silent": "If METR gives no model 167 hours and publishes no hours in the second half of 2027, no bet."
+    },
+    {
+     "claim": "An hour of work in America yields less than 4 percent more in the third quarter of 2027 than a year before (corrected number, without farms).",
+     "probability": 88,
+     "settled_by": "https://www.bls.gov/news.release/prod2.nr0.htm",
+     "if_silent": "No corrected number by 31 January 2028, no bet."
+    },
+    {
+     "claim": "By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025.",
+     "probability": 15,
+     "settled_by": "https://metr.org/blog/",
+     "if_silent": "If neither publishes any estimate of the progress in 2027, there is no bet.",
+     "helmut": 50
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/0/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/2027/#essay-0"
+  },
+  {
+   "n": 1,
+   "question": "Is an AI somebody?",
+   "bet": "Bet 1: more and more laws make an AI say that it is not human.",
+   "sides": [
+    "Thomas Nagel",
+    "Richard Dawkins"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 at least 20 US states have a law that makes chatbots tell people that they are not human.",
+     "probability": 75,
+     "settled_by": "",
+     "if_silent": "Today 14. Settled by the trackers of the Future of Privacy Forum; tracker gone, no bet."
+    },
+    {
+     "claim": "By 31 December 2027 no US state and no country gives an AI itself the rights of a person.",
+     "probability": 97,
+     "settled_by": "",
+     "if_silent": "That means a law in force by which an AI can own things and go to court in its own name."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/1/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/1/#essay-1"
+  },
+  {
+   "n": 2,
+   "question": "Will an AI go shopping for me?",
+   "bet": "Bet 2: AI offers to do our shopping, and hardly anybody lets it.",
+   "sides": [
+    "Harley Finkelstein, Shopify",
+    "Emily Pfeiffer and Sucharita Kodali, Forrester"
+   ],
+   "bets": [
+    {
+     "claim": "On the Black Friday weekend of 2027 AI agents place at least 1 of every 2,000 orders in the shops that Triple Whale counts.",
+     "probability": 75,
+     "settled_by": "",
+     "if_silent": "In 2026 it was 1 of 6,150 by its first count. No count, no bet."
+    },
+    {
+     "claim": "On the same weekend and in the same count it is fewer than 1 of 100 orders.",
+     "probability": 95,
+     "settled_by": "",
+     "if_silent": "No count, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/2/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/2/#essay-2"
+  },
+  {
+   "n": 3,
+   "question": "Will AI build the next AI without us in 2027?",
+   "bet": "Bet 3: in one company AI leads three quarters of the research on the next AI. It cannot do it without us yet.",
+   "sides": [
+    "Jack Clark",
+    "Nathan Lambert"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 an AI company publishes its own count in which AI leads more than three quarters of its research work.",
+     "probability": 80,
+     "settled_by": "https://www.anthropic.com/institute",
+     "if_silent": "No new count in 2027, no bet."
+    },
+    {
+     "claim": "In no such count does AI do even half of the work with no person involved.",
+     "probability": 85,
+     "settled_by": "https://www.anthropic.com/institute",
+     "if_silent": "No new count in 2027, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/3/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/3/#essay-3"
+  },
+  {
+   "n": 4,
+   "question": "Will somebody be filming me everywhere?",
+   "bet": "Bet 4: a country bans glasses that film from some public places. More people buy them all the same.",
+   "sides": [
+    "Andrew Bosworth, Meta",
+    "Carissa Véliz, University of Oxford"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 the parliament of at least one country has passed a law that bans camera or AI glasses from some public places.",
+     "probability": 60,
+     "settled_by": "",
+     "if_silent": "Rules for courts or schools alone do not count; a ban for a limited time does."
+    },
+    {
+     "claim": "In July to September 2027 more smart glasses are shipped than a year before, by IDC's count (the group Glasses on its page about wearables).",
+     "probability": 75,
+     "settled_by": "",
+     "if_silent": "No figure, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/4/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/4/#essay-4"
+  },
+  {
+   "n": 5,
+   "question": "Will AI discover things that nobody understands?",
+   "bet": "Bet 5: two more of the great puzzles of mathematics come off the list. No AI gets the prize money yet.",
+   "sides": [
+    "Doron Zeilberger",
+    "Terence Tao"
+   ],
+   "bets": [
+    {
+     "claim": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page.",
+     "probability": 65,
+     "settled_by": "https://www.claymath.org/millennium-problems/",
+     "if_silent": "Page rebuilt without the list, no bet."
+    },
+    {
+     "claim": "The institute has paid no prize money for a solution by an AI.",
+     "probability": 99,
+     "settled_by": "https://www.claymath.org/news/",
+     "if_silent": ""
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/5/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/5/#essay-5"
+  },
+  {
+   "n": 6,
+   "question": "When do we get power from fusion?",
+   "bet": "Bet 6: all the magnets for the small sun are in place. The power is not.",
+   "sides": [
+    "Bob Mumgaard",
+    "John Holdren"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 all 18 main magnets of SPARC, the test machine near Boston, are in place, by its maker's own posts.",
+     "probability": 85,
+     "settled_by": "https://www.threads.com/@cfs.energy",
+     "if_silent": "No count published, no bet."
+    },
+    {
+     "claim": "By 31 December 2027 SPARC has not reported more energy out than goes into its plasma.",
+     "probability": 93,
+     "settled_by": "https://blog.cfs.energy/",
+     "if_silent": ""
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/6/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/6/#essay-6"
+  },
+  {
+   "n": 7,
+   "question": "Can anybody know what AI will do in three years?",
+   "bet": "Bet 7: nobody can plan three years ahead. The experts will move their dates again, this time to later.",
+   "sides": [
+    "Daniel Kokotajlo",
+    "Toby Ord"
+   ],
+   "bets": [
+    {
+     "claim": "On 31 December 2027 Kokotajlo's newest date on his group's blog, for an AI better than the best experts at nearly all desk work, is March 2028 or later.",
+     "probability": 65,
+     "settled_by": "https://blog.aifutures.org/archive",
+     "if_silent": "Lost if he writes that it has come, or names only 'early 2028'. Of two dates, the one without a deliberate slowdown counts. No new date in 2027, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/7/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/7/#essay-7"
+  },
+  {
+   "n": 8,
+   "question": "Will AI take your job in 2027?",
+   "bet": "Bet 8: fewer young people work in the jobs that AI does best. The big wave of unemployment is not there yet.",
+   "sides": [
+    "Andrew Yang",
+    "Goldman Sachs"
+   ],
+   "bets": [
+    {
+     "claim": "In the count for June 2027, or the next one after it in 2027, at least 22 percent fewer young people work in the jobs that AI touches most than would be expected, by Stanford's Digital Economy Lab (June 2026: 19; a year before: 15).",
+     "probability": 65,
+     "settled_by": "https://digitaleconomy.stanford.edu/project/indicators/canaries-dashboard/",
+     "if_silent": "No count, no bet."
+    },
+    {
+     "claim": "From January to November 2027 US employers name AI as the reason for more than 142,393 job cuts.",
+     "probability": 60,
+     "settled_by": "the report of Challenger, Gray & Christmas in December 2027",
+     "if_silent": "No count, no bet."
+    },
+    {
+     "claim": "US unemployment for November 2027 is 4.9 percent or lower.",
+     "probability": 85,
+     "settled_by": "https://www.bls.gov/news.release/empsit.nr0.htm",
+     "if_silent": "No number by 31 December 2027, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/8/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/8/#essay-8"
+  },
+  {
+   "n": 9,
+   "question": "Can an AI be your friend?",
+   "bet": "Bet 9: more people use an AI for fun, advice or company. Most of them would still rather talk to a friend.",
+   "sides": [
+    "Stephen Asma",
+    "Sherry Turkle"
+   ],
+   "bets": [
+    {
+     "claim": "The next time Elon University asks the same question, by 31 December 2027, at least 30 percent of American adults who are online use an AI for fun, personal advice or company.",
+     "probability": 75,
+     "settled_by": "",
+     "if_silent": "In May 2026 it was 27. Not asked, no bet."
+    },
+    {
+     "claim": "The next time Elon University asks people who use an AI for fun, advice or company the same question, by 31 December 2027, more than half would rather talk to friends or family.",
+     "probability": 85,
+     "settled_by": "",
+     "if_silent": "In May 2026 it was 59. Not asked, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/9/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/9/#essay-9"
+  },
+  {
+   "n": 10,
+   "question": "Will a robot that looks like a person come to my home in 2027?",
+   "bet": "Bet 10: AI gets a body, and hands. It does not come home with us yet.",
+   "sides": [
+    "Bernt Børnich",
+    "Jonathan Hurst"
+   ],
+   "bets": [
+    {
+     "claim": "In 2027 more humanoid robots are shipped than in all years before together, by Counterpoint's first count for the year, read by 31 March 2028.",
+     "probability": 70,
+     "settled_by": "https://counterpointresearch.com/en/insights",
+     "if_silent": "No count, no bet."
+    },
+    {
+     "claim": "By 31 December 2027 no maker and no counting firm has reported 10,000 humanoid robots delivered to private homes for housework.",
+     "probability": 90,
+     "settled_by": "reports of the makers and of counting firms such as Omdia and Counterpoint",
+     "if_silent": ""
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/10/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/10/#essay-10"
+  },
+  {
+   "n": 11,
+   "question": "Will AI music replace musicians?",
+   "bet": "Bet 11: more than half of all new songs are made by AI, and we still hardly listen to them.",
+   "sides": [
+    "Vinod Khosla",
+    "Mark Mulligan"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 Deezer, Spotify, Apple Music, YouTube Music, Amazon Music, Tidal or Qobuz reports that AI alone made more than half of the new songs sent to it in a whole month or longer.",
+     "probability": 60,
+     "settled_by": "",
+     "if_silent": "Single days and Deezer's report of July 2026 do not count. No such share published in 2027, no bet."
+    },
+    {
+     "claim": "The last figure that Deezer publishes in 2027 puts such music below 5 percent of all plays.",
+     "probability": 85,
+     "settled_by": "",
+     "if_silent": "In December 2026 it was 1 to 3. No figure in 2027, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/11/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/11/#essay-11"
+  },
+  {
+   "n": 12,
+   "question": "Will cars drive themselves where I live?",
+   "bet": "Bet 12: somewhere in Europe the car comes without a driver. In Munich, where they build cars, it does not yet.",
+   "sides": [
+    "Waymo",
+    "Christian Wolmar"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 anybody can order a car with nobody at the wheel in at least one place in Europe, without an invitation.",
+     "probability": 82,
+     "settled_by": "the pages of the companies that offer such rides",
+     "if_silent": ""
+    },
+    {
+     "claim": "By 31 December 2027 no stranger can yet order a car with nobody at the wheel in Munich, from Waymo or anybody else.",
+     "probability": 78,
+     "settled_by": "the pages of the companies that offer such rides",
+     "if_silent": ""
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/12/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/12/#essay-12"
+  },
+  {
+   "n": 13,
+   "question": "Do we still send people when robots can go?",
+   "bet": "Bet 13: AI flies round an asteroid by itself. We are not even back on the Moon.",
+   "sides": [
+    "Martin Rees",
+    "Melissa Rice"
+   ],
+   "bets": [
+    {
+     "claim": "By 31 December 2027 Europe's space agency ESA reports that its probe Hera has flown closer than 2 kilometres to the small asteroid Dimorphos while steering itself.",
+     "probability": 80,
+     "settled_by": "https://www.esa.int/missions/about-us/directorates/operations/space-safety/hera",
+     "if_silent": ""
+    },
+    {
+     "claim": "By 31 December 2027 nobody has walked on the Moon again.",
+     "probability": 98,
+     "settled_by": "https://en.wikipedia.org/wiki/Moon_landing",
+     "if_silent": ""
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/13/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/13/#essay-13"
+  },
+  {
+   "n": 14,
+   "question": "Does AI make us lonelier?",
+   "bet": "",
+   "sides": [
+    "Julian De Freitas",
+    "Greg Epstein"
+   ],
+   "bets": [
+    {
+     "claim": "The next time Pew asks, by 31 December 2027, at least 12 percent of US adults say that they ever use a chatbot for emotional support or advice.",
+     "probability": 65,
+     "settled_by": "",
+     "if_silent": "In February 2026 it was 10. Not asked, no bet."
+    },
+    {
+     "claim": "Fewer than 32 percent of Americans met or talked to others for company on an average day of 2026, by Table 1 of the American Time Use Survey due in summer 2027.",
+     "probability": 85,
+     "settled_by": "",
+     "if_silent": "In 2025 it was 30.4. No count by 31 December 2027, no bet."
+    }
+   ],
+   "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/14/",
+   "essay": "https://latent-heinzels.com/stay-close-until-we-see-the-light/14/#essay-14"
+  }
+ ]
+}

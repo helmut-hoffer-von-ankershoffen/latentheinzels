@@ -1,0 +1,74 @@
+/* Charts and tables of the essays (night/charts.py). One ink, the ground of the place, square corners. Solid is counted, pale is a forecast, dashed is our bet.
+   --ch-ground is what an empty ring is filled with. */
+.ch.ch { --ch-ground: var(--ground); display: block; max-width: 620px; margin: 38px 0 44px; padding: 16px 0 14px; border-block: 3px solid currentColor; color: inherit; font: 500 15px/1.4 Archivo, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans SC", sans-serif; font-stretch: 100%; letter-spacing: 0; text-align: left; overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+.essay .ch.ch { --ch-ground: #f2e6d2; }
+.ch figcaption { margin: 0 0 18px; }
+.ch figcaption b { display: block; font-size: 21px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.ch figcaption span { display: block; margin-top: 7px; font-size: 15px; line-height: 1.4; }
+/* the page has its own rules for paragraphs and lists in an essay: these are stronger */
+.ch.ch.ch.ch p, .ch.ch.ch.ch ul { max-width: none; margin: 0; padding: 0; font: inherit; list-style: none; }
+.ch.ch a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ch.ch.ch.ch.ch .ch-note { margin-top: 14px; font-size: 14px; line-height: 1.42; }
+.ch.ch.ch.ch.ch .ch-say + .ch-note { margin-top: 4px; }
+.ch.ch.ch.ch.ch .ch-src { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+
+.ch svg { display: block; overflow: visible; }
+.ch svg svg { display: inline; }
+.ch text { fill: currentColor; stroke: none; font-size: 13px; font-weight: 500; }
+.ch text.x-v { font-size: 16px; font-weight: 700; }
+.ch .x-g { stroke: currentColor; stroke-width: 1; opacity: .3; }
+.ch .x-b { stroke: currentColor; stroke-width: 1; }
+.ch .x-m { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 4; }
+.ch .x-w { stroke: currentColor; stroke-width: 2; opacity: .42; }
+.ch .x-l { stroke: currentColor; stroke-width: 2.5; }
+.ch .x-d { stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 5; }
+.ch .x-a, .ch .x-a2 { fill: none; stroke: currentColor; stroke-width: 2; }
+.ch .x-measured, .ch .x-r { fill: currentColor; }
+.ch .x-forecast { fill: color-mix(in srgb, currentColor 26%, var(--ch-ground)); stroke: currentColor; stroke-width: 1.5; }
+.ch .x-bet { fill: var(--ch-ground); stroke: currentColor; stroke-width: 2; stroke-dasharray: 4 3; }
+.ch rect.x-bet { fill: none; }
+.ch .x-open { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; }
+
+/* under the plot: what the point says that is touched (charts.js) */
+.ch-plot { position: relative; touch-action: pan-y; }
+.ch-plot:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+.ch-plot .x-pt.x-on circle, .ch-plot .x-pt.x-on rect { stroke: currentColor; stroke-width: 6; stroke-dasharray: none; }
+.ch.ch.ch.ch.ch .ch-say { min-height: 42px; margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; }
+
+/* amounts, dates */
+.ch.ch.ch.ch.ch .ch-list > li { margin: 0 0 15px; }
+.ch.ch.ch.ch.ch .ch-list p { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-bottom: 5px; }
+.ch-list p span { flex: 1 1 auto; }
+.ch-list p b { flex: 0 0 auto; max-width: 48%; overflow-wrap: normal; font-size: 17px; font-weight: 700; text-align: right; }
+.ch-list i, .ch-key i { display: block; font-size: 14px; font-style: italic; }
+.ch.ch.ch.ch.ch .ch-g { margin: 20px 0 10px; padding: 0; font-weight: 700; }
+.ch.ch.ch.ch.ch .ch-g:first-child { margin-top: 0; }
+.ch.ch.ch.ch.ch .ch-when > li { margin-bottom: 13px; }
+.ch-when p b { font-size: 16px; }
+
+/* one square for each */
+.ch-sq { width: 100%; height: auto; }
+.ch-sq rect { vector-effect: non-scaling-stroke; }
+.ch-sq rect.x-bet { stroke-width: 2; }
+.ch.ch.ch.ch.ch .ch-key { margin: 12px 0 0; }
+.ch.ch.ch.ch.ch .ch-key li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 6px; }
+.ch-key svg { flex: 0 0 16px; margin-top: 3px; }
+.ch-sq + .ch-key + .ch-g { margin-top: 22px; }
+
+/* tables: on the page, and behind "Show the numbers" */
+.ch-tab table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.ch-tab th, .ch-tab td { padding: 9px 12px 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 45%, transparent); text-align: left; vertical-align: top; font-weight: 500; }
+.ch-tab small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; }
+.ch-num tbody th { width: 52%; }
+.ch-tab th:last-child, .ch-tab td:last-child { padding-right: 0; }
+.ch-tab thead th { border-top: 0; font-weight: 700; }
+.ch-table .ch-tab table { font-size: 15px; }
+.ch-table .ch-tab tbody th { width: 34%; font-weight: 700; }
+.ch.ch.ch.ch.ch .ch-num { margin: 8px 0 0; }
+.ch.ch.ch.ch.ch .ch-num > summary { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0; background: none; color: inherit; font: 600 15px/1.3 Archivo, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans SC", sans-serif; font-stretch: 100%; letter-spacing: 0; word-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer; list-style: none; }
+.ch.ch.ch.ch.ch .ch-num > summary::-webkit-details-marker { display: none; }
+.ch.ch.ch.ch.ch .ch-num > summary::before { content: "+" / ""; width: 22px; font-size: 21px; font-weight: 400; }
+.ch.ch.ch.ch.ch .ch-num[open] > summary::before { content: "–" / ""; }
+.ch.ch.ch.ch.ch .ch-num > summary::after { content: none; }
+@media (min-width: 640px) { .ch figcaption b { font-size: 23px; } .ch text { font-size: 14px; } }
+@media (forced-colors: active) { .ch .x-forecast { fill: GrayText; } }

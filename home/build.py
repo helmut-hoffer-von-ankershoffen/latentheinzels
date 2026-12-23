@@ -1,0 +1,311 @@
+"""The band's front page (all albums, newest first), /band/ and /merch/, in four languages.
+
+    NIGHT_SIMPLE=1 python3 -I home/build.py OUT MEDIA     MEDIA: the folder with marks.json and content.json of the set (night/build.py)
+
+One album is one entry in home/albums.json; all of them go through the same template (Pages.album). The first fills the first screen, the next two are
+a little lower, from the fourth on two stand beside each other. Titles and places of the nights come from the set's own data (night/build.py), the cast
+from home/cast.json (home/split.py), products from shop.json, every address from home/addresses.py. These pages are light: no player of the set, no
+Analytics and so no banner. Looks: front.css and the colours of each album in albums.css (written here); movement: front.js.
+"""
+
+import argparse
+import hashlib
+import html
+import importlib.util
+import json
+import os
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path[:0] = [str(HERE), str(ROOT / "i18n")]
+sys.dont_write_bytecode = True
+import merch  # noqa: E402
+from addresses import SITE, TABLE, at, path  # noqa: E402
+
+SETS = Path(os.environ.get("NIGHT_ROOT", ROOT))  # a preview takes the set's texts from where they are being made
+ORDER = ("en", "zh", "fr", "de")
+VERIFY = '<meta name="google-site-verification" content="Z-TWp9RoM1yikdGE8LuN8B3k8p0YO4BKSMAORk6xDyg">\n'
+CHANNELS = (("SoundCloud", "https://soundcloud.com/latentheinzels"), ("YouTube Music", "https://music.youtube.com/@latentheinzels"),
+            ("YouTube", "https://www.youtube.com/@latentheinzels"), ("Instagram", "https://www.instagram.com/latent_heinzels_ai/"))
+CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; "
+       "base-uri 'none'; form-action 'none'; manifest-src 'self'")
+MONTHS = {"en": "January February March April May June July August September October November December", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+          "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"}
+# what a slim piece of each night's picture shows best, from the left edge (0) to the right (100)
+EYE = {1: 0, 2: 35, 3: 33, 4: 25, 5: 100, 6: 11, 7: 80, 8: 94, 9: 52, 10: 50, 11: 89, 12: 52, 13: 77, 14: 60}
+
+spec = importlib.util.spec_from_file_location("night_build", SETS / "night/build.py")
+nb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(nb)
+esc = nb.esc
+WORDS, CAST, FILMS = (json.loads((HERE / f).read_text(encoding="utf-8")) for f in ("words.json", "cast.json", "films.json"))
+ALBUMS = TABLE["albums"]
+for mine, its in (("set", "stay-close/"), ("night", "8/"), ("movie", "play/"), ("essay", "2027/"), ("bets", "bets/"), ("making", "about/"), ("press", "press/")):
+    if "/" + path(mine, n=8) != nb.real("/" + its):
+        raise SystemExit(f'home/albums.json says /{path(mine, n=8)}, the set says {nb.real("/" + its)} (night/addresses.json)')
+
+
+def day(iso, lang):
+    d = date.fromisoformat(iso)
+    if lang == "zh":
+        return f"{d.year}年{d.month}月{d.day}日"
+    return f"{d.day}{'.' if lang == 'de' else ''} {MONTHS[lang].split()[d.month - 1]} {d.year}"
+
+
+def mark(name, folder=ROOT):
+    return "?v=" + hashlib.sha256((folder / name).read_bytes()).hexdigest()[:8]
+
+
+def img(src, alt="", css="", eager=False):
+    """A picture of assets/home with its size, its content in its address."""
+    w, h = nb.size(ROOT / "assets/home" / src)
+    return (f'<img{f" class={chr(34)}{css}{chr(34)}" if css else ""} src="/assets/home/{src}{mark("assets/home/" + src)}" width="{w}" height="{h}"'
+            f'{" fetchpriority=" + chr(34) + "high" + chr(34) if eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async" alt="{esc(alt)}">')
+
+
+def twofold(small, large, alt="", eager=False):
+    w, h = nb.size(ROOT / "assets/home" / large)
+    return f'<picture><source media="(min-width:760px)" srcset="/assets/home/{large}{mark("assets/home/" + large)}" width="{w}" height="{h}">{img(small, alt, eager=eager)}</picture>'
+
+
+class Pages:
+    def __init__(self, night, albums):
+        self.night, self.albums = night, albums
+
+    # ----- what stands on every page -----
+    def head(self, lang, key, title, line, card, graph):
+        ui = self.night.ui
+        tag = lambda o: ui[o]["lang"]  # noqa: E731
+        others = "".join(f'<link rel="alternate" hreflang="{tag(o)}" href="{SITE}{at(o, key)}">\n' for o in ORDER) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{at("en", key)}">\n'
+        data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+        w, h = nb.size(SETS / card if (SETS / card).exists() else ROOT / card) if card.endswith(".webp") else (1568, 1568)
+        return f'''<!doctype html>
+<html lang="{tag(lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if nb.PREVIEW else ""}<meta name="referrer" content="strict-origin-when-cross-origin">
+{VERIFY if key == "home" and lang == "en" else ""}<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a0a">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(line)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Latent Heinzels">
+<meta property="og:url" content="{SITE}{at(lang, key)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(line)}">
+<meta property="og:image" content="{SITE}/{card}">
+<meta property="og:image:width" content="{w}">
+<meta property="og:image:height" content="{h}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{at(lang, key)}">
+{others}<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/front.css{mark("front.css")}">
+<link rel="stylesheet" href="/albums.css{self.colours}">
+<script src="/front.js{mark("front.js")}" defer></script>
+<script src="/year.js{mark("year.js")}" defer></script>
+<script type="application/ld+json" id="site-ld">{data}</script>
+</head>
+'''
+
+    def top(self, lang, key):
+        w, ui = WORDS[lang], self.night.ui
+        here = lambda k: ' aria-current="page"' if k == key else ""  # noqa: E731
+        tongues = "".join(f'<a href="{at(o, key)}" lang="{ui[o]["lang"]}" hreflang="{ui[o]["lang"]}"{" aria-current=" + chr(34) + "true" + chr(34) if o == lang else ""}>{ui[o]["short"]}</a>' for o in ORDER)
+        return f'''<header class="top"><nav aria-label="{w["main_nav"]}"><a class="us" href="{at(lang, "home")}"{here("home")} translate="no">Latent Heinzels</a><a href="{at(lang, "band")}"{here("band")}>{w["band"]}</a><a href="{at(lang, "merch")}"{here("merch")}>{w["merch"]}</a></nav>
+<nav class="tongues" aria-label="{w["langs"]}">{tongues}</nav>
+<details class="tongue"><summary aria-label="{w["langs"]}">{ui[lang]["short"]}</summary><div>{tongues}</div></details></header>
+'''
+
+    def foot(self, lang):
+        w, ui = WORDS[lang], self.night.ui[lang]
+        blog = "https://hard-felt.com/" + ("" if lang == "en" else f"{lang}/")
+        links = "".join(f'<a href="{u}">{n}</a>' for n, u in CHANNELS)
+        return f'''<footer class="foot"><h2 class="sr">{w["foot"]}</h2>
+<p class="big"><a href="{at(lang, "band")}">{w["band"]}</a><a href="{at(lang, "merch")}">{w["merch"]}</a><a href="{blog}" lang="en">Hard Felt</a></p>
+<p class="chan">{links}</p>
+<p class="small"><a href="{at(lang, "artwork")}" lang="en">Artwork</a><a href="{at(lang, "imprint")}">{ui["imprint"]}</a><a href="{at(lang, "privacy")}">{ui["privacy"]}</a></p>
+<p class="end"><span>{ui["credit"]}</span> <span>© <span class="yr">2026</span> Helmut Hoffer von Ankershoffen</span></p></footer>
+'''
+
+    def page(self, lang, key, title, line, card, graph, css, main):
+        text = "".join([self.head(lang, key, title, line, card, graph), f'<body class="{css}">\n<a class="skip" href="#main">{WORDS[lang]["skip"]}</a>\n', self.top(lang, key), f'<main id="main">\n{main}</main>\n', self.foot(lang), "</body>\n</html>\n"])
+        return nb.aside(text)
+
+    # ----- the template of an album -----
+    def line(self, album, lang):
+        """A line of its own, or the set's own words by their names."""
+        if isinstance(album["line"], list):
+            return "".join(f"<span>{esc(self.night.ui[lang][k])}</span>{'' if lang == 'zh' else ' '}" for k in album["line"]).strip()
+        join = r"(?<=。)" if lang == "zh" else r"(?<=\.) "
+        return ("" if lang == "zh" else " ").join(f"<span>{esc(x)}</span>" for x in re.split(join, album["line"][lang]) if x)
+
+    def picture(self, album, lang, eager):
+        """The key picture; what it does on hover is its own: Guardrail leans out, a film begins."""
+        if album["picture"] == "guardrail":
+            c = lambda name, w, h, css: f'<img class="{css}" src="/assets/choose/{name}.webp{mark(f"assets/choose/{name}.webp", SETS)}" width="{w}" height="{h}" decoding="async" alt="">'  # noqa: E731
+            a = nb.size(self.night.art / "00-front.webp")
+            return "gate", (f'<span class="gate">{c("head", 520, 736, "g-head")}{c("hand-blue", 780, 549, "g-blue")}{c("hand-red", 780, 571, "g-red")}'
+                            f'<img class="g-cover" src="{album["cover"]}" width="{a[0]}" height="{a[1]}" fetchpriority="high" decoding="async" alt=""></span>')
+        if album["picture"] == "film-extended":
+            return "screen", f'<span class="screen">{twofold("extended-p.webp", "extended-d.webp", eager=eager)}</span>'
+        w, h = nb.size(ROOT / album["picture"].lstrip("/"))
+        return "screen", f'<span class="screen still"><img src="{album["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt=""></span>'
+
+    def places(self, album, lang):
+        """The slim strip: the nights with their films, or the cities."""
+        w = WORDS[lang]
+        if album.get("places") == "nights":
+            rows = [(at(lang, "night", n=t["n"]), f'night-{t["n"]:02}.webp', self.night.place(t, lang), t["title"], f' data-film="/media/home/night-{t["n"]:02}.mp4?v={FILMS[f"night-{t["n"]:02}.mp4"]}"', f' class="e{t["n"]}{" on" if t["n"] == 8 else ""}"') for t in self.night.tracks]
+        elif album.get("places") == "cities":
+            names = {"berlin": "柏林", "paris": "巴黎", "san-francisco": "旧金山", "shenzhen": "深圳"}
+            rows = [(at(lang, "city", city=c), f"city-{c}.webp", names[c] if lang == "zh" else c.replace("-", " ").title(), "", "", "") for c in names]
+        else:
+            return ""
+        cells = "".join(f'<li{css}><a href="{to}"{film}><span class="pic">{img(pic)}</span><b>{esc(name)}</b>{f"<small lang={chr(34)}en{chr(34)}>{nb.kept(title)}</small>" if title else ""}</a></li>' for to, pic, name, title, film, css in rows)
+        return f'<div class="places"><h3>{w[album["places_word"]].format(n=len(rows))}</h3><ol class="strip {album["places"]}">{cells}</ol></div>\n'
+
+    def play(self, album, lang):
+        w, p = WORDS[lang], album.get("play")
+        if not p:
+            return ""
+        minutes = self.night.minutes(0) if p.get("sound") == "set" else p["minutes"]
+        what = f'data-sound="{esc(self.night.media["src"])}"' if p.get("sound") == "set" else f'data-loud="{esc(p["film"])}"'
+        return (f'<button class="play" type="button" {what} data-pause="{w["pause"]}" aria-pressed="false" hidden><i aria-hidden="true"></i><span><b>{w[album["play_word"]]}</b><small>{w["minutes"].format(m=minutes)}</small></span></button>')
+
+    def album(self, album, lang, k):
+        w, to = WORDS[lang], at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
+        size = "first" if k == 0 else "large" if k < 3 else "less"
+        kind, picture = self.picture(album, lang, k == 0)
+        quiet = album.get("play", {}).get("quiet")
+        film = f' data-film="{quiet}" data-from="{album["play"]["from"]}"' if quiet else ""
+        snow = '<canvas class="snow" aria-hidden="true"></canvas>\n' if album.get("moves") == "snow" else ""
+        return f'''<section class="al {size} {album["look"]["type"]} has-{kind}" id="{album["id"]}"><a class="beside" href="{to}" tabindex="-1" aria-hidden="true"></a>{snow}<a class="key" href="{to}" tabindex="-1" aria-hidden="true"{film}>{picture}</a>
+<div class="say"><p class="when">{esc(album["kind"][lang])}<span aria-hidden="true"> · </span><time datetime="{album["date"]}">{day(album["date"], lang)}</time></p>
+<h2 lang="en"><a href="{to}">{nb.kept(album["name"])}</a></h2>
+<p class="line">{self.line(album, lang)}</p>
+<p class="do">{self.play(album, lang)}<a class="open" href="{to}">{w[album["open_word"]]}</a></p></div>
+{self.places(album, lang) if k < 3 else ""}</section>
+'''
+
+    def home(self, lang):
+        w, albums = WORDS[lang], self.albums
+        many = [self.album(a, lang, k) for k, a in enumerate(albums)]
+        rest = f'<div class="more">{"".join(many[3:])}</div>\n' if len(many) > 3 else ""
+        four = "".join(f'<li>{self.product(p, lang, "h3", False)}</li>' for p in self.shown())
+        main = f'''<h1 class="sr">Latent Heinzels</h1>
+{"".join(many[:3])}{rest}<section class="bnd" id="the-band"><a class="four" href="{at(lang, "band")}" tabindex="-1" aria-hidden="true">{twofold("band-p.webp", "band-d.webp", w["four_alt"])}</a>
+<div><h2>{CAST[lang]["groups"][0]["title"]}</h2><p>{w["tale"]}</p><p class="do"><a class="open" href="{at(lang, "band")}">{w["meet"]}</a></p></div></section>
+''' + (f'''<section class="shop" id="things"><h2>{w["merch"]}</h2><ul class="goods row">{four}</ul><p class="do"><a class="open" href="{at(lang, "merch")}">{w["all_merch"]}</a></p></section>
+''' if four else "")
+        return self.page(lang, "home", w["title"], w["line"], "assets/band.jpg", self.graph(lang, "home", w["line"], True), "home", main)
+
+    # ----- the band -----
+    def person(self, p, tag="h4"):
+        motto = f'<p class="motto">{p["motto"]}</p>' if p["motto"] else ""
+        return f'<{tag}>{p["name"]} <small>{p["role"]}</small></{tag}>{motto}' + "".join(f"<p>{x}</p>" for x in p["text"])
+
+    def band(self, lang):
+        w, c = WORDS[lang], CAST[lang]
+        first, *others = c["groups"]
+        four = ""
+        for p, plays in zip(first["people"], c["plays"], strict=True):
+            name = p["id"].removeprefix("cast-")
+            motto = f'<p class="motto">{p["motto"]}</p>' if p["motto"] else ""
+            four += f'<li id="{p["id"]}">{img(name + ".webp", p["name"], eager=name == "helmi")}<div><h3>{p["name"]}</h3><p class="plays">{plays}</p>{motto}{"".join(f"<p>{x}</p>" for x in p["text"])}</div></li>'
+        groups = "".join(f'<details class="group"><summary><h3 id="{g["id"]}">{g["title"]}<i>{len(g["people"])}</i></h3></summary>{f"<p class={chr(34)}intro{chr(34)}>{g["intro"]}</p>" if g["intro"] else ""}<ul class="cast">'
+                         + "".join(f'<li id="{p["id"]}">{self.person(p)}</li>' for p in g["people"]) + "</ul></details>\n" for g in others)
+        h, pair = c["helmi"], ""
+        his = re.search(r'<a [^>]+>', c["pair"][0]["caption"])[0]
+        for face, person, link in (("helmut-0205d232", c["pair"][0], his), ("helmi-5bd79bd4", c["pair"][1], '<a href="#helmi">')):
+            words = re.sub(r"<[^>]+>", "", person["caption"])
+            pair += (f'<figure>{link}<picture><source type="image/webp" srcset="/assets/about/{face}.webp"><img src="/assets/about/{face}.jpg" width="400" height="400" loading="lazy" decoding="async" alt="{person["alt"]}"></picture></a>'
+                     f'<figcaption>{link}{words}</a></figcaption></figure>')
+        main = f'''<section class="four-of-us" id="band"><h1 id="cast-band">{first["title"]}</h1><p class="felt">{w["felt"]}</p><ul class="faces">{four}</ul></section>
+<section class="story" id="helmi"><h2>{h["title"]}</h2><p class="motto">{h["motto"]}</p><div>{"".join(f"<p>{x}</p>" for x in h["text"])}<p class="hobby">{c["hobby"]}</p></div></section>
+<section class="everybody" id="crew"><h2 id="cast">{c["cast"]}</h2>{groups}</section>
+<section class="who" id="about"><h2>{w["who_h"]}</h2><div class="pair">{pair}</div><div class="said"><p id="saga">{w["tale"]}</p><p>{c["who"]}</p><p class="quiet"><a href="{at(lang, "making")}">{w["making"]}</a></p></div></section>
+'''
+        return self.page(lang, "band", w["band_title"], w["band_line"], "assets/band.jpg", self.graph(lang, "band", w["band_line"]), "band", main)
+
+    # ----- merch -----
+    def shown(self):
+        """Four things for the front page, of different kinds."""
+        kinds, four = set(), []
+        for p in merch.products():
+            if p["product"] not in kinds:
+                kinds.add(p["product"])
+                four.append(p)
+        return four[:4]
+
+    def product(self, p, lang, tag, price=True):
+        t = self.t[lang]
+        cost = f'<span class="price">{"<span>" + t("from") + "</span> " if p.get("from") else ""}<span>{t("about")}</span> <span class="eur">€{html.escape(p["eur"])}</span></span>' if price else ""
+        return merch.localised(f'<a href="{merch.SHOP}{p["id"]}/"><img src="/assets/merch/{p["image"]["src"]}" width="{p["image"]["width"]}" height="{p["image"]["height"]}" loading="lazy" decoding="async" alt=""><{tag} lang="en">{html.escape(p["title"])}</{tag}>{cost}</a>', lang)
+
+    def merch(self, lang):
+        w, t, left = WORDS[lang], self.t[lang], merch.products()
+        groups = []
+        for a in self.albums:
+            its = [p for p in left if a.get("merch") and p["id"].endswith(a["merch"])]
+            left = [p for p in left if p not in its]
+            groups += [(a["name"], ' lang="en"', its)] if its else []
+        groups += [(w["of_band"], "", left)] if left else []
+        shelves = "".join(f'<section class="shelf"><h2{own}>{esc(name)}</h2><ul class="goods n{len(its)}">{"".join(f"<li>{self.product(p, lang, "h3")}</li>" for p in its)}</ul></section>\n' for name, own, its in groups)
+        note = t("Prices in euros include 19% German VAT; shipping is extra. Other countries’ VAT differs; the total at the checkout counts.")
+        main = (f'<section class="opening"><h1>{w["merch"]}</h1><p class="felt">{t("Souvenirs from our journey to the singularity.")}</p></section>\n{shelves}'
+                + (f'<section class="after"><p>{note}</p>' if groups else '<section class="after">') + merch.localised(f'<p class="do"><a class="open" href="{merch.SHOP}#latent-heinzels">{w["all_shop"]}</a></p></section>\n', lang))
+        return self.page(lang, "merch", w["merch_title"], t("Souvenirs from our journey to the singularity."), "assets/band.jpg", self.graph(lang, "merch", ""), "merch", main)
+
+    # ----- for search engines -----
+    def graph(self, lang, key, line, albums=False):
+        band = {"@type": "MusicGroup", "@id": f"{SITE}/#band", "name": "Latent Heinzels", "url": f"{SITE}/"}
+        out = [{"@type": "WebSite", "@id": f"{SITE}{at(lang, 'home')}#website", "url": f"{SITE}{at(lang, 'home')}", "name": "Latent Heinzels", "inLanguage": self.night.ui[lang]["lang"], "publisher": {"@id": band["@id"]}}]
+        if albums:
+            band |= {"description": line, "image": f"{SITE}/assets/band.jpg", "logo": f"{SITE}/icon-512.png", "sameAs": [u for _, u in CHANNELS]}
+        out.append(band)
+        for a in self.albums if albums else ():
+            out.append({"@type": "MusicAlbum", "@id": f"{SITE}/#album" if a["id"] == "electric-snow" else f"{SITE}/#{a['id']}", "name": a["name"], "url": f"{SITE}{at(lang, a['address']) if a['address'] in TABLE['addresses'] else '/'}", "byArtist": {"@id": band["@id"]},
+                        "datePublished": a["date"], "image": SITE + a["cover"], "numTracks": len(self.night.tracks) if a["tracks"] == "nights" else a["tracks"]})
+        return out
+
+
+def colours(albums):
+    rules = ["/* Written by home/build.py from home/albums.json: each album's own colours. */"]
+    rules += [f'#{a["id"]} {{ ' + " ".join(f'--{k}: {a["look"][k]};' for k in ("ground", "deep", "ink", "soft", "accent")) + " }" for a in albums]
+    rules += [f".strip .e{n} img, .strip .e{n} video {{ object-position: {x}% 50%; }}" for n, x in EYE.items()]
+    return "\n".join(rules) + "\n"
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("out", type=Path)
+    a.add_argument("media", type=Path)
+    a.add_argument("--also", type=Path, help="a file with further invented albums, to try the template; never for the site")
+    o = a.parse_args()
+    night = nb.Simple(nb.media_of(o.media))
+    albums = ALBUMS + (json.loads(o.also.read_text(encoding="utf-8")) if o.also else [])
+    pages = Pages(night, albums)
+    css = colours(albums)
+    pages.colours = "?v=" + hashlib.sha256(css.encode()).hexdigest()[:8]
+    pages.t = {"en": lambda x: x} | {lang: json.loads((ROOT / f"i18n/{lang}.merch.json").read_text(encoding="utf-8")).__getitem__ for lang in ORDER[1:]}
+    o.out.mkdir(parents=True, exist_ok=True)
+    (o.out / "albums.css").write_text(css, encoding="utf-8")
+    for lang in ORDER:
+        night.use(lang)
+        for key, page in (("home", pages.home), ("band", pages.band), ("merch", pages.merch)):
+            file = o.out / at(lang, key).strip("/") / "index.html"
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(page(lang), encoding="utf-8")
+    print("front page,", path("band"), path("merch"), "in", len(ORDER), "languages;", len(albums), "albums")
+
+
+if __name__ == "__main__":
+    main()

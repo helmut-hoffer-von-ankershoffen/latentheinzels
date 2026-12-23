@@ -1,0 +1,64 @@
+/* Those who point to the play button while no music plays (nudge.js). First the small ones with their arrow, at the end Guardrail's hand.
+   The small one who points to the play button while nobody hears the music (nudge.js). He keeps to the 72 pixels above the bar, and four of them, where the line
+   of the set is, stay free. */
+.nudge { --tall: 56px; position: fixed; z-index: 13; display: flex; align-items: flex-end; max-width: var(--room, 100vw); height: calc(var(--tall) + 4px); padding-bottom: 4px; box-sizing: border-box; pointer-events: none; }
+.nu-arrow { flex: none; align-self: flex-end; width: 33px; height: 44px; margin-right: 1px; fill: none; stroke: var(--topic, #ff9440); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .2s; }
+.nu-arrow path:first-child { stroke: rgba(10,8,9,.8); stroke-width: 8.5; }
+.nu-lane, .nu-way, .nu-nod { display: block; flex: none; }
+.below .nu-lane { clip-path: inset(-8px -60px -4px); } /* out from behind the bar */
+.nu-way { transform: translateX(105vw); transition: transform 1.4s cubic-bezier(.5, 0, .9, .6); }
+.nudge.below .nu-way { transform: translateY(110%); }
+.nudge.on .nu-way { transform: none; transition: transform 1.7s cubic-bezier(.15, .6, .3, 1); }
+/* one nod to a beat, 129 to the minute; from beat to beat he leans to the other side */
+.nu-nod { transform-origin: 50% 100%; animation: nu-nod .9302326s infinite; }
+@keyframes nu-nod { 0%, 100% { transform: translateY(3px) rotate(-1.5deg); animation-timing-function: ease-out; } 30% { transform: rotate(0); animation-timing-function: ease-in; } 50% { transform: translateY(3px) rotate(2deg); animation-timing-function: ease-out; } 80% { transform: rotate(0); animation-timing-function: ease-in; } }
+.nu-nod img { display: block; width: auto; height: var(--tall); max-width: none; transform: scaleX(-1); filter: brightness(1.3) drop-shadow(0 0 1px rgba(255,236,214,.75)) drop-shadow(0 0 1px rgba(255,236,214,.4)) drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
+.nu-say { flex: 0 1 auto; align-self: center; min-width: 0; margin-left: 8px; padding: 8px 40px 8px 12px; background: rgba(12,10,11,.84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); color: #fff; font: 700 15px/18px Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; text-wrap: balance; opacity: 0; transition: opacity .2s; }
+.nudge.on :is(.nu-arrow, .nu-say) { opacity: 1; transition: opacity .3s 1.5s; }
+.nudge button { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nudge.on button { pointer-events: auto; }
+.nu-go { inset: 0 36px 8px 0; }
+.nu-off { top: 0; right: 0; bottom: 8px; display: grid; place-items: center; width: 40px; }
+.nu-off svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+.nudge.on .nu-off svg { opacity: .85; transition: opacity .3s 1.5s; }
+/* the play button on the right: everything the other way round */
+.nudge.turned { flex-direction: row-reverse; }
+.turned .nu-arrow { transform: scaleX(-1); }
+.turned .nu-nod img { transform: none; }
+.nudge.turned.right:not(.on) .nu-way { transform: translateX(-105vw); }
+.turned .nu-say { margin: 0 8px 0 0; padding: 8px 12px 8px 40px; }
+.turned .nu-go { inset: 0 0 8px 36px; }
+.turned .nu-off { right: auto; left: 0; }
+@media (hover: hover) { .nudge.on .nu-off:hover svg { opacity: 1; stroke-width: 3; } }
+@media (min-width: 861px) and (min-height: 521px), (min-width: 961px) {
+  .nudge { --tall: 68px; }
+  .nu-arrow { width: 40px; height: 52px; }
+  .nu-say { margin-left: 10px; padding: 12px 44px 12px 16px; font-size: 17px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .nudge .nu-way { transform: none; transition: none; } .nudge .nu-nod { animation: none; } .nudge :is(.nu-arrow, .nu-say, .nu-off svg) { transition: none !important; } .nudge:not(.on) { display: none; } }
+
+/* ----- Guardrail's hand: the box is one point, where the fingertip stands ----- */
+.nudge.hand { --big: 116px; display: block; width: 0; height: 0; max-width: none; padding: 0; }
+.hand .nu-way { position: absolute; width: 0; height: 0; transition: transform 1.1s cubic-bezier(.5, 0, .9, .6); }
+.hand.on .nu-way { transition: transform 1.6s cubic-bezier(.15, .6, .3, 1); }
+.nudge.hand.above .nu-way { transform: translate(60px, -105vh); }
+.nudge.hand.along .nu-way { transform: translate(105vw, -14px); }
+.nudge.hand.corner .nu-way { transform: translate(-60px, calc(var(--big) + 90px)) rotate(14deg); }
+.nudge.hand.on .nu-way { transform: none; }
+.nu-aim { display: block; width: 0; height: 0; transition: transform .5s cubic-bezier(.5, 0, .2, 1); }
+.errs .nu-aim { transform: translate(min(24vw, 128px), -10px) rotate(5deg); } /* first beside it */
+.nudge .nu-point { top: auto; right: auto; left: calc(var(--big) * -.014); bottom: calc(var(--big) * -.022); display: block; width: var(--big); transform-origin: 90% 10%; }
+.nu-point img { display: block; width: 100%; height: auto; max-width: none; filter: drop-shadow(0 0 1px rgba(255,236,214,.5)) drop-shadow(0 3px 7px rgba(0,0,0,.5)); -webkit-user-drag: none; }
+.hand .nu-say { position: absolute; left: calc(var(--big) * .86); bottom: calc(var(--big) * .66); display: flex; align-items: stretch; width: max-content; max-width: calc(var(--room, 100vw) - var(--big) * .86); min-height: 40px; margin: 0; padding: 0; opacity: 0; transition: opacity .2s; }
+.nudge.hand.on .nu-say { opacity: 0; transition: opacity .2s; }
+.nudge.hand.on.there .nu-say { opacity: 1; transition: opacity .3s; }
+.nudge.hand:not(.there) .nu-say button { pointer-events: none; }
+.hand .nu-say button { position: static; }
+.nudge.hand .nu-say .nu-go { padding: 8px 2px 8px 13px; font: inherit; text-align: left; text-wrap: balance; }
+.nudge.hand .nu-off { flex: none; width: 40px; }
+.nudge.hand.on .nu-off svg { opacity: .85; transition: none; }
+@media (min-width: 861px) and (min-height: 521px), (min-width: 961px) {
+  .nudge.hand { --big: 180px; }
+  .hand .nu-say { min-height: 46px; } .nudge.hand .nu-say .nu-go { padding: 12px 2px 12px 17px; } .nudge.hand .nu-off { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .nudge.hand .nu-way { transform: none; } .nudge.hand :is(.nu-way, .nu-aim, .nu-say) { transition: none !important; } }

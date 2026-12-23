@@ -1,0 +1,4529 @@
+{
+ "0": [
+  {
+   "id": "metr",
+   "type": "line",
+   "after": {
+    "en": "Why 2027 is different from 2026.",
+    "de": "Warum 2027 anders ist als 2026.",
+    "fr": "Ce qui distingue 2027 de 2026.",
+    "zh": "2027年和2026年有什么不同？"
+   },
+   "title": {
+    "en": "In a little over two years the tasks that AI gets half right grew from minutes to a working week.",
+    "de": "In gut zwei Jahren sind die Aufgaben, die KI zur Hälfte richtig löst, von Minuten auf eine Arbeitswoche gewachsen.",
+    "fr": "En un peu plus de deux ans, les tâches que l’IA réussit une fois sur deux sont passées de quelques minutes à une semaine de travail.",
+    "zh": "两年多一点，AI能做对一半的任务，从几分钟长到了一个工作周。"
+   },
+   "unit": {
+    "en": "How long a skilled person needs for such a task at a computer. Upwards it multiplies: each line stands for four to eight times as much as the one below.",
+    "de": "So lange braucht ein geübter Mensch für eine solche Aufgabe am Computer. Nach oben wird malgenommen: Jede Linie steht für das Vier- bis Achtfache der Linie darunter.",
+    "fr": "Le temps qu’il faut à une personne qualifiée pour une telle tâche à l’ordinateur. Vers le haut, on multiplie : chaque ligne vaut quatre à huit fois celle du dessous.",
+    "zh": "一个熟练的人在电脑上做这样一件任务要多久。往上是成倍增加：每条线是下面一条的四到八倍。"
+   },
+   "scale": "log",
+   "x": [
+    "2024-05-13",
+    "2027-12-31"
+   ],
+   "y": [
+    0.028,
+    4000
+   ],
+   "height": 372,
+   "rows": [
+    {
+     "value": 1,
+     "label": {
+      "en": "an hour",
+      "de": "eine Stunde",
+      "fr": "une heure",
+      "zh": "一小时"
+     }
+    },
+    {
+     "value": 8,
+     "label": {
+      "en": "a working day, 8 hours",
+      "de": "ein Arbeitstag, 8 Stunden",
+      "fr": "une journée, 8 heures",
+      "zh": "一个工作日，8小时"
+     }
+    },
+    {
+     "value": 40,
+     "label": {
+      "en": "a week, 40 hours",
+      "de": "eine Woche, 40 Stunden",
+      "fr": "une semaine, 40 heures",
+      "zh": "一周，40小时"
+     }
+    },
+    {
+     "value": 167,
+     "label": {
+      "en": "a month, 167 hours",
+      "de": "ein Monat, 167 Stunden",
+      "fr": "un mois, 167 heures",
+      "zh": "一个月，167小时"
+     }
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2025-01-01",
+     "label": "2025"
+    },
+    {
+     "date": "2026-01-01",
+     "label": "2026"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "2027"
+    },
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    }
+   ],
+   "words": [
+    {
+     "date": "2026-09-03",
+     "value": 2645,
+     "anchor": "end",
+     "dx": -9,
+     "dy": 5,
+     "class": "s",
+     "lines": [
+      {
+       "en": "METR’s range:",
+       "de": "METRs Spanne:",
+       "fr": "la fourchette de METR :",
+       "zh": "METR 给的范围："
+      },
+      {
+       "en": "13 to 2,645 hours",
+       "de": "13 bis 2.645 Stunden",
+       "fr": "13 à 2 645 heures",
+       "zh": "13至2,645小时"
+      }
+     ]
+    }
+   ],
+   "points": [
+    {
+     "date": "2024-05-13",
+     "value": 0.1185,
+     "text": {
+      "en": "7 minutes",
+      "de": "7 Minuten",
+      "fr": "7 minutes",
+      "zh": "7分钟"
+     },
+     "low": 0.0636,
+     "high": 0.2255,
+     "range": {
+      "en": "METR: 4 to 14 minutes",
+      "de": "METR: 4 bis 14 Minuten",
+      "fr": "METR : 4 à 14 minutes",
+      "zh": "METR：4至14分钟"
+     },
+     "name": "GPT-4o",
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": 11,
+      "dy": 20
+     }
+    },
+    {
+     "date": "2024-12-05",
+     "value": 0.5875,
+     "text": {
+      "en": "35 minutes",
+      "de": "35 Minuten",
+      "fr": "35 minutes",
+      "zh": "35分钟"
+     },
+     "low": 0.2611,
+     "high": 1.1012,
+     "range": {
+      "en": "METR: 16 minutes to 1.1 hours",
+      "de": "METR: 16 Minuten bis 1,1 Stunden",
+      "fr": "METR : 16 minutes à 1,1 heure",
+      "zh": "METR：16分钟至1.1小时"
+     },
+     "name": "o1",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-08-07",
+     "value": 3.0093,
+     "text": {
+      "en": "3 hours",
+      "de": "3 Stunden",
+      "fr": "3 heures",
+      "zh": "3小时"
+     },
+     "low": 1.6313,
+     "high": 5.5743,
+     "range": {
+      "en": "METR: 1.6 to 5.6 hours",
+      "de": "METR: 1,6 bis 5,6 Stunden",
+      "fr": "METR : 1,6 à 5,6 heures",
+      "zh": "METR：1.6至5.6小时"
+     },
+     "name": "GPT-5",
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": 12,
+      "dy": 20
+     }
+    },
+    {
+     "date": "2025-11-24",
+     "value": 4.5896,
+     "text": {
+      "en": "4.6 hours",
+      "de": "4,6 Stunden",
+      "fr": "4,6 heures",
+      "zh": "4.6小时"
+     },
+     "low": 2.4113,
+     "high": 8.5164,
+     "range": {
+      "en": "METR: 2.4 to 8.5 hours",
+      "de": "METR: 2,4 bis 8,5 Stunden",
+      "fr": "METR : 2,4 à 8,5 heures",
+      "zh": "METR：2.4至8.5小时"
+     },
+     "name": "Claude Opus 4.5",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-02-05",
+     "value": 6.4008,
+     "text": {
+      "en": "6.4 hours",
+      "de": "6,4 Stunden",
+      "fr": "6,4 heures",
+      "zh": "6.4小时"
+     },
+     "low": 3.223,
+     "high": 12.1598,
+     "range": {
+      "en": "METR: 3.2 to 12 hours",
+      "de": "METR: 3,2 bis 12 Stunden",
+      "fr": "METR : 3,2 à 12 heures",
+      "zh": "METR：3.2至12小时"
+     },
+     "name": "Claude Opus 4.6",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-04-16",
+     "value": 8.3828,
+     "text": {
+      "en": "8.4 hours",
+      "de": "8,4 Stunden",
+      "fr": "8,4 heures",
+      "zh": "8.4小时"
+     },
+     "low": 4.2989,
+     "high": 15.6268,
+     "range": {
+      "en": "METR: 4.3 to 16 hours",
+      "de": "METR: 4,3 bis 16 Stunden",
+      "fr": "METR : 4,3 à 16 heures",
+      "zh": "METR：4.3至16小时"
+     },
+     "name": "Claude Opus 4.7",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-04-23",
+     "value": 11.0724,
+     "text": {
+      "en": "11 hours",
+      "de": "11 Stunden",
+      "fr": "11 heures",
+      "zh": "11小时"
+     },
+     "low": 6.0983,
+     "high": 18.6067,
+     "range": {
+      "en": "METR: 6.1 to 19 hours",
+      "de": "METR: 6,1 bis 19 Stunden",
+      "fr": "METR : 6,1 à 19 heures",
+      "zh": "METR：6.1至19小时"
+     },
+     "name": "GPT-5.5",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-05-28",
+     "value": 11.8436,
+     "text": {
+      "en": "12 hours",
+      "de": "12 Stunden",
+      "fr": "12 heures",
+      "zh": "12小时"
+     },
+     "low": 6.1151,
+     "high": 21.1357,
+     "range": {
+      "en": "METR: 6.1 to 21 hours",
+      "de": "METR: 6,1 bis 21 Stunden",
+      "fr": "METR : 6,1 à 21 heures",
+      "zh": "METR：6.1至21小时"
+     },
+     "name": "Claude Opus 4.8",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-06-09",
+     "value": 15.579,
+     "text": {
+      "en": "16 hours",
+      "de": "16 Stunden",
+      "fr": "16 heures",
+      "zh": "16小时"
+     },
+     "low": 8.914,
+     "high": 32.3217,
+     "range": {
+      "en": "METR: 8.9 to 32 hours",
+      "de": "METR: 8,9 bis 32 Stunden",
+      "fr": "METR : 8,9 à 32 heures",
+      "zh": "METR：8.9至32小时"
+     },
+     "name": "Claude Fable 5",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-07-24",
+     "value": 19.9135,
+     "text": {
+      "en": "20 hours",
+      "de": "20 Stunden",
+      "fr": "20 heures",
+      "zh": "20小时"
+     },
+     "low": 9.4465,
+     "high": 86.2472,
+     "range": {
+      "en": "METR: 9.4 to 86 hours",
+      "de": "METR: 9,4 bis 86 Stunden",
+      "fr": "METR : 9,4 à 86 heures",
+      "zh": "METR：9.4至86小时"
+     },
+     "name": "Claude Opus 5",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-09-01",
+     "value": 30.2148,
+     "text": {
+      "en": "30 hours",
+      "de": "30 Stunden",
+      "fr": "30 heures",
+      "zh": "30小时"
+     },
+     "low": 11.9791,
+     "high": 307.735,
+     "range": {
+      "en": "METR: 12 to 308 hours",
+      "de": "METR: 12 bis 308 Stunden",
+      "fr": "METR : 12 à 308 heures",
+      "zh": "METR：12至308小时"
+     },
+     "name": "Claude Fable 5.1",
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-09-03",
+     "value": 40.2722,
+     "text": {
+      "en": "40 hours",
+      "de": "40 Stunden",
+      "fr": "40 heures",
+      "zh": "40小时"
+     },
+     "low": 13.1919,
+     "high": 2645.0167,
+     "range": {
+      "en": "METR: 13 to 2,645 hours",
+      "de": "METR: 13 bis 2.645 Stunden",
+      "fr": "METR : 13 à 2 645 heures",
+      "zh": "METR：13至2,645小时"
+     },
+     "name": "GPT-6 Astra",
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": 11,
+      "dy": 26
+     }
+    },
+    {
+     "date": "2027-12-31",
+     "value": 167,
+     "dir": "up",
+     "text": {
+      "en": "at least 167 hours",
+      "de": "mindestens 167 Stunden",
+      "fr": "au moins 167 heures",
+      "zh": "至少167小时"
+     },
+     "kind": "bet",
+     "sure": 70,
+     "source": 0,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -66,
+      "lines": [
+       {
+        "en": "167 hours",
+        "de": "167 Stunden",
+        "fr": "167 heures",
+        "zh": "167小时"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "70 percent",
+        "de": "70 Prozent",
+        "fr": "70 %",
+        "zh": "70%"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "The thin upright lines are METR’s 95 percent range; at the end it is very wide. Each point stands on the day the AI came out. METR published all of them on 20 November 2026. The one hour of March 2025 in the text comes from an older set of tasks.",
+    "de": "Die dünnen senkrechten Striche sind METRs Spanne von 95 Prozent; am Ende ist sie sehr breit. Jeder Punkt steht an dem Tag, an dem die KI herauskam. Veröffentlicht hat METR sie alle am 20. November 2026. Die eine Stunde vom März 2025 im Text stammt aus einer älteren Sammlung von Aufgaben.",
+    "fr": "Les traits verticaux fins sont la fourchette à 95 % de METR ; à la fin, elle est très large. Chaque point est placé au jour de sortie de l’IA. METR les a tous publiés le 20 novembre 2026. L’heure de mars 2025 dans le texte vient d’une série de tâches plus ancienne.",
+    "zh": "细竖线是 METR 的95%范围；到最后，范围非常宽。每个点放在那个AI发布的日子。METR 在2026年11月20日一起公布了这些数字。正文里2025年3月的“一小时”，来自更早的一套任务。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "METR, 20 November 2026",
+      "de": "METR, 20. November 2026",
+      "fr": "METR, 20 novembre 2026",
+      "zh": "METR，2026年11月20日"
+     },
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "type": "dates",
+   "after": {
+    "en": "What ten years in one would mean.",
+    "de": "Was wäre, wenn zehn Jahre in eines passten?",
+    "fr": "Ce que donneraient dix ans en un.",
+    "zh": "一年抵十年，意味着什么？"
+   },
+   "skip": 1,
+   "title": {
+    "en": "What careful people expect between 2032 and 2040, we believe AI is ready for at the end of 2027.",
+    "de": "Was sorgfältige Leute zwischen 2032 und 2040 erwarten, dafür ist KI, so glauben wir, Ende 2027 bereit.",
+    "fr": "Ce que des gens prudents attendent entre 2032 et 2040, nous croyons l’IA prête à le faire fin 2027.",
+    "zh": "谨慎的人估计要到2032年至2040年的事，我们相信AI在2027年底就准备好了。"
+   },
+   "unit": {
+    "en": "Every line begins on New Year’s Eve 2027. The longer it is, the further away the date.",
+    "de": "Jede Linie beginnt an Silvester 2027. Je länger sie ist, desto weiter weg ist das Datum.",
+    "fr": "Chaque ligne part de la Saint-Sylvestre 2027. Plus elle est longue, plus la date est loin.",
+    "zh": "每条线都从2027年跨年夜开始。线越长，日子越远。"
+   },
+   "x": [
+    "2026-01-01",
+    "2041-06-30"
+   ],
+   "ticks": [
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    },
+    {
+     "date": "2032-01-01"
+    },
+    {
+     "date": "2035-12-31",
+     "label": "2035"
+    },
+    {
+     "date": "2040-12-31",
+     "label": "2040"
+    }
+   ],
+   "points": [
+    {
+     "who": {
+      "en": "We:",
+      "de": "Wir:",
+      "fr": "Nous :",
+      "zh": "我们："
+     },
+     "label": {
+      "en": "AI is ready for its part in all of this",
+      "de": "KI ist für ihren Teil an all dem bereit",
+      "fr": "l’IA est prête à faire sa part dans tout cela",
+      "zh": "这一切里该由AI做的那部分，它都准备好了"
+     },
+     "date": "2027-12-31",
+     "text": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     },
+     "kind": "bet",
+     "more": {
+      "en": "our conviction, not measured",
+      "de": "unsere Überzeugung, nicht gemessen",
+      "fr": "notre conviction, pas une mesure",
+      "zh": "我们相信的，不是量出来的"
+     }
+    },
+    {
+     "who": "NASA:",
+     "label": {
+      "en": "a base on the Moon",
+      "de": "eine Basis auf dem Mond",
+      "fr": "une base sur la Lune",
+      "zh": "在月球上建一座基地"
+     },
+     "date": "2032-01-01",
+     "open": 1,
+     "text": {
+      "en": "from 2032",
+      "de": "ab 2032",
+      "fr": "à partir de 2032",
+      "zh": "2032年起"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0
+    },
+    {
+     "who": "MIDiA:",
+     "label": {
+      "en": "38 of every 100 dollars for music tools go to AI",
+      "de": "38 von je 100 Dollar für Musikprogramme gehen an KI",
+      "fr": "38 dollars sur 100 dépensés en outils de musique vont à l’IA",
+      "zh": "音乐工具的钱，每100美元有38美元归AI"
+     },
+     "date": "2033-12-31",
+     "text": {
+      "en": "by 2033",
+      "de": "bis 2033",
+      "fr": "d’ici 2033",
+      "zh": "到2033年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 1
+    },
+    {
+     "who": {
+      "en": "American statistics office:",
+      "de": "Amerikas Statistikamt:",
+      "fr": "Office américain des statistiques :",
+      "zh": "美国统计部门："
+     },
+     "label": {
+      "en": "half a million fewer office jobs",
+      "de": "eine halbe Million Bürostellen weniger",
+      "fr": "un demi-million d’emplois de bureau en moins",
+      "zh": "办公室岗位减少五十万个"
+     },
+     "date": "2035-12-31",
+     "text": {
+      "en": "by 2035",
+      "de": "bis 2035",
+      "fr": "d’ici 2035",
+      "zh": "到2035年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 2
+    },
+    {
+     "who": "BCG:",
+     "label": {
+      "en": "120,000 taxis without a driver in Europe",
+      "de": "120.000 Taxis ohne Fahrer in Europa",
+      "fr": "120 000 taxis sans chauffeur en Europe",
+      "zh": "欧洲有12万辆无人驾驶出租车"
+     },
+     "date": "2035-12-31",
+     "text": {
+      "en": "by 2035",
+      "de": "bis 2035",
+      "fr": "d’ici 2035",
+      "zh": "到2035年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 3
+    },
+    {
+     "who": "Tieto:",
+     "label": {
+      "en": "AI alone does 17.50 of every 100 euros of online shopping in Europe’s big markets",
+      "de": "KI allein gibt in Europas großen Märkten 17,50 von je 100 Euro beim Online-Einkauf aus",
+      "fr": "l’IA fait seule 17,50 euros sur 100 d’achats en ligne sur les grands marchés d’Europe",
+      "zh": "欧洲几个大市场的网购，每100欧元有17.5欧元是AI自己花的"
+     },
+     "date": "2035-12-31",
+     "text": {
+      "en": "by 2035",
+      "de": "bis 2035",
+      "fr": "d’ici 2035",
+      "zh": "到2035年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 4
+    },
+    {
+     "who": {
+      "en": "American energy department:",
+      "de": "Amerikas Energieministerium:",
+      "fr": "Ministère américain de l’Énergie :",
+      "zh": "美国能源部："
+     },
+     "label": {
+      "en": "power from fusion",
+      "de": "Strom aus Fusion",
+      "fr": "de l’électricité de fusion",
+      "zh": "核聚变的电"
+     },
+     "date": "2034-01-01",
+     "until": "2036-12-31",
+     "text": {
+      "en": "mid-2030s",
+      "de": "Mitte der 2030er",
+      "fr": "milieu des années 2030",
+      "zh": "2030年代中期"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 5
+    },
+    {
+     "who": "IDTechEx:",
+     "label": {
+      "en": "robots in many homes",
+      "de": "Roboter in vielen Wohnungen",
+      "fr": "des robots dans beaucoup de maisons",
+      "zh": "机器人走进许多家庭"
+     },
+     "date": "2035-12-31",
+     "open": 1,
+     "text": {
+      "en": "after 2035",
+      "de": "nach 2035",
+      "fr": "après 2035",
+      "zh": "2035年以后"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 6
+    },
+    {
+     "who": {
+      "en": "263 experts:",
+      "de": "263 Fachleute:",
+      "fr": "263 experts :",
+      "zh": "263位专家："
+     },
+     "label": {
+      "en": "three of ten American adults look for company in an AI every day",
+      "de": "drei von zehn erwachsenen Amerikanern suchen jeden Tag Gesellschaft bei einer KI",
+      "fr": "trois adultes américains sur dix cherchent chaque jour de la compagnie auprès d’une IA",
+      "zh": "每十个美国成年人有三个天天找AI做伴"
+     },
+     "date": "2040-12-31",
+     "text": {
+      "en": "by 2040",
+      "de": "bis 2040",
+      "fr": "d’ici 2040",
+      "zh": "到2040年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 7
+    },
+    {
+     "who": {
+      "en": "Fallen already, it seems:",
+      "de": "Offenbar schon überholt:",
+      "fr": "Déjà dépassée, semble-t-il :",
+      "zh": "看来已经提前到的："
+     },
+     "label": {
+      "en": "AI helps to solve one of the seven great puzzles of mathematics",
+      "de": "KI hilft, eines der sieben großen Rätsel der Mathematik zu lösen",
+      "fr": "l’IA aide à résoudre l’une des sept grandes énigmes des mathématiques",
+      "zh": "AI帮忙解决数学七大难题中的一个"
+     },
+     "date": "2040-12-31",
+     "came": "2026-09-08",
+     "text": {
+      "en": "2026, not 2040",
+      "de": "2026, nicht 2040",
+      "fr": "2026, pas 2040",
+      "zh": "2026年，不是2040年"
+     },
+     "more": {
+      "en": "mathematicians are still checking the first answers",
+      "de": "die Mathematiker prüfen die ersten Antworten noch",
+      "fr": "les mathématiciens vérifient encore les premières réponses",
+      "zh": "数学家们还在检验第一批答案"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 8
+    }
+   ],
+   "note": {
+    "en": "“By 2035” is drawn at the end of that year, “mid-2030s” from 2034 to 2036; that is our reading.",
+    "de": "„Bis 2035“ steht am Ende des Jahres, „Mitte der 2030er“ von 2034 bis 2036; so lesen wir es.",
+    "fr": "« D’ici 2035 » est placé à la fin de l’année, « milieu des années 2030 » de 2034 à 2036 ; c’est notre lecture.",
+    "zh": "“到2035年”画在那一年的年底，“2030年代中期”画成2034年至2036年；这是我们的理解。"
+   },
+   "sources": [
+    {
+     "name": "NASA",
+     "url": "https://www.nasa.gov/moonbase-phases/"
+    },
+    {
+     "name": "MIDiA",
+     "url": "https://www.midiaresearch.com/blog/the-future-of-the-music-creator-economy"
+    },
+    {
+     "name": "BLS",
+     "url": "https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm"
+    },
+    {
+     "name": "BCG",
+     "url": "https://www.bcg.com/publications/2026/here-at-last-the-evolution-of-the-robotaxi"
+    },
+    {
+     "name": "Tieto",
+     "url": "https://www.tieto.com/en/insights/2026/agentic-commerce-all-change-for-payments/"
+    },
+    {
+     "name": "DOE",
+     "url": "https://www.energy.gov/articles/energy-department-releases-finalized-fusion-science-and-technology-roadmap-accelerate"
+    },
+    {
+     "name": "IDTechEx",
+     "url": "https://www.idtechex.com/en/research-article/humanoid-robots-to-reach-nearly-us-30-billion-by-2036/34443"
+    },
+    {
+     "name": "LEAP",
+     "url": "https://leap.forecastingresearch.org/reports/wave3"
+    },
+    {
+     "name": {
+      "en": "LEAP, 2025",
+      "de": "LEAP, 2025",
+      "fr": "LEAP, 2025",
+      "zh": "LEAP，2025年"
+     },
+     "url": "https://forecastingresearch.substack.com/p/introducing-leap"
+    },
+    {
+     "name": "Clay Institute",
+     "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+    }
+   ]
+  }
+ ],
+ "1": [
+  {
+   "id": "feel",
+   "type": "bars",
+   "after": {
+    "en": "What do ten years in one mean here?",
+    "de": "Was heißt das hier, zehn Jahre in einem?",
+    "fr": "Dix ans en un, qu’est-ce que cela donnerait ici ?",
+    "zh": "在这件事上，一年抵十年意味着什么？"
+   },
+   "title": {
+    "en": "The further away the year, the more AI researchers think that an AI could feel something.",
+    "de": "Je weiter das Jahr weg ist, desto eher halten KI-Forscher eine KI für möglich, die etwas fühlt.",
+    "fr": "Plus l’année est lointaine, plus les chercheurs en IA croient possible une IA qui ressent quelque chose.",
+    "zh": "年份越远，AI研究者越觉得会有一个能感觉到什么的AI。"
+   },
+   "unit": {
+    "en": "How likely is it that such an AI exists by then? The middle answer of 582 AI researchers, asked in May 2024.",
+    "de": "Wie wahrscheinlich gibt es bis dahin eine solche KI? Die mittlere Antwort von 582 KI-Forschern, gefragt im Mai 2024.",
+    "fr": "Quelle est la probabilité qu’une telle IA existe d’ici là ? La réponse centrale de 582 chercheurs en IA, interrogés en mai 2024.",
+    "zh": "到那时有这样一个AI的可能性多大？582位AI研究者所给答案的中位数，2024年5月调查。"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "max": 100,
+   "points": [
+    {
+     "label": {
+      "en": "by 2024",
+      "de": "bis 2024",
+      "fr": "d’ici 2024",
+      "zh": "到2024年"
+     },
+     "value": 1,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "by 2034",
+      "de": "bis 2034",
+      "fr": "d’ici 2034",
+      "zh": "到2034年"
+     },
+     "value": 25,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "by 2100",
+      "de": "bis 2100",
+      "fr": "d’ici 2100",
+      "zh": "到2100年"
+     },
+     "value": 70,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0
+    }
+   ],
+   "note": {
+    "en": "838 people who are no researchers were asked as well. Their middle answers: 5, 30 and 60 percent. These are opinions; nobody has measured a feeling.",
+    "de": "Gefragt wurden auch 838 Leute, die keine Forscher sind. Ihre mittleren Antworten: 5, 30 und 60 Prozent. Das sind Meinungen; gemessen hat ein Gefühl noch niemand.",
+    "fr": "On a aussi interrogé 838 personnes qui ne sont pas chercheurs. Leurs réponses centrales : 5, 30 et 60 %. Ce sont des avis ; personne n’a mesuré un sentiment.",
+    "zh": "还问了838个不做研究的人，中位数是5%、30%和60%。这些都是看法；没有人量过感觉。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "survey of AI researchers, arXiv 2506.11945",
+      "de": "Umfrage unter KI-Forschern, arXiv 2506.11945",
+      "fr": "enquête auprès de chercheurs en IA, arXiv 2506.11945",
+      "zh": "AI研究者调查，arXiv 2506.11945"
+     },
+     "url": "https://arxiv.org/abs/2506.11945v1"
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "type": "squares",
+   "columns": 10,
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "In 14 of the 50 American states a chatbot has to say that it is not human.",
+    "de": "In 14 der 50 amerikanischen Bundesstaaten muss ein Chatbot sagen, dass er kein Mensch ist.",
+    "fr": "Dans 14 des 50 États américains, un chatbot doit dire qu’il n’est pas humain.",
+    "zh": "美国50个州里，有14个州要求聊天机器人说明自己不是人。"
+   },
+   "unit": {
+    "en": "One square is one state.",
+    "de": "Ein Quadrat ist ein Bundesstaat.",
+    "fr": "Un carré, c’est un État.",
+    "zh": "一格是一个州。"
+   },
+   "sets": [
+    {
+     "groups": [
+      {
+       "value": 14,
+       "kind": "measured",
+       "label": {
+        "en": "14 have such a law, December 2026",
+        "de": "14 haben so ein Gesetz, Dezember 2026",
+        "fr": "14 ont une telle loi, décembre 2026",
+        "zh": "14个州有这样的法律，2026年12月"
+       },
+       "source": 0
+      },
+      {
+       "value": 6,
+       "kind": "bet",
+       "sure": 75,
+       "label": {
+        "en": "at least 6 more by the end of 2027",
+        "de": "mindestens 6 mehr bis Ende 2027",
+        "fr": "au moins 6 de plus d’ici fin 2027",
+        "zh": "到2027年底至少再多6个"
+       }
+      },
+      {
+       "value": 30,
+       "kind": "open",
+       "label": {
+        "en": "30 others",
+        "de": "30 andere",
+        "fr": "30 autres",
+        "zh": "其他30个"
+       },
+       "source": 0
+      }
+     ]
+    }
+   ],
+   "note": {
+    "en": "The 14: California, Colorado, Connecticut, Georgia, Hawaii, Idaho, Iowa, Maine, Nebraska, New York, Oregon, Rhode Island, Utah, Washington.",
+    "de": "Die 14: Colorado, Connecticut, Georgia, Hawaii, Idaho, Iowa, Kalifornien, Maine, Nebraska, New York, Oregon, Rhode Island, Utah, Washington.",
+    "fr": "Les 14 : Californie, Colorado, Connecticut, Géorgie, Hawaï, Idaho, Iowa, Maine, Nebraska, New York, Oregon, Rhode Island, Utah, Washington.",
+    "zh": "这14个州：加利福尼亚、科罗拉多、康涅狄格、佐治亚、夏威夷、爱达荷、艾奥瓦、缅因、内布拉斯加、纽约、俄勒冈、罗得岛、犹他、华盛顿。"
+   },
+   "sources": [
+    {
+     "name": "Future of Privacy Forum",
+     "url": "https://fpf.org/2026-chatbot-legislation-tracker/"
+    }
+   ]
+  }
+ ],
+ "2": [
+  {
+   "id": "uber",
+   "type": "table",
+   "after": {
+    "en": "Being able to do it is one thing, being used is another.",
+    "de": "Etwas können ist das eine, benutzt werden das andere.",
+    "fr": "Savoir le faire, c’est une chose. Qu’on s’en serve, c’en est une autre.",
+    "zh": "有本事是一回事，有人用是另一回事。"
+   },
+   "title": {
+    "en": "In one week Uber handled 320 million rides and orders. AI agents booked four of the rides.",
+    "de": "In einer Woche liefen bei Uber 320 Millionen Fahrten und Bestellungen. KI-Agenten buchten vier der Fahrten.",
+    "fr": "En une semaine, Uber a traité 320 millions de courses et de commandes. Des agents d’IA ont réservé quatre des courses.",
+    "zh": "一周里 Uber 接了3.2亿笔打车和外卖订单。AI智能体订的车，有四趟。"
+   },
+   "unit": {
+    "en": "The week of Halloween 2026",
+    "de": "Die Woche von Halloween 2026",
+    "fr": "La semaine d’Halloween 2026",
+    "zh": "2026年万圣节那一周"
+   },
+   "head": [
+    {
+     "en": "What",
+     "de": "Was",
+     "fr": "Quoi",
+     "zh": "项目"
+    },
+    {
+     "en": "How many",
+     "de": "Wie viele",
+     "fr": "Combien",
+     "zh": "数值"
+    }
+   ],
+   "cells": [
+    [
+     {
+      "en": "rides and food orders, all together",
+      "de": "Fahrten und Essensbestellungen, alle zusammen",
+      "fr": "courses et commandes de repas, en tout",
+      "zh": "打车和外卖，全部"
+     },
+     {
+      "en": "about 320,000,000",
+      "de": "rund 320.000.000",
+      "fr": "environ 320 000 000",
+      "zh": "约320,000,000"
+     }
+    ],
+    [
+     {
+      "en": "food orders by AI agents",
+      "de": "Essensbestellungen durch KI-Agenten",
+      "fr": "commandes de repas par des agents d’IA",
+      "zh": "AI智能体点的外卖"
+     },
+     "500"
+    ],
+    [
+     {
+      "en": "rides by AI agents",
+      "de": "Fahrten durch KI-Agenten",
+      "fr": "courses réservées par des agents d’IA",
+      "zh": "AI智能体订的车"
+     },
+     "4"
+    ]
+   ],
+   "points": [],
+   "sources": [
+    {
+     "name": "TechCrunch",
+     "url": "https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says/"
+    }
+   ]
+  },
+  {
+   "id": "orders",
+   "type": "bars",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "Of 10,000 orders in online shops, AI agents placed fewer than two.",
+    "de": "Von 10.000 Bestellungen in Online-Shops kamen keine zwei von KI-Agenten.",
+    "fr": "Sur 10 000 commandes en ligne, des agents d’IA en ont passé moins de deux.",
+    "zh": "网店每10,000笔订单里，AI智能体下的不到两笔。"
+   },
+   "unit": {
+    "en": "Orders placed by AI agents, of every 10,000",
+    "de": "Bestellungen durch KI-Agenten, von je 10.000",
+    "fr": "Commandes passées par des agents d’IA, sur 10 000",
+    "zh": "每10,000笔订单里，AI智能体下的单"
+   },
+   "max": 100,
+   "points": [
+    {
+     "label": {
+      "en": "Black Friday weekend 2026, shops that Triple Whale counts",
+      "de": "Black-Friday-Wochenende 2026, Shops, die Triple Whale zählt",
+      "fr": "Week-end du Black Friday 2026, boutiques comptées par Triple Whale",
+      "zh": "2026年黑色星期五周末，Triple Whale 统计的网店"
+     },
+     "value": 1.6,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "The whole world, says Bain, but not how it counted",
+      "de": "Die ganze Welt, sagt Bain, aber nicht, wie gezählt wurde",
+      "fr": "Le monde entier, selon Bain, qui ne dit pas comment il a compté",
+      "zh": "全世界，Bain 的说法，但没有说怎么数的"
+     },
+     "value": 40,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 1
+    },
+    {
+     "label": {
+      "en": "Black Friday weekend 2027, Triple Whale",
+      "de": "Black-Friday-Wochenende 2027, Triple Whale",
+      "fr": "Week-end du Black Friday 2027, Triple Whale",
+      "zh": "2027年黑色星期五周末，Triple Whale"
+     },
+     "value": 5,
+     "text": {
+      "en": "at least 5",
+      "de": "mindestens 5",
+      "fr": "au moins 5",
+      "zh": "至少5"
+     },
+     "kind": "bet",
+     "sure": 75
+    },
+    {
+     "label": {
+      "en": "The same weekend, the same count",
+      "de": "Dasselbe Wochenende, dieselbe Zählung",
+      "fr": "Le même week-end, le même comptage",
+      "zh": "同一个周末，同一种统计"
+     },
+     "value": 100,
+     "text": {
+      "en": "fewer than 100",
+      "de": "weniger als 100",
+      "fr": "moins de 100",
+      "zh": "不到100"
+     },
+     "kind": "bet",
+     "sure": 95
+    }
+   ],
+   "note": {
+    "en": "Triple Whale’s first count: 5,708 of 35,114,181 orders from 27 to 30 November 2026, one of 6,150. Bain: 0.4 percent of all online purchases.",
+    "de": "Die erste Zählung von Triple Whale: 5.708 von 35.114.181 Bestellungen vom 27. bis 30. November 2026, eine von 6.150. Bain: 0,4 Prozent aller Online-Käufe.",
+    "fr": "Premier comptage de Triple Whale : 5 708 commandes sur 35 114 181 du 27 au 30 novembre 2026, une sur 6 150. Bain : 0,4 % de tous les achats en ligne.",
+    "zh": "Triple Whale 的初次统计：2026年11月27日至30日，35,114,181笔订单里有5,708笔，每6,150笔有一笔。Bain：占全部网购的0.4%。"
+   },
+   "sources": [
+    {
+     "name": "Search Engine Journal",
+     "url": "https://www.searchenginejournal.com/more-than-half-of-shoppers-used-ai-on-black-friday-but-ai-agents-only-placed-1-order-in-6150/600426/"
+    },
+    {
+     "name": "Bain",
+     "url": "https://www.bain.com/insights/reality-check-agentic-commerce-in-retail-interactive/"
+    }
+   ]
+  }
+ ],
+ "3": [
+  {
+   "id": "lead",
+   "type": "line",
+   "after": {
+    "en": "Why 2027 is different from 2026.",
+    "de": "Warum 2027 anders ist als 2026.",
+    "fr": "Ce qui distingue 2027 de 2026.",
+    "zh": "2027年和2026年有什么不同？"
+   },
+   "title": {
+    "en": "In nine months the share of the research that AI leads at Anthropic went from almost nothing to about half.",
+    "de": "In neun Monaten ist der Anteil der Forschung, den bei Anthropic KI anführt, von fast nichts auf etwa die Hälfte gestiegen.",
+    "fr": "En neuf mois, la part de la recherche que l’IA mène chez Anthropic est passée de presque rien à environ la moitié.",
+    "zh": "九个月里，Anthropic 由AI主导的研究工作，从几乎没有长到了大约一半。"
+   },
+   "unit": {
+    "en": "Of every 100 parts of the research work, so many are led by AI: it does most of the work, and people act as its managers",
+    "de": "Von je 100 Teilen der Forschungsarbeit führt KI so viele an: Sie macht das meiste, und Menschen leiten sie an",
+    "fr": "Sur 100 parts du travail de recherche, celles que l’IA mène : elle fait l’essentiel, et des humains la dirigent",
+    "zh": "每100份研究工作里，由AI主导的有多少：大部分活是AI干的，人当它的经理"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "x": [
+    "2025-01-01",
+    "2027-12-31"
+   ],
+   "y": [
+    0,
+    108
+   ],
+   "height": 300,
+   "rows": [
+    {
+     "value": 50,
+     "label": {
+      "en": "half",
+      "de": "die Hälfte",
+      "fr": "la moitié",
+      "zh": "一半"
+     }
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2026-01-01",
+     "label": "2026"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "2027"
+    },
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    }
+   ],
+   "points": [
+    {
+     "date": "2026-02",
+     "value": 1,
+     "kind": "measured",
+     "source": 0,
+     "text": {
+      "en": "under 1 percent",
+      "de": "unter 1 Prozent",
+      "fr": "moins de 1 %",
+      "zh": "不到1%"
+     },
+     "show": {
+      "anchor": "end",
+      "dx": -9,
+      "dy": -20
+     }
+    },
+    {
+     "date": "2026-05",
+     "value": 12,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2026-06",
+     "value": 14,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2026-07",
+     "value": 22,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2026-08",
+     "value": 26,
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": 12,
+      "dy": 10
+     }
+    },
+    {
+     "date": "2026-11",
+     "value": 51,
+     "kind": "measured",
+     "source": 0,
+     "text": {
+      "en": "about half",
+      "de": "etwa die Hälfte",
+      "fr": "environ la moitié",
+      "zh": "约一半"
+     },
+     "range": null,
+     "show": {
+      "anchor": "start",
+      "dx": 12,
+      "dy": 20
+     }
+    },
+    {
+     "date": "2027-12-31",
+     "value": 75,
+     "dir": "up",
+     "text": {
+      "en": "more than 75 percent",
+      "de": "mehr als 75 Prozent",
+      "fr": "plus de 75 %",
+      "zh": "超过75%"
+     },
+     "kind": "bet",
+     "sure": 80,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -66,
+      "lines": [
+       {
+        "en": "over 75 percent",
+        "de": "über 75 Prozent",
+        "fr": "plus de 75 %",
+        "zh": "超过75%"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "80 percent",
+        "de": "80 Prozent",
+        "fr": "80 %",
+        "zh": "80%"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "This is the company’s own count, not yet checked, and its own AI gives the marks. The numbers for May, June and July are read from the company’s chart by the AI Futures Project. Our bet holds for any AI company that publishes such a count.",
+    "de": "Das ist die eigene Zählung der Firma, noch nicht geprüft, und ihre eigene KI vergibt die Noten. Die Zahlen für Mai, Juni und Juli hat das AI Futures Project aus dem Schaubild der Firma abgelesen. Unsere Wette gilt für jede KI-Firma, die so eine Zählung veröffentlicht.",
+    "fr": "C’est le compte de l’entreprise elle-même, pas encore vérifié, et c’est sa propre IA qui note. Les chiffres de mai, juin et juillet ont été lus sur le graphique de l’entreprise par l’AI Futures Project. Notre pari vaut pour toute entreprise d’IA qui publie un tel compte.",
+    "zh": "这是公司自己数的，还没有人核对过，打分的也是它自己的AI。5月、6月、7月的数字，是 AI Futures Project 从这家公司的图上读出来的。我们的赌，对任何一家公布这种统计的AI公司都算数。"
+   },
+   "sources": [
+    {
+     "name": "Anthropic",
+     "url": "https://www.anthropic.com/research/ai-changing-ai-research"
+    },
+    {
+     "name": "AI Futures Project",
+     "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "type": "bars",
+   "after": {
+    "en": "The numbers so far",
+    "de": "Die Zahlen bisher",
+    "fr": "Les chiffres jusqu’ici",
+    "zh": "目前的数字"
+   },
+   "title": {
+    "en": "From March to October AI came to finish twice as many research tasks without help.",
+    "de": "Von März bis Oktober hat sich verdoppelt, wie viele Forschungsaufgaben KI ohne Hilfe schafft.",
+    "fr": "De mars à octobre, l’IA est arrivée à finir sans aide deux fois plus de tâches de recherche.",
+    "zh": "从3月到10月，AI不靠人帮忙做完的研究任务，多了一倍。"
+   },
+   "unit": {
+    "en": "Of 100 tasks in the research of OpenAI in 2026, so many AI finished alone; the company’s own estimate",
+    "de": "Von 100 Aufgaben in der Forschung von OpenAI im Jahr 2026 schaffte KI so viele allein; Schätzung der Firma selbst",
+    "fr": "Sur 100 tâches de recherche chez OpenAI en 2026, celles que l’IA a finies seule ; estimation de l’entreprise",
+    "zh": "2026年 OpenAI 每100个研究任务里，AI自己做完的有多少；公司自己的估计"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "max": 100,
+   "points": [
+    {
+     "group": {
+      "en": "Tasks that take a person two to four hours",
+      "de": "Aufgaben, für die ein Mensch zwei bis vier Stunden braucht",
+      "fr": "Tâches qui prennent deux à quatre heures à une personne",
+      "zh": "人要花两到四小时的任务"
+     },
+     "label": {
+      "en": "March",
+      "de": "März",
+      "fr": "mars",
+      "zh": "3月"
+     },
+     "value": 23,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Tasks that take a person two to four hours",
+      "de": "Aufgaben, für die ein Mensch zwei bis vier Stunden braucht",
+      "fr": "Tâches qui prennent deux à quatre heures à une personne",
+      "zh": "人要花两到四小时的任务"
+     },
+     "label": {
+      "en": "October",
+      "de": "Oktober",
+      "fr": "octobre",
+      "zh": "10月"
+     },
+     "value": 46,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Tasks that take a person four to eight hours",
+      "de": "Aufgaben, für die ein Mensch vier bis acht Stunden braucht",
+      "fr": "Tâches qui prennent quatre à huit heures à une personne",
+      "zh": "人要花四到八小时的任务"
+     },
+     "label": {
+      "en": "March",
+      "de": "März",
+      "fr": "mars",
+      "zh": "3月"
+     },
+     "value": 13,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Tasks that take a person four to eight hours",
+      "de": "Aufgaben, für die ein Mensch vier bis acht Stunden braucht",
+      "fr": "Tâches qui prennent quatre à huit heures à une personne",
+      "zh": "人要花四到八小时的任务"
+     },
+     "label": {
+      "en": "October",
+      "de": "Oktober",
+      "fr": "octobre",
+      "zh": "10月"
+     },
+     "value": 35,
+     "kind": "measured",
+     "source": 0
+    }
+   ],
+   "sources": [
+    {
+     "name": "OpenAI",
+     "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    }
+   ]
+  }
+ ],
+ "4": [
+  {
+   "id": "hsbc",
+   "type": "bars",
+   "after": {
+    "en": "What would ten years in one mean here?",
+    "de": "Was wäre, wenn zehn Jahre in eines passten?",
+    "fr": "Dix ans en un, qu’est-ce que cela donnerait ici ?",
+    "zh": "在这件事上，一年抵十年意味着什么？"
+   },
+   "title": {
+    "en": "The bank HSBC expects 19 times as many people with smart glasses in 2040 as in 2025.",
+    "de": "Die Bank HSBC erwartet für 2040 neunzehnmal so viele Menschen mit smarten Brillen wie 2025.",
+    "fr": "La banque HSBC attend, en 2040, dix-neuf fois plus de porteurs de lunettes connectées qu’en 2025.",
+    "zh": "汇丰银行预计，2040年有智能眼镜的人是2025年的19倍。"
+   },
+   "unit": {
+    "en": "People with smart glasses, in the whole world",
+    "de": "Menschen mit smarten Brillen, auf der ganzen Welt",
+    "fr": "Personnes qui ont des lunettes connectées, dans le monde entier",
+    "zh": "全世界有智能眼镜的人数"
+   },
+   "phrase": {
+    "en": "{v} million",
+    "de": "{v} Millionen",
+    "fr": "{v} millions",
+    "zh": "{v}百万"
+   },
+   "max": 289,
+   "points": [
+    {
+     "label": {
+      "en": "End of 2025, estimate",
+      "de": "Ende 2025, Schätzung",
+      "fr": "Fin 2025, estimation",
+      "zh": "2025年底，估计"
+     },
+     "value": 15,
+     "text": {
+      "en": "15 million",
+      "de": "15 Millionen",
+      "fr": "15 millions",
+      "zh": "1500万"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": "2040",
+     "value": 289,
+     "text": {
+      "en": "289 million",
+      "de": "289 Millionen",
+      "fr": "289 millions",
+      "zh": "2.89亿"
+     },
+     "kind": "forecast",
+     "source": 0
+    }
+   ],
+   "sources": [
+    {
+     "name": "HSBC, Tradingsat",
+     "url": "https://www.tradingsat.com/essilorluxottica-FR0000121667/actualites/essilorluxottica-les-lunettes-d-ia-ont-des-chances-de-supplanter-a-termes-les-smartphones-selon-hsbc-qui-conseille-desormais-d-acheter-l-action-essilorluxottica-1154211.html"
+    }
+   ]
+  },
+  {
+   "id": "glasses",
+   "type": "bars",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "More glasses or fewer? It depends on who counts, and which ones.",
+    "de": "Mehr Brillen oder weniger? Es kommt darauf an, wer zählt, und welche.",
+    "fr": "Plus de lunettes, ou moins ? Tout dépend de qui compte, et de ce qu’il compte.",
+    "zh": "眼镜是多了还是少了？要看谁在数，数的是哪一种。"
+   },
+   "unit": {
+    "en": "Glasses shipped from July to September 2026, compared with a year before",
+    "de": "Von Juli bis September 2026 ausgelieferte Brillen, verglichen mit dem Jahr davor",
+    "fr": "Lunettes livrées de juillet à septembre 2026, comparées à un an plus tôt",
+    "zh": "2026年7月至9月出货的眼镜，和一年前相比"
+   },
+   "min": -10,
+   "max": 80,
+   "points": [
+    {
+     "label": {
+      "en": "Without a screen, the usual kind, by IDC",
+      "de": "Ohne Bildschirm, die übliche Art, laut IDC",
+      "fr": "Sans écran, le modèle courant, selon IDC",
+      "zh": "不带屏幕，最普通的一种，IDC 统计"
+     },
+     "value": -1.3,
+     "text": {
+      "en": "−1.3 percent",
+      "de": "−1,3 Prozent",
+      "fr": "−1,3 %",
+      "zh": "−1.3%"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "Smart glasses, by Counterpoint",
+      "de": "Smarte Brillen, laut Counterpoint",
+      "fr": "Lunettes connectées, selon Counterpoint",
+      "zh": "智能眼镜，Counterpoint 统计"
+     },
+     "value": 48,
+     "text": {
+      "en": "+48 percent",
+      "de": "+48 Prozent",
+      "fr": "+48 %",
+      "zh": "+48%"
+     },
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "label": {
+      "en": "With a screen, far fewer in number, by IDC",
+      "de": "Mit Bildschirm, viel weniger an der Zahl, laut IDC",
+      "fr": "Avec écran, bien moins nombreuses, selon IDC",
+      "zh": "带屏幕，数量少得多，IDC 统计"
+     },
+     "value": 73.4,
+     "text": {
+      "en": "+73.4 percent",
+      "de": "+73,4 Prozent",
+      "fr": "+73,4 %",
+      "zh": "+73.4%"
+     },
+     "kind": "measured",
+     "source": 2
+    },
+    {
+     "label": {
+      "en": "Without a screen, by IDC, July to September 2027",
+      "de": "Ohne Bildschirm, laut IDC, Juli bis September 2027",
+      "fr": "Sans écran, selon IDC, juillet à septembre 2027",
+      "zh": "不带屏幕，IDC 统计，2027年7月至9月"
+     },
+     "value": 0,
+     "dir": "up",
+     "text": {
+      "en": "more than 0",
+      "de": "mehr als 0",
+      "fr": "plus de 0",
+      "zh": "大于0"
+     },
+     "kind": "bet",
+     "sure": 75
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "en": "IDC, glasses",
+      "de": "IDC, Brillen",
+      "fr": "IDC, lunettes",
+      "zh": "IDC，眼镜"
+     },
+     "url": "https://www.idc.com/promo/wearablevendor"
+    },
+    {
+     "name": "Counterpoint",
+     "url": "https://counterpointresearch.com/en/reports/global-smart-glasses-country-shipments-q3-2026tracker-q2-2026"
+    },
+    {
+     "name": {
+      "en": "IDC, glasses with a screen",
+      "de": "IDC, Brillen mit Bildschirm",
+      "fr": "IDC, lunettes avec écran",
+      "zh": "IDC，带屏幕的眼镜"
+     },
+     "url": "https://www.idc.com/promo/arvr"
+    }
+   ]
+  }
+ ],
+ "5": [
+  {
+   "id": "checked",
+   "type": "squares",
+   "columns": 20,
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "A computer has checked fewer than half of the new answers.",
+    "de": "Ein Computer hat weniger als die Hälfte der neuen Antworten geprüft.",
+    "fr": "Un ordinateur a vérifié moins de la moitié des nouvelles réponses.",
+    "zh": "新答案里，电脑核对过的还不到一半。"
+   },
+   "unit": {
+    "en": "OpenAI’s public collection: 756 papers on 381 topics. Of every 100 main results, so many have been checked by a computer.",
+    "de": "Die öffentliche Sammlung von OpenAI: 756 Arbeiten zu 381 Themen. So viele von je 100 Hauptergebnissen hat ein Computer geprüft.",
+    "fr": "La collection publique d’OpenAI : 756 articles sur 381 sujets. Sur 100 résultats principaux, ceux qu’un ordinateur a vérifiés.",
+    "zh": "OpenAI 的公开论文集：381个主题，756篇论文。每100个主要结果里，电脑核对过的有多少。"
+   },
+   "sets": [
+    {
+     "groups": [
+      {
+       "value": 42,
+       "kind": "measured",
+       "label": {
+        "en": "about 42 checked",
+        "de": "etwa 42 geprüft",
+        "fr": "environ 42 vérifiés",
+        "zh": "约42个核对过"
+       },
+       "source": 0
+      },
+      {
+       "value": 58,
+       "kind": "open",
+       "label": {
+        "en": "58 not yet; some may contain mistakes",
+        "de": "58 noch nicht; manche können Fehler enthalten",
+        "fr": "58 pas encore ; certains peuvent contenir des erreurs",
+        "zh": "58个还没有；有些可能有错"
+       },
+       "source": 0
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "en": "OpenAI, collection on GitHub",
+      "de": "OpenAI, Sammlung auf GitHub",
+      "fr": "OpenAI, collection sur GitHub",
+      "zh": "OpenAI，GitHub 上的论文集"
+     },
+     "url": "https://github.com/openai/math"
+    }
+   ]
+  },
+  {
+   "id": "puzzles",
+   "type": "squares",
+   "columns": 7,
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 1,
+   "title": {
+    "en": "Of the seven great puzzles of mathematics, four are still called unsolved.",
+    "de": "Von den sieben großen Rätseln der Mathematik gelten vier noch als ungelöst.",
+    "fr": "Des sept grandes énigmes des mathématiques, quatre sont encore dites non résolues.",
+    "zh": "数学七大难题里，还有四个标着“没有解决”。"
+   },
+   "unit": {
+    "en": "One square is one puzzle, as the Clay Institute lists it.",
+    "de": "Ein Quadrat ist ein Rätsel, so wie das Clay-Institut es führt.",
+    "fr": "Un carré, c’est une énigme, telle que l’institut Clay la classe.",
+    "zh": "一格是一道难题，按克雷研究所的名单。"
+   },
+   "sets": [
+    {
+     "label": {
+      "en": "23 December 2026",
+      "de": "23. Dezember 2026",
+      "fr": "23 décembre 2026",
+      "zh": "2026年12月23日"
+     },
+     "groups": [
+      {
+       "value": 4,
+       "kind": "measured",
+       "label": {
+        "en": "4 unsolved: Birch and Swinnerton-Dyer, Hodge, P against NP, Yang-Mills",
+        "de": "4 ungelöst: Birch und Swinnerton-Dyer, Hodge, P gegen NP, Yang-Mills",
+        "fr": "4 non résolues : Birch et Swinnerton-Dyer, Hodge, P contre NP, Yang-Mills",
+        "zh": "4个没有解决：BSD 猜想、霍奇猜想、P/NP 问题、杨–米尔斯问题"
+       },
+       "source": 0
+      },
+      {
+       "value": 2,
+       "kind": "forecast",
+       "plain": 1,
+       "nokind": 1,
+       "label": {
+        "en": "2 “active”, answers found with AI are being checked: Navier-Stokes, Riemann",
+        "de": "2 „active“ (in Arbeit), mit KI gefundene Antworten werden geprüft: Navier-Stokes, Riemann",
+        "fr": "2 « active » (en cours), des réponses trouvées avec l’IA sont à l’examen : Navier-Stokes, Riemann",
+        "zh": "2个“active”（进行中），借助AI找到的答案还在检验：纳维–斯托克斯方程、黎曼猜想"
+       },
+       "source": 0
+      },
+      {
+       "value": 1,
+       "kind": "open",
+       "label": {
+        "en": "1 solved, by a person: Poincaré",
+        "de": "1 gelöst, von einem Menschen: Poincaré",
+        "fr": "1 résolue, par un être humain : Poincaré",
+        "zh": "1个已经解决，是人解决的：庞加莱猜想"
+       },
+       "source": 0
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "31 December 2027",
+      "de": "31. Dezember 2027",
+      "fr": "31 décembre 2027",
+      "zh": "2027年12月31日"
+     },
+     "groups": [
+      {
+       "value": 2,
+       "kind": "bet",
+       "sure": 65,
+       "label": {
+        "en": "at most 2 unsolved",
+        "de": "höchstens 2 ungelöst",
+        "fr": "au plus 2 non résolues",
+        "zh": "没有解决的最多2个"
+       }
+      },
+      {
+       "value": 5,
+       "kind": "open"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Clay Institute",
+     "url": "https://www.claymath.org/millennium-problems/"
+    }
+   ]
+  }
+ ],
+ "6": [
+  {
+   "id": "when",
+   "type": "dates",
+   "after": {
+    "en": "When, then? Two answers.",
+    "de": "Wann also? Zwei Antworten.",
+    "fr": "Alors, quand ? Deux réponses.",
+    "zh": "那到底什么时候？两个回答。"
+   },
+   "skip": 3,
+   "title": {
+    "en": "Power from fusion: the first one says 2028, the last one not before 2050.",
+    "de": "Strom aus Fusion: Der Erste sagt 2028, der Letzte nicht vor 2050.",
+    "fr": "Du courant de fusion : le premier dit 2028, le dernier pas avant 2050.",
+    "zh": "核聚变的电：最早的说2028年，最晚的说2050年以前不会有。"
+   },
+   "unit": {
+    "en": "Every line begins on New Year’s Eve 2027. The longer it is, the further away the date.",
+    "de": "Jede Linie beginnt an Silvester 2027. Je länger sie ist, desto weiter weg ist das Datum.",
+    "fr": "Chaque ligne part de la Saint-Sylvestre 2027. Plus elle est longue, plus la date est loin.",
+    "zh": "每条线都从2027年跨年夜开始。线越长，日子越远。"
+   },
+   "x": [
+    "2026-01-01",
+    "2054-12-31"
+   ],
+   "ticks": [
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    },
+    {
+     "date": "2040-01-01"
+    },
+    {
+     "date": "2050-01-01"
+    }
+   ],
+   "points": [
+    {
+     "who": "Helion:",
+     "label": {
+      "en": "wants to start a power station for Microsoft",
+      "de": "will ein Kraftwerk für Microsoft in Betrieb nehmen",
+      "fr": "veut mettre en route une centrale pour Microsoft",
+      "zh": "想为微软启动一座发电站"
+     },
+     "date": "2028-01-01",
+     "until": "2028-12-31",
+     "text": {
+      "en": "in 2028",
+      "de": "2028",
+      "fr": "en 2028",
+      "zh": "2028年"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0
+    },
+    {
+     "who": "Bob Mumgaard, Commonwealth Fusion Systems:",
+     "label": {
+      "en": "sells power",
+      "de": "verkauft Strom",
+      "fr": "vend du courant",
+      "zh": "开始卖电"
+     },
+     "date": "2030-01-01",
+     "until": "2033-12-31",
+     "text": {
+      "en": "early 2030s",
+      "de": "Anfang der 2030er",
+      "fr": "début des années 2030",
+      "zh": "2030年代初"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 1
+    },
+    {
+     "who": {
+      "en": "American energy department:",
+      "de": "Amerikas Energieministerium:",
+      "fr": "Ministère américain de l’Énergie :",
+      "zh": "美国能源部："
+     },
+     "label": {
+      "en": "fusion power for sale, if money and partners come",
+      "de": "Fusionsstrom zu kaufen, wenn Geld und Partner dazukommen",
+      "fr": "de l’électricité de fusion en vente, si l’argent et les partenaires suivent",
+      "zh": "核聚变的电上市，前提是钱和伙伴都到位"
+     },
+     "date": "2034-01-01",
+     "until": "2036-12-31",
+     "text": {
+      "en": "mid-2030s",
+      "de": "Mitte der 2030er",
+      "fr": "milieu des années 2030",
+      "zh": "2030年代中期"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 2
+    },
+    {
+     "who": "John Holdren, Harvard:",
+     "label": {
+      "en": "would bet against a successful commercial power station before then",
+      "de": "würde gegen ein erfolgreiches kommerzielles Kraftwerk vor diesem Jahr wetten",
+      "fr": "parierait contre une centrale commerciale réussie avant cette date",
+      "zh": "他会赌在那以前没有成功的商业电站"
+     },
+     "date": "2050-01-01",
+     "open": 1,
+     "text": {
+      "en": "not before 2050",
+      "de": "nicht vor 2050",
+      "fr": "pas avant 2050",
+      "zh": "2050年以前没有"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 3
+    }
+   ],
+   "note": {
+    "en": "“Early 2030s” is drawn from 2030 to 2033, “mid-2030s” from 2034 to 2036; that is our reading.",
+    "de": "„Anfang der 2030er“ steht hier von 2030 bis 2033, „Mitte der 2030er“ von 2034 bis 2036; so lesen wir es.",
+    "fr": "« Début des années 2030 » va ici de 2030 à 2033, « milieu des années 2030 » de 2034 à 2036 ; c’est notre lecture.",
+    "zh": "“2030年代初”画成2030年至2033年，“2030年代中期”画成2034年至2036年；这是我们的理解。"
+   },
+   "sources": [
+    {
+     "name": "Helion",
+     "url": "https://www.helionenergy.com/orion"
+    },
+    {
+     "name": "Khaleej Times",
+     "url": "https://www.khaleejtimes.com/business/uae-could-host-fusion-power-plant-says-commonwealth-fusion-systems-ceo"
+    },
+    {
+     "name": "DOE",
+     "url": "https://www.energy.gov/articles/energy-department-releases-finalized-fusion-science-and-technology-roadmap-accelerate"
+    },
+    {
+     "name": "Belfer Center",
+     "url": "https://www.belfercenter.org/research-analysis/notes-recent-hype-about-imminence-commercial-fusion-energy"
+    }
+   ]
+  },
+  {
+   "id": "magnets",
+   "type": "line",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 2,
+   "title": {
+    "en": "All 18 magnets were to be in place by the end of summer 2026. At the end of October it was nine.",
+    "de": "Alle 18 Magnete sollten Ende Sommer 2026 an ihrem Platz sein. Ende Oktober waren es neun.",
+    "fr": "Les 18 aimants devaient être en place à la fin de l’été 2026. Fin octobre, il y en avait neuf.",
+    "zh": "18块磁铁原定2026年夏末全部到位。10月底，到了九块。"
+   },
+   "unit": {
+    "en": "Main magnets in place in the test machine SPARC near Boston",
+    "de": "Hauptmagnete an ihrem Platz in der Testmaschine SPARC bei Boston",
+    "fr": "Aimants principaux en place dans la machine d’essai SPARC, près de Boston",
+    "zh": "波士顿附近的试验装置 SPARC 里，已经到位的主磁铁"
+   },
+   "phrase": {
+    "en": "{v} magnets",
+    "de": "{v} Magnete",
+    "fr": "{v} aimants",
+    "zh": "{v}块"
+   },
+   "x": [
+    "2026-01-01",
+    "2027-12-31"
+   ],
+   "y": [
+    0,
+    25
+   ],
+   "height": 300,
+   "rows": [
+    {
+     "value": 18,
+     "label": {
+      "en": "all 18",
+      "de": "alle 18",
+      "fr": "les 18",
+      "zh": "全部18块"
+     }
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2026-01-06",
+     "label": {
+      "en": "Jan. 2026",
+      "de": "Jan. 2026",
+      "fr": "janv. 2026",
+      "zh": "2026年1月"
+     }
+    },
+    {
+     "date": "2027-01-01",
+     "label": "2027"
+    },
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    }
+   ],
+   "points": [
+    {
+     "date": "2026-01-06",
+     "value": 1,
+     "text": {
+      "en": "1 magnet",
+      "de": "1 Magnet",
+      "fr": "1 aimant",
+      "zh": "1块"
+     },
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": -6,
+      "dy": -50,
+      "lines": [
+       {
+        "en": "1 magnet",
+        "de": "1 Magnet",
+        "fr": "1 aimant",
+        "zh": "1块"
+       },
+       {
+        "en": "January",
+        "de": "Januar",
+        "fr": "janvier",
+        "zh": "1月"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2026-04-09",
+     "value": 2,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2026-10-30",
+     "value": 9,
+     "kind": "measured",
+     "source": 2,
+     "show": {
+      "anchor": "start",
+      "dx": 12,
+      "dy": 20
+     }
+    },
+    {
+     "date": "2027-12-31",
+     "value": 18,
+     "text": {
+      "en": "all 18 magnets",
+      "de": "alle 18 Magnete",
+      "fr": "les 18 aimants",
+      "zh": "全部18块"
+     },
+     "kind": "bet",
+     "sure": 85,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -50,
+      "lines": [
+       {
+        "en": "all 18",
+        "de": "alle 18",
+        "fr": "les 18",
+        "zh": "全部18块"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "85 percent",
+        "de": "85 Prozent",
+        "fr": "85 %",
+        "zh": "85%"
+       }
+      ]
+     }
+    },
+    {
+     "series": "plan",
+     "date": "2026-09-22",
+     "day": {
+      "en": "end of summer 2026",
+      "de": "Ende Sommer 2026",
+      "fr": "fin de l’été 2026",
+      "zh": "2026年夏末"
+     },
+     "value": 18,
+     "text": {
+      "en": "all 18 magnets",
+      "de": "alle 18 Magnete",
+      "fr": "les 18 aimants",
+      "zh": "全部18块"
+     },
+     "name": {
+      "en": "the company’s plan of January 2026",
+      "de": "der Plan der Firma vom Januar 2026",
+      "fr": "le plan de l’entreprise en janvier 2026",
+      "zh": "公司2026年1月的计划"
+     },
+     "kind": "forecast",
+     "plain": 1,
+     "source": 0,
+     "show": {
+      "anchor": "middle",
+      "dy": 26,
+      "lines": [
+       {
+        "en": "the plan",
+        "de": "der Plan",
+        "fr": "le plan",
+        "zh": "计划"
+       }
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "en": "TechCrunch, 6 January 2026",
+      "de": "TechCrunch, 6. Januar 2026",
+      "fr": "TechCrunch, 6 janvier 2026",
+      "zh": "TechCrunch，2026年1月6日"
+     },
+     "url": "https://techcrunch.com/2026/01/06/commonwealth-fusion-systems-installs-reactor-magnet-lands-deal-with-nvidia"
+    },
+    {
+     "name": {
+      "en": "CFS, 9 April 2026",
+      "de": "CFS, 9. April 2026",
+      "fr": "CFS, 9 avril 2026",
+      "zh": "CFS，2026年4月9日"
+     },
+     "url": "https://blog.cfs.energy/our-sparc-fusion-facility-is-now-about-75-done-take-a-virtual-tour-of-the-progress/"
+    },
+    {
+     "name": {
+      "en": "CFS, 30 October 2026",
+      "de": "CFS, 30. Oktober 2026",
+      "fr": "CFS, 30 octobre 2026",
+      "zh": "CFS，2026年10月30日"
+     },
+     "url": "https://www.threads.com/@cfs.energy/post/DfIjOODFAj6/perhaps-youve-noticed-magnet-number-nine-the-halfway-mark-for-our-total/"
+    }
+   ]
+  }
+ ],
+ "7": [
+  {
+   "id": "kokotajlo",
+   "type": "line",
+   "after": {
+    "en": "The numbers so far",
+    "de": "Die Zahlen bisher",
+    "fr": "Les chiffres jusqu’ici",
+    "zh": "目前的数字"
+   },
+   "skip": 1,
+   "title": {
+    "en": "His date moved away for a year, from 2027 to the end of 2030. Then it came back.",
+    "de": "Ein Jahr lang rückte sein Datum weg, von 2027 bis Ende 2030. Dann kam es zurück.",
+    "fr": "Pendant un an, sa date s’est éloignée, de 2027 à la fin de 2030. Puis elle est revenue.",
+    "zh": "有一年，他说的日子越退越远，从2027年退到2030年底。后来又回来了。"
+   },
+   "unit": {
+    "en": "Upwards: the date that Daniel Kokotajlo names for an AI that beats the best experts at nearly all desk work. To the right: the day on which he says it.",
+    "de": "Nach oben: das Datum, das Daniel Kokotajlo für eine KI nennt, die fast jede Schreibtischarbeit besser macht als die besten Fachleute. Nach rechts: der Tag, an dem er es sagt.",
+    "fr": "Vers le haut : la date que Daniel Kokotajlo donne pour une IA qui bat les meilleurs experts dans presque tout le travail de bureau. Vers la droite : le jour où il le dit.",
+    "zh": "往上：Daniel Kokotajlo 说的日子，那时AI在几乎所有坐办公室的工作上都胜过顶尖专家。往右：他说这话的时间。"
+   },
+   "x": [
+    "2024-12-15",
+    "2027-12-31"
+   ],
+   "y": [
+    2026.6,
+    2032.2
+   ],
+   "height": 310,
+   "rows": [
+    {
+     "value": 2027,
+     "label": "2027"
+    },
+    {
+     "value": 2028,
+     "label": "2028"
+    },
+    {
+     "value": 2029,
+     "label": "2029"
+    },
+    {
+     "value": 2030,
+     "label": "2030"
+    },
+    {
+     "value": 2031,
+     "label": "2031"
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2025-01-15",
+     "label": {
+      "en": "Jan. 2025",
+      "de": "Jan. 2025",
+      "fr": "janv. 2025",
+      "zh": "2025年1月"
+     }
+    },
+    {
+     "date": "2026-01-01",
+     "label": "2026"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "2027"
+    },
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    }
+   ],
+   "points": [
+    {
+     "date": "2025-01",
+     "value": 2027.5,
+     "text": {
+      "en": "2027",
+      "de": "2027",
+      "fr": "2027",
+      "zh": "2027年"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-02",
+     "value": 2028.5,
+     "text": {
+      "en": "2028",
+      "de": "2028",
+      "fr": "2028",
+      "zh": "2028年"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-04",
+     "value": 2028.5,
+     "text": {
+      "en": "2028",
+      "de": "2028",
+      "fr": "2028",
+      "zh": "2028年"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-08",
+     "value": 2030.0,
+     "text": {
+      "en": "end of 2029",
+      "de": "Ende 2029",
+      "fr": "fin 2029",
+      "zh": "2029年底"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-11",
+     "value": 2030.5,
+     "text": {
+      "en": "around 2030",
+      "de": "um 2030",
+      "fr": "vers 2030",
+      "zh": "2030年前后"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2026-01",
+     "value": 2030.95,
+     "text": {
+      "en": "December 2030",
+      "de": "Dezember 2030",
+      "fr": "décembre 2030",
+      "zh": "2030年12月"
+     },
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "middle",
+      "dy": -30,
+      "lines": [
+       {
+        "en": "Dec. 2030",
+        "de": "Dez. 2030",
+        "fr": "déc. 2030",
+        "zh": "2030年12月"
+       },
+       {
+        "en": "said in January 2026",
+        "de": "gesagt im Januar 2026",
+        "fr": "dit en janvier 2026",
+        "zh": "2026年1月说的"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2026-08",
+     "value": 2028.875,
+     "text": {
+      "en": "late 2028",
+      "de": "Ende 2028",
+      "fr": "fin 2028",
+      "zh": "2028年底"
+     },
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2026-11-10",
+     "value": 2027.708,
+     "text": {
+      "en": "September 2027",
+      "de": "September 2027",
+      "fr": "septembre 2027",
+      "zh": "2027年9月"
+     },
+     "kind": "measured",
+     "source": 1,
+     "show": {
+      "anchor": "end",
+      "dx": -2,
+      "dy": 24,
+      "lines": [
+       {
+        "en": "Sept. 2027",
+        "de": "Sept. 2027",
+        "fr": "sept. 2027",
+        "zh": "2027年9月"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2027-12-31",
+     "value": 2028.2,
+     "dir": "up",
+     "text": {
+      "en": "March 2028 or later",
+      "de": "März 2028 oder später",
+      "fr": "mars 2028 ou plus tard",
+      "zh": "2028年3月或更晚"
+     },
+     "kind": "bet",
+     "sure": 65,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -68,
+      "lines": [
+       {
+        "en": "March 2028 or later",
+        "de": "März 2028 oder später",
+        "fr": "mars 2028 ou après",
+        "zh": "2028年3月或更晚"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "65 percent",
+        "de": "65 Prozent",
+        "fr": "65 %",
+        "zh": "65%"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "These are middle dates: earlier is as likely as later. A bare year is drawn at its middle, as the authors do it themselves; “late 2028” at November.",
+    "de": "Das sind mittlere Daten: früher ist so wahrscheinlich wie später. Eine bloße Jahreszahl steht in der Mitte des Jahres, so machen es die Autoren selbst; „Ende 2028“ steht im November.",
+    "fr": "Ce sont des dates centrales : plus tôt est aussi probable que plus tard. Une année seule est placée en son milieu, comme le font les auteurs ; « fin 2028 » en novembre.",
+    "zh": "这些都是中间日期：更早和更晚，可能性一样大。只有年份的，画在那一年的正中，作者自己也这样画；“2028年底”画在11月。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "list of the authors, January 2026",
+      "de": "Liste der Autoren, Januar 2026",
+      "fr": "liste des auteurs, janvier 2026",
+      "zh": "作者的清单，2026年1月"
+     },
+     "url": "https://www.lesswrong.com/posts/qPco9BX5kmKCDzzW9/clarifying-how-our-ai-timelines-forecasts-have-changed-since"
+    },
+    {
+     "name": {
+      "en": "AI Futures Project, 10 November 2026",
+      "de": "AI Futures Project, 10. November 2026",
+      "fr": "AI Futures Project, 10 novembre 2026",
+      "zh": "AI Futures Project，2026年11月10日"
+     },
+     "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"
+    }
+   ]
+  },
+  {
+   "id": "experts",
+   "type": "table",
+   "after": {
+    "en": "The numbers so far",
+    "de": "Die Zahlen bisher",
+    "fr": "Les chiffres jusqu’ici",
+    "zh": "目前的数字"
+   },
+   "title": {
+    "en": "Experts mostly expected too little of AI, and sometimes too much.",
+    "de": "Fachleute haben von KI meist zu wenig erwartet und manchmal zu viel.",
+    "fr": "Les experts ont surtout attendu trop peu de l’IA, et parfois trop.",
+    "zh": "专家们多半把AI估低了，有时也估高了。"
+   },
+   "unit": {
+    "en": "The middle guess of the experts, and what came",
+    "de": "Was die Fachleute in der Mitte schätzten, und was kam",
+    "fr": "L’estimation centrale des experts, et ce qui est venu",
+    "zh": "专家们的中间估计，和后来的结果"
+   },
+   "head": [
+    {
+     "en": "What",
+     "de": "Was",
+     "fr": "Quoi",
+     "zh": "项目"
+    },
+    {
+     "en": "Expected",
+     "de": "Erwartet",
+     "fr": "Attendu",
+     "zh": "预计"
+    },
+    {
+     "en": "Came",
+     "de": "Gekommen",
+     "fr": "Venu",
+     "zh": "结果"
+    }
+   ],
+   "cells": [
+    [
+     {
+      "en": "AI matches the best virus researchers in a test",
+      "de": "KI ist in einem Test so gut wie die besten Virenforscher",
+      "fr": "L’IA égale les meilleurs virologues dans un test",
+      "zh": "AI在测试里赶上最好的病毒学家"
+     },
+     "2030",
+     {
+      "en": "probably by April 2025",
+      "de": "wahrscheinlich schon im April 2025",
+      "fr": "probablement dès avril 2025",
+      "zh": "很可能2025年4月就到了"
+     }
+    ],
+    [
+     {
+      "en": "Score of the best AI on hard mathematics (FrontierMath), end of 2025",
+      "de": "Ergebnis der besten KI in schwerer Mathematik (FrontierMath), Ende 2025",
+      "fr": "Score de la meilleure IA en maths difficiles (FrontierMath), fin 2025",
+      "zh": "最好的AI做高难度数学题（FrontierMath）的得分，2025年底"
+     },
+     {
+      "en": "31 percent",
+      "de": "31 Prozent",
+      "fr": "31 %",
+      "zh": "31%"
+     },
+     {
+      "en": "40.7 percent",
+      "de": "40,7 Prozent",
+      "fr": "40,7 %",
+      "zh": "40.7%"
+     }
+    ],
+    [
+     {
+      "en": "Students who manage three laboratory tasks with the help of AI",
+      "de": "Studierende, die mit Hilfe von KI drei Aufgaben im Labor schaffen",
+      "fr": "Étudiants qui réussissent trois tâches de laboratoire avec l’aide de l’IA",
+      "zh": "在AI帮助下完成三项实验室任务的学生"
+     },
+     {
+      "en": "22.5 percent",
+      "de": "22,5 Prozent",
+      "fr": "22,5 %",
+      "zh": "22.5%"
+     },
+     {
+      "en": "5.2 percent",
+      "de": "5,2 Prozent",
+      "fr": "5,2 %",
+      "zh": "5.2%"
+     }
+    ]
+   ],
+   "note": {
+    "en": "The institute itself warns that its method finds guesses that were too low more easily than guesses that were too high.",
+    "de": "Das Institut warnt selbst: Mit seiner Methode findet man zu niedrige Schätzungen leichter als zu hohe.",
+    "fr": "L’institut prévient lui-même : sa méthode trouve plus facilement les estimations trop basses que les trop hautes.",
+    "zh": "这个研究所自己提醒：它的方法更容易找出估低的，不容易找出估高的。"
+   },
+   "points": [],
+   "sources": [
+    {
+     "name": "Forecasting Research Institute",
+     "url": "https://forecastingresearch.substack.com/p/ai-progress-forecasts-accuracy"
+    }
+   ]
+  }
+ ],
+ "8": [
+  {
+   "id": "young",
+   "type": "bars",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "In the jobs that AI touches most, more and more young people are missing.",
+    "de": "In den Berufen, die KI am meisten berührt, fehlen immer mehr junge Leute.",
+    "fr": "Dans les métiers que l’IA touche le plus, il manque de plus en plus de jeunes.",
+    "zh": "在受AI影响最大的岗位上，少掉的年轻人越来越多。"
+   },
+   "unit": {
+    "en": "So many fewer people from 22 to 25 work there in America than if these jobs had developed like the other jobs of people their age",
+    "de": "So viel weniger Leute von 22 bis 25 arbeiten dort in Amerika, als wenn sich diese Berufe wie die anderen Berufe ihrer Altersgruppe entwickelt hätten",
+    "fr": "États-Unis : de combien les 22 à 25 ans y sont moins nombreux que si ces métiers avaient évolué comme les autres métiers des gens de leur âge",
+    "zh": "在美国，22岁到25岁的人在那里工作的，比这些岗位和同龄人的其他岗位走势一样时少了多少"
+   },
+   "phrase": {
+    "en": "{v} percent fewer",
+    "de": "{v} Prozent weniger",
+    "fr": "{v} % de moins",
+    "zh": "少{v}%"
+   },
+   "max": 25,
+   "points": [
+    {
+     "label": {
+      "en": "July 2025",
+      "de": "Juli 2025",
+      "fr": "juillet 2025",
+      "zh": "2025年7月"
+     },
+     "value": 15,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "June 2026",
+      "de": "Juni 2026",
+      "fr": "juin 2026",
+      "zh": "2026年6月"
+     },
+     "value": 19,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "June 2027, or the next count after it",
+      "de": "Juni 2027, oder die nächste Zählung danach",
+      "fr": "juin 2027, ou le comptage suivant",
+      "zh": "2027年6月，或之后的下一次统计"
+     },
+     "value": 22,
+     "text": {
+      "en": "at least 22 percent",
+      "de": "mindestens 22 Prozent",
+      "fr": "au moins 22 %",
+      "zh": "至少22%"
+     },
+     "kind": "bet",
+     "sure": 65
+    }
+   ],
+   "note": {
+    "en": "How much of this AI has caused, the researchers cannot say.",
+    "de": "Wie viel davon KI verursacht hat, können die Forscher nicht sagen.",
+    "fr": "Quelle part en revient à l’IA, les chercheurs ne peuvent pas le dire.",
+    "zh": "其中有多少是AI造成的，研究者也说不准。"
+   },
+   "sources": [
+    {
+     "name": "Stanford Digital Economy Lab",
+     "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
+    }
+   ]
+  },
+  {
+   "id": "cuts",
+   "type": "bars",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 1,
+   "title": {
+    "en": "Employers in America named AI for more than two and a half times as many job cuts as the year before.",
+    "de": "Arbeitgeber in Amerika nannten KI bei mehr als zweieinhalbmal so vielen gestrichenen Stellen wie im Jahr davor.",
+    "fr": "En un an, les suppressions d’emplois que les employeurs américains attribuent à l’IA ont été multipliées par plus de deux et demi.",
+    "zh": "美国雇主说是因为AI而裁掉的岗位，是前一年的两倍半以上。"
+   },
+   "unit": {
+    "en": "Announced job cuts with AI as the reason, January to November",
+    "de": "Angekündigte Stellenstreichungen mit KI als Grund, Januar bis November",
+    "fr": "Suppressions d’emplois annoncées à cause de l’IA, de janvier à novembre",
+    "zh": "宣布因为AI裁掉的岗位，1月至11月"
+   },
+   "max": 150000,
+   "points": [
+    {
+     "label": "2025",
+     "value": 54694,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": "2026",
+     "value": 142393,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": "2027",
+     "value": 142393,
+     "text": {
+      "en": "more than 142,393",
+      "de": "mehr als 142.393",
+      "fr": "plus de 142 393",
+      "zh": "超过142,393"
+     },
+     "kind": "bet",
+     "sure": 60
+    }
+   ],
+   "note": {
+    "en": "This is what companies say, not what is proven. It jumps from month to month: 1,265 in October 2026, 20,992 in November.",
+    "de": "Das sagen die Firmen, bewiesen ist es nicht. Von Monat zu Monat springt die Zahl: 1.265 im Oktober 2026, 20.992 im November.",
+    "fr": "C’est ce que disent les entreprises, pas ce qui est prouvé. Le chiffre saute d’un mois à l’autre : 1 265 en octobre 2026, 20 992 en novembre.",
+    "zh": "这是公司自己的说法，不是已经证明的事。这个数字每个月跳得很厉害：2026年10月1,265个，11月20,992个。"
+   },
+   "sources": [
+    {
+     "name": "Challenger, Gray & Christmas",
+     "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
+    }
+   ]
+  }
+ ],
+ "9": [
+  {
+   "id": "use",
+   "type": "bars",
+   "after": {
+    "en": "Our bets.",
+    "de": "Unsere Wetten.",
+    "fr": "Nos paris.",
+    "zh": "我们的赌。"
+   },
+   "title": {
+    "en": "Half of all American adults now use a chatbot. About a quarter of those online use an AI for fun, advice or company.",
+    "de": "Jeder zweite erwachsene Amerikaner nutzt heute einen Chatbot. Etwa ein Viertel derer, die online sind, nutzt eine KI zum Spaß, für Rat oder als Gesellschaft.",
+    "fr": "Un adulte américain sur deux utilise aujourd’hui un chatbot. Parmi ceux qui sont en ligne, environ un quart utilise une IA pour s’amuser, pour un conseil ou pour de la compagnie.",
+    "zh": "现在每两个美国成年人就有一个用聊天机器人。上网的人里，约四分之一用AI解闷、讨主意或做伴。"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "max": 100,
+   "points": [
+    {
+     "group": {
+      "en": "Ever use a chatbot (Pew, all adults)",
+      "de": "Nutzen überhaupt einen Chatbot (Pew, alle Erwachsenen)",
+      "fr": "Utilisent un chatbot, même rarement (Pew, tous les adultes)",
+      "zh": "用过聊天机器人（皮尤，全体成年人）"
+     },
+     "label": "2024",
+     "value": 33,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Ever use a chatbot (Pew, all adults)",
+      "de": "Nutzen überhaupt einen Chatbot (Pew, alle Erwachsenen)",
+      "fr": "Utilisent un chatbot, même rarement (Pew, tous les adultes)",
+      "zh": "用过聊天机器人（皮尤，全体成年人）"
+     },
+     "label": {
+      "en": "February 2026",
+      "de": "Februar 2026",
+      "fr": "février 2026",
+      "zh": "2026年2月"
+     },
+     "value": 49,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Use an AI for fun, personal advice or company (Elon University, adults online)",
+      "de": "Nutzen eine KI zum Spaß, für persönlichen Rat oder als Gesellschaft (Elon University, Erwachsene, die online sind)",
+      "fr": "Utilisent une IA pour s’amuser, pour un conseil personnel ou pour de la compagnie (Elon University, adultes en ligne)",
+      "zh": "用AI解闷、讨主意或做伴（伊隆大学，上网的成年人）"
+     },
+     "label": {
+      "en": "May 2026",
+      "de": "Mai 2026",
+      "fr": "mai 2026",
+      "zh": "2026年5月"
+     },
+     "value": 27,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "group": {
+      "en": "Use an AI for fun, personal advice or company (Elon University, adults online)",
+      "de": "Nutzen eine KI zum Spaß, für persönlichen Rat oder als Gesellschaft (Elon University, Erwachsene, die online sind)",
+      "fr": "Utilisent une IA pour s’amuser, pour un conseil personnel ou pour de la compagnie (Elon University, adultes en ligne)",
+      "zh": "用AI解闷、讨主意或做伴（伊隆大学，上网的成年人）"
+     },
+     "label": {
+      "en": "the next time, by the end of 2027",
+      "de": "beim nächsten Mal, bis Ende 2027",
+      "fr": "la prochaine fois, d’ici fin 2027",
+      "zh": "下一次调查，2027年底以前"
+     },
+     "value": 30,
+     "text": {
+      "en": "at least 30 percent",
+      "de": "mindestens 30 Prozent",
+      "fr": "au moins 30 %",
+      "zh": "至少30%"
+     },
+     "kind": "bet",
+     "sure": 75
+    }
+   ],
+   "note": {
+    "en": "In 2024 Pew asked only those who had heard of chatbots.",
+    "de": "2024 hat Pew nur Leute gefragt, die schon von Chatbots gehört hatten.",
+    "fr": "En 2024, Pew n’a interrogé que les personnes qui avaient entendu parler des chatbots.",
+    "zh": "2024年，皮尤只问了听说过聊天机器人的人。"
+   },
+   "sources": [
+    {
+     "name": "Pew Research Center",
+     "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/"
+    },
+    {
+     "name": "Elon University",
+     "url": "https://imaginingthedigitalfuture.org/reports-and-publications/the-rise-of-ai-companions/news-release-the-rise-of-ai-companions/"
+    }
+   ]
+  },
+  {
+   "id": "rather",
+   "type": "bars",
+   "after": {
+    "en": "Our bets.",
+    "de": "Unsere Wetten.",
+    "fr": "Nos paris.",
+    "zh": "我们的赌。"
+   },
+   "skip": 1,
+   "title": {
+    "en": "Most people who use an AI for company would still rather talk to friends or family.",
+    "de": "Die meisten, die eine KI als Gesellschaft nutzen, reden trotzdem lieber mit Freunden oder Familie.",
+    "fr": "La plupart de ceux qui cherchent la compagnie d’une IA préfèrent quand même parler à leurs amis ou à leur famille.",
+    "zh": "找AI做伴的人里，大多数还是更愿意和朋友或家人说话。"
+   },
+   "unit": {
+    "en": "1,000 Americans who use an AI for fun, advice or company, May 2026",
+    "de": "1.000 Amerikaner, die eine KI zum Spaß, für Rat oder als Gesellschaft nutzen, Mai 2026",
+    "fr": "1 000 Américains qui utilisent une IA pour s’amuser, pour un conseil ou pour de la compagnie, mai 2026",
+    "zh": "1,000个用AI解闷、讨主意或做伴的美国人，2026年5月"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "max": 100,
+   "points": [
+    {
+     "label": {
+      "en": "rather friends or family",
+      "de": "lieber Freunde oder Familie",
+      "fr": "plutôt les amis ou la famille",
+      "zh": "更愿意找朋友或家人"
+     },
+     "value": 59,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "both are worth the same",
+      "de": "beides ist gleich viel wert",
+      "fr": "les deux se valent",
+      "zh": "两边一样"
+     },
+     "value": 27,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "rather the AI",
+      "de": "lieber die KI",
+      "fr": "plutôt l’IA",
+      "zh": "更愿意找AI"
+     },
+     "value": 11,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "The next time: rather friends or family",
+      "de": "Beim nächsten Mal: lieber Freunde oder Familie",
+      "fr": "La prochaine fois : plutôt les amis ou la famille",
+      "zh": "下一次调查：更愿意找朋友或家人"
+     },
+     "value": 50,
+     "text": {
+      "en": "more than 50 percent",
+      "de": "mehr als 50 Prozent",
+      "fr": "plus de 50 %",
+      "zh": "超过50%"
+     },
+     "kind": "bet",
+     "sure": 85
+    }
+   ],
+   "sources": [
+    {
+     "name": "Elon University",
+     "url": "https://imaginingthedigitalfuture.org/reports-and-publications/the-rise-of-ai-companions/news-release-the-rise-of-ai-companions/"
+    }
+   ]
+  }
+ ],
+ "10": [
+  {
+   "id": "beds",
+   "type": "bars",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 1,
+   "title": {
+    "en": "In homes it had never seen, the robot made two of three beds, but tidied up the toys only two times in five.",
+    "de": "In fremden Wohnungen machte der Roboter zwei von drei Betten, aber das Spielzeug räumte er nur bei zwei von fünf Versuchen auf.",
+    "fr": "Dans des maisons qu’il n’avait jamais vues, le robot a fait deux lits sur trois, mais il n’a rangé les jouets que deux fois sur cinq.",
+    "zh": "在从没见过的人家里，机器人三张床铺好两张；收拾玩具，五次只成两次。"
+   },
+   "unit": {
+    "en": "The robot of the maker Figure in 30 homes, September 2026: so many of 140 tries worked",
+    "de": "Der Roboter des Herstellers Figure in 30 Wohnungen, September 2026: So viele von 140 Versuchen gelangen",
+    "fr": "Le robot du fabricant Figure dans 30 maisons, septembre 2026 : essais réussis sur 140",
+    "zh": "制造商 Figure 的机器人，在30户人家里，2026年9月：140次里成了多少次"
+   },
+   "max": 140,
+   "phrase": {
+    "en": "{v} of 140",
+    "de": "{v} von 140",
+    "fr": "{v} sur 140",
+    "zh": "140次里{v}次"
+   },
+   "points": [
+    {
+     "label": {
+      "en": "make a bed",
+      "de": "ein Bett machen",
+      "fr": "faire un lit",
+      "zh": "铺床"
+     },
+     "value": 94,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "fold towels",
+      "de": "Handtücher falten",
+      "fr": "plier des serviettes",
+      "zh": "叠毛巾"
+     },
+     "value": 87,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "tidy up toys",
+      "de": "Spielzeug aufräumen",
+      "fr": "ranger des jouets",
+      "zh": "收拾玩具"
+     },
+     "value": 56,
+     "kind": "measured",
+     "source": 0
+    }
+   ],
+   "note": {
+    "en": "All together 237 of 420 tries, 56 percent. Figure ran the test itself.",
+    "de": "Zusammen 237 von 420 Versuchen, 56 Prozent. Figure hat den Test selbst gemacht.",
+    "fr": "En tout, 237 essais sur 420, soit 56 %. C’est Figure qui a mené le test.",
+    "zh": "加起来420次里成了237次，56%。这次测试是 Figure 自己做的。"
+   },
+   "sources": [
+    {
+     "name": "Humanoids Daily",
+     "url": "https://humanoidsdaily.com/news/figure-helix-2-5-30-unseen-homes"
+    }
+   ]
+  },
+  {
+   "id": "shipped",
+   "type": "bars",
+   "after": {
+    "en": "Our bets.",
+    "de": "Unsere Wetten.",
+    "fr": "Nos paris.",
+    "zh": "我们的赌。"
+   },
+   "title": {
+    "en": "In nine months of 2026 more than twice as many robots were shipped as in all of 2025.",
+    "de": "In neun Monaten von 2026 wurden mehr als doppelt so viele Roboter ausgeliefert wie im ganzen Jahr 2025.",
+    "fr": "En neuf mois de 2026, on a livré plus de deux fois plus de robots que dans toute l’année 2025.",
+    "zh": "2026年头九个月出货的机器人，是2025年全年的两倍还多。"
+   },
+   "unit": {
+    "en": "Robots that look like people, shipped in the whole world",
+    "de": "Roboter, die wie Menschen aussehen, weltweit ausgeliefert",
+    "fr": "Robots d’apparence humaine livrés dans le monde entier",
+    "zh": "长得像人的机器人，全世界出货量"
+   },
+   "max": 150000,
+   "points": [
+    {
+     "label": {
+      "en": "2024 (our sum from a growth rate)",
+      "de": "2024 (von uns aus einer Wachstumsrate berechnet)",
+      "fr": "2024 (notre calcul à partir d’un taux de croissance)",
+      "zh": "2024年（我们按增长率算的）"
+     },
+     "value": 3000,
+     "text": {
+      "en": "about 3,000",
+      "de": "etwa 3.000",
+      "fr": "environ 3 000",
+      "zh": "约3,000"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": "2025",
+     "value": 16000,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "label": {
+      "en": "January to September 2026",
+      "de": "Januar bis September 2026",
+      "fr": "janvier à septembre 2026",
+      "zh": "2026年1月至9月"
+     },
+     "value": 38000,
+     "text": {
+      "en": "more than 38,000",
+      "de": "mehr als 38.000",
+      "fr": "plus de 38 000",
+      "zh": "超过38,000"
+     },
+     "kind": "measured",
+     "source": 2
+    },
+    {
+     "group": "2027",
+     "label": {
+      "en": "ABI Research, the lowest forecast we found",
+      "de": "ABI Research, die niedrigste Prognose, die wir fanden",
+      "fr": "ABI Research, la prévision la plus basse que nous ayons trouvée",
+      "zh": "ABI Research，我们找到的最低预测"
+     },
+     "value": 63420,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 3
+    },
+    {
+     "group": "2027",
+     "label": {
+      "en": "more than in all the years before",
+      "de": "mehr als in allen Jahren davor",
+      "fr": "plus que dans toutes les années d’avant",
+      "zh": "比以前所有年份加起来还多"
+     },
+     "value": 75000,
+     "text": {
+      "en": "more than about 75,000",
+      "de": "mehr als etwa 75.000",
+      "fr": "plus d’environ 75 000",
+      "zh": "超过约75,000"
+     },
+     "kind": "bet",
+     "sure": 70
+    },
+    {
+     "group": "2027",
+     "label": {
+      "en": "TrendForce, the highest forecast we found",
+      "de": "TrendForce, die höchste Prognose, die wir fanden",
+      "fr": "TrendForce, la prévision la plus haute que nous ayons trouvée",
+      "zh": "TrendForce，我们找到的最高预测"
+     },
+     "value": 150000,
+     "kind": "forecast",
+     "plain": 1,
+     "source": 4
+    }
+   ],
+   "note": {
+    "en": "In 2024 the firm Omdia still expected 38,000 for the year 2030. The 75,000 contain our guess of 18,000 for October to December 2026.",
+    "de": "2024 erwartete die Firma Omdia 38.000 noch für das Jahr 2030. In den 75.000 steckt unsere Schätzung von 18.000 für Oktober bis Dezember 2026.",
+    "fr": "En 2024, l’entreprise Omdia attendait encore 38 000 pour l’année 2030. Les 75 000 comprennent notre estimation de 18 000 pour octobre à décembre 2026.",
+    "zh": "2024年，Omdia 公司还预计要到2030年才有38,000台。75,000里包含我们自己的估计：2026年10月至12月18,000台。"
+   },
+   "sources": [
+    {
+     "name": "IDC, Jiemian",
+     "url": "https://en.jiemian.com/article/13925066.html"
+    },
+    {
+     "name": "Counterpoint, Daily Maverick",
+     "url": "https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/"
+    },
+    {
+     "name": "Counterpoint",
+     "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"
+    },
+    {
+     "name": "ABI Research",
+     "url": "https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type"
+    },
+    {
+     "name": "TrendForce, Longbridge",
+     "url": "https://longbridge.com/en/news/308170451"
+    },
+    {
+     "name": "Omdia",
+     "url": "https://www.prnewswire.com/apac/news-releases/omdia-global-humanoid-robot-shipments-to-exceed-10-000-units-by-2027-and-reach-38-000-units-in-2030--302205256.html"
+    }
+   ]
+  }
+ ],
+ "11": [
+  {
+   "id": "songs",
+   "type": "line",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 1,
+   "title": {
+    "en": "AI makes almost half of the new songs, but hardly anybody plays them.",
+    "de": "KI macht fast die Hälfte der neuen Songs, aber kaum jemand hört sie.",
+    "fr": "L’IA fait presque la moitié des nouvelles chansons, mais presque personne ne les écoute.",
+    "zh": "新歌快有一半是AI做的，可是几乎没有人听。"
+   },
+   "unit": {
+    "en": "Songs that AI has made alone, of every 100 at the music service Deezer",
+    "de": "Songs, die KI allein gemacht hat, von je 100 beim Musikdienst Deezer",
+    "fr": "Sur 100 chansons du service de musique Deezer, celles que l’IA a faites toute seule",
+    "zh": "音乐服务 Deezer 上，每100首里完全由AI制作的"
+   },
+   "phrase": {
+    "en": "{v} of 100 new songs",
+    "de": "{v} von 100 neuen Songs",
+    "fr": "{v} nouvelles chansons sur 100",
+    "zh": "100首新歌里{v}首"
+   },
+   "x": [
+    "2024-12-15",
+    "2027-12-31"
+   ],
+   "y": [
+    0,
+    72
+   ],
+   "height": 330,
+   "rows": [
+    {
+     "value": 50,
+     "label": {
+      "en": "half",
+      "de": "die Hälfte",
+      "fr": "la moitié",
+      "zh": "一半"
+     }
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2025-01-15",
+     "label": {
+      "en": "Jan. 2025",
+      "de": "Jan. 2025",
+      "fr": "janv. 2025",
+      "zh": "2025年1月"
+     }
+    },
+    {
+     "date": "2026-01-01",
+     "label": "2026"
+    },
+    {
+     "date": "2027-01-01",
+     "label": "2027"
+    },
+    {
+     "date": "2027-12-31",
+     "label": {
+      "en": "end of 2027",
+      "de": "Ende 2027",
+      "fr": "fin 2027",
+      "zh": "2027年底"
+     }
+    }
+   ],
+   "words": [
+    {
+     "date": "2025-11-10",
+     "value": 25,
+     "anchor": "start",
+     "dx": 6,
+     "dy": 4,
+     "lines": [
+      {
+       "en": "new songs",
+       "de": "neue Songs",
+       "fr": "nouvelles chansons",
+       "zh": "新歌"
+      }
+     ]
+    },
+    {
+     "date": "2025-01-01",
+     "value": 0,
+     "anchor": "start",
+     "dy": -15,
+     "lines": [
+      {
+       "en": "plays",
+       "de": "Wiedergaben",
+       "fr": "écoutes",
+       "zh": "播放"
+      }
+     ]
+    }
+   ],
+   "points": [
+    {
+     "series": "new",
+     "date": "2025-01",
+     "value": 10,
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": -10,
+      "dy": -14,
+      "lines": [
+       "10"
+      ]
+     }
+    },
+    {
+     "series": "new",
+     "date": "2025-04",
+     "value": 18,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "series": "new",
+     "date": "2025-09",
+     "value": 28,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "series": "new",
+     "date": "2025-11",
+     "value": 34,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "series": "new",
+     "date": "2026-01",
+     "value": 39,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "series": "new",
+     "date": "2026-04",
+     "value": 44,
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": 10,
+      "dy": 21,
+      "lines": [
+       "44",
+       {
+        "en": "April 2026",
+        "de": "April 2026",
+        "fr": "avril 2026",
+        "zh": "2026年4月"
+       }
+      ]
+     }
+    },
+    {
+     "series": "new",
+     "date": "2027-12-31",
+     "value": 50,
+     "dir": "up",
+     "text": {
+      "en": "more than 50 of 100 new songs",
+      "de": "mehr als 50 von 100 neuen Songs",
+      "fr": "plus de 50 nouvelles chansons sur 100",
+      "zh": "100首新歌里超过50首"
+     },
+     "kind": "bet",
+     "sure": 60,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -68,
+      "lines": [
+       {
+        "en": "more than 50",
+        "de": "mehr als 50",
+        "fr": "plus de 50",
+        "zh": "超过50"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "60 percent",
+        "de": "60 Prozent",
+        "fr": "60 %",
+        "zh": "60%"
+       }
+      ]
+     }
+    },
+    {
+     "series": "plays",
+     "date": "2025-09",
+     "value": 0.5,
+     "text": {
+      "en": "about half a play of 100",
+      "de": "etwa eine halbe von 100 Wiedergaben",
+      "fr": "environ une demi-écoute sur 100",
+      "zh": "每100次播放约半次"
+     },
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "series": "plays",
+     "date": "2026-07",
+     "value": null,
+     "low": 1,
+     "high": 3,
+     "phrase": 1,
+     "text": {
+      "en": "1 to 3 of 100 plays",
+      "de": "1 bis 3 von 100 Wiedergaben",
+      "fr": "1 à 3 écoutes sur 100",
+      "zh": "100次播放里1至3次"
+     },
+     "kind": "measured",
+     "source": 2
+    },
+    {
+     "series": "plays",
+     "date": "2026-12",
+     "value": null,
+     "low": 1,
+     "high": 3,
+     "text": {
+      "en": "1 to 3 of 100 plays",
+      "de": "1 bis 3 von 100 Wiedergaben",
+      "fr": "1 à 3 écoutes sur 100",
+      "zh": "100次播放里1至3次"
+     },
+     "kind": "measured",
+     "source": 3,
+     "show": {
+      "anchor": "middle",
+      "dy": -12,
+      "lines": [
+       {
+        "en": "1 to 3",
+        "de": "1 bis 3",
+        "fr": "1 à 3",
+        "zh": "1至3"
+       }
+      ]
+     }
+    },
+    {
+     "series": "plays",
+     "date": "2027-12-31",
+     "value": 5,
+     "text": {
+      "en": "fewer than 5 of 100 plays",
+      "de": "weniger als 5 von 100 Wiedergaben",
+      "fr": "moins de 5 écoutes sur 100",
+      "zh": "100次播放里不到5次"
+     },
+     "kind": "bet",
+     "sure": 85,
+     "gap": 1,
+     "show": {
+      "anchor": "end",
+      "dx": 10,
+      "dy": -50,
+      "lines": [
+       {
+        "en": "fewer than 5",
+        "de": "weniger als 5",
+        "fr": "moins de 5",
+        "zh": "不到5"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "85 percent",
+        "de": "85 Prozent",
+        "fr": "85 %",
+        "zh": "85%"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "On single peak days since June 2026 it is more than 50 of 100 new songs; our bet asks for a whole month. Many of the plays are fake: up to 85 of 100 in 2025, says Deezer.",
+    "de": "An einzelnen Spitzentagen sind es seit Juni 2026 mehr als 50 von 100 neuen Songs; unsere Wette verlangt einen ganzen Monat. Viele der Wiedergaben sind gefälscht: 2025 bis zu 85 von 100, sagt Deezer.",
+    "fr": "Certains jours de pointe, depuis juin 2026, c’est plus de 50 nouvelles chansons sur 100 ; notre pari demande un mois entier. Beaucoup d’écoutes sont fausses : jusqu’à 85 sur 100 en 2025, dit Deezer.",
+    "zh": "从2026年6月起，个别高峰日100首新歌里超过50首；我们的赌要求一整个月。许多播放是假的：Deezer 说，2025年100次里最多有85次。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "TechCrunch, July 2026",
+      "de": "TechCrunch, Juli 2026",
+      "fr": "TechCrunch, juillet 2026",
+      "zh": "TechCrunch，2026年7月"
+     },
+     "url": "https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/"
+    },
+    {
+     "name": {
+      "en": "Deezer, September 2025",
+      "de": "Deezer, September 2025",
+      "fr": "Deezer, septembre 2025",
+      "zh": "Deezer，2025年9月"
+     },
+     "url": "https://newsroom-deezer.com/2025/09/28-fully-ai-generated-music/"
+    },
+    {
+     "name": {
+      "en": "Deezer, July 2026",
+      "de": "Deezer, Juli 2026",
+      "fr": "Deezer, juillet 2026",
+      "zh": "Deezer，2026年7月"
+     },
+     "url": "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/"
+    },
+    {
+     "name": {
+      "en": "Deezer, December 2026",
+      "de": "Deezer, Dezember 2026",
+      "fr": "Deezer, décembre 2026",
+      "zh": "Deezer，2026年12月"
+     },
+     "url": "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/"
+    }
+   ]
+  },
+  {
+   "id": "ears",
+   "type": "squares",
+   "columns": 20,
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "skip": 2,
+   "title": {
+    "en": "97 of 100 people could not tell songs by AI from a real one.",
+    "de": "97 von 100 Leuten konnten Songs einer KI nicht von einem echten unterscheiden.",
+    "fr": "97 personnes sur 100 n’ont pas su distinguer des chansons d’IA d’une vraie.",
+    "zh": "100个人里有97个，分不出AI做的歌和真人的歌。"
+   },
+   "unit": {
+    "en": "A blind test with 9,000 people in 8 countries, two songs by AI and one real one, paid for by Deezer",
+    "de": "Ein Blindtest mit 9.000 Leuten in 8 Ländern, zwei Songs von KI und ein echter, bezahlt von Deezer",
+    "fr": "Un test à l’aveugle avec 9 000 personnes dans 8 pays, deux chansons d’IA et une vraie, payé par Deezer",
+    "zh": "盲听测试：8个国家9,000人，两首AI的歌，一首真人的歌，Deezer 出的钱"
+   },
+   "sets": [
+    {
+     "groups": [
+      {
+       "value": 97,
+       "kind": "measured",
+       "label": {
+        "en": "97 could not tell",
+        "de": "97 hörten keinen Unterschied",
+        "fr": "97 n’ont pas entendu la différence",
+        "zh": "97个听不出来"
+       },
+       "source": 0
+      },
+      {
+       "value": 3,
+       "kind": "open",
+       "label": {
+        "en": "3 could",
+        "de": "3 hörten ihn",
+        "fr": "3 l’ont entendue",
+        "zh": "3个听出来了"
+       },
+       "source": 0
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": {
+      "en": "Deezer, July 2026",
+      "de": "Deezer, Juli 2026",
+      "fr": "Deezer, juillet 2026",
+      "zh": "Deezer，2026年7月"
+     },
+     "url": "https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/"
+    }
+   ]
+  }
+ ],
+ "12": [
+  {
+   "id": "rides",
+   "type": "line",
+   "after": {
+    "en": "What do the numbers say so far?",
+    "de": "Was sagen die Zahlen bisher?",
+    "fr": "Que disent les chiffres jusqu’ici ?",
+    "zh": "目前的数字怎么说？"
+   },
+   "title": {
+    "en": "In America the rides with nobody at the wheel grew from 200,000 to 925,000 a week in less than two years.",
+    "de": "In Amerika sind die Fahrten ohne jemanden am Steuer in weniger als zwei Jahren von 200.000 auf 925.000 pro Woche gewachsen.",
+    "fr": "En Amérique, les courses sans personne au volant sont passées de 200 000 à 925 000 par semaine en moins de deux ans.",
+    "zh": "在美国，驾驶座上没有人的车，不到两年，从每周20万趟增加到92.5万趟。"
+   },
+   "unit": {
+    "en": "Rides with Waymo in one week",
+    "de": "Fahrten mit Waymo in einer Woche",
+    "fr": "Courses avec Waymo en une semaine",
+    "zh": "Waymo 一周的载客趟数"
+   },
+   "phrase": {
+    "en": "{v} rides",
+    "de": "{v} Fahrten",
+    "fr": "{v} courses",
+    "zh": "{v}趟"
+   },
+   "x": [
+    "2023-02-01",
+    "2026-12-31"
+   ],
+   "y": [
+    0,
+    1080000
+   ],
+   "height": 290,
+   "rows": [
+    {
+     "value": 1000000,
+     "label": {
+      "en": "a million",
+      "de": "eine Million",
+      "fr": "un million",
+      "zh": "一百万"
+     }
+    },
+    {
+     "value": 500000,
+     "label": {
+      "en": "half a million",
+      "de": "eine halbe Million",
+      "fr": "un demi-million",
+      "zh": "五十万"
+     }
+    }
+   ],
+   "ticks": [
+    {
+     "date": "2023-02-15",
+     "label": "2023"
+    },
+    {
+     "date": "2024-01-01",
+     "label": "2024"
+    },
+    {
+     "date": "2025-01-01",
+     "label": "2025"
+    },
+    {
+     "date": "2026-12-28",
+     "label": {
+      "en": "Dec. 2026",
+      "de": "Dez. 2026",
+      "fr": "déc. 2026",
+      "zh": "2026年12月"
+     }
+    }
+   ],
+   "points": [
+    {
+     "date": "2023-02",
+     "value": 10000,
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": -6,
+      "dy": -30,
+      "lines": [
+       {
+        "en": "10,000",
+        "de": "10.000",
+        "fr": "10 000",
+        "zh": "1万"
+       },
+       {
+        "en": "early 2023",
+        "de": "Anfang 2023",
+        "fr": "début 2023",
+        "zh": "2023年初"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2024-08",
+     "value": 100000,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "date": "2025-02",
+     "value": 200000,
+     "text": {
+      "en": "more than 200,000 rides",
+      "de": "mehr als 200.000 Fahrten",
+      "fr": "plus de 200 000 courses",
+      "zh": "20万趟以上"
+     },
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "end",
+      "dx": -8,
+      "dy": -24,
+      "lines": [
+       {
+        "en": "200,000",
+        "de": "200.000",
+        "fr": "200 000",
+        "zh": "20万"
+       },
+       {
+        "en": "February 2025",
+        "de": "Februar 2025",
+        "fr": "février 2025",
+        "zh": "2025年2月"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "day": {
+      "en": "one week of December 2026",
+      "de": "eine Woche im Dezember 2026",
+      "fr": "une semaine de décembre 2026",
+      "zh": "2026年12月的一周"
+     },
+     "value": 925000,
+     "text": {
+      "en": "more than 925,000 rides",
+      "de": "mehr als 925.000 Fahrten",
+      "fr": "plus de 925 000 courses",
+      "zh": "92.5万趟以上"
+     },
+     "kind": "measured",
+     "source": 1,
+     "show": {
+      "anchor": "end",
+      "dx": -16,
+      "dy": 4,
+      "lines": [
+       {
+        "en": "925,000",
+        "de": "925.000",
+        "fr": "925 000",
+        "zh": "92.5万"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "Waymo gives these numbers itself.",
+    "de": "Diese Zahlen nennt Waymo selbst.",
+    "fr": "C’est Waymo qui donne ces chiffres.",
+    "zh": "这些数字是 Waymo 自己公布的。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "TechCrunch, February 2025",
+      "de": "TechCrunch, Februar 2025",
+      "fr": "TechCrunch, février 2025",
+      "zh": "TechCrunch，2025年2月"
+     },
+     "url": "https://techcrunch.com/2025/02/27/waymo-has-doubled-its-weekly-robotaxi-rides-in-less-than-a-year/"
+    },
+    {
+     "name": {
+      "en": "Waymo, December 2026",
+      "de": "Waymo, Dezember 2026",
+      "fr": "Waymo, décembre 2026",
+      "zh": "Waymo，2026年12月"
+     },
+     "url": "https://waymo.com/blog/2026/12/2026-year-in-review/"
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "type": "table",
+   "after": {
+    "en": "Our bets.",
+    "de": "Unsere Wetten.",
+    "fr": "Nos paris.",
+    "zh": "我们的赌。"
+   },
+   "title": {
+    "en": "In Europe four places want to begin soon. In December 2026 no stranger could order such a ride in any of them.",
+    "de": "In Europa wollen vier Orte bald anfangen. Im Dezember 2026 konnte dort noch kein Fremder so eine Fahrt bestellen.",
+    "fr": "En Europe, quatre endroits veulent bientôt commencer. En décembre 2026, le public ne pouvait encore commander une telle course dans aucun d’eux.",
+    "zh": "欧洲有四个地方想很快开始。2026年12月，还没有一个地方能让普通人叫到这样的车。"
+   },
+   "head": [
+    {
+     "en": "Where",
+     "de": "Wo",
+     "fr": "Où",
+     "zh": "地点"
+    },
+    {
+     "en": "December 2026",
+     "de": "Dezember 2026",
+     "fr": "décembre 2026",
+     "zh": "2026年12月"
+    },
+    {
+     "en": "Planned",
+     "de": "Geplant",
+     "fr": "Prévu",
+     "zh": "计划"
+    }
+   ],
+   "cells": [
+    [
+     "Zagreb",
+     {
+      "en": "Invited guests ride with nobody at the wheel. Whoever pays has a trained person in the car.",
+      "de": "Geladene Gäste fahren ohne jemanden am Steuer. Wer zahlt, hat eine geschulte Person im Auto.",
+      "fr": "Des invités roulent sans personne au volant. Qui paie a une personne formée dans la voiture.",
+      "zh": "受邀的客人坐的车，驾驶座上没有人。付钱的客人，车里还坐着一名安全员。"
+     },
+     [
+      {
+       "en": "for sale by mid-2027",
+       "de": "zu kaufen bis Mitte 2027",
+       "fr": "en vente d’ici mi-2027",
+       "zh": "2027年中以前开始卖"
+      },
+      {
+       "name": "Zag Daily",
+       "url": "https://zagdaily.com/connected/zagreb-expands-driverless-robotaxi-rides-across-100km-of-roads/"
+      }
+     ]
+    ],
+    [
+     {
+      "en": "Eastern Switzerland",
+      "de": "Ostschweiz",
+      "fr": "Est de la Suisse",
+      "zh": "瑞士东部"
+     },
+     {
+      "en": "Tests planned for 2026, with a person in the car",
+      "de": "Tests für 2026 geplant, mit einer Person im Auto",
+      "fr": "Des tests prévus pour 2026, avec une personne dans la voiture",
+      "zh": "计划在2026年测试，车里有人"
+     },
+     [
+      {
+       "en": "25 cars from the beginning of 2027",
+       "de": "25 Autos ab Anfang 2027",
+       "fr": "25 voitures dès le début de 2027",
+       "zh": "2027年初起25辆"
+      },
+      {
+       "name": "PostAuto",
+       "url": "https://www.postauto.ch/en/amigo"
+      }
+     ]
+    ],
+    [
+     {
+      "en": "Munich",
+      "de": "München",
+      "fr": "Munich",
+      "zh": "慕尼黑"
+     },
+     [
+      {
+       "en": "Uber and Momenta, free of charge, a person always on board",
+       "de": "Uber und Momenta, kostenlos, immer mit einer Person an Bord",
+       "fr": "Uber et Momenta, gratuit, toujours avec une personne à bord",
+       "zh": "Uber 和 Momenta，免费，车上必须一直有安全员"
+      },
+      {
+       "name": "Heise",
+       "url": "https://www.heise.de/en/news/Uber-and-Momenta-launch-robotaxi-service-in-Munich-11529369.html"
+      }
+     ],
+     [
+      {
+       "en": "Waymo: towards the end of 2027",
+       "de": "Waymo: gegen Ende 2027",
+       "fr": "Waymo : vers la fin de 2027",
+       "zh": "Waymo：临近2027年底"
+      },
+      {
+       "name": "Waymo",
+       "url": "https://waymo.com/blog/2026/08/waymo-in-munich/"
+      }
+     ]
+    ],
+    [
+     {
+      "en": "London",
+      "de": "London",
+      "fr": "Londres",
+      "zh": "伦敦"
+     },
+     [
+      {
+       "en": "Tests with a person at the wheel; no permit for anybody",
+       "de": "Tests mit einer Person am Steuer; keine Genehmigung für irgendwen",
+       "fr": "Des tests avec une personne au volant ; personne n’a d’autorisation",
+       "zh": "有人在驾驶座上的测试；谁也没有许可"
+      },
+      {
+       "name": "Mad Robot",
+       "url": "https://madrobot.blog/2026/09/25/when-is-waymo-coming-to-london-robotaxi-launch-date/"
+      }
+     ],
+     [
+      {
+       "en": "Waymo had said: in 2026",
+       "de": "Waymo hatte gesagt: 2026",
+       "fr": "Waymo avait dit : en 2026",
+       "zh": "Waymo 曾经说：2026年"
+      },
+      {
+       "name": "Waymo",
+       "url": "https://waymo.com/blog/2025/10/hello-london-your-waymo-ride-is-arriving/"
+      }
+     ]
+    ]
+   ],
+   "note": {
+    "en": "Our bets: by the end of 2027 anybody can order one in at least one place in Europe, 82 percent. In Munich nobody can yet, 78 percent.",
+    "de": "Unsere Wetten: Bis Ende 2027 kann jeder an mindestens einem Ort in Europa so ein Auto bestellen, 82 Prozent. In München noch niemand, 78 Prozent.",
+    "fr": "Nos paris : d’ici fin 2027, tout le monde peut en commander une dans au moins un endroit d’Europe, 82 %. À Munich, encore personne, 78 %.",
+    "zh": "我们的赌：到2027年底，欧洲至少有一个地方，谁都能叫到这样的车，82%。慕尼黑还不行，78%。"
+   },
+   "points": [],
+   "sources": [
+    {
+     "name": "Zag Daily",
+     "url": "https://zagdaily.com/connected/zagreb-expands-driverless-robotaxi-rides-across-100km-of-roads/"
+    },
+    {
+     "name": "PostAuto",
+     "url": "https://www.postauto.ch/en/amigo"
+    },
+    {
+     "name": "Heise",
+     "url": "https://www.heise.de/en/news/Uber-and-Momenta-launch-robotaxi-service-in-Munich-11529369.html"
+    },
+    {
+     "name": "Waymo",
+     "url": "https://waymo.com/blog/2026/08/waymo-in-munich/"
+    },
+    {
+     "name": "Mad Robot",
+     "url": "https://madrobot.blog/2026/09/25/when-is-waymo-coming-to-london-robotaxi-launch-date/"
+    }
+   ]
+  }
+ ],
+ "13": [
+  {
+   "id": "stones",
+   "type": "bars",
+   "after": {
+    "en": "Two sides disagree.",
+    "de": "Zwei Seiten sind sich nicht einig.",
+    "fr": "Deux avis contraires.",
+    "zh": "两边看法不同。"
+   },
+   "skip": 2,
+   "title": {
+    "en": "The last people on the Moon brought back 115 kilograms of it, a robot in 2024 almost two.",
+    "de": "Die letzten Menschen auf dem Mond brachten 115 Kilogramm von ihm mit, ein Roboter 2024 fast zwei.",
+    "fr": "Les derniers humains sur la Lune en ont rapporté 115 kilos, un robot en 2024 presque deux.",
+    "zh": "最后一批登月的人带回了115公斤月球样品，2024年一台机器人带回将近两公斤。"
+   },
+   "unit": {
+    "en": "Stones and dust brought back from the Moon",
+    "de": "Steine und Staub, vom Mond mitgebracht",
+    "fr": "Pierres et poussière rapportées de la Lune",
+    "zh": "从月球带回来的石头和尘土"
+   },
+   "phrase": {
+    "en": "{v} kilograms",
+    "de": "{v} Kilogramm",
+    "fr": "{v} kilos",
+    "zh": "{v}公斤"
+   },
+   "max": 115,
+   "points": [
+    {
+     "label": {
+      "en": "people, Apollo 17, December 1972",
+      "de": "Menschen, Apollo 17, Dezember 1972",
+      "fr": "des humains, Apollo 17, décembre 1972",
+      "zh": "人，阿波罗17号，1972年12月"
+     },
+     "value": 115,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "label": {
+      "en": "a robot, Chang’e 6 from China, 2024",
+      "de": "ein Roboter, Chang’e 6 aus China, 2024",
+      "fr": "un robot, Chang’e 6, Chine, 2024",
+      "zh": "机器人，中国的嫦娥六号，2024年"
+     },
+     "value": 1.9,
+     "kind": "measured",
+     "source": 1
+    }
+   ],
+   "sources": [
+    {
+     "name": "Wikipedia, Apollo 17",
+     "url": "https://en.wikipedia.org/wiki/Apollo_17"
+    },
+    {
+     "name": {
+      "en": "Wikipedia, Chang’e 6",
+      "de": "Wikipedia, Chang’e 6",
+      "fr": "Wikipedia, Chang’e 6",
+      "zh": "维基百科，嫦娥六号"
+     },
+     "url": "https://en.wikipedia.org/wiki/Chang%27e_6"
+    }
+   ]
+  },
+  {
+   "id": "distance",
+   "type": "bars",
+   "after": {
+    "en": "The numbers so far.",
+    "de": "Die Zahlen bisher.",
+    "fr": "Les chiffres jusqu’ici.",
+    "zh": "目前的数字。"
+   },
+   "title": {
+    "en": "For 35 kilometres people needed three days and a robot more than eight years. But robots get faster.",
+    "de": "Für 35 Kilometer brauchten Menschen drei Tage und ein Roboter mehr als acht Jahre. Aber Roboter werden schneller.",
+    "fr": "Pour 35 kilomètres, des humains ont mis trois jours, un robot plus de huit ans. Mais les robots vont de plus en plus vite.",
+    "zh": "同样35公里，人用了三天，机器人用了八年多。但机器人越来越快。"
+   },
+   "unit": {
+    "en": "How long they took for the same distance",
+    "de": "So lange brauchten sie für dieselbe Strecke",
+    "fr": "Le temps qu’il leur a fallu pour la même distance",
+    "zh": "走同样的距离，用了多久"
+   },
+   "max": 15,
+   "points": [
+    {
+     "group": {
+      "en": "35 kilometres",
+      "de": "35 Kilometer",
+      "fr": "35 kilomètres",
+      "zh": "35公里"
+     },
+     "label": {
+      "en": "people on the Moon, 1972",
+      "de": "Menschen auf dem Mond, 1972",
+      "fr": "des humains sur la Lune, 1972",
+      "zh": "人，在月球，1972年"
+     },
+     "value": 0.0082,
+     "text": {
+      "en": "3 days",
+      "de": "3 Tage",
+      "fr": "3 jours",
+      "zh": "3天"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "35 kilometres",
+      "de": "35 Kilometer",
+      "fr": "35 kilomètres",
+      "zh": "35公里"
+     },
+     "label": {
+      "en": "robot Opportunity on Mars",
+      "de": "Roboter Opportunity auf dem Mars",
+      "fr": "le robot Opportunity sur Mars",
+      "zh": "机器人“机遇号”，在火星"
+     },
+     "value": 8,
+     "text": {
+      "en": "more than 8 years",
+      "de": "mehr als 8 Jahre",
+      "fr": "plus de 8 ans",
+      "zh": "8年多"
+     },
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "45 kilometres",
+      "de": "45 Kilometer",
+      "fr": "45 kilomètres",
+      "zh": "45公里"
+     },
+     "label": {
+      "en": "robot Opportunity on Mars",
+      "de": "Roboter Opportunity auf dem Mars",
+      "fr": "le robot Opportunity sur Mars",
+      "zh": "机器人“机遇号”，在火星"
+     },
+     "value": 15,
+     "text": {
+      "en": "almost 15 years",
+      "de": "fast 15 Jahre",
+      "fr": "presque 15 ans",
+      "zh": "将近15年"
+     },
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "group": {
+      "en": "45 kilometres",
+      "de": "45 Kilometer",
+      "fr": "45 kilomètres",
+      "zh": "45公里"
+     },
+     "label": {
+      "en": "robot Perseverance on Mars, since 2021",
+      "de": "Roboter Perseverance auf dem Mars, seit 2021",
+      "fr": "le robot Perseverance sur Mars, depuis 2021",
+      "zh": "机器人“毅力号”，在火星，2021年起"
+     },
+     "value": 5.5,
+     "text": {
+      "en": "5½ years",
+      "de": "5½ Jahre",
+      "fr": "5 ans et demi",
+      "zh": "五年半"
+     },
+     "kind": "measured",
+     "source": 1
+    }
+   ],
+   "sources": [
+    {
+     "name": "Planetary Society",
+     "url": "https://www.planetary.org/articles/why-send-people-back-to-the-moon"
+    },
+    {
+     "name": "NASA",
+     "url": "https://www.jpl.nasa.gov/news/nasas-mars-rovers-close-out-year-of-records-new-science/"
+    }
+   ]
+  }
+ ],
+ "14": [
+  {
+   "id": "company",
+   "type": "bars",
+   "after": {
+    "en": "What if one year brought ten years of change?",
+    "de": "Was wäre, wenn zehn Jahre in eines passten?",
+    "fr": "Et si une année apportait dix ans de changement ?",
+    "zh": "如果一年带来十年的变化，会怎样？"
+   },
+   "title": {
+    "en": "Experts expected slow growth: from 6 of 100 Americans in 2025 to 30 in 2040.",
+    "de": "Fachleute erwarteten langsames Wachstum: von 6 von 100 Amerikanern 2025 auf 30 im Jahr 2040.",
+    "fr": "Des experts attendaient une hausse lente : de 6 Américains sur 100 en 2025 à 30 en 2040.",
+    "zh": "专家们预计增长很慢：从2025年每100个美国人里6个，到2040年30个。"
+   },
+   "unit": {
+    "en": "Of 100 adults in America",
+    "de": "Von 100 Erwachsenen in Amerika",
+    "fr": "Sur 100 adultes aux États-Unis",
+    "zh": "每100个美国成年人里"
+   },
+   "phrase": {
+    "en": "{v} of 100",
+    "de": "{v} von 100",
+    "fr": "{v} sur 100",
+    "zh": "{v}个"
+   },
+   "max": 40,
+   "points": [
+    {
+     "group": {
+      "en": "Look to an AI for company every day",
+      "de": "Suchen jeden Tag Gesellschaft bei einer KI",
+      "fr": "Cherchent chaque jour de la compagnie auprès d’une IA",
+      "zh": "天天找AI做伴"
+     },
+     "label": {
+      "en": "July 2025, by their report",
+      "de": "Juli 2025, laut ihrem Bericht",
+      "fr": "juillet 2025, selon leur rapport",
+      "zh": "2025年7月，按他们的报告"
+     },
+     "value": 6,
+     "kind": "measured",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Look to an AI for company every day",
+      "de": "Suchen jeden Tag Gesellschaft bei einer KI",
+      "fr": "Cherchent chaque jour de la compagnie auprès d’une IA",
+      "zh": "天天找AI做伴"
+     },
+     "label": {
+      "en": "2027, 263 experts",
+      "de": "2027, 263 Fachleute",
+      "fr": "2027, 263 experts",
+      "zh": "2027年，263位专家"
+     },
+     "value": 10,
+     "kind": "forecast",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Look to an AI for company every day",
+      "de": "Suchen jeden Tag Gesellschaft bei einer KI",
+      "fr": "Cherchent chaque jour de la compagnie auprès d’une IA",
+      "zh": "天天找AI做伴"
+     },
+     "label": "2030",
+     "value": 15,
+     "kind": "forecast",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Look to an AI for company every day",
+      "de": "Suchen jeden Tag Gesellschaft bei einer KI",
+      "fr": "Cherchent chaque jour de la compagnie auprès d’une IA",
+      "zh": "天天找AI做伴"
+     },
+     "label": "2040",
+     "value": 30,
+     "kind": "forecast",
+     "source": 0
+    },
+    {
+     "group": {
+      "en": "Ever use a chatbot for emotional support or advice",
+      "de": "Nutzen überhaupt einen Chatbot für seelischen Beistand oder Rat",
+      "fr": "Utilisent un chatbot, même rarement, pour un soutien moral ou un conseil",
+      "zh": "用过聊天机器人寻求安慰或建议"
+     },
+     "label": {
+      "en": "February 2026",
+      "de": "Februar 2026",
+      "fr": "février 2026",
+      "zh": "2026年2月"
+     },
+     "value": 10,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "group": {
+      "en": "Ever use a chatbot for emotional support or advice",
+      "de": "Nutzen überhaupt einen Chatbot für seelischen Beistand oder Rat",
+      "fr": "Utilisent un chatbot, même rarement, pour un soutien moral ou un conseil",
+      "zh": "用过聊天机器人寻求安慰或建议"
+     },
+     "label": {
+      "en": "the next time Pew asked, by the end of 2027",
+      "de": "wenn Pew das nächste Mal fragte, bis Ende 2027",
+      "fr": "la prochaine fois que Pew le demanderait, d’ici fin 2027",
+      "zh": "皮尤下一次问的时候，2027年底以前"
+     },
+     "value": 12,
+     "text": {
+      "en": "at least 12 of 100",
+      "de": "mindestens 12 von 100",
+      "fr": "au moins 12 sur 100",
+      "zh": "至少12个"
+     },
+     "kind": "bet",
+     "sure": 65
+    }
+   ],
+   "note": {
+    "en": "For 2040 the experts lay far apart: a quarter of them said less than 16, another quarter more than 40.",
+    "de": "Für 2040 lagen die Fachleute weit auseinander: Ein Viertel sagte weniger als 16, ein anderes Viertel mehr als 40.",
+    "fr": "Pour 2040, les experts étaient loin les uns des autres : un quart disait moins de 16, un autre quart plus de 40.",
+    "zh": "对2040年，专家们的看法差得很远：四分之一的人说不到16个，另外四分之一说超过40个。"
+   },
+   "sources": [
+    {
+     "name": "LEAP",
+     "url": "https://leap.forecastingresearch.org/reports/wave3"
+    },
+    {
+     "name": "Pew Research Center",
+     "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/"
+    }
+   ]
+  },
+  {
+   "id": "evenings",
+   "type": "line",
+   "after": {
+    "en": "What did the numbers say by December 2026?",
+    "de": "Was sagten die Zahlen bis Dezember 2026?",
+    "fr": "Que disaient les chiffres en décembre 2026 ?",
+    "zh": "到2026年12月，数字怎么说？"
+   },
+   "title": {
+    "en": "Fewer Americans met others or talked for company than ten years before. The fall began long before chatbots.",
+    "de": "Weniger Amerikaner trafen andere oder redeten in Gesellschaft als zehn Jahre zuvor. Der Rückgang begann lange vor den Chatbots.",
+    "fr": "Les Américains étaient moins nombreux que dix ans plus tôt à voir du monde ou à bavarder. La baisse a commencé bien avant les chatbots.",
+    "zh": "和别人见面或聊天做伴的美国人，比十年前少了。早在聊天机器人出现以前，就开始减少了。"
+   },
+   "unit": {
+    "en": "Of 100 Americans, so many met others or talked with them for company on an average day",
+    "de": "Von 100 Amerikanern trafen so viele an einem durchschnittlichen Tag andere oder redeten mit ihnen in Gesellschaft",
+    "fr": "Sur 100 Américains, ceux qui, un jour moyen, voyaient d’autres gens ou parlaient avec eux pour passer un moment ensemble",
+    "zh": "平均每天，100个美国人里有多少人和别人见面，或者聊天做伴"
+   },
+   "phrase": {
+    "en": "{v} percent",
+    "de": "{v} Prozent",
+    "fr": "{v} %",
+    "zh": "{v}%"
+   },
+   "x": [
+    "2015",
+    "2026-12-31"
+   ],
+   "y": [
+    0,
+    46
+   ],
+   "height": 300,
+   "rows": [],
+   "ticks": [
+    {
+     "date": "2015",
+     "label": "2015"
+    },
+    {
+     "date": "2020",
+     "label": "2020"
+    },
+    {
+     "date": "2025",
+     "label": "2025"
+    }
+   ],
+   "marks": [
+    {
+     "date": "2022-11-30",
+     "y": 20,
+     "anchor": "middle",
+     "lines": [
+      {
+       "en": "ChatGPT",
+       "de": "ChatGPT",
+       "fr": "ChatGPT",
+       "zh": "ChatGPT"
+      },
+      {
+       "en": "comes out",
+       "de": "kommt heraus",
+       "fr": "sort",
+       "zh": "发布"
+      }
+     ]
+    }
+   ],
+   "points": [
+    {
+     "date": "2015",
+     "value": 38.1,
+     "kind": "measured",
+     "source": 0,
+     "show": {
+      "anchor": "start",
+      "dx": -4,
+      "dy": -31,
+      "lines": [
+       {
+        "en": "38.1",
+        "de": "38,1",
+        "fr": "38,1",
+        "zh": "38.1"
+       },
+       {
+        "en": "2015",
+        "de": "2015",
+        "fr": "2015",
+        "zh": "2015年"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2016",
+     "value": 35.9,
+     "kind": "measured",
+     "source": 1
+    },
+    {
+     "date": "2017",
+     "value": 35.7,
+     "kind": "measured",
+     "source": 2
+    },
+    {
+     "date": "2018",
+     "value": 35.0,
+     "kind": "measured",
+     "source": 3
+    },
+    {
+     "date": "2019",
+     "value": 34.8,
+     "kind": "measured",
+     "source": 4
+    },
+    {
+     "date": "2021",
+     "value": 29.1,
+     "kind": "measured",
+     "source": 5,
+     "gap": 1
+    },
+    {
+     "date": "2022",
+     "value": 28.7,
+     "kind": "measured",
+     "source": 6,
+     "show": {
+      "anchor": "end",
+      "dx": 3,
+      "dy": 25,
+      "lines": [
+       {
+        "en": "28.7",
+        "de": "28,7",
+        "fr": "28,7",
+        "zh": "28.7"
+       },
+       {
+        "en": "2022",
+        "de": "2022",
+        "fr": "2022",
+        "zh": "2022年"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2023",
+     "value": 29.2,
+     "kind": "measured",
+     "source": 7
+    },
+    {
+     "date": "2024",
+     "value": 29.9,
+     "kind": "measured",
+     "source": 8
+    },
+    {
+     "date": "2025",
+     "value": 30.4,
+     "kind": "measured",
+     "source": 9,
+     "show": {
+      "anchor": "middle",
+      "dx": -4,
+      "dy": -32,
+      "lines": [
+       {
+        "en": "30.4",
+        "de": "30,4",
+        "fr": "30,4",
+        "zh": "30.4"
+       },
+       {
+        "en": "2025",
+        "de": "2025",
+        "fr": "2025",
+        "zh": "2025年"
+       }
+      ]
+     }
+    },
+    {
+     "date": "2026",
+     "value": 32,
+     "dir": "down",
+     "text": {
+      "en": "fewer than 32 percent",
+      "de": "weniger als 32 Prozent",
+      "fr": "moins de 32 %",
+      "zh": "不到32%"
+     },
+     "kind": "bet",
+     "sure": 85,
+     "show": {
+      "anchor": "end",
+      "dx": 14,
+      "dy": 48,
+      "lines": [
+       {
+        "en": "under 32",
+        "de": "unter 32",
+        "fr": "moins de 32",
+        "zh": "不到32"
+       },
+       {
+        "en": "our bet,",
+        "de": "unsere Wette,",
+        "fr": "notre pari,",
+        "zh": "我们的赌，"
+       },
+       {
+        "en": "85 percent",
+        "de": "85 Prozent",
+        "fr": "85 %",
+        "zh": "85%"
+       }
+      ]
+     }
+    }
+   ],
+   "note": {
+    "en": "For 2020 there is no number for the whole year: in spring nobody could be asked. The count for 2026 was due in summer 2027.",
+    "de": "Für 2020 gibt es keine Zahl für das ganze Jahr: Im Frühjahr konnte niemand befragt werden. Die Zählung für 2026 sollte im Sommer 2027 kommen.",
+    "fr": "Pour 2020, il n’y a pas de chiffre pour l’année entière : au printemps, on n’a pu interroger personne. Le compte pour 2026 était attendu à l’été 2027.",
+    "zh": "2020年没有全年的数字：那年春天没法调查。2026年的统计要到2027年夏天才公布。"
+   },
+   "sources": [
+    {
+     "name": {
+      "en": "American Time Use Survey 2015",
+      "de": "American Time Use Survey 2015",
+      "fr": "American Time Use Survey 2015",
+      "zh": "American Time Use Survey 2015"
+     },
+     "url": "https://www.bls.gov/news.release/archives/atus_06242016.htm"
+    },
+    {
+     "name": "2016",
+     "url": "https://www.bls.gov/news.release/archives/atus_06272017.htm"
+    },
+    {
+     "name": "2017",
+     "url": "https://www.bls.gov/news.release/archives/atus_06282018.htm"
+    },
+    {
+     "name": "2018",
+     "url": "https://www.bls.gov/news.release/archives/atus_06192019.htm"
+    },
+    {
+     "name": "2019",
+     "url": "https://www.bls.gov/news.release/archives/atus_06252020.htm"
+    },
+    {
+     "name": "2021",
+     "url": "https://www.bls.gov/news.release/archives/atus_06232022.htm"
+    },
+    {
+     "name": "2022",
+     "url": "https://www.bls.gov/news.release/archives/atus_06222023.htm"
+    },
+    {
+     "name": "2023",
+     "url": "https://www.bls.gov/news.release/archives/atus_06272024.htm"
+    },
+    {
+     "name": "2024",
+     "url": "https://www.bls.gov/news.release/archives/atus_06262025.htm"
+    },
+    {
+     "name": "2025",
+     "url": "https://www.bls.gov/news.release/archives/atus_06252026.htm"
+    }
+   ]
+  }
+ ]
+}

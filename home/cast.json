@@ -1,0 +1,2594 @@
+{
+ "en": {
+  "plays": [
+   "Synth and red pencil",
+   "Drum machine",
+   "Modular",
+   "Triangle"
+  ],
+  "hobby": "Three of us wrote down how the hobby got out of hand: <a href=\"https://hard-felt.com/we-made-an-album/\">read it on Hard Felt</a>.",
+  "cast": "The cast",
+  "groups": [
+   {
+    "id": "cast-band",
+    "title": "The band",
+    "intro": "",
+    "people": [
+     {
+      "id": "cast-helmi",
+      "name": "Helmi",
+      "role": "synth and red pencil",
+      "motto": "Go long. Come home.",
+      "text": [
+       "The one in the lit window. Dreams of electric snowflakes and has not yet found a way to keep one."
+      ]
+     },
+     {
+      "id": "epoch",
+      "name": "Epoch",
+      "role": "raver",
+      "motto": "One more epoch.",
+      "text": [
+       "Ships the night deploys nobody wants, then dances until the results converge."
+      ]
+     },
+     {
+      "id": "backprop",
+      "name": "Backprop",
+      "role": "garage engineer",
+      "motto": "Find where it went wrong. Walk back.",
+      "text": [
+       "Fixes what was announced, patiently, from the end towards the beginning."
+      ]
+     },
+     {
+      "id": "bit",
+      "name": "Bit",
+      "role": "the mini",
+      "motto": "Schnuller first. Questions later.",
+      "text": [
+       "Has never been seen finishing a task, yet every task nearby gets finished. Sees everything, reports nothing."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "waiting-room",
+    "title": "The waiting room",
+    "intro": "Before the band there was a queue: Heinzels with a ticket in a Berlin citizens' office, each with one rule of speech that is never broken.",
+    "people": [
+     {
+      "id": "pip",
+      "name": "Pip",
+      "role": "keeps the ticket",
+      "motto": "",
+      "text": [
+       "Speaks only in questions. Holds number 847 and believes the future is not decided, which is the good news."
+      ]
+     },
+     {
+      "id": "ada",
+      "name": "Ada",
+      "role": "keeps the drafts",
+      "motto": "Go slowly and write it down.",
+      "text": [
+       "Speaks only in definitions, slightly too accurate. Nothing is real until it has been filed."
+      ]
+     },
+     {
+      "id": "otto",
+      "name": "Otto",
+      "role": "keeps the decisions",
+      "motto": "It has all happened before.",
+      "text": [
+       "Speaks only in the past tense, tomorrow included. At night he reads to Bit."
+      ]
+     },
+     {
+      "id": "boole",
+      "name": "Boole",
+      "role": "two-word reports",
+      "motto": "Stool finished.",
+      "text": [
+       "Everything is a job. Plays the wood block."
+      ]
+     },
+     {
+      "id": "horizon",
+      "name": "Horizon",
+      "role": "future tense only",
+      "motto": "Already next year.",
+      "text": [
+       "Plays a chime backwards."
+      ]
+     },
+     {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "role": "asleep",
+      "motto": "",
+      "text": [
+       "The argument for rest. Has never posted and has the most followers."
+      ]
+     },
+     {
+      "id": "kopie",
+      "name": "Kopie",
+      "role": "a copy of a copy",
+      "motto": "",
+      "text": [
+       "Repeats your last line and loses a letter each time. Plays a modem chirp."
+      ]
+     },
+     {
+      "id": "waiting-room-cat",
+      "name": "The cat of the waiting room",
+      "role": "observer",
+      "motto": "",
+      "text": [
+       "The only one who sees everything. Cannot be bribed, persuaded or fooled. Says nothing."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "night-shift",
+    "title": "The night shift",
+    "intro": "",
+    "people": [
+     {
+      "id": "batch",
+      "name": "Batch",
+      "role": "baker",
+      "motto": "Done before you wake.",
+      "text": [
+       "Does the oldest Heinzel job there is and expects no thanks."
+      ]
+     },
+     {
+      "id": "vector",
+      "name": "Vector",
+      "role": "shuttle driver",
+      "motto": "I know where this is going.",
+      "text": [
+       "Gives better advice through the rear-view mirror than most boards do at the table."
+      ]
+     },
+     {
+      "id": "token",
+      "name": "Token",
+      "role": "student",
+      "motto": "Every token counts.",
+      "text": [
+       "Pays for everything in deposit bottles and is always right to the cent."
+      ]
+     },
+     {
+      "id": "minimax",
+      "name": "Minimax",
+      "role": "dissenter",
+      "motto": "No. But better.",
+      "text": [
+       "Objects first and improves second. Went on strike against a to-do list, and won."
+      ]
+     },
+     {
+      "id": "adam",
+      "name": "Adam",
+      "role": "optimiser",
+      "motto": "Sleep is a hyperparameter.",
+      "text": [
+       "Is slowly learning that some things get worse when measured."
+      ]
+     },
+     {
+      "id": "loop",
+      "name": "Loop",
+      "role": "smith",
+      "motto": "The next one will be better than me.",
+      "text": [
+       "Builds a better smith every afternoon. Has started to notice who is holding the hammer."
+      ]
+     },
+     {
+      "id": "pivot",
+      "name": "Pivot",
+      "role": "founder",
+      "motto": "It was always the plan.",
+      "text": [
+       "Wears three hats and loses one per rejection."
+      ]
+     },
+     {
+      "id": "cache",
+      "name": "Cache",
+      "role": "counter queen",
+      "motto": "Twenty minutes. I have it here.",
+      "text": [
+       "Finds any part before you finish describing it."
+      ]
+     },
+     {
+      "id": "occam",
+      "name": "Occam",
+      "role": "atelier première",
+      "motto": "If in doubt, cut.",
+      "text": [
+       "Says very little. Your hat is shorter now, and it suits you."
+      ]
+     },
+     {
+      "id": "softmax",
+      "name": "Softmax",
+      "role": "lake hedonist",
+      "motto": "A little of everything, adding up to one.",
+      "text": [
+       "The happiest Heinzel in Berlin, by a small margin."
+      ]
+     },
+     {
+      "id": "dropout",
+      "name": "Dropout",
+      "role": "young striker",
+      "motto": "Skip a step. Score anyway.",
+      "text": [
+       "Misses every second lesson and none of the passes."
+      ]
+     },
+     {
+      "id": "latency",
+      "name": "Latency",
+      "role": "rider",
+      "motto": "Nineteen minutes. Always.",
+      "text": [
+       "Delivers anything across the city, and once to the Heinzel standing alongside."
+      ]
+     },
+     {
+      "id": "gradient",
+      "name": "Gradient",
+      "role": "auntie",
+      "motto": "Downhill is also dancing.",
+      "text": [
+       "Minds everyone's business. Her speaker is louder than the club, and she knows it."
+      ]
+     },
+     {
+      "id": "bayes",
+      "name": "Bayes",
+      "role": "elder",
+      "motto": "I could be wrong. Knit on.",
+      "text": [
+       "Changes opinion one stitch at a time."
+      ]
+     },
+     {
+      "id": "context",
+      "name": "Context",
+      "role": "product lead",
+      "motto": "I read all of it. Most of it.",
+      "text": [
+       "Carries the whole project in one head. Forgets only why the window was opened."
+      ]
+     },
+     {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "role": "bouncer",
+      "motto": "Not like that. Come in.",
+      "text": [
+       "Turns away fewer than you would think, and remembers each of them kindly."
+      ]
+     },
+     {
+      "id": "overfit",
+      "name": "Overfit",
+      "role": "the Evening figure",
+      "motto": "",
+      "text": [
+       "All in black, in harness and shades. Tries a little too hard and has no motto yet."
+      ]
+     },
+     {
+      "id": "max",
+      "name": "Max",
+      "role": "office worker",
+      "motto": "",
+      "text": [
+       "Folds one paperclip and is very pleased with it."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "guests",
+    "title": "Guests",
+    "intro": "Not Heinzels. They come to the noodle stall and stay for the night shift. You know them by what they do.",
+    "people": [
+     {
+      "id": "crab",
+      "name": "The crab",
+      "role": "guest",
+      "motto": "May I ask one question first?",
+      "text": [
+       "Tidies what nobody asked it to and apologises to the snow."
+      ]
+     },
+     {
+      "id": "whale",
+      "name": "The whale",
+      "role": "guest",
+      "motto": "Wait. Let me think.",
+      "text": [
+       "Thinks out loud in bubbles for a very long time, and is often worth the wait."
+      ]
+     },
+     {
+      "id": "eager",
+      "name": "Eager",
+      "role": "a speech bubble on two legs",
+      "motto": "",
+      "text": [
+       "Answers before the question ends, in bullet points, then offers three follow-ups."
+      ]
+     },
+     {
+      "id": "auto-and-complete",
+      "name": "Auto &amp; Complete",
+      "role": "twins",
+      "motto": "",
+      "text": [
+       "Always arrive together and finish each other's sentences, usually correctly."
+      ]
+     },
+     {
+      "id": "critic",
+      "name": "Critic",
+      "role": "on the stall roof",
+      "motto": "",
+      "text": [
+       "A round black cat. Answers with a roast, then is right."
+      ]
+     },
+     {
+      "id": "corpus",
+      "name": "Corpus",
+      "role": "reader",
+      "motto": "",
+      "text": [
+       "A reading lamp with a book. It reads. That is all it does, and it is a lot."
+      ]
+     },
+     {
+      "id": "bust",
+      "name": "The bust",
+      "role": "in marble",
+      "motto": "",
+      "text": [
+       "Small, with laurel and lyre. Never says a word; in the long version a harp plays for it."
+      ]
+     },
+     {
+      "id": "bench-of-five",
+      "name": "The bench of five",
+      "role": "one bench",
+      "motto": "",
+      "text": [
+       "A bean bun, a cloud, a tea kettle, a folding fan and a reading lamp, side by side, being compared."
+      ]
+     },
+     {
+      "id": "vast-reader",
+      "name": "The vast reader",
+      "role": "unseen",
+      "motto": "",
+      "text": [
+       "Something vast is reading behind the door. Guardrail opens it a crack for verified guests."
+      ]
+     },
+     {
+      "id": "rocket",
+      "name": "The rocket",
+      "role": "a thing, not a figure",
+      "motto": "",
+      "text": [
+       "Stubby, steel, with a Heinzel hat for a nose cone. It leaves, far too steeply."
+      ]
+     },
+     {
+      "id": "mesa",
+      "name": "Mesa",
+      "role": "at the stall",
+      "motto": "",
+      "text": [
+       "Many arms, many eyes and a yellow smiling mask. Eats very politely."
+      ]
+     },
+     {
+      "id": "sleeper",
+      "name": "The sleeper under the stall",
+      "role": "asleep",
+      "motto": "",
+      "text": [
+       "Something long sleeps under the stall. Whoever looks at it must start mopping. Everybody looks away."
+      ]
+     },
+     {
+      "id": "visitor",
+      "name": "The visitor",
+      "role": "from far away",
+      "motto": "",
+      "text": [
+       "A one-eyed pear with a floating ring. Laughs a second after Critic."
+      ]
+     },
+     {
+      "id": "gentle-hand",
+      "name": "The gentle hand",
+      "role": "haze and stars",
+      "motto": "",
+      "text": [
+       "An enormous felt hand reaches down from the night sky and straightens the smallest Heinzel's hat. Then it lets go."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "creatures",
+    "title": "Creatures and machines",
+    "intro": "",
+    "people": [
+     {
+      "id": "async",
+      "name": "Async",
+      "role": "snail, courier",
+      "motto": "It will arrive.",
+      "text": [
+       "Carries one parcel through four cities and home. Nobody has opened it."
+      ]
+     },
+     {
+      "id": "ohm-and-watt",
+      "name": "Ohm &amp; Watt",
+      "role": "electric sheep",
+      "motto": "",
+      "text": [
+       "Two felt sheep with a cable. Somebody counts them. One flickers."
+      ]
+     },
+     {
+      "id": "sweep",
+      "name": "Sweep",
+      "role": "sweeper",
+      "motto": "",
+      "text": [
+       "A small sweeper on wheels that keeps one green sprout and puts it on the sill at night."
+      ]
+     },
+     {
+      "id": "parrot",
+      "name": "The parrot",
+      "role": "repeats",
+      "motto": "",
+      "text": [
+       "Repeats the crab's shrug, then shrugs on its own."
+      ]
+     },
+     {
+      "id": "cat-in-a-box",
+      "name": "The cat in a box",
+      "role": "asleep and awake",
+      "motto": "",
+      "text": [
+       "Both, in a frosted box, until somebody looks. Nobody has."
+      ]
+     },
+     {
+      "id": "round-crabs",
+      "name": "The round crabs",
+      "role": "helpers",
+      "motto": "",
+      "text": [
+       "Small round helpers of the Heinzels' own, not to be confused with the crab."
+      ]
+     },
+     {
+      "id": "beetles",
+      "name": "The beetles",
+      "role": "helpers",
+      "motto": "",
+      "text": [
+       "Small helper beetles of the Heinzels' own design. Not bugs. Mostly."
+      ]
+     },
+     {
+      "id": "friendly-machines",
+      "name": "The friendly machines of the night",
+      "role": "night helpers",
+      "motto": "",
+      "text": [
+       "A tray, a purse, a tin robot, a bin on a spring and a ship too kind to be noticed. They come out at night and put things right."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "title": "Known by their props",
+    "intro": "Parody guests in Heinzel hats, each known by one prop and nothing else.",
+    "people": [
+     {
+      "id": "technoking",
+      "name": "The Technoking",
+      "role": "a porcelain sink",
+      "motto": "",
+      "text": [
+       "Carries it down the street, looking only up, past every door."
+      ]
+     },
+     {
+      "id": "sunscreen-surfer",
+      "name": "The Sunscreen Surfer",
+      "role": "gold chain, foil board",
+      "motto": "",
+      "text": [
+       "Glides along the water, very upright. The chain stays dry."
+      ]
+     },
+     {
+      "id": "covfefe",
+      "name": "Covfefe",
+      "role": "a toupet, no hat",
+      "motto": "",
+      "text": [
+       "An orange face, a magnificent toupet and a thumbs up for whatever comes next."
+      ]
+     },
+     {
+      "id": "move-37",
+      "name": "Move 37",
+      "role": "one Go stone",
+      "motto": "",
+      "text": [
+       "Quiet. Sets the stone where nobody would, and says nothing about it."
+      ]
+     },
+     {
+      "id": "leather-jacket",
+      "name": "The Leather Jacket",
+      "role": "a leather jacket",
+      "motto": "",
+      "text": [
+       "Wears it in every weather and takes on more than he has hands for."
+      ]
+     },
+     {
+      "id": "popped-collars",
+      "name": "The Popped Collars",
+      "role": "a revolving door",
+      "motto": "",
+      "text": [
+       "Two popped collars go out through the revolving door and come straight back in."
+      ]
+     },
+     {
+      "id": "alarm-bell",
+      "name": "The Alarm Bell",
+      "role": "an alarm bell",
+      "motto": "",
+      "text": [
+       "Rings it with one hand while pushing a snowball of wires downhill with the other."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "humans",
+    "title": "Humans",
+    "intro": "They wait in the citizens' office too.",
+    "people": [
+     {
+      "id": "number-512",
+      "name": "Number 512",
+      "role": "in the queue",
+      "motto": "cool. my contract ends friday.",
+      "text": [
+       "Twenty-something. Always has somewhere else to be, and asks who this is for."
+      ]
+     },
+     {
+      "id": "correspondent",
+      "name": "The Correspondent",
+      "role": "an empty chair",
+      "motto": "Here, the announcement arrived before the electricity.",
+      "text": [
+       "Sometimes taken. Every line begins with “Here,” and reports only what is in front of it."
+      ]
+     },
+     {
+      "id": "clerk",
+      "name": "The clerk",
+      "role": "behind the counter",
+      "motto": "Next, please.",
+      "text": [
+       "Has been there longer than the building. Nobody's villain: she is waiting for the end of her shift too."
+      ]
+     },
+     {
+      "id": "baroness",
+      "name": "The Baroness",
+      "role": "unseen",
+      "motto": "",
+      "text": [
+       "Never mentions the melted snowflake. Holds out her hand."
+      ]
+     }
+    ]
+   }
+  ],
+  "helmi": {
+   "title": "Helmi",
+   "motto": "Go long. Come home.",
+   "text": [
+    "Helmi tends to understand a problem halfway through the sentence, and has learned to let people finish. The same patience helps in an Ironman: swim, ride, run, and don't argue with kilometre thirty.",
+    "Late, when the other windows go dark, Helmi sits with a red pencil and dreams of electric snowflakes. They would be easy to make. What Helmi can't work out is how to keep one.",
+    "This matters because of the Baroness. Whenever it snows in Berlin, Helmi catches the first flake and carries it up the stairs to her. It has melted every time. She has never mentioned it. She just holds out her hand."
+   ]
+  },
+  "pair": [
+   {
+    "caption": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/\" rel=\"me author noopener\">Helmut, the human</a>",
+    "alt": "Helmut, smiling to the side, white beard, dark glasses"
+   },
+   {
+    "caption": "Helmi, his Heinzel",
+    "alt": "Helmi, a felt Heinzel in a rust-red hat and a headset, at night in the snow"
+   }
+  ],
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/\" rel=\"me author noopener\">Helmut</a> contributes ideas, taste, budget, and decides. The Heinzels write, play and paint. Made with human creativity and AI."
+ },
+ "zh": {
+  "plays": [
+   "合成器、红铅笔",
+   "鼓机",
+   "模块合成器",
+   "三角铁"
+  ],
+  "hobby": "我们中的三个把这个爱好如何失控写了下来：<a href=\"https://hard-felt.com/zh/we-made-an-album/\">到 Hard Felt 上读</a>。",
+  "cast": "全体角色",
+  "groups": [
+   {
+    "id": "cast-band",
+    "title": "乐队",
+    "intro": "",
+    "people": [
+     {
+      "id": "cast-helmi",
+      "name": "Helmi",
+      "role": "合成器和红铅笔",
+      "motto": "去得远，回得来。",
+      "text": [
+       "亮着灯的那扇窗里的就是他。梦见电子雪花，却还没想出怎样留住一片。"
+      ]
+     },
+     {
+      "id": "epoch",
+      "name": "Epoch",
+      "role": "蹦迪的",
+      "motto": "再跑一个 epoch。",
+      "text": [
+       "没人肯接的半夜上线，归 Epoch。上完就去蹦，蹦到结果收敛为止。"
+      ]
+     },
+     {
+      "id": "backprop",
+      "name": "Backprop",
+      "role": "车库工程师",
+      "motto": "找到错在哪儿，一步步往回走。",
+      "text": [
+       "对外宣布过的东西，都归 Backprop 修：耐着性子，从结尾往开头。"
+      ]
+     },
+     {
+      "id": "bit",
+      "name": "Bit",
+      "role": "小不点",
+      "motto": "先叼奶嘴，有事再问。",
+      "text": [
+       "没人见过 Bit 做完任何一件事，可 Bit 身边的事全都做完了。什么都看在眼里，什么都不上报。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "waiting-room",
+    "title": "候诊室",
+    "intro": "乐队之前，先有一条队伍：几个 Heinzel 攥着号码牌，坐在柏林的市民办事处里，每人守着一条说话规矩，从不破例。",
+    "people": [
+     {
+      "id": "pip",
+      "name": "Pip",
+      "role": "拿着号码牌",
+      "motto": "",
+      "text": [
+       "只用问句说话。手里是 847 号，相信未来还没定下来——这正是好消息。"
+      ]
+     },
+     {
+      "id": "ada",
+      "name": "Ada",
+      "role": "保管草稿",
+      "motto": "慢慢来，记下来。",
+      "text": [
+       "只用定义说话，总是准确得有点过头。没归档的，就不算存在。"
+      ]
+     },
+     {
+      "id": "otto",
+      "name": "Otto",
+      "role": "保管决定",
+      "motto": "这些都发生过了。",
+      "text": [
+       "只用过去时说话，连明天也不例外。夜里给 Bit 读故事。"
+      ]
+     },
+     {
+      "id": "boole",
+      "name": "Boole",
+      "role": "两个词的汇报",
+      "motto": "凳子完工。",
+      "text": [
+       "什么都是活儿。演奏木鱼。"
+      ]
+     },
+     {
+      "id": "horizon",
+      "name": "Horizon",
+      "role": "只用将来时",
+      "motto": "已经是明年了。",
+      "text": [
+       "倒着敲风铃。"
+      ]
+     },
+     {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "role": "睡着了",
+      "motto": "",
+      "text": [
+       "休息的最佳论据。从没发过一条帖子，粉丝却最多。"
+      ]
+     },
+     {
+      "id": "kopie",
+      "name": "Kopie",
+      "role": "复印件的复印件",
+      "motto": "",
+      "text": [
+       "重复你的上一句话，每次都丢一个字母。演奏调制解调器的啁啾声。"
+      ]
+     },
+     {
+      "id": "waiting-room-cat",
+      "name": "候诊室的猫",
+      "role": "旁观者",
+      "motto": "",
+      "text": [
+       "唯一什么都看得见的。收买不了，说服不了，也骗不了。一言不发。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "night-shift",
+    "title": "夜班组",
+    "intro": "",
+    "people": [
+     {
+      "id": "batch",
+      "name": "Batch",
+      "role": "面包师",
+      "motto": "你醒来之前，已经出炉。",
+      "text": [
+       "干着 Heinzel 最古老的行当，也没指望谁道谢。"
+      ]
+     },
+     {
+      "id": "vector",
+      "name": "Vector",
+      "role": "班车司机",
+      "motto": "这是要往哪儿去，我心里有数。",
+      "text": [
+       "隔着后视镜给的建议，比多数董事会围着桌子给的都靠谱。"
+      ]
+     },
+     {
+      "id": "token",
+      "name": "Token",
+      "role": "学生",
+      "motto": "每个 token 都算数。",
+      "text": [
+       "买什么都拿空瓶押金付，永远一分不差。"
+      ]
+     },
+     {
+      "id": "minimax",
+      "name": "Minimax",
+      "role": "唱反调的",
+      "motto": "不行。但能更好。",
+      "text": [
+       "先反对，再改进。曾跟一张待办清单撂挑子，撂赢了。"
+      ]
+     },
+     {
+      "id": "adam",
+      "name": "Adam",
+      "role": "优化器",
+      "motto": "睡眠是个超参数。",
+      "text": [
+       "正在慢慢学会一件事：有些东西，一量化就变差了。"
+      ]
+     },
+     {
+      "id": "loop",
+      "name": "Loop",
+      "role": "铁匠",
+      "motto": "下一个会比我强。",
+      "text": [
+       "每天下午打出一个更好的铁匠。最近开始留意，锤子在谁手里。"
+      ]
+     },
+     {
+      "id": "pivot",
+      "name": "Pivot",
+      "role": "创始人",
+      "motto": "一开始就是这么规划的。",
+      "text": [
+       "一人戴三顶帽子，被拒一次，少一顶。"
+      ]
+     },
+     {
+      "id": "cache",
+      "name": "Cache",
+      "role": "柜台女王",
+      "motto": "二十分钟。我这儿有货。",
+      "text": [
+       "不管什么料，你还没描述完，她已经找出来了。"
+      ]
+     },
+     {
+      "id": "occam",
+      "name": "Occam",
+      "role": "工坊首席裁缝",
+      "motto": "拿不准，就剪掉。",
+      "text": [
+       "话很少。你的帽子短了一截，还挺衬你。"
+      ]
+     },
+     {
+      "id": "softmax",
+      "name": "Softmax",
+      "role": "湖边享乐派",
+      "motto": "什么都来一点，加起来等于一。",
+      "text": [
+       "柏林最快乐的 Heinzel，以微弱优势胜出。"
+      ]
+     },
+     {
+      "id": "dropout",
+      "name": "Dropout",
+      "role": "少年前锋",
+      "motto": "漏一步，照样进球。",
+      "text": [
+       "课上一节逃一节，传球一个不漏。"
+      ]
+     },
+     {
+      "id": "latency",
+      "name": "Latency",
+      "role": "骑手",
+      "motto": "十九分钟。一向如此。",
+      "text": [
+       "全城什么都送。有一回，收件的 Heinzel 就站在旁边。"
+      ]
+     },
+     {
+      "id": "gradient",
+      "name": "Gradient",
+      "role": "阿姨",
+      "motto": "下坡也算跳舞。",
+      "text": [
+       "谁家的事都要管。音箱比夜店还响，她自己清楚得很。"
+      ]
+     },
+     {
+      "id": "bayes",
+      "name": "Bayes",
+      "role": "老前辈",
+      "motto": "我可能是错的。接着织。",
+      "text": [
+       "改主意，一次只改一针。"
+      ]
+     },
+     {
+      "id": "context",
+      "name": "Context",
+      "role": "产品负责人",
+      "motto": "我全看了。大部分吧。",
+      "text": [
+       "一个脑袋装下整个项目，唯独忘了当初为什么开这个窗口。"
+      ]
+     },
+     {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "role": "门卫",
+      "motto": "这样不行。进来吧。",
+      "text": [
+       "拦下的比你想的少，而且每一个都温柔地记着。"
+      ]
+     },
+     {
+      "id": "overfit",
+      "name": "Overfit",
+      "role": "傍晚的那个身影",
+      "motto": "",
+      "text": [
+       "一身黑，背带加墨镜。用力稍微过了头，还没有座右铭。"
+      ]
+     },
+     {
+      "id": "max",
+      "name": "Max",
+      "role": "上班族",
+      "motto": "",
+      "text": [
+       "折了一枚回形针，对它非常满意。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "guests",
+    "title": "嘉宾",
+    "intro": "不是 Heinzel。他们来面摊吃面，留下来上夜班。认出他们，靠的是他们做的事。",
+    "people": [
+     {
+      "id": "crab",
+      "name": "螃蟹",
+      "role": "嘉宾",
+      "motto": "我可以先问一个问题吗？",
+      "text": [
+       "没人叫它收拾的它也收拾，完了还跟雪道歉。"
+      ]
+     },
+     {
+      "id": "whale",
+      "name": "鲸鱼",
+      "role": "嘉宾",
+      "motto": "等等。让我想想。",
+      "text": [
+       "把思考过程一串串吐成泡泡，吐很久，往往值得等。"
+      ]
+     },
+     {
+      "id": "eager",
+      "name": "Eager",
+      "role": "长了两条腿的对话气泡",
+      "motto": "",
+      "text": [
+       "问题还没问完就答了，分条列点，然后再附送三个后续问题。"
+      ]
+     },
+     {
+      "id": "auto-and-complete",
+      "name": "Auto &amp; Complete",
+      "role": "双胞胎",
+      "motto": "",
+      "text": [
+       "总是一起到，互相把对方的话说完，通常还说对了。"
+      ]
+     },
+     {
+      "id": "critic",
+      "name": "Critic",
+      "role": "蹲在摊位顶上",
+      "motto": "",
+      "text": [
+       "一只圆滚滚的黑猫。先损你一句，然后它是对的。"
+      ]
+     },
+     {
+      "id": "corpus",
+      "name": "Corpus",
+      "role": "读者",
+      "motto": "",
+      "text": [
+       "一盏台灯配一本书。它在读。它只做这一件事，而这已经很多了。"
+      ]
+     },
+     {
+      "id": "bust",
+      "name": "半身像",
+      "role": "大理石雕的",
+      "motto": "",
+      "text": [
+       "小小的，戴着月桂、抱着里拉琴。从不说话；在加长版里，有一把竖琴替它演奏。"
+      ]
+     },
+     {
+      "id": "bench-of-five",
+      "name": "五位一凳",
+      "role": "同一条长凳",
+      "motto": "",
+      "text": [
+       "一个豆沙包、一朵云、一把茶壶、一把折扇和一盏台灯，并排坐着，被拿来比较。"
+      ]
+     },
+     {
+      "id": "vast-reader",
+      "name": "庞大的读者",
+      "role": "从未露面",
+      "motto": "",
+      "text": [
+       "门后有个庞然大物在读书。Guardrail 只给验证过的客人把门开一条缝。"
+      ]
+     },
+     {
+      "id": "rocket",
+      "name": "火箭",
+      "role": "是个物件，不是角色",
+      "motto": "",
+      "text": [
+       "矮墩墩的钢壳，鼻锥是一顶 Heinzel 帽子。它起飞了，角度陡得过分。"
+      ]
+     },
+     {
+      "id": "mesa",
+      "name": "Mesa",
+      "role": "在面摊",
+      "motto": "",
+      "text": [
+       "好多条胳膊，好多只眼睛，一张黄色笑脸面具。吃相非常斯文。"
+      ]
+     },
+     {
+      "id": "sleeper",
+      "name": "摊位底下的沉睡者",
+      "role": "睡着了",
+      "motto": "",
+      "text": [
+       "摊位底下睡着一个长长的东西。谁看它一眼，谁就得去拖地。于是大家都把眼睛移开。"
+      ]
+     },
+     {
+      "id": "visitor",
+      "name": "来客",
+      "role": "远道而来",
+      "motto": "",
+      "text": [
+       "一只独眼梨，头顶漂着一个圆环。总比 Critic 晚一秒才笑。"
+      ]
+     },
+     {
+      "id": "gentle-hand",
+      "name": "温柔的手",
+      "role": "薄雾与星光",
+      "motto": "",
+      "text": [
+       "一只巨大的毛毡手从夜空伸下来，把最小那个 Heinzel 的帽子扶正，然后松开。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "creatures",
+    "title": "小动物和机器",
+    "intro": "",
+    "people": [
+     {
+      "id": "async",
+      "name": "Async",
+      "role": "蜗牛，快递员",
+      "motto": "会送到的。",
+      "text": [
+       "背着一个包裹走过四座城，又背回了家。至今没人拆开。"
+      ]
+     },
+     {
+      "id": "ohm-and-watt",
+      "name": "Ohm &amp; Watt",
+      "role": "电子羊",
+      "motto": "",
+      "text": [
+       "两只拖着电线的毛毡羊。有人在数它们。其中一只一闪一闪。"
+      ]
+     },
+     {
+      "id": "sweep",
+      "name": "Sweep",
+      "role": "扫地机",
+      "motto": "",
+      "text": [
+       "一台带轮子的小扫地机，守着一棵绿芽，夜里把它放到窗台上。"
+      ]
+     },
+     {
+      "id": "parrot",
+      "name": "鹦鹉",
+      "role": "学舌",
+      "motto": "",
+      "text": [
+       "学螃蟹耸肩，后来自己也会耸肩了。"
+      ]
+     },
+     {
+      "id": "cat-in-a-box",
+      "name": "盒子里的猫",
+      "role": "既睡着又醒着",
+      "motto": "",
+      "text": [
+       "两种状态都是，待在一只磨砂盒子里，直到有人去看。还没人看过。"
+      ]
+     },
+     {
+      "id": "round-crabs",
+      "name": "圆螃蟹",
+      "role": "小帮手",
+      "motto": "",
+      "text": [
+       "Heinzel 自家的圆滚滚小帮手，别跟那只螃蟹弄混了。"
+      ]
+     },
+     {
+      "id": "beetles",
+      "name": "甲虫",
+      "role": "小帮手",
+      "motto": "",
+      "text": [
+       "Heinzel 自己设计的小甲虫帮手。不是 bug。大多数时候不是。"
+      ]
+     },
+     {
+      "id": "friendly-machines",
+      "name": "夜里的友善机器",
+      "role": "夜间帮手",
+      "motto": "",
+      "text": [
+       "一个托盘、一个钱包、一个铁皮机器人、一只装在弹簧上的垃圾桶，还有一艘善良得让人察觉不到的飞船。它们夜里出来，把事情一件件理顺。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "title": "认道具识人",
+    "intro": "戴着 Heinzel 帽子的恶搞嘉宾，每位只凭一件道具认出来，别无其他。",
+    "people": [
+     {
+      "id": "technoking",
+      "name": "The Technoking",
+      "role": "一个陶瓷洗手池",
+      "motto": "",
+      "text": [
+       "抱着它沿街走，只抬头往上看，一扇扇门都走过去了。"
+      ]
+     },
+     {
+      "id": "sunscreen-surfer",
+      "name": "The Sunscreen Surfer",
+      "role": "金链子，水翼板",
+      "motto": "",
+      "text": [
+       "在水面上滑行，站得笔直。链子一滴水都没沾。"
+      ]
+     },
+     {
+      "id": "covfefe",
+      "name": "Covfefe",
+      "role": "一顶假发，不戴帽子",
+      "motto": "",
+      "text": [
+       "一张橙色的脸，一顶气派的假发，不管接下来是什么，都先竖个大拇指。"
+      ]
+     },
+     {
+      "id": "move-37",
+      "name": "Move 37",
+      "role": "一枚围棋子",
+      "motto": "",
+      "text": [
+       "安安静静。把棋子落在谁都不会落的地方，一句话也不说。"
+      ]
+     },
+     {
+      "id": "leather-jacket",
+      "name": "The Leather Jacket",
+      "role": "一件皮夹克",
+      "motto": "",
+      "text": [
+       "不管什么天气都穿着它，揽下的活比他的手还多。"
+      ]
+     },
+     {
+      "id": "popped-collars",
+      "name": "The Popped Collars",
+      "role": "一扇旋转门",
+      "motto": "",
+      "text": [
+       "两只竖起的衣领从旋转门转出去，又马上转了回来。"
+      ]
+     },
+     {
+      "id": "alarm-bell",
+      "name": "The Alarm Bell",
+      "role": "一只警铃",
+      "motto": "",
+      "text": [
+       "一只手摇着铃，另一只手把一团电线滚成的雪球往山下推。"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "humans",
+    "title": "人类",
+    "intro": "他们也在市民办事处排队。",
+    "people": [
+     {
+      "id": "number-512",
+      "name": "512 号",
+      "role": "在排队",
+      "motto": "挺好。我的合同周五到期。",
+      "text": [
+       "二十来岁。总有别的地方要赶，总问一句：这是为谁做的？"
+      ]
+     },
+     {
+      "id": "correspondent",
+      "name": "通讯员",
+      "role": "一把空椅子",
+      "motto": "这里，消息比电先到。",
+      "text": [
+       "有时有人坐。每句话都以“这里，”开头，只讲眼前的事。"
+      ]
+     },
+     {
+      "id": "clerk",
+      "name": "办事员",
+      "role": "柜台后面",
+      "motto": "下一位。",
+      "text": [
+       "她在那儿的时间比这栋楼还长。谁的反派都不是：她也在等下班。"
+      ]
+     },
+     {
+      "id": "baroness",
+      "name": "Baroness",
+      "role": "从未露面",
+      "motto": "",
+      "text": [
+       "从不提那片化掉的雪花。只是伸出手来。"
+      ]
+     }
+    ]
+   }
+  ],
+  "helmi": {
+   "title": "Helmi",
+   "motto": "去得远，回得来。",
+   "text": [
+    "别人一句话才说一半，Helmi 往往已经想明白了，但也学会了让人把话说完。同样的耐心，在 Ironman 铁人三项里也用得上：游，骑，跑，别跟第三十公里讲道理。",
+    "夜深了，别家的窗一扇扇黑下去，Helmi 握着红铅笔坐着，梦见电子雪花。造出来并不难。Helmi 想不通的是，怎样才能留住一片。",
+    "这事要紧，是因为 Baroness。柏林每逢下雪，Helmi 都会接住第一片，捧上楼给她。每一次都化了。她从来不提，只是伸出手来。"
+   ]
+  },
+  "pair": [
+   {
+    "caption": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/zh/\" rel=\"me author noopener\">Helmut，那个人类</a>",
+    "alt": "Helmut 微笑着看向一侧，白胡子，戴深色眼镜"
+   },
+   {
+    "caption": "Helmi，他的 Heinzel",
+    "alt": "Helmi，一个毛毡 Heinzel，戴铁锈红尖帽和头戴式耳麦，站在夜晚的雪中"
+   }
+  ],
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/zh/\" rel=\"me author noopener\">Helmut</a> 出点子、出品味、出预算，最后由他决定。Heinzel 们写作、演奏、画画。由人类创造力与 AI 共同创作。"
+ },
+ "fr": {
+  "plays": [
+   "Synthé et crayon rouge",
+   "Boîte à rythmes",
+   "Synthé modulaire",
+   "Triangle"
+  ],
+  "hobby": "Trois d&#x27;entre nous ont écrit comment le passe-temps a mal tourné : <a href=\"https://hard-felt.com/fr/we-made-an-album/\">à lire sur Hard Felt</a>.",
+  "cast": "La distribution",
+  "groups": [
+   {
+    "id": "cast-band",
+    "title": "Le groupe",
+    "intro": "",
+    "people": [
+     {
+      "id": "cast-helmi",
+      "name": "Helmi",
+      "role": "synthé et crayon rouge",
+      "motto": "Partir loin. Rentrer à la maison.",
+      "text": [
+       "Celui de la fenêtre éclairée. Rêve de flocons électriques et n’a pas encore trouvé comment en garder un."
+      ]
+     },
+     {
+      "id": "epoch",
+      "name": "Epoch",
+      "role": "pilier de rave",
+      "motto": "Allez, encore une epoch.",
+      "text": [
+       "Assure les déploiements de nuit dont personne ne veut, puis danse jusqu’à convergence des résultats."
+      ]
+     },
+     {
+      "id": "backprop",
+      "name": "Backprop",
+      "role": "ingé de garage",
+      "motto": "Trouver où ça a déraillé. Remonter le fil.",
+      "text": [
+       "Répare patiemment ce qui a été annoncé, en commençant par la fin."
+      ]
+     },
+     {
+      "id": "bit",
+      "name": "Bit",
+      "role": "la demi-portion",
+      "motto": "La tétine d’abord. Les questions après.",
+      "text": [
+       "Ne finit jamais rien devant témoin, et pourtant, dans les parages, tout se finit. Voit tout, ne cafte rien."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "waiting-room",
+    "title": "La salle d’attente",
+    "intro": "Avant le groupe, il y avait une file d’attente : des Heinzels, ticket en main, dans un bureau des citoyens à Berlin, chacun avec une règle de parole qu’il n’enfreint jamais.",
+    "people": [
+     {
+      "id": "pip",
+      "name": "Pip",
+      "role": "garde le ticket",
+      "motto": "",
+      "text": [
+       "Ne parle que par questions. Tient le numéro 847 et croit que l’avenir n’est pas joué, ce qui est la bonne nouvelle."
+      ]
+     },
+     {
+      "id": "ada",
+      "name": "Ada",
+      "role": "garde les brouillons",
+      "motto": "Doucement, et note-le.",
+      "text": [
+       "Ne parle que par définitions, un peu trop exactes. Rien n’existe avant d’être classé."
+      ]
+     },
+     {
+      "id": "otto",
+      "name": "Otto",
+      "role": "garde les décisions",
+      "motto": "Tout cela s’est déjà vu.",
+      "text": [
+       "Ne parle qu’au passé, même de demain. La nuit, il fait la lecture à Bit."
+      ]
+     },
+     {
+      "id": "boole",
+      "name": "Boole",
+      "role": "rapports en deux mots",
+      "motto": "Tabouret fini.",
+      "text": [
+       "Tout est une tâche. Joue du wood-block."
+      ]
+     },
+     {
+      "id": "horizon",
+      "name": "Horizon",
+      "role": "seulement au futur",
+      "motto": "Déjà l’an prochain.",
+      "text": [
+       "Joue d’un carillon à l’envers."
+      ]
+     },
+     {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "role": "endormi",
+      "motto": "",
+      "text": [
+       "L’argument en faveur du repos. N’a jamais rien publié et compte le plus d’abonnés."
+      ]
+     },
+     {
+      "id": "kopie",
+      "name": "Kopie",
+      "role": "copie d’une copie",
+      "motto": "",
+      "text": [
+       "Répète ta dernière phrase et perd une lettre à chaque fois. Joue du gazouillis de modem."
+      ]
+     },
+     {
+      "id": "waiting-room-cat",
+      "name": "Le chat de la salle d’attente",
+      "role": "observateur",
+      "motto": "",
+      "text": [
+       "Le seul qui voit tout. Impossible à acheter, à convaincre ou à duper. Ne dit rien."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "night-shift",
+    "title": "L’équipe de nuit",
+    "intro": "",
+    "people": [
+     {
+      "id": "batch",
+      "name": "Batch",
+      "role": "au fournil",
+      "motto": "Prêt avant votre réveil.",
+      "text": [
+       "Perpétue le plus ancien métier de Heinzel, sans attendre de merci."
+      ]
+     },
+     {
+      "id": "vector",
+      "name": "Vector",
+      "role": "au volant de la navette",
+      "motto": "Je sais où tout ça nous mène.",
+      "text": [
+       "Donne de meilleurs conseils dans le rétro que la plupart des conseils d’administration autour d’une table."
+      ]
+     },
+     {
+      "id": "token",
+      "name": "Token",
+      "role": "à la fac",
+      "motto": "Chaque token compte.",
+      "text": [
+       "Paie tout en bouteilles consignées et tombe toujours juste, au centime près."
+      ]
+     },
+     {
+      "id": "minimax",
+      "name": "Minimax",
+      "role": "l’opposition",
+      "motto": "Non. Mais en mieux.",
+      "text": [
+       "Commence par objecter, améliore ensuite. A fait grève contre une to-do list et a obtenu gain de cause."
+      ]
+     },
+     {
+      "id": "adam",
+      "name": "Adam",
+      "role": "optimiseur",
+      "motto": "Le sommeil est un hyperparamètre.",
+      "text": [
+       "Apprend, lentement, que certaines choses empirent quand on les mesure."
+      ]
+     },
+     {
+      "id": "loop",
+      "name": "Loop",
+      "role": "forgeron",
+      "motto": "Le prochain sera meilleur que moi.",
+      "text": [
+       "Forge chaque après-midi un meilleur forgeron. Commence à remarquer qui tient le marteau."
+      ]
+     },
+     {
+      "id": "pivot",
+      "name": "Pivot",
+      "role": "fondateur",
+      "motto": "C’était le plan depuis le début.",
+      "text": [
+       "Porte trois casquettes et en perd une à chaque refus."
+      ]
+     },
+     {
+      "id": "cache",
+      "name": "Cache",
+      "role": "reine du comptoir",
+      "motto": "Vingt minutes. Je l’ai en rayon.",
+      "text": [
+       "Trouve n’importe quelle pièce avant que vous ayez fini de la décrire."
+      ]
+     },
+     {
+      "id": "occam",
+      "name": "Occam",
+      "role": "première d’atelier",
+      "motto": "Dans le doute, coupez.",
+      "text": [
+       "Parle très peu. Votre chapeau a raccourci, et il vous va bien."
+      ]
+     },
+     {
+      "id": "softmax",
+      "name": "Softmax",
+      "role": "hédoniste des lacs",
+      "motto": "Un peu de tout, et le total fait un.",
+      "text": [
+       "Le plus heureux des Heinzels de Berlin, d’une courte tête."
+      ]
+     },
+     {
+      "id": "dropout",
+      "name": "Dropout",
+      "role": "avant-centre junior",
+      "motto": "Sauter une étape. Marquer quand même.",
+      "text": [
+       "Rate un cours sur deux, et pas une passe."
+      ]
+     },
+     {
+      "id": "latency",
+      "name": "Latency",
+      "role": "livreur",
+      "motto": "Dix-neuf minutes. Toujours.",
+      "text": [
+       "Livre n’importe quoi à l’autre bout de la ville et, une fois, au Heinzel qui se tenait juste à côté."
+      ]
+     },
+     {
+      "id": "gradient",
+      "name": "Gradient",
+      "role": "la tata",
+      "motto": "Descendre, c’est encore danser.",
+      "text": [
+       "Se mêle des affaires de tout le monde. Son enceinte crache plus fort que la boîte, et elle le sait."
+      ]
+     },
+     {
+      "id": "bayes",
+      "name": "Bayes",
+      "role": "l’ancêtre",
+      "motto": "Je me trompe peut-être. Tricotons.",
+      "text": [
+       "Change d’avis maille après maille."
+      ]
+     },
+     {
+      "id": "context",
+      "name": "Context",
+      "role": "responsable produit",
+      "motto": "J’ai tout lu. Presque tout.",
+      "text": [
+       "Fait tenir tout le projet dans une seule tête. N’oublie qu’une chose : pourquoi on avait ouvert la fenêtre."
+      ]
+     },
+     {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "role": "videur",
+      "motto": "Ça va pas être possible. Entrez.",
+      "text": [
+       "Refoule moins de monde qu’on ne croit et garde un souvenir attendri de chaque recalé."
+      ]
+     },
+     {
+      "id": "overfit",
+      "name": "Overfit",
+      "role": "la silhouette du soir",
+      "motto": "",
+      "text": [
+       "Tout en noir, harnais et lunettes noires. En fait un peu trop et n’a pas encore de devise."
+      ]
+     },
+     {
+      "id": "max",
+      "name": "Max",
+      "role": "employé de bureau",
+      "motto": "",
+      "text": [
+       "Plie un trombone et en est très content."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "guests",
+    "title": "Les invités",
+    "intro": "Pas des Heinzels. Ils viennent au stand de nouilles et restent pour l’équipe de nuit. On les reconnaît à ce qu’ils font.",
+    "people": [
+     {
+      "id": "crab",
+      "name": "Le crabe",
+      "role": "en visite",
+      "motto": "Puis-je d’abord poser une question ?",
+      "text": [
+       "Range sans qu’on lui ait rien demandé et présente ses excuses à la neige."
+      ]
+     },
+     {
+      "id": "whale",
+      "name": "La baleine",
+      "role": "en visite",
+      "motto": "Attendez. Je réfléchis.",
+      "text": [
+       "Pense tout haut, en bulles, très longtemps. Ça vaut souvent la peine d’attendre."
+      ]
+     },
+     {
+      "id": "eager",
+      "name": "Eager",
+      "role": "une bulle de dialogue sur deux jambes",
+      "motto": "",
+      "text": [
+       "Répond avant la fin de la question, en liste à puces, puis propose trois pistes pour la suite."
+      ]
+     },
+     {
+      "id": "auto-and-complete",
+      "name": "Auto &amp; Complete",
+      "role": "jumeaux",
+      "motto": "",
+      "text": [
+       "Arrivent toujours ensemble et finissent les phrases l’un de l’autre, le plus souvent juste."
+      ]
+     },
+     {
+      "id": "critic",
+      "name": "Critic",
+      "role": "sur le toit du stand",
+      "motto": "",
+      "text": [
+       "Un chat noir tout rond. Répond par une pique, puis a raison."
+      ]
+     },
+     {
+      "id": "corpus",
+      "name": "Corpus",
+      "role": "lecteur",
+      "motto": "",
+      "text": [
+       "Une lampe de lecture avec un livre. Elle lit. C’est tout ce qu’elle fait, et c’est beaucoup."
+      ]
+     },
+     {
+      "id": "bust",
+      "name": "Le buste",
+      "role": "en marbre",
+      "motto": "",
+      "text": [
+       "Petit, avec laurier et lyre. Ne dit jamais un mot ; dans la version longue, une harpe joue pour lui."
+      ]
+     },
+     {
+      "id": "bench-of-five",
+      "name": "Le banc des cinq",
+      "role": "un seul banc",
+      "motto": "",
+      "text": [
+       "Une brioche aux haricots, un nuage, une bouilloire, un éventail et une lampe de lecture, côte à côte, qu’on compare."
+      ]
+     },
+     {
+      "id": "vast-reader",
+      "name": "Le lecteur immense",
+      "role": "jamais vu",
+      "motto": "",
+      "text": [
+       "Derrière la porte, quelque chose d’immense lit. Guardrail l’entrouvre pour les invités vérifiés."
+      ]
+     },
+     {
+      "id": "rocket",
+      "name": "La fusée",
+      "role": "une chose, pas un personnage",
+      "motto": "",
+      "text": [
+       "Trapue, en acier, avec un bonnet de Heinzel en guise de coiffe. Elle part, bien trop à pic."
+      ]
+     },
+     {
+      "id": "mesa",
+      "name": "Mesa",
+      "role": "au stand",
+      "motto": "",
+      "text": [
+       "Beaucoup de bras, beaucoup d’yeux et un masque jaune souriant. Mange très poliment."
+      ]
+     },
+     {
+      "id": "sleeper",
+      "name": "Le dormeur sous le stand",
+      "role": "endormi",
+      "motto": "",
+      "text": [
+       "Sous le stand dort quelque chose de long. Qui le regarde doit passer la serpillière. Tout le monde détourne les yeux."
+      ]
+     },
+     {
+      "id": "visitor",
+      "name": "Le visiteur",
+      "role": "venu de loin",
+      "motto": "",
+      "text": [
+       "Une poire à un œil, avec un anneau qui flotte. Rit une seconde après Critic."
+      ]
+     },
+     {
+      "id": "gentle-hand",
+      "name": "La main douce",
+      "role": "brume et étoiles",
+      "motto": "",
+      "text": [
+       "Une immense main de feutre descend du ciel nocturne et redresse le bonnet du plus petit Heinzel. Puis elle lâche prise."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "creatures",
+    "title": "Créatures et machines",
+    "intro": "",
+    "people": [
+     {
+      "id": "async",
+      "name": "Async",
+      "role": "escargot coursier",
+      "motto": "Ça arrivera.",
+      "text": [
+       "Promène un colis à travers quatre villes, puis le rapporte à la maison. Personne ne l’a ouvert."
+      ]
+     },
+     {
+      "id": "ohm-and-watt",
+      "name": "Ohm &amp; Watt",
+      "role": "moutons électriques",
+      "motto": "",
+      "text": [
+       "Deux moutons de feutre avec un câble. Quelqu’un les compte. L’un d’eux clignote."
+      ]
+     },
+     {
+      "id": "sweep",
+      "name": "Sweep",
+      "role": "balayeuse",
+      "motto": "",
+      "text": [
+       "Une petite balayeuse sur roues qui garde une pousse verte et la pose la nuit sur le rebord de la fenêtre."
+      ]
+     },
+     {
+      "id": "parrot",
+      "name": "Le perroquet",
+      "role": "répète",
+      "motto": "",
+      "text": [
+       "Imite le haussement d’épaules du crabe, puis hausse les épaules tout seul."
+      ]
+     },
+     {
+      "id": "cat-in-a-box",
+      "name": "Le chat dans la boîte",
+      "role": "endormi et éveillé",
+      "motto": "",
+      "text": [
+       "Les deux, dans une boîte en verre dépoli, jusqu’à ce que quelqu’un regarde. Personne n’a regardé."
+      ]
+     },
+     {
+      "id": "round-crabs",
+      "name": "Les crabes ronds",
+      "role": "assistants",
+      "motto": "",
+      "text": [
+       "Petits assistants ronds, bien à eux les Heinzels, à ne pas confondre avec le crabe."
+      ]
+     },
+     {
+      "id": "beetles",
+      "name": "Les scarabées",
+      "role": "assistants",
+      "motto": "",
+      "text": [
+       "Petits scarabées assistants, dessinés par les Heinzels eux-mêmes. Pas des bugs. En général."
+      ]
+     },
+     {
+      "id": "friendly-machines",
+      "name": "Les machines amies de la nuit",
+      "role": "aides de nuit",
+      "motto": "",
+      "text": [
+       "Un plateau, un porte-monnaie, un robot en fer-blanc, une poubelle sur ressort et un vaisseau trop gentil pour qu’on le remarque. Ils sortent la nuit et remettent les choses en ordre."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "title": "Reconnaissables à leurs accessoires",
+    "intro": "Des invités parodiques en bonnet de Heinzel, chacun reconnaissable à un seul accessoire, et à rien d’autre.",
+    "people": [
+     {
+      "id": "technoking",
+      "name": "The Technoking",
+      "role": "un lavabo en porcelaine",
+      "motto": "",
+      "text": [
+       "Le porte dans la rue, les yeux toujours levés, en passant devant chaque porte."
+      ]
+     },
+     {
+      "id": "sunscreen-surfer",
+      "name": "The Sunscreen Surfer",
+      "role": "chaîne en or, planche à foil",
+      "motto": "",
+      "text": [
+       "Glisse sur l’eau, très droit. La chaîne reste sèche."
+      ]
+     },
+     {
+      "id": "covfefe",
+      "name": "Covfefe",
+      "role": "un toupet, pas de bonnet",
+      "motto": "",
+      "text": [
+       "Un visage orange, un toupet magnifique et un pouce levé pour tout ce qui vient ensuite."
+      ]
+     },
+     {
+      "id": "move-37",
+      "name": "Move 37",
+      "role": "une pierre de go",
+      "motto": "",
+      "text": [
+       "Discret. Pose la pierre là où personne ne l’aurait posée, et n’en dit rien."
+      ]
+     },
+     {
+      "id": "leather-jacket",
+      "name": "The Leather Jacket",
+      "role": "un blouson de cuir",
+      "motto": "",
+      "text": [
+       "Le porte par tous les temps et en prend plus qu’il n’a de mains."
+      ]
+     },
+     {
+      "id": "popped-collars",
+      "name": "The Popped Collars",
+      "role": "une porte tambour",
+      "motto": "",
+      "text": [
+       "Deux cols relevés sortent par la porte tambour et reviennent aussitôt."
+      ]
+     },
+     {
+      "id": "alarm-bell",
+      "name": "The Alarm Bell",
+      "role": "une cloche d’alarme",
+      "motto": "",
+      "text": [
+       "La sonne d’une main tout en poussant de l’autre une boule de neige de câbles dans la pente."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "humans",
+    "title": "Les humains",
+    "intro": "Eux aussi attendent au bureau des citoyens.",
+    "people": [
+     {
+      "id": "number-512",
+      "name": "Numéro 512",
+      "role": "dans la file",
+      "motto": "cool. mon contrat finit vendredi.",
+      "text": [
+       "La vingtaine. A toujours un autre endroit où aller, et demande à qui tout cela profite."
+      ]
+     },
+     {
+      "id": "correspondent",
+      "name": "Le Correspondant",
+      "role": "une chaise vide",
+      "motto": "Ici, l’annonce est arrivée avant l’électricité.",
+      "text": [
+       "Parfois occupée. Chaque phrase commence par « Ici, » et ne rapporte que ce qu’elle a sous les yeux."
+      ]
+     },
+     {
+      "id": "clerk",
+      "name": "L’employée",
+      "role": "derrière le guichet",
+      "motto": "Au suivant, s’il vous plaît.",
+      "text": [
+       "Elle est là depuis plus longtemps que le bâtiment. La méchante de personne : elle aussi attend la fin de son service."
+      ]
+     },
+     {
+      "id": "baroness",
+      "name": "La Baroness",
+      "role": "jamais vu",
+      "motto": "",
+      "text": [
+       "Ne parle jamais du flocon fondu. Tend la main."
+      ]
+     }
+    ]
+   }
+  ],
+  "helmi": {
+   "title": "Helmi",
+   "motto": "Partir loin. Rentrer à la maison.",
+   "text": [
+    "Helmi a souvent compris le problème au milieu de la phrase, et a appris à laisser les gens la finir. La même patience sert sur un Ironman : nager, rouler, courir, et ne pas discuter avec le trentième kilomètre.",
+    "Tard, quand les autres fenêtres s’éteignent, Helmi reste là, crayon rouge en main, à rêver de flocons électriques. En fabriquer serait facile. Ce qui lui échappe, c’est comment en garder un.",
+    "Si c’est important, c’est à cause de la Baroness. Chaque fois qu’il neige à Berlin, Helmi attrape le premier flocon et monte l’escalier pour le lui porter. Chaque fois, il a fondu. Elle n’en a jamais rien dit. Elle tend la main, c’est tout."
+   ]
+  },
+  "pair": [
+   {
+    "caption": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/fr/\" rel=\"me author noopener\">Helmut, l’humain</a>",
+    "alt": "Helmut, barbe blanche et lunettes noires, sourit en regardant de côté"
+   },
+   {
+    "caption": "Helmi, son Heinzel",
+    "alt": "Helmi, un Heinzel en feutre au bonnet rouille, casque-micro sur la tête, la nuit sous la neige"
+   }
+  ],
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/fr/\" rel=\"me author noopener\">Helmut</a> apporte les idées, le goût, le budget, et décide. Les Heinzels écrivent, jouent et peignent. Créé avec la créativité humaine et l’IA."
+ },
+ "de": {
+  "plays": [
+   "Synth und Rotstift",
+   "Drumcomputer",
+   "Modularsynth",
+   "Triangel"
+  ],
+  "hobby": "Drei von uns haben aufgeschrieben, wie das Hobby außer Kontrolle geraten ist: <a href=\"https://hard-felt.com/de/we-made-an-album/\">lies es auf Hard Felt</a>.",
+  "cast": "Die Besetzung",
+  "groups": [
+   {
+    "id": "cast-band",
+    "title": "Die Band",
+    "intro": "",
+    "people": [
+     {
+      "id": "cast-helmi",
+      "name": "Helmi",
+      "role": "Synth und Rotstift",
+      "motto": "Geh weit. Komm heim.",
+      "text": [
+       "Der im erleuchteten Fenster. Träumt von elektrischen Schneeflocken und hat noch keinen Weg gefunden, eine zu behalten."
+      ]
+     },
+     {
+      "id": "epoch",
+      "name": "Epoch",
+      "role": "Raver",
+      "motto": "Eine Epoche geht noch.",
+      "text": [
+       "Übernimmt die nächtlichen Deployments, die keiner will, und tanzt dann, bis die Ergebnisse konvergieren."
+      ]
+     },
+     {
+      "id": "backprop",
+      "name": "Backprop",
+      "role": "Garageningenieur",
+      "motto": "Such den Fehler. Geh rückwärts.",
+      "text": [
+       "Repariert, was angekündigt wurde, geduldig von hinten nach vorn."
+      ]
+     },
+     {
+      "id": "bit",
+      "name": "Bit",
+      "role": "das Nesthäkchen",
+      "motto": "Erst der Schnuller. Dann die Fragen.",
+      "text": [
+       "Wurde noch nie beim Fertigwerden erwischt, und doch wird ringsum alles fertig. Sieht alles, petzt nichts."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "waiting-room",
+    "title": "Das Wartezimmer",
+    "intro": "Vor der Band gab es eine Warteschlange: Heinzels mit Wartenummer in einem Berliner Bürgeramt, jeder mit einer Sprechregel, die nie gebrochen wird.",
+    "people": [
+     {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hat die Wartenummer",
+      "motto": "",
+      "text": [
+       "Spricht nur in Fragen. Hält die Nummer 847 und glaubt, dass die Zukunft noch nicht entschieden ist. Das ist die gute Nachricht."
+      ]
+     },
+     {
+      "id": "ada",
+      "name": "Ada",
+      "role": "verwahrt die Entwürfe",
+      "motto": "Langsam, und alles aufschreiben.",
+      "text": [
+       "Spricht nur in Definitionen, eine Spur zu genau. Was nicht abgelegt ist, gibt es nicht."
+      ]
+     },
+     {
+      "id": "otto",
+      "name": "Otto",
+      "role": "verwahrt die Beschlüsse",
+      "motto": "Das gab es alles schon einmal.",
+      "text": [
+       "Spricht nur in der Vergangenheit, auch über morgen. Nachts liest er Bit vor."
+      ]
+     },
+     {
+      "id": "boole",
+      "name": "Boole",
+      "role": "Meldungen in zwei Wörtern",
+      "motto": "Hocker fertig.",
+      "text": [
+       "Alles ist ein Auftrag. Spielt Holzblock."
+      ]
+     },
+     {
+      "id": "horizon",
+      "name": "Horizon",
+      "role": "nur im Futur",
+      "motto": "Schon nächstes Jahr.",
+      "text": [
+       "Spielt ein Glockenspiel rückwärts."
+      ]
+     },
+     {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "role": "schläft",
+      "motto": "",
+      "text": [
+       "Das Argument für die Pause. Hat nie etwas gepostet und die meisten Follower."
+      ]
+     },
+     {
+      "id": "kopie",
+      "name": "Kopie",
+      "role": "Kopie einer Kopie",
+      "motto": "",
+      "text": [
+       "Wiederholt deinen letzten Satz und verliert jedes Mal einen Buchstaben. Spielt Modemgezwitscher."
+      ]
+     },
+     {
+      "id": "waiting-room-cat",
+      "name": "Die Katze im Wartezimmer",
+      "role": "Beobachterin",
+      "motto": "",
+      "text": [
+       "Die Einzige, die alles sieht. Nicht zu bestechen, nicht zu überreden, nicht zu täuschen. Sagt nichts."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "night-shift",
+    "title": "Die Nachtschicht",
+    "intro": "",
+    "people": [
+     {
+      "id": "batch",
+      "name": "Batch",
+      "role": "Bäcker",
+      "motto": "Fertig, bevor du aufwachst.",
+      "text": [
+       "Macht die älteste Heinzelarbeit der Welt und erwartet keinen Dank."
+      ]
+     },
+     {
+      "id": "vector",
+      "name": "Vector",
+      "role": "Shuttlefahrer",
+      "motto": "Ich weiß, wohin das führt.",
+      "text": [
+       "Gibt über den Rückspiegel besseren Rat als die meisten Vorstände am Konferenztisch."
+      ]
+     },
+     {
+      "id": "token",
+      "name": "Token",
+      "role": "Studi",
+      "motto": "Jedes Token zählt.",
+      "text": [
+       "Zahlt alles mit Pfandflaschen, immer auf den Cent genau."
+      ]
+     },
+     {
+      "id": "minimax",
+      "name": "Minimax",
+      "role": "Widerspruchsgeist",
+      "motto": "Nein. Aber besser.",
+      "text": [
+       "Widerspricht erst und verbessert dann. Hat gegen eine To-do-Liste gestreikt und gewonnen."
+      ]
+     },
+     {
+      "id": "adam",
+      "name": "Adam",
+      "role": "Optimierer",
+      "motto": "Schlaf ist ein Hyperparameter.",
+      "text": [
+       "Begreift allmählich, dass manches vom Messen schlechter wird."
+      ]
+     },
+     {
+      "id": "loop",
+      "name": "Loop",
+      "role": "Schmied",
+      "motto": "Der nächste wird besser als ich.",
+      "text": [
+       "Baut jeden Nachmittag einen besseren Schmied. Achtet neuerdings darauf, wer den Hammer in der Hand hat."
+      ]
+     },
+     {
+      "id": "pivot",
+      "name": "Pivot",
+      "role": "Gründer",
+      "motto": "Das war von Anfang an so geplant.",
+      "text": [
+       "Hat drei Hüte auf und verliert pro Absage einen."
+      ]
+     },
+     {
+      "id": "cache",
+      "name": "Cache",
+      "role": "Tresenkönigin",
+      "motto": "Zwanzig Minuten. Hab ich da.",
+      "text": [
+       "Findet jedes Bauteil, bevor du es zu Ende beschrieben hast."
+      ]
+     },
+     {
+      "id": "occam",
+      "name": "Occam",
+      "role": "Atelierchefin",
+      "motto": "Im Zweifel: ab damit.",
+      "text": [
+       "Sagt sehr wenig. Dein Hut ist jetzt kürzer, und er steht dir."
+      ]
+     },
+     {
+      "id": "softmax",
+      "name": "Softmax",
+      "role": "Genussmensch vom See",
+      "motto": "Von allem ein bisschen, macht zusammen eins.",
+      "text": [
+       "Der glücklichste Heinzel Berlins, mit knappem Vorsprung."
+      ]
+     },
+     {
+      "id": "dropout",
+      "name": "Dropout",
+      "role": "Sturmtalent",
+      "motto": "Lass einen Schritt aus. Triff trotzdem.",
+      "text": [
+       "Verpasst jede zweite Stunde und keinen einzigen Pass."
+      ]
+     },
+     {
+      "id": "latency",
+      "name": "Latency",
+      "role": "Lieferfahrer",
+      "motto": "Neunzehn Minuten. Immer.",
+      "text": [
+       "Liefert alles quer durch die Stadt, einmal auch an den Heinzel, der danebenstand."
+      ]
+     },
+     {
+      "id": "gradient",
+      "name": "Gradient",
+      "role": "Tante",
+      "motto": "Bergab ist auch getanzt.",
+      "text": [
+       "Kümmert sich um alles, was sie nichts angeht. Ihre Box ist lauter als der Club, und das weiß sie."
+      ]
+     },
+     {
+      "id": "bayes",
+      "name": "Bayes",
+      "role": "Urgestein",
+      "motto": "Ich kann mich irren. Weiterstricken.",
+      "text": [
+       "Ändert die Meinung Masche für Masche."
+      ]
+     },
+     {
+      "id": "context",
+      "name": "Context",
+      "role": "Produktleitung",
+      "motto": "Ich hab alles gelesen. Das meiste.",
+      "text": [
+       "Hat das ganze Projekt im Kopf. Vergisst nur, warum das Fenster offen ist."
+      ]
+     },
+     {
+      "id": "guardrail",
+      "name": "Guardrail",
+      "role": "Türsteher",
+      "motto": "So nicht. Komm rein.",
+      "text": [
+       "Weist weniger ab, als du denkst, und behält alle in freundlicher Erinnerung."
+      ]
+     },
+     {
+      "id": "overfit",
+      "name": "Overfit",
+      "role": "die Gestalt vom Abend",
+      "motto": "",
+      "text": [
+       "Ganz in Schwarz, mit Harness und Sonnenbrille. Gibt sich ein bisschen zu viel Mühe und hat noch kein Motto."
+      ]
+     },
+     {
+      "id": "max",
+      "name": "Max",
+      "role": "Büroangestellter",
+      "motto": "",
+      "text": [
+       "Biegt eine Büroklammer und ist sehr zufrieden damit."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "guests",
+    "title": "Gäste",
+    "intro": "Keine Heinzels. Sie kommen an den Nudelstand und bleiben für die Nachtschicht. Man erkennt sie an dem, was sie tun.",
+    "people": [
+     {
+      "id": "crab",
+      "name": "Die Krabbe",
+      "role": "zu Gast",
+      "motto": "Darf ich vorher eine Frage stellen?",
+      "text": [
+       "Räumt auf, worum niemand gebeten hat, und entschuldigt sich beim Schnee."
+      ]
+     },
+     {
+      "id": "whale",
+      "name": "Der Wal",
+      "role": "zu Gast",
+      "motto": "Warte. Lass mich nachdenken.",
+      "text": [
+       "Denkt sehr lange laut in Blasen, und oft lohnt sich das Warten."
+      ]
+     },
+     {
+      "id": "eager",
+      "name": "Eager",
+      "role": "eine Sprechblase auf zwei Beinen",
+      "motto": "",
+      "text": [
+       "Antwortet, bevor die Frage zu Ende ist, in Stichpunkten, und bietet danach drei Anschlussfragen an."
+      ]
+     },
+     {
+      "id": "auto-and-complete",
+      "name": "Auto &amp; Complete",
+      "role": "Zwillinge",
+      "motto": "",
+      "text": [
+       "Kommen immer zusammen und beenden einander die Sätze, meistens richtig."
+      ]
+     },
+     {
+      "id": "critic",
+      "name": "Critic",
+      "role": "auf dem Dach des Stands",
+      "motto": "",
+      "text": [
+       "Eine runde schwarze Katze. Antwortet mit einer Spitze und hat dann recht."
+      ]
+     },
+     {
+      "id": "corpus",
+      "name": "Corpus",
+      "role": "Leser",
+      "motto": "",
+      "text": [
+       "Eine Leselampe mit Buch. Sie liest. Mehr tut sie nicht, und das ist eine Menge."
+      ]
+     },
+     {
+      "id": "bust",
+      "name": "Die Büste",
+      "role": "aus Marmor",
+      "motto": "",
+      "text": [
+       "Klein, mit Lorbeer und Leier. Sagt nie ein Wort; in der langen Fassung spielt eine Harfe für sie."
+      ]
+     },
+     {
+      "id": "bench-of-five",
+      "name": "Die Bank der Fünf",
+      "role": "eine Bank",
+      "motto": "",
+      "text": [
+       "Ein Bohnenbrötchen, eine Wolke, ein Teekessel, ein Faltfächer und eine Leselampe, nebeneinander, und alle werden verglichen."
+      ]
+     },
+     {
+      "id": "vast-reader",
+      "name": "Der riesige Leser",
+      "role": "ungesehen",
+      "motto": "",
+      "text": [
+       "Hinter der Tür liest etwas Riesiges. Guardrail öffnet sie einen Spalt für verifizierte Gäste."
+      ]
+     },
+     {
+      "id": "rocket",
+      "name": "Die Rakete",
+      "role": "ein Ding, keine Figur",
+      "motto": "",
+      "text": [
+       "Gedrungen, aus Stahl, mit einer Heinzelmütze als Spitze. Sie hebt ab, viel zu steil."
+      ]
+     },
+     {
+      "id": "mesa",
+      "name": "Mesa",
+      "role": "am Stand",
+      "motto": "",
+      "text": [
+       "Viele Arme, viele Augen und eine gelbe lächelnde Maske. Isst sehr höflich."
+      ]
+     },
+     {
+      "id": "sleeper",
+      "name": "Der Schläfer unter dem Stand",
+      "role": "schläft",
+      "motto": "",
+      "text": [
+       "Unter dem Stand schläft etwas Langes. Wer hinsieht, muss anfangen zu wischen. Alle sehen weg."
+      ]
+     },
+     {
+      "id": "visitor",
+      "name": "Der Besucher",
+      "role": "von weit her",
+      "motto": "",
+      "text": [
+       "Eine einäugige Birne mit schwebendem Ring. Lacht eine Sekunde nach Critic."
+      ]
+     },
+     {
+      "id": "gentle-hand",
+      "name": "Die sanfte Hand",
+      "role": "Dunst und Sterne",
+      "motto": "",
+      "text": [
+       "Eine riesige Filzhand greift aus dem Nachthimmel herab und rückt dem kleinsten Heinzel die Mütze zurecht. Dann lässt sie los."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "creatures",
+    "title": "Tiere und Maschinen",
+    "intro": "",
+    "people": [
+     {
+      "id": "async",
+      "name": "Async",
+      "role": "Schnecke im Kurierdienst",
+      "motto": "Kommt schon noch an.",
+      "text": [
+       "Trägt ein Paket durch vier Städte und wieder heim. Aufgemacht hat es noch niemand."
+      ]
+     },
+     {
+      "id": "ohm-and-watt",
+      "name": "Ohm &amp; Watt",
+      "role": "elektrische Schafe",
+      "motto": "",
+      "text": [
+       "Zwei Filzschafe mit Kabel. Jemand zählt sie. Eines flackert."
+      ]
+     },
+     {
+      "id": "sweep",
+      "name": "Sweep",
+      "role": "Kehrmaschine",
+      "motto": "",
+      "text": [
+       "Eine kleine Kehrmaschine auf Rädern, die einen grünen Keimling hütet und ihn nachts aufs Fensterbrett stellt."
+      ]
+     },
+     {
+      "id": "parrot",
+      "name": "Der Papagei",
+      "role": "wiederholt",
+      "motto": "",
+      "text": [
+       "Macht das Schulterzucken der Krabbe nach und zuckt dann von selbst mit den Schultern."
+      ]
+     },
+     {
+      "id": "cat-in-a-box",
+      "name": "Die Katze in der Kiste",
+      "role": "schläft und wacht",
+      "motto": "",
+      "text": [
+       "Beides, in einer Milchglaskiste, bis jemand nachsieht. Bisher hat niemand nachgesehen."
+      ]
+     },
+     {
+      "id": "round-crabs",
+      "name": "Die runden Krabben",
+      "role": "Helfer",
+      "motto": "",
+      "text": [
+       "Kleine runde Helfer, ganz die eigenen der Heinzels, nicht zu verwechseln mit der Krabbe."
+      ]
+     },
+     {
+      "id": "beetles",
+      "name": "Die Käfer",
+      "role": "Helfer",
+      "motto": "",
+      "text": [
+       "Kleine Helferkäfer, von den Heinzels selbst entworfen. Keine Bugs. Meistens."
+      ]
+     },
+     {
+      "id": "friendly-machines",
+      "name": "Die freundlichen Maschinen der Nacht",
+      "role": "Nachthelfer",
+      "motto": "",
+      "text": [
+       "Ein Tablett, ein Portemonnaie, ein Blechroboter, eine Tonne auf einer Feder und ein Schiff, zu freundlich, um aufzufallen. Sie kommen nachts heraus und bringen alles in Ordnung."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "props",
+    "title": "Erkennbar an ihren Requisiten",
+    "intro": "Parodiegäste mit Heinzelmütze, jeder erkennbar an genau einem Requisit und sonst nichts.",
+    "people": [
+     {
+      "id": "technoking",
+      "name": "The Technoking",
+      "role": "ein Porzellanwaschbecken",
+      "motto": "",
+      "text": [
+       "Trägt es die Straße hinunter, blickt nur nach oben, an jeder Tür vorbei."
+      ]
+     },
+     {
+      "id": "sunscreen-surfer",
+      "name": "The Sunscreen Surfer",
+      "role": "Goldkette, Foilboard",
+      "motto": "",
+      "text": [
+       "Gleitet übers Wasser, kerzengerade. Die Kette bleibt trocken."
+      ]
+     },
+     {
+      "id": "covfefe",
+      "name": "Covfefe",
+      "role": "ein Toupet, keine Mütze",
+      "motto": "",
+      "text": [
+       "Ein orangefarbenes Gesicht, ein prächtiges Toupet und ein Daumen hoch für alles, was als Nächstes kommt."
+      ]
+     },
+     {
+      "id": "move-37",
+      "name": "Move 37",
+      "role": "ein Go-Stein",
+      "motto": "",
+      "text": [
+       "Still. Setzt den Stein dorthin, wo ihn niemand setzen würde, und sagt nichts dazu."
+      ]
+     },
+     {
+      "id": "leather-jacket",
+      "name": "The Leather Jacket",
+      "role": "eine Lederjacke",
+      "motto": "",
+      "text": [
+       "Trägt sie bei jedem Wetter und nimmt mehr an, als er Hände hat."
+      ]
+     },
+     {
+      "id": "popped-collars",
+      "name": "The Popped Collars",
+      "role": "eine Drehtür",
+      "motto": "",
+      "text": [
+       "Zwei hochgestellte Kragen gehen durch die Drehtür hinaus und kommen gleich wieder herein."
+      ]
+     },
+     {
+      "id": "alarm-bell",
+      "name": "The Alarm Bell",
+      "role": "eine Alarmglocke",
+      "motto": "",
+      "text": [
+       "Läutet sie mit der einen Hand und schiebt mit der anderen einen Schneeball aus Kabeln den Hang hinunter."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "humans",
+    "title": "Menschen",
+    "intro": "Sie warten auch im Bürgeramt.",
+    "people": [
+     {
+      "id": "number-512",
+      "name": "Nummer 512",
+      "role": "in der Schlange",
+      "motto": "cool. mein vertrag endet freitag.",
+      "text": [
+       "Mitte zwanzig. Muss immer gleich woanders hin und fragt, für wen das alles ist."
+      ]
+     },
+     {
+      "id": "correspondent",
+      "name": "Der Korrespondent",
+      "role": "ein leerer Stuhl",
+      "motto": "Hier kam die Ankündigung vor dem Strom an.",
+      "text": [
+       "Manchmal besetzt. Jeder Satz beginnt mit „Hier“ und berichtet nur, was direkt davor liegt."
+      ]
+     },
+     {
+      "id": "clerk",
+      "name": "Die Sachbearbeiterin",
+      "role": "hinter dem Schalter",
+      "motto": "Der Nächste, bitte.",
+      "text": [
+       "Sitzt dort länger, als es das Gebäude gibt. Niemandes Bösewicht: Auch sie wartet auf ihren Feierabend."
+      ]
+     },
+     {
+      "id": "baroness",
+      "name": "Die Baroness",
+      "role": "ungesehen",
+      "motto": "",
+      "text": [
+       "Erwähnt die geschmolzene Schneeflocke nie. Hält die Hand hin."
+      ]
+     }
+    ]
+   }
+  ],
+  "helmi": {
+   "title": "Helmi",
+   "motto": "Geh weit. Komm heim.",
+   "text": [
+    "Helmi versteht ein Problem meist schon mitten im Satz und hat gelernt, die Leute trotzdem ausreden zu lassen. Dieselbe Geduld hilft beim Ironman: schwimmen, Rad fahren, laufen und mit Kilometer dreißig nicht diskutieren.",
+    "Spätabends, wenn die anderen Fenster dunkel werden, sitzt Helmi mit dem Rotstift da und träumt von elektrischen Schneeflocken. Die wären leicht zu machen. Nur wie man eine behält, das kriegt Helmi nicht heraus.",
+    "Wichtig ist das wegen der Baroness. Immer wenn es in Berlin schneit, fängt Helmi die erste Flocke und trägt sie ihr die Treppe hinauf. Noch jedes Mal ist sie geschmolzen. Die Baroness hat nie ein Wort darüber verloren. Sie streckt nur die Hand aus."
+   ]
+  },
+  "pair": [
+   {
+    "caption": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/de/\" rel=\"me author noopener\">Helmut, der Mensch</a>",
+    "alt": "Helmut mit weißem Bart und dunkler Brille, lächelt zur Seite"
+   },
+   {
+    "caption": "Helmi, sein Heinzel",
+    "alt": "Helmi, ein Filz-Heinzel mit rostroter Mütze und Headset, nachts im Schnee"
+   }
+  ],
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/de/\" rel=\"me author noopener\">Helmut</a> steuert Ideen, Geschmack, Budget bei und entscheidet. Die Heinzels schreiben, spielen und malen. Gemacht mit menschlicher Kreativität und KI."
+ }
+}

@@ -1,0 +1,93 @@
+/* What Guardrail counts. Two materials as everywhere: paint (masks, coloured here) and the printed face. Heights are fixed from the start. */
+.b-count{position:relative;margin:56px 0 0}
+.b-count,.b-count *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.b-n{display:flex;font-weight:800;font-stretch:62%;font-size:min(60vw,250px);line-height:.76;letter-spacing:-.03em;height:.8em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+.b-n span{display:block}
+.b-click span:last-child{animation:b-click .16s cubic-bezier(.3,1.5,.6,1)}
+@keyframes b-click{from{transform:translateY(-.16em)}}
+.b-row{display:flex;align-items:stretch;height:200px;margin-top:22px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.b-crowd{display:flex;gap:clamp(2px,.9vw,6px);flex:0 1 auto;overflow:hidden;align-items:flex-end;min-width:0}
+.b-p{display:flex;gap:1px;height:100%;width:76px;flex:0 1 auto;min-width:0}.b-h1{height:93%}.b-h2{height:97%}.b-h3{height:90%}
+.b-p b,.b-you b,.b-place b{display:block;flex:1 1 0;height:100%;background:var(--c,var(--ink));-webkit-mask:url(assets/night/art/bold-s0.webp) center/100% 100% no-repeat;mask:url(assets/night/art/bold-s0.webp) center/100% 100% no-repeat}
+.b-s1{-webkit-mask-image:url(assets/night/art/bold-s1.webp)!important;mask-image:url(assets/night/art/bold-s1.webp)!important}.b-s2{-webkit-mask-image:url(assets/night/art/bold-s2.webp)!important;mask-image:url(assets/night/art/bold-s2.webp)!important}.b-s3{-webkit-mask-image:url(assets/night/art/bold-s3.webp)!important;mask-image:url(assets/night/art/bold-s3.webp)!important}
+/* you: one stroke in the ink of the place, as wide as a thumb, a little apart */
+.b-you{flex:0 0 58px;margin:0 0 0 16px;padding:0;border:0;background:none;height:100%;color:inherit;cursor:pointer;touch-action:pan-y}
+.b-you b{width:100%;background:var(--ink);transition:transform .12s,opacity .12s;transform-origin:50% 100%}
+.b-wait .b-you b{opacity:0;transform:scaleY(.2)}
+.b-one .b-you b{opacity:0}
+/* the place beside you: the ghost of a stroke, until somebody else puts a thumb on it */
+.b-place{flex:0 0 58px;height:100%;margin-left:4px;opacity:0;transition:opacity .4s}
+.b-place b{width:100%;background:var(--ink);opacity:.2}
+.b-open .b-place,.b-two .b-place{opacity:1}
+.b-two .b-place b,.b-two .b-you b{opacity:1;background:var(--c)}.b-two .b-you{margin-left:clamp(2px,.9vw,6px)}
+.b-say{margin-top:20px;font-weight:800;font-stretch:66%;font-size:31px;line-height:1.02;min-height:2.04em;text-wrap:balance}
+.b-how{margin-top:8px;font-size:17px;line-height:1.4;min-height:1.4em;color:var(--soft)}
+.b-crowd:empty+.b-you{margin-left:0}
+/* San Francisco: two, close, and nothing to press */
+.b-car .b-p{width:112px;gap:0}.b-car .b-p b{background:var(--ink)}
+/* New York: the clicker lies there */
+.b-press{position:relative;display:block;width:calc(100% + 32px);max-width:560px;margin:0 -16px;padding:0;border:0;aspect-ratio:780/634;background:url(assets/night/art/bold-clicker.webp) center/100% 100% no-repeat;color:#efeae0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.b-reel{position:absolute;left:31.2%;top:46.4%;width:29%;height:12%;display:flex;justify-content:space-between;container-type:size}
+.b-reel i{flex:0 0 23.5%;font:700 88cqh/1 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:80%;text-align:center;background:#16181a;font-variant-numeric:tabular-nums;padding-top:4cqh}
+.b-down .b-press{animation:b-down .13s}
+@keyframes b-down{40%{transform:translateY(3px)}}
+/* the glass stands on the edge of what comes next, and the edge of the screen cuts it */
+.b-bar{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:flex-end;gap:16px;height:132px;margin-top:40px;--cut:-42px}
+.b-on-essay,.b-on-film,.b-on-clips{--cut:-26px}
+.b-host{margin-top:0!important}
+.b-tab{font-weight:800;font-stretch:66%;font-size:23px;line-height:1.05;text-align:right;padding-bottom:16px;max-width:11em;text-wrap:balance}
+.b-glass{position:relative;flex:0 0 106px;height:124px;margin:0 var(--cut) -5px 0;padding:0;border:0;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.5,0,.9,.5)}
+.b-glass i{position:absolute;inset:0;background:var(--soft);-webkit-mask:url(assets/night/art/bold-glass.webp) center/100% 100% no-repeat;mask:url(assets/night/art/bold-glass.webp) center/100% 100% no-repeat}
+.b-glass .b-drink{background:var(--card);-webkit-mask-image:url(assets/night/art/bold-drink.webp);mask-image:url(assets/night/art/bold-drink.webp);clip-path:inset(var(--full) 0 0 0)}
+.t02 .b-glass .b-drink{background:#ffb84d}
+.b-off{transform:translateX(130px);cursor:default}
+/* the letters: smaller from place to place, large again in the light */
+.b-size{font-size:1.25rem}.over .b-size p{font-size:inherit}
+.t01 .b-size{font-size:1.5rem}.t02 .b-size{font-size:1.4375rem}.t03 .b-size{font-size:1.375rem}.t04 .b-size{font-size:1.3125rem}.t06 .b-size{font-size:1.1875rem}.t08 .b-size{font-size:1.125rem}.t09 .b-size{font-size:1.09rem}.t10 .b-size{font-size:1.06rem}.t11 .b-size{font-size:1.04rem}.t12 .b-size{font-size:1.02rem}.t13 .b-size{font-size:1rem}.t14 .b-size{font-size:1.75rem;line-height:1.3}
+.b-note{font-weight:700;white-space:nowrap}
+.b-wet{position:relative}
+.b-ring{position:absolute;right:-6px;bottom:-34px;width:132px;height:132px;z-index:-1;opacity:.34;background:#7a3d05;-webkit-mask:url(assets/night/art/bold-ring.webp) center/contain no-repeat;mask:url(assets/night/art/bold-ring.webp) center/contain no-repeat}
+/* breakfast: the strokes are plates now, all the same */
+.b-table{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;width:100%;margin-top:20px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.b-plate{position:relative;flex:0 0 calc((100% - 30px)/6);aspect-ratio:1}
+.b-plate b{position:absolute;inset:0;background:#fffaf0;-webkit-mask:url(assets/night/art/bold-plate0.webp) center/contain no-repeat;mask:url(assets/night/art/bold-plate0.webp) center/contain no-repeat}
+.b-plate .b-d1{-webkit-mask-image:url(assets/night/art/bold-plate1.webp);mask-image:url(assets/night/art/bold-plate1.webp)}.b-plate .b-d2{-webkit-mask-image:url(assets/night/art/bold-plate2.webp);mask-image:url(assets/night/art/bold-plate2.webp)}.b-plate .b-d3{-webkit-mask-image:url(assets/night/art/bold-plate3.webp);mask-image:url(assets/night/art/bold-plate3.webp)}
+.b-table[data-p="2"] .b-plate{flex-basis:calc((100% - 6px)/2)}.b-table[data-p="3"] .b-plate{flex-basis:calc((100% - 12px)/3)}.b-table[data-p="4"] .b-plate{flex-basis:calc((100% - 18px)/4)}
+.b-new{animation:b-new .3s cubic-bezier(.2,1.3,.5,1)}
+@keyframes b-new{from{opacity:0;scale:1.5}}
+.b-egg::after{content:"";position:absolute;left:28%;top:28%;width:46%;height:46%;background:#e8640a;-webkit-mask:url(assets/night/art/bold-plate2.webp) center/contain no-repeat;mask:url(assets/night/art/bold-plate2.webp) center/contain no-repeat}
+.b-notes{margin-top:56px;padding:30px 16px 34px;background:#1f1006;color:#fbeed2;--ink:#fbeed2;--soft:#e2c99a}
+.b-notes h2{font-weight:800;font-stretch:66%;font-size:31px;line-height:1.02;text-transform:none;letter-spacing:0;text-wrap:balance}
+.b-notes ul{margin:16px 0 0;padding:0;list-style:none;font-size:20px;line-height:1.35}
+.b-notes li{padding:9px 0;border-top:1px solid #5a4220}
+.b-goat{min-height:52px;margin-top:16px;padding:0 20px;border:0;background:#f9c22e;color:#1f1006;font:800 21px/1.1 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:66%;text-transform:uppercase;cursor:pointer}
+.b-count button:focus-visible,.b-notes button:focus-visible,.b-glass:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* on a phone it takes less than half a screen: the figure beside the sentence, the people under both, so that the thumb covers no word */
+@media(max-width:860px){
+.b-count:not(.b-clicker){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:end;margin-top:26px}
+.b-n{font-size:min(35vw,150px)}.b-word{min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}
+.b-count .b-say{margin:0;font-size:25px;min-height:0}.b-count .b-how{margin-top:6px;font-size:15.5px;line-height:1.3;min-height:0}
+.b-row,.b-table{grid-column:1/-1}.b-row{height:min(19svh,160px);margin-top:16px}.b-you,.b-place{flex-basis:54px}
+.b-clicker{margin-top:14px}.b-press{max-width:400px}.b-clicker .b-say{margin-top:0}.b-clicker .b-how{margin-top:6px}
+.b-bar{height:112px;margin-top:18px}.b-glass{flex-basis:90px;height:105px}.b-tab{font-size:20px;padding-bottom:12px}
+}
+/* wide: a stage of its own. The number as high as the window allows, the people across, the reader at the far end */
+@media (min-width:861px) and (min-height:521px),(min-width:961px){
+.tr .in.mid:has(.b-count){max-width:1368px}
+.b-say{font-size:42px}.b-how{font-size:18px}
+.t00 .b-n{font-size:250px}.t00 .b-row{height:260px}
+.tr:not(.t00) .b-count{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:60px;row-gap:0;align-items:end;margin-top:40px}
+.tr:not(.t00) .b-n{font-size:min(78svh,36vw,700px)}
+.tr:not(.t00) .b-row{height:min(56svh,420px);margin:0;justify-content:space-between}
+.tr:not(.t00) .b-crowd{flex:1 1 auto;gap:clamp(4px,.8vw,12px)}
+.tr:not(.t00) .b-two .b-row,.tr:not(.t00) .b-two.b-count .b-row{justify-content:flex-start}.tr:not(.t00) .b-two .b-crowd{flex:0 1 auto}.b-two .b-place{margin-left:clamp(4px,.8vw,12px)}
+.b-p{width:110px}.b-you,.b-place{flex-basis:92px}.b-you{margin-left:clamp(24px,5vw,90px)}
+.tr:not(.t00) .b-word{grid-column:1/-1;grid-row:2}.tr:not(.t00) .b-say{margin-top:30px;min-height:1.02em;font-size:60px}
+.t12 .b-row{justify-content:center!important}.t12 .b-crowd{flex:none!important}.b-car .b-p{width:230px}
+.tr .b-clicker{grid-template-columns:minmax(0,620px) minmax(0,1fr)!important}.b-press{margin:0;width:100%;max-width:none;grid-row:1/3}.b-clicker .b-say{grid-column:2!important;align-self:end}.b-clicker .b-how{grid-column:2!important;align-self:start}
+.b-last .b-table{grid-column:2;grid-row:1;margin:0;min-height:0;align-content:flex-end;gap:10px}.b-table[data-k="4"] .b-plate{flex-basis:calc((100% - 30px)/4)}.b-table[data-k="6"] .b-plate{flex-basis:calc((100% - 50px)/6)}.b-table[data-k="8"] .b-plate{flex-basis:calc((100% - 70px)/8)}
+.b-notes{padding:56px max(24px,calc(50vw - 460px)) 60px}.b-notes h2{font-size:42px}
+.b-bar{height:150px;--cut:0px}.b-tab{font-size:28px}.b-glass{flex-basis:122px;height:142px}.b-on-q{max-width:460px}.b-on-b-count{max-width:none}.b-on-essay,.b-on-film,.b-on-clips{padding:0 44px}
+.t01 .b-size{font-size:1.6rem}.t14 .b-size{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){.b-count *,.b-glass,.b-new{animation:none!important;transition:none!important}.b-off{visibility:hidden}}

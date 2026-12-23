@@ -1,0 +1,240 @@
+// The hands of the film (/play/8/). Over the picture stand only a small round sign and a line as thin as a hair, in fourteen parts. A press on the sign or on
+// the film opens a low drawer; (i) in it opens the card of the place. night.js keeps the music, the scenes and the address.
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  (window.sitePage || (init => init(new AbortController().signal)))(signal => {
+    const box = document.querySelector(".stage.watch");
+    const night = window.night;
+    if (!box || !night?.film) return;
+    const { film, say } = night;
+    const $ = (selector, from = box) => from.querySelector(selector);
+    const all = (selector, from = box) => [...from.querySelectorAll(selector)];
+    const listen = (node, type, act, more = {}) => node.addEventListener(type, act, { signal, ...more });
+    const bar = $(".wt-line");
+    const [tap, foot, sign, drawer, sheet, body, now] = [".st-tap", ".wt-foot", ".wt-sign", ".wt-drawer", ".wt-sheet", ".wt-body", ".wt-now"].map(css => $(css));
+    const tracks = () => night.data().tracks;
+    const here = () => Number($(".st-pic").dataset.n) || 1;
+    let shown = 0; // whose card lies in the sheet
+    let quiet = 0;
+
+    // ----- the drawer: low, and by itself gone after eight seconds, unless somebody is in it -----
+    const open = () => box.classList.contains("drawn");
+    const begin = () => { if (film.started()) return false; $(".st-first [data-play]").click(); return true; };
+    function draw(on, { keys = false } = {}) {
+      if (on && !film.started()) return;
+      box.classList.toggle("drawn", on);
+      drawer.inert = !on;
+      sign.setAttribute("aria-expanded", String(on));
+      clearTimeout(quiet);
+      if (on) { rest(); if (keys) $(".wt-play").focus({ preventScroll: true }); } else if (drawer.contains(document.activeElement)) sign.focus({ preventScroll: true });
+    }
+    function rest() {
+      clearTimeout(quiet);
+      quiet = setTimeout(() => { if (drawer.querySelector(":focus-visible") || (matchMedia("(hover: hover)").matches && foot.matches(":hover"))) rest(); else draw(false); }, 8000);
+    }
+    for (const type of ["pointerdown", "pointermove", "keydown"]) listen(foot, type, () => { if (open()) rest(); }, { passive: true });
+
+    // ----- the card of the place, from below or from the right -----
+    const reading = () => body.scrollTop > 40 || all("details[open]", body).length > 0 || Boolean(document.querySelector("dialog[open]"));
+    function fill(n) {
+      const track = tracks()[n - 1];
+      const place = document.querySelector(`main > [data-stop="${n}"]`);
+      const card = $(".card", place).cloneNode(true);
+      for (const node of [card, ...all("[id]", card)]) if (node.id) node.id = `w-${node.id}`;
+      for (const node of all(".po-turn, .foot", card)) node.remove();
+      for (const node of all("details", card)) node.open = false;
+      // The night's own words, plainly; then the card in the form it has on the page.
+      const more = $(":scope > template", sheet).content.cloneNode(true);
+      const story = more.querySelector(".wt-story > div");
+      for (const p of place.querySelectorAll(".over .nt p, .paper .nt p, .kn .nt p, .told .nt p")) { const line = document.createElement("p"); line.textContent = p.textContent; if (line.textContent.trim()) story.append(line); }
+      const nt = $(".nt", place);
+      if (nt?.lang) story.lang = nt.lang;
+      const essay = more.querySelector(".wt-essay > .body");
+      const [head, ...bodies] = place.querySelectorAll(".read > .top > h3, .read .part > .body");
+      const title = head.cloneNode(true);
+      const who = place.querySelector(".read .author").cloneNode(true);
+      essay.append(title, who, ...[...bodies].flatMap(part => [...part.childNodes].map(node => node.cloneNode(true))));
+      if (bodies[0]?.lang) essay.lang = bodies[0].lang;
+      for (const node of essay.querySelectorAll("[id]")) node.id = `w-${node.id}`;
+      const row = more.querySelector(".wt-shorts ul");
+      for (const film of place.querySelectorAll(".clips li[id]")) { const one = film.cloneNode(true); one.id = `w-${one.id}`; for (const node of one.querySelectorAll("video, .sh-sound, .sh-play")) node.remove(); one.classList.remove("more"); row.append(one); }
+      if (!row.children.length) more.querySelector(".wt-shorts").remove();
+      for (const node of card.querySelectorAll('.credit a[href^="#"]')) node.replaceWith(...node.childNodes);
+      for (const tag of card.querySelectorAll(".tags a")) { tag.removeAttribute("href"); }
+      (card.querySelector(".made-up") || card.lastElementChild).before(more);
+      const form = document.createElement("div");
+      form.className = `tr near t${String(n).padStart(2, "0")} wt-card`;
+      let inner = card;
+      if (n === 2) { inner = document.createElement("div"); inner.className = "paper"; inner.append(card); }
+      form.append(inner);
+      body.replaceChildren(form);
+      body.scrollTop = 0;
+      shown = n;
+      $(".wt-top b").textContent = track.title;
+      $(".wt-top span").textContent = `${track.name} · ${say("n_of", { n })}`;
+      now.hidden = true;
+      night.globes?.(body);
+    }
+    const reads = () => !sheet.hidden;
+    function info(on) {
+      if (on === reads()) return;
+      if (on) { fill(here()); draw(false); sheet.hidden = false; void sheet.offsetHeight; }
+      box.classList.toggle("reads", on);
+      sheet.style.transform = "";
+      $(".wt-info").setAttribute("aria-expanded", String(on));
+      if (on) $(".wt-close").focus({ preventScroll: true });
+      else {
+        const had = sheet.contains(document.activeElement);
+        const gone = () => { if (!box.classList.contains("reads")) { sheet.hidden = true; body.replaceChildren(); } };
+        if (still.matches) gone(); else setTimeout(gone, 300);
+        if (had) sign.focus({ preventScroll: true });
+      }
+    }
+    listen(now, "click", () => { fill(here()); body.focus({ preventScroll: true }); });
+    listen($(".wt-close"), "click", () => info(false));
+    // Pulled down by its head it closes.
+    let pull = null;
+    const head = $(".wt-top");
+    listen(head, "pointerdown", event => { if (event.target.closest("button") || !matchMedia("(orientation: portrait)").matches) return; pull = { y: event.clientY, d: 0 }; head.setPointerCapture(event.pointerId); sheet.classList.add("pulled"); });
+    listen(head, "pointermove", event => { if (!pull) return; pull.d = Math.max(0, event.clientY - pull.y); sheet.style.transform = `translateY(${pull.d}px)`; });
+    for (const type of ["pointerup", "pointercancel"]) listen(head, type, () => { if (!pull) return; const { d } = pull; pull = null; sheet.classList.remove("pulled"); if (d > 80) info(false); else sheet.style.transform = ""; });
+
+    // ----- the round sign beats with the kick, all night long, a little stronger for the eight bars after the first painted sign. The clock is the
+    // music's own; where the kick stops, it stops. The camera of a hint beside it beats with it. -----
+    let first = 0; // the set's second at which the first painted sign of this visit had gone
+    let beats = 0;
+    const [disc, ring, word] = [".wt-disc", ".wt-ring", ".wt-word"].map(css => $(css, sign));
+    const base_ = { at: 0, t: 0 };
+    function second_() { // between two reports of the browser the clock goes on by itself
+      const [at, t] = [film.place(), performance.now()];
+      const guess = base_.at + (t - base_.t) / 1000;
+      if (Math.abs(guess - at) > .05 || t - base_.t > 4000) { base_.at = at; base_.t = t; return at; }
+      return guess;
+    }
+    const quiet_ = () => !film.on() || !film.playing() || document.hidden || Boolean(document.querySelector("dialog[open]"));
+    function turn_(at) { // 0: still, 1: it beats, 2: and says what it is
+      const bar_ = 240 / tracks()[here() - 1].bpm;
+      if ($(".st-scene.on.signed") && !first) return 1;
+      if (!first) first = at;
+      if (at >= first && at < first + 8 * bar_) return 2;
+      return 1;
+    }
+    // Most kicks are small. By chance one in sixteen is big, at times four grow one after the other up to the first beat of a bar, and the first after a break is
+    // always big. The chance hangs on the number of the beat and on the visit, so a jump back finds the same.
+    const visit = Math.floor(Math.random() * 1e6);
+    const chance = (a, b) => { const x = Math.sin((a + 1) * 127.1 + b * 311.7 + visit * .7513 + here() * 74.7) * 43758.5453; return x - Math.floor(x); };
+    const LADDER = [.15, .25, .4, .6];
+    function strength(k, silent) { // [how much larger, over how many seconds it falls back]
+      if (silent(k - 1) && !silent(k)) return [.5, .16];
+      const block = Math.floor(k / 64);
+      const last = block * 64 + 4 * (2 + Math.floor(chance(block, 1) * 13)); // the first beat of a bar
+      if (k > last - 4 && k <= last) return [LADDER[k - last + 3], k === last ? .16 : .13];
+      const group = Math.floor(k / 16);
+      const big = group * 16 + 2 + Math.floor(chance(group, 2) * 12);
+      return k === big && Math.abs(k - last) > 7 ? [.3 + .3 * chance(group, 3), .16] : [.1, .13];
+    }
+    window.nightKick = strength; // the camera on the films of the page beats by the same chances (photo.js)
+    function pulse() {
+      beats = 0;
+      const at = quiet_() ? null : second_();
+      const how = at === null ? 0 : turn_(at);
+      word.classList.toggle("on", how === 2);
+      ring.classList.toggle("once", how > 0 && still.matches);
+      if (!how || still.matches) { disc.style.transform = ""; ring.style.opacity = ""; return; }
+      const track = tracks()[here() - 1];
+      const beat = 60 / track.bpm;
+      const count = (at - track.at - track.first) / beat;
+      const k = Math.floor(count);
+      const silent = each => track.gaps.some(([from, long]) => each >= from && each < from + long);
+      const [more, fall] = how === 2 ? [.16, .13] : strength(k, silent);
+      const swell = silent(k) ? 0 : Math.exp((-(count - k) * beat) / fall);
+      disc.style.transform = `scale(${1 + more * swell})`;
+      ring.style.opacity = String(.55 + .45 * swell);
+      beats = requestAnimationFrame(pulse);
+    }
+    const wakes = () => { if (!beats) pulse(); };
+
+    // ----- what the hands do -----
+    const to = n => { if (n >= 1 && n <= 14) night.land(String(n)); };
+    const share = button => { const n = here(); const at = night.place(); const second = at === null ? 0 : Math.max(0, Math.floor(at - tracks()[n - 1].at)); const [title, text] = night.data().stops[`play/${n}`]; film.send(title, text, film.link(n, second), button); };
+    const whole = () => night.full();
+    const love = () => night.love($(".wt-love"), here());
+    $(".wt-full").hidden = !night.full.can;
+    listen(sign, "click", event => { if (begin()) return; if (reads()) info(false); else draw(!open(), { keys: event.detail === 0 }); });
+    listen($(".wt-play"), "click", () => film.press());
+    listen($(".wt-back"), "click", () => to(here() - 1));
+    listen($(".wt-on"), "click", () => to(here() + 1));
+    listen($(".wt-love"), "click", love);
+    listen($(".wt-share"), "click", event => share(event.currentTarget));
+    listen($(".wt-info"), "click", () => info(true));
+    listen($(".wt-full"), "click", whole);
+
+    // ----- the line of the whole set (seek.js) -----
+    const line = window.nightSeek(bar, { signal, at: () => (film.started() ? film.place() : film.moment()), seek: film.seek, moves: seen => { $(".wt-t0").textContent = night.clock(seen); $(".wt-t1").textContent = night.clock(night.data().set.length); } });
+
+    // A tap opens or closes the drawer; up or left is the next midnight, down or right the one before.
+    let from = null;
+    let swiped = false;
+    listen(tap, "pointerdown", event => { from = { x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse" }; swiped = false; });
+    listen(tap, "pointerup", event => {
+      if (!from?.touch || reads()) { from = null; return; }
+      const [dx, dy] = [event.clientX - from.x, event.clientY - from.y];
+      from = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 48) return;
+      swiped = true;
+      const way = Math.abs(dx) > Math.abs(dy) ? -Math.sign(dx) : -Math.sign(dy);
+      to(here() + way);
+    });
+    listen(tap, "pointercancel", () => { from = null; });
+    listen(tap, "click", event => { if (swiped) { swiped = false; return; } if (reads()) { info(false); return; } if (begin()) return; draw(!open(), { keys: event.detail === 0 }); });
+    listen(document, "keydown", event => {
+      if (event.defaultPrevented || !film.on() || event.metaKey || event.ctrlKey || event.altKey || document.querySelector("dialog[open]") || event.target.closest?.("input, textarea")) return;
+      const { key } = event;
+      const act = {
+        " ": () => { if (event.target.closest?.("button, a, summary") && event.target !== tap) return false; if (!begin()) film.press(); return true; },
+        ArrowRight: () => to(here() + 1), ArrowLeft: () => to(here() - 1),
+        ArrowDown: () => { if (reads()) return false; to(here() + 1); return true; }, ArrowUp: () => { if (reads()) return false; to(here() - 1); return true; },
+        i: () => info(!reads()), l: love, s: () => share(sign), f: whole,
+        Escape: () => { if (reads()) info(false); else if (open()) draw(false); else if (night.full.on()) return false; else film.leave(); return true; },
+      }[key.length === 1 ? key.toLowerCase() : key];
+      if (act && act() !== false) event.preventDefault();
+    });
+
+    // ----- what the music says -----
+    function follow() {
+      if (!film.on()) { draw(false); if (reads()) { sheet.hidden = true; box.classList.remove("reads"); body.replaceChildren(); } return; }
+      const n = here();
+      const track = tracks()[n - 1];
+      box.dataset.side = n % 2 ? "left" : "right"; // where the words stand beside the wide painting
+      const picture = $("img", sign);
+      wakes();
+      const src = `/assets/night/lock-${n}.jpg`;
+      if (picture.getAttribute("src") !== src) picture.src = src;
+      $(".wt-1 b").textContent = track.title;
+      $(".wt-1 span").textContent = `${track.name} · ${say("n_of", { n })}`;
+      const [movie, explore] = all(".two a", drawer);
+      movie.href = night.address(`play/${n}`);
+      explore.href = night.address(n);
+      $(".wt-back").disabled = n === 1;
+      $(".wt-on").disabled = n === 14;
+      if (reads() && shown !== n) { if (reading()) { now.textContent = say("now", { place: track.place }); now.hidden = false; } else fill(n); }
+      hearts();
+      tick();
+    }
+    const hearts = () => night.heart($(".wt-love"), here());
+    function tick() {
+      if (!film.on()) return;
+      line();
+      const on = film.playing();
+      const play = $(".wt-play");
+      if (play.getAttribute("aria-pressed") !== String(on)) { play.setAttribute("aria-pressed", String(on)); play.setAttribute("aria-label", say(on ? "pause" : "play")); }
+    }
+    listen(window, "night:film", follow);
+    listen(window, "night:tick", () => { tick(); wakes(); });
+    listen(window, "night:counts", hearts);
+    for (const type of ["play", "pause", "ended"]) listen(film.audio, type, tick);
+    // The night is over: the way into the day.
+    for (const [type, hidden] of [["ended", false], ["play", true], ["seeking", true]]) listen(film.audio, type, () => { $(".wt-day").hidden = hidden; });
+    follow();
+  });
+})();

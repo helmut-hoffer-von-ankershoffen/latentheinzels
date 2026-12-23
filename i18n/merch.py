@@ -38,8 +38,8 @@ def styles() -> str:
 
 
 def link() -> str:
-    """"Shop" in the page's navigation, or nothing."""
-    return f'<a href="{SHOP}#latent-heinzels">Shop</a>' if products() else ""
+    """The word in the top navigation: the page with all merch (home/build.py)."""
+    return '<a href="/merch/">Merch</a>'
 
 
 def picture(p: dict, lazy: str = ' loading="lazy"') -> str:

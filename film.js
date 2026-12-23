@@ -147,6 +147,8 @@
     // The film is only ever heard: a mute kept from an earlier page doesn't carry over.
     setMuted(false);
     show();
+    // Somebody opened this page beside the night, where the set may be playing: that sound was chosen, this one was not.
+    if (window.nightState?.().playing || /\/(?:stay-close|[1-9]|1[0-4])\/$/.test(document.referrer)) return;
     const saving = navigator.connection?.saveData === true;
     if (saving || matchMedia("(prefers-reduced-motion: reduce)").matches || choice.paused) return;
     const mine = ++attempt;

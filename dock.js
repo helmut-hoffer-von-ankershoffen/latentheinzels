@@ -186,7 +186,7 @@
     }
     if (visual) visual.scrollIntoView({ block: "center", behavior: reduce.matches ? "instant" : "smooth" });
     // On a page without the film, the way back is the film's own page, in the page's language.
-    else window.siteGo?.(bar.querySelector(".share")?.dataset.shareUrl || "/singularity/");
+    else window.siteGo?.(bar.querySelector(".share")?.dataset.shareUrl || "/dreaming-of-electric-snow/singularity/");
   });
   mirror();
   place();

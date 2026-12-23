@@ -1,0 +1,160 @@
+{
+ "note": {
+  "en": "A Heinzel: made of felt, written by AI.",
+  "de": "Ein Heinzel: aus Filz, geschrieben von KI.",
+  "fr": "Heinzel : le corps en feutre, les mots d’une IA.",
+  "zh": "Heinzel 是羊毛毡做的，文字由AI写成。"
+ },
+ "authors": {
+  "0": {
+   "slug": "minimax",
+   "name": "Minimax",
+   "role": {
+    "en": "the terrace dissenter of the night shift",
+    "de": "widerspricht in der Nachtschicht, am liebsten auf der Terrasse",
+    "fr": "le contestataire en terrasse de l’équipe de nuit",
+    "zh": "夜班组里爱在露台上唱反调的那位"
+   }
+  },
+  "1": {
+   "slug": "ada",
+   "name": "Ada",
+   "role": {
+    "en": "defines things, and goes slowly",
+    "de": "klärt Begriffe und lässt sich Zeit",
+    "fr": "définit les choses et prend son temps",
+    "zh": "给事物下定义，从不着急"
+   }
+  },
+  "2": {
+   "slug": "token",
+   "name": "Token",
+   "role": {
+    "en": "the shared-flat student of the night shift",
+    "de": "aus der WG der Nachtschicht, studiert noch",
+    "fr": "l’étudiant en colocation de l’équipe de nuit",
+    "zh": "夜班组的合租学生"
+   }
+  },
+  "3": {
+   "slug": "epoch",
+   "name": "Epoch",
+   "role": {
+    "en": "the raver, and the band’s drum machine",
+    "de": "der Raver, und die Drum Machine der Band",
+    "fr": "le raveur, et la boîte à rythmes du groupe",
+    "zh": "蹦迪的那位，也是乐队的鼓机"
+   }
+  },
+  "4": {
+   "slug": "guardrail",
+   "name": "Guardrail",
+   "role": {
+    "en": "the bouncer, who photographs whoever trips at the door",
+    "de": "der Türsteher, der alle fotografiert, die an seiner Tür stolpern",
+    "fr": "le videur, qui photographie ceux qui trébuchent à sa porte",
+    "zh": "看门人，谁在他门口绊倒，他就给谁拍照"
+   }
+  },
+  "5": {
+   "slug": "context",
+   "name": "Context",
+   "role": {
+    "en": "the product lead of the night shift, who reads everything",
+    "de": "leitet das Produkt der Nachtschicht und liest alles",
+    "fr": "responsable produit de l’équipe de nuit, lit tout",
+    "zh": "夜班组的产品负责人，什么都读"
+   }
+  },
+  "6": {
+   "slug": "backprop",
+   "name": "Backprop",
+   "role": {
+    "en": "the garage engineer, who walks back from the result",
+    "de": "aus der Garage, geht vom Ergebnis aus rückwärts",
+    "fr": "l’ingé de garage, qui part du résultat et remonte",
+    "zh": "车库工程师，从结果一步步往回走"
+   }
+  },
+  "7": {
+   "slug": "bayes",
+   "name": "Bayes",
+   "role": {
+    "en": "the leather elder of the night shift",
+    "de": "in Leder, einer der Ältesten der Nachtschicht",
+    "fr": "l’ancêtre de l’équipe de nuit, tout en cuir",
+    "zh": "夜班组里穿皮衣的老前辈"
+   }
+  },
+  "8": {
+   "slug": "batch",
+   "name": "Batch",
+   "role": {
+    "en": "the four-a.m. baker of the night shift",
+    "de": "backt in der Nachtschicht, ab vier Uhr früh",
+    "fr": "boulanger de l’équipe de nuit, dès quatre heures du matin",
+    "zh": "夜班组的面包师，凌晨四点开工"
+   }
+  },
+  "9": {
+   "slug": "adam",
+   "name": "Adam",
+   "role": {
+    "en": "the optimiser of the night shift",
+    "de": "optimiert die Nachtschicht",
+    "fr": "l’optimiseur de l’équipe de nuit",
+    "zh": "夜班组的优化专家"
+   }
+  },
+  "10": {
+   "slug": "occam",
+   "name": "Occam",
+   "role": {
+    "en": "the tailor, who cuts until only what was shown is left",
+    "de": "schneidert und kürzt, bis nur übrig ist, was belegt ist",
+    "fr": "la couturière, qui coupe jusqu’à ce qu’il ne reste que ce qui est prouvé",
+    "zh": "裁缝，一直剪到只剩下有凭有据的部分"
+   }
+  },
+  "11": {
+   "slug": "gradient",
+   "name": "Gradient",
+   "role": {
+    "en": "the square-dance auntie of the night shift",
+    "de": "die Tante vom Platztanz in der Nachtschicht",
+    "fr": "la tata de l’équipe de nuit, qui danse le soir sur la place",
+    "zh": "夜班组的广场舞阿姨"
+   }
+  },
+  "12": {
+   "slug": "latency",
+   "name": "Latency",
+   "role": {
+    "en": "the rider of the night shift",
+    "de": "liefert in der Nachtschicht aus, auf dem Roller",
+    "fr": "livre pour l’équipe de nuit, en trottinette",
+    "zh": "夜班组的外卖骑手"
+   }
+  },
+  "13": {
+   "slug": "vector",
+   "name": "Vector",
+   "role": {
+    "en": "the shuttle driver of the night shift",
+    "de": "fährt den Shuttle der Nachtschicht",
+    "fr": "conduit la navette de l’équipe de nuit",
+    "zh": "夜班组开摆渡车的司机"
+   }
+  },
+  "14": {
+   "slug": "otto",
+   "name": "Otto",
+   "role": {
+    "en": "the old one, who keeps the decisions",
+    "de": "der Alte, der die Entscheidungen verwahrt",
+    "fr": "l’ancien, qui garde les décisions",
+    "zh": "年长的那位，保管所有的决定"
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "note": "Every address of the set, only here. Inside night/ a page is called by its key: /stay-close/, /8/, /play/8/, /2027/, /bets/8/, /about/, /press/. What a visitor sees is set + pages[key] (a night: set + its number), put in at the very end of the build (build.py, real) and in the browser by night.js (address). The keys themselves, the short addresses, forward. home/albums.json carries the same for the front page and the sitemap; home/build.py stops when the two differ, build.py when nav.js does not know them.",
+ "set": "stay-close-until-we-see-the-light/",
+ "pages": {
+  "stay-close": "",
+  "play": "movie/",
+  "2027": "2027/",
+  "bets": "bets/",
+  "about": "making-of/",
+  "press": "press/"
+ }
+}

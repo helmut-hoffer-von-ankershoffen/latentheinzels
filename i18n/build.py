@@ -7,6 +7,7 @@ is copied as written.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -17,12 +18,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script
 sys.dont_write_bytecode = True
 import merch  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "home"))
+from addresses import CITIES, old, path as address_of  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://latent-heinzels.com"
-PAGES = ("", "imprint/", "privacy/", "artwork/")
-ARTWORK = "artwork/"
+# The front page, the band and the merch are built by home/build.py, the set's pages by night/build.py; this builds the others.
+# Every address comes from the table in home/albums.json.
+MAIN = address_of("snow")
+PAGES = (MAIN, address_of("imprint"), address_of("privacy"), address_of("artwork"))
+BY_HOME = (address_of("home"), address_of("band"), address_of("merch"))
+CITY = {city: address_of("city", city=city) for city in CITIES}
+ARTWORK = address_of("artwork")
 # The address people share: the main page under its own title and picture, open at the film.
-SHARE = "singularity/"
+SHARE = address_of("film")
 SHARE_PICTURE = "assets/share/singularity-2cf5f2d3.jpg"
 SHARE_PICTURE_SIZE = (1200, 630)
 LANGUAGES = {"zh": "zh-Hans", "fr": "fr", "de": "de"}
@@ -294,9 +303,39 @@ def share_page(main_page: str, folder: str) -> str:
     if not (titles and bodies):
         message = f"/{folder}: no title or body"
         raise BuildError(message)
-    new = re.sub(r'href="(/(?:[a-z]+/)?)"', rf'href="\1{SHARE}"', switch.group(0))
+    new = switch.group(0).replace(MAIN, SHARE)
     page = page.replace(switch.group(0), new)
-    return re.sub(r'(<link rel="(?:canonical|alternate)"[^>]*href="[^"]+/)"', rf'\1{SHARE}"', page)
+    return re.sub(rf'(<link rel="(?:canonical|alternate)"[^>]*href="[^"]+/){MAIN}"', rf'\1{SHARE}"', page)
+
+
+def city_page(main_page: str, city: str) -> str:
+    """A city's own address below the album's: the album's page under the city's title, open at its nine tracks.
+
+    Raises:
+        BuildError: When the page has no such city.
+    """
+    found_ = re.search(rf'<article id="{city}".*?<h3>(.*?)</h3>', main_page, flags=re.DOTALL)
+    switch = re.search(r'<nav class="langs".*?</nav>', main_page, flags=re.DOTALL)
+    if not (found_ and switch):
+        message = f"{city}: not on the album's page"
+        raise BuildError(message)
+    title = re.sub(r"<[^>]+>", "", found_[1])
+    page = rooted(main_page)
+    page = re.sub(r"<title>[^<]*</title>", lambda _: f"<title>{title} · Latent Heinzels</title>", page, count=1)
+    page = re.sub(r"<body([^>]*)>", rf'<body\1 data-place="{city}">', page, count=1)
+    page = page.replace(switch.group(0), switch.group(0).replace(MAIN, CITY[city]))
+    page = page.replace("</head>", f'<script src="/place-open.js?v={hashlib.sha256((ROOT / "place-open.js").read_bytes()).hexdigest()[:8]}" defer></script>\n</head>', 1)
+    return re.sub(rf'(<link rel="(?:canonical|alternate)"[^>]*href="[^"]+/){MAIN}"', rf'\1{CITY[city]}"', page)
+
+
+def forward_page(folder: str, new: str) -> str:
+    """An address that has moved: it only sends on, and takes the seconds (?t=) and the #part with it (forward.js)."""
+    mark = hashlib.sha256((ROOT / "forward.js").read_bytes()).hexdigest()[:8]
+    tag = LANGUAGES.get(folder.strip("/"), "en")
+    return (f'<!doctype html>\n<html lang="{tag}" data-to="/{folder}{new}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'\">\n"
+            f'<title>Latent Heinzels</title>\n<link rel="canonical" href="{SITE}/{folder}{new}">\n<script src="/forward.js?v={mark}"></script>\n'
+            f'<noscript><meta http-equiv="refresh" content="0; url=/{folder}{new}"></noscript>\n</head>\n<body><p><a href="/{folder}{new}">Latent Heinzels</a></p></body>\n</html>\n')
 
 
 def moved(page: str, language: str, path: str) -> str:
@@ -316,7 +355,7 @@ def moved(page: str, language: str, path: str) -> str:
         raise BuildError(message)
     old = switch.group(0)
     page = page.replace(old, "\0")
-    page = re.sub(r'(<a [^>]*href=")/((?:imprint/|privacy/|artwork/)?)"', rf'\1/{language}/\2"', page)
+    page = re.sub(r'(<a [^>]*href=")/((?:' + "|".join((*PAGES, *BY_HOME[1:])) + r')?(?:#[a-z0-9-]+)?)"', rf'\1/{language}/\2"', page)
     new = old.replace(' aria-current="page"', "")
     new = new.replace(f'data-lang="{language}"', f'data-lang="{language}" aria-current="page"')
     page = page.replace("\0", new)
@@ -406,8 +445,11 @@ def sitemap(images: list[dict[str, str]]) -> str:
     """Every public page in every language, each with its alternates. The previews under options/ are not in it."""
     folders = {"en": "", **{tag: f"{language}/" for language, tag in LANGUAGES.items()}}
     entries = []
-    for path in (*PAGES, SHARE):
-        links = [(tag, f"{SITE}/{folder}{path}") for tag, folder in folders.items()]
+    # the set's pages stand in the languages they are translated into
+    named = [address_of(key) for key in ("set", "movie", "essay", "making", "bets", "press")] + [address_of("night", n=n) for n in range(1, 15)]
+    of_set = [path for path in named if (ROOT / path / "index.html").exists()]
+    for path in (*BY_HOME, MAIN, SHARE, *CITY.values(), *PAGES[1:], *of_set):
+        links = [(tag, f"{SITE}/{folder}{path}") for tag, folder in folders.items() if path not in of_set or (ROOT / folder / path / "index.html").exists()]
         shared = "".join(
             f'    <xhtml:link rel="alternate" hreflang="{tag}" href="{url}"/>\n'
             for tag, url in [*links, ("x-default", f"{SITE}/{path}")]
@@ -489,6 +531,7 @@ def album(cover: str) -> dict:
         "@type": "MusicAlbum",
         "@id": ALBUM,
         "name": data["name"],
+        "url": f"{SITE}/{MAIN}",
         "byArtist": {"@id": BAND},
         "image": cover,
         "datePublished": data["datePublished"],
@@ -577,8 +620,8 @@ def searchable(page: str, language: str, path: str, cover: str) -> str:
             "publisher": {"@id": BAND},
         },
     ]
-    if path in ("", SHARE):
-        graph += [band(description if path == "" else None, language), album(cover)]
+    if path in (MAIN, SHARE, *CITY.values()):
+        graph += [band(description if path == MAIN else None, language), album(cover)]
         if video := film(page, folder):
             graph.append(video)
     else:
@@ -593,9 +636,10 @@ def searchable(page: str, language: str, path: str, cover: str) -> str:
 def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
     """Every translated page, and what each language lacks."""
     sources = {path: (ROOT / path / "index.html").read_text(encoding="utf-8") for path in PAGES}
-    sources[""] = merch.filled(sources[""])
+    sources[MAIN] = merch.filled(sources[MAIN])
     names = set().union(*(names_in(source) for source in sources.values()))
-    pages, missing = {ROOT / SHARE / "index.html": share_page(sources[""], "")}, {}
+    pages, missing = {ROOT / SHARE / "index.html": share_page(sources[MAIN], "")}, {}
+    pages |= {ROOT / CITY[city] / "index.html": city_page(sources[MAIN], city) for city in CITIES}
     pages[ROOT / ARTWORK / "index.html"] = artwork_ld(sources[ARTWORK], "")
     for path, source in sources.items():
         if path != ARTWORK:
@@ -609,8 +653,9 @@ def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
         for path, source in sources.items():
             page = built(source, language, path, translator)
             pages[ROOT / language / path / "index.html"] = artwork_ld(page, f"{language}/") if path == ARTWORK else page
-        main_page = pages[ROOT / language / "index.html"]
+        main_page = pages[ROOT / language / MAIN / "index.html"]
         pages[ROOT / language / SHARE / "index.html"] = share_page(main_page, f"{language}/")
+        pages |= {ROOT / language / CITY[city] / "index.html": city_page(main_page, city) for city in CITIES}
         if translator.missing:
             missing[language] = translator.missing
     cover = found(r'<meta property="og:image" content="([^"]+)"', sources[ARTWORK]) or f"{SITE}/{CARD_PICTURE[0]}"
@@ -619,6 +664,7 @@ def build_all() -> tuple[dict[Path, str], dict[str, list[str]]]:
         language = parts[0] if parts and parts[0] in LANGUAGES else ""
         rest = parts[1:] if language else parts
         pages[file] = searchable(text, language, "".join(f"{part}/" for part in rest), cover)
+    pages |= {ROOT / folder / was / "index.html": forward_page(folder, new) for folder in ("", *(f"{x}/" for x in LANGUAGES)) for was, new in old().items()}
     pages[ROOT / "sitemap.xml"] = sitemap(artwork_images(sources[ARTWORK]))
     return pages, missing
 

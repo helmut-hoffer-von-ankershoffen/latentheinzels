@@ -1,12 +1,19 @@
+// ?clear at the end of any address: the page forgets everything it keeps in this browser (hearts, the place, the choice at the start, the photograph, the answer about statistics) and stands there as on a first visit.
+if (/[?&]clear(&|=|$)/.test(location.search)) {
+  for (const store of [() => localStorage, () => sessionStorage]) try { const s = store(); for (const key of Object.keys(s)) if (/^(stay-close|latentheinzels-analytics)/.test(key)) s.removeItem(key); } catch { /* nothing is kept */ }
+  const left = location.search.slice(1).split("&").filter(part => !/^clear(=|$)/.test(part)).join("&");
+  history.replaceState(history.state, "", location.pathname + (left ? `?${left}` : "") + location.hash);
+}
+
 // Moving between this site's pages without a reload, so the film plays on with its sound and the corner player stays.
 // Every page is complete HTML of its own: without this script, for crawlers, or whenever anything here fails, a link
 // simply loads the next page. Nothing here is stored.
 (() => {
   // The pages this applies to, in every language. Everything else is an ordinary link.
-  const PAGES = /^\/(?:(?:zh|fr|de)\/)?(?:(?:artwork|imprint|privacy|singularity)\/)?$/;
+  const PAGES = /^\/(?:(?:zh|fr|de)\/)?(?:dreaming-of-electric-snow\/(?:singularity\/)?|(?:artwork|imprint|privacy)\/|stay-close-until-we-see-the-light\/(?:(?:(?:movie\/)?(?:[1-9]|1[0-4])|movie|2027|making-of)\/)?)$/; // not the front page, the band and the merch: they load by themselves
   // What stays on screen from page to page, and the stylesheets that draw it.
-  const SHELL = [".film-dock", ".film-cue", ".film-bar", ".share-status"];
-  const SHELL_SHEETS = ["/shell.css", "/dock.css", "/share.css"];
+  const SHELL = [".film-dock", ".film-cue", ".film-bar", ".share-status", ".night-bar", ".night-says", ".night-link"];
+  const SHELL_SHEETS = ["/shell.css", "/dock.css", "/share.css", "/night-bar.css"];
   const HEAD = 'title, meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], '
     + 'link[rel="alternate"], script[type="application/ld+json"]';
   // Texts that change with the language; the state the scripts keep (hidden, classes, pressed) stays as it is.
@@ -82,7 +89,7 @@
   async function filmWords(doc, url) {
     if (doc.querySelector(".film-bar") || !document.querySelector(".film-bar")) return doc;
     const language = url.pathname.match(/^\/(zh|fr|de)\//)?.[1] || "";
-    const home = `/${language ? `${language}/` : ""}`;
+    const home = `/${language ? `${language}/` : ""}dreaming-of-electric-snow/`; // where the film lives
     if (!homes.has(home)) homes.set(home, fetchPage(home));
     try {
       return await homes.get(home);
@@ -114,7 +121,7 @@
   }
 
   function prune(want) {
-    const film = Boolean(document.querySelector(".film-bar"));
+    const film = Boolean(document.querySelector(".film-bar, .night-bar"));
     for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
       const path = new URL(from(link)).pathname;
       if (want.includes(from(link)) || (film && SHELL_SHEETS.includes(path))) continue;
@@ -134,7 +141,8 @@
     for (const { name, value } of [...doc.body.attributes]) if (name !== "class") body.setAttribute(name, value);
     const consent = body.querySelector(":scope > .consent");
     const shell = SHELL.map(selector => body.querySelector(`:scope > ${selector}`));
-    const kept = shell.some(Boolean);
+    // The film's parts and the night's player come and go on their own: a page may bring the one while the other stays.
+    const kept = at => Boolean(shell[at]) || (at < 4 && shell.slice(0, 4).some(Boolean));
     const parts = [];
     for (const node of [...doc.body.childNodes]) {
       if (node.nodeType === Node.ELEMENT_NODE) {
@@ -144,7 +152,7 @@
           continue;
         }
         const at = SHELL.findIndex(selector => node.matches(selector));
-        if (at >= 0 && kept) {
+        if (at >= 0 && kept(at)) {
           if (shell[at]) {
             same(shell[at], node);
             parts.push(shell[at]);
@@ -170,7 +178,7 @@
     body.replaceChildren(...parts);
   }
 
-  function arrive(url, scroll) {
+  function arrive(url, scroll, quiet) {
     if (scroll !== undefined) {
       scrollTo({ top: scroll, behavior: "instant" });
     } else if (url.hash) {
@@ -181,7 +189,7 @@
       scrollTo({ top: 0, behavior: "instant" });
     }
     const heading = document.querySelector("main h1");
-    if (heading) {
+    if (heading && !quiet) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }
@@ -208,13 +216,17 @@
     }
   }
 
-  async function go(url, { push, scroll } = {}) {
+  async function go(url, { push, scroll, quiet } = {}) {
     if (busy) return;
     busy = true;
     let moved = false;
     try {
       const doc = await fetchPage(url.pathname);
       if (policy(doc) !== policy(document)) throw new Error("another policy");
+      // The site has a new version since this page was opened: turned in place, the next page would stand under today's styles with yesterday's scripts.
+      const runs = new Map([...document.querySelectorAll("script[src]")].map(node => new URL(from(node), location.href)).map(src => [src.pathname, src.search]));
+      const newer = [...doc.querySelectorAll("script[src]")].map(tag => new URL(tag.getAttribute("src"), url)).some(src => runs.has(src.pathname) && runs.get(src.pathname) !== src.search);
+      if (newer) throw new Error("a new version of the site: loaded whole");
       const [want, words] = await Promise.all([sheets(doc, url), filmWords(doc, url)]);
       if (push) {
         scrolls.set(entry, scrollY);
@@ -222,6 +234,8 @@
         history.scrollRestoration = "manual";
         history.pushState({ site: entry }, "", url.href);
       }
+      // Turned by the music, not by the visitor: the way back stays the one they walked.
+      if (quiet) history.replaceState({ site: entry }, "", url.href);
       moved = true;
       shown = url.pathname;
       const change = () => swap(doc, words);
@@ -229,11 +243,11 @@
       else change();
       prune(want);
       document.dispatchEvent(new CustomEvent("site:swap"));
-      arrive(url, scroll);
+      arrive(url, scroll, quiet);
       await scripts(doc, url);
     } catch (error) {
       console.error(error);
-      if (moved) location.reload();
+      if (moved || url.href === location.href) location.reload();
       else location.assign(url.href);
     } finally {
       busy = false;
@@ -241,9 +255,9 @@
   }
 
   // Exposed for the corner player's way back to the film.
-  window.siteGo = href => {
+  window.siteGo = (href, { quiet } = {}) => {
     const url = new URL(href, location.href);
-    if (PAGES.test(url.pathname)) go(url, { push: true });
+    if (PAGES.test(url.pathname)) go(url, quiet ? { quiet } : { push: true });
     else location.assign(url.href);
   };
 
@@ -262,6 +276,8 @@
   addEventListener("popstate", event => {
     // A move between anchors of the same page is the browser's and the page's own.
     if (location.pathname === shown) return;
+    // The night is one page with many addresses: night.js goes there itself.
+    if (window.nightOwns?.(location.href) && document.querySelector("main > [data-stop]")) return;
     scrolls.set(entry, scrollY);
     entry = event.state?.site ?? 0;
     go(new URL(location.href), { scroll: scrolls.get(entry) ?? 0 });

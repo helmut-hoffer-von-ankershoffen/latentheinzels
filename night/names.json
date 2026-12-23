@@ -1,0 +1,381 @@
+{
+ "place": {
+  "de": {
+   "Tokyo": "Tokio",
+   "Tbilisi": "Tiflis"
+  },
+  "fr": {
+   "Tbilisi": "Tbilissi",
+   "London": "Londres"
+  },
+  "zh": {
+   "Kiritimati": "基里蒂马蒂",
+   "Melbourne": "墨尔本",
+   "Tokyo": "东京",
+   "Shanghai": "上海",
+   "Goa": "果阿",
+   "Tbilisi": "第比利斯",
+   "Johannesburg": "约翰内斯堡",
+   "Berlin": "柏林",
+   "London": "伦敦",
+   "São Paulo": "圣保罗",
+   "New York": "纽约",
+   "San Francisco": "旧金山",
+   "Honolulu": "檀香山"
+  }
+ },
+ "subject": {
+  "de": {
+   "Species": "Spezies",
+   "Economy": "Wirtschaft",
+   "AI itself": "Die KI selbst",
+   "Privacy": "Privatsphäre",
+   "Science": "Wissenschaft",
+   "Energy": "Energie",
+   "Time": "Zeit",
+   "Labor": "Arbeit",
+   "Love": "Liebe",
+   "Robots": "Roboter",
+   "Culture": "Kultur",
+   "Transport": "Verkehr",
+   "Space": "Weltraum",
+   "Community": "Gemeinschaft"
+  },
+  "fr": {
+   "Species": "Espèces",
+   "Economy": "Économie",
+   "AI itself": "L'IA elle-même",
+   "Privacy": "Vie privée",
+   "Science": "Science",
+   "Energy": "Énergie",
+   "Time": "Temps",
+   "Labor": "Travail",
+   "Love": "Amour",
+   "Robots": "Robots",
+   "Culture": "Culture",
+   "Transport": "Transports",
+   "Space": "Espace",
+   "Community": "Communauté"
+  },
+  "zh": {
+   "Species": "物种",
+   "Economy": "经济",
+   "AI itself": "AI本身",
+   "Privacy": "隐私",
+   "Science": "科学",
+   "Energy": "能源",
+   "Time": "时间",
+   "Labor": "劳动",
+   "Love": "爱情",
+   "Robots": "机器人",
+   "Culture": "文化",
+   "Transport": "交通",
+   "Space": "太空",
+   "Community": "共同体"
+  }
+ },
+ "tz": [
+  "Pacific/Kiritimati",
+  "Australia/Melbourne",
+  "Asia/Tokyo",
+  "Asia/Shanghai",
+  "Asia/Kolkata",
+  "Asia/Tbilisi",
+  "Africa/Johannesburg",
+  "Europe/Berlin",
+  "Europe/London",
+  "America/Sao_Paulo",
+  "America/New_York",
+  "America/Los_Angeles",
+  "Pacific/Honolulu",
+  "Europe/Berlin"
+ ],
+ "hour": [
+  "11:00",
+  "14:00",
+  "16:00",
+  "17:00",
+  "19:30",
+  "21:00",
+  "23:00",
+  "00:00",
+  "01:00",
+  "04:00",
+  "06:00",
+  "09:00",
+  "11:00",
+  "11:00"
+ ],
+ "author": [
+  "Ada",
+  "Token",
+  "Epoch",
+  "Guardrail",
+  "Context",
+  "Backprop",
+  "Bayes",
+  "Batch",
+  "Adam",
+  "Occam",
+  "Gradient",
+  "Latency",
+  "Vector",
+  "Otto"
+ ],
+ "hook": [
+  "Then you see the footprints. They do not come out of the sea, and they do not come down from the palms.",
+  "It may be the kindest offer anyone has ever made. A trap would look exactly the same.",
+  "A ball drops. It comes back up, not quite as high. That is physics.",
+  "Now say it. The thing you have never typed.",
+  "Tonight the chair is taken.",
+  "It is no bigger than a fist, and it is hotter than the middle of the sun.",
+  "Three.",
+  "At midnight the stone stays up. The work does itself now.",
+  "They have read every kiss that was ever written down.",
+  "You do not look down.",
+  "The song is perfect, and nobody made it.",
+  "“I know the way,” it says. You have not told it where you live.",
+  "Then one that does not burst. It climbs, and it goes on climbing, and the whole beach stops talking.",
+  "Then it gets light. Nobody has switched it on."
+ ],
+ "ticket": [
+  [
+   [
+    "STAY CLOSE",
+    "UNTIL"
+   ],
+   [
+    "WE SEE",
+    "THE LIGHT"
+   ]
+  ],
+  [
+   [
+    "WE'RE",
+    "NOT"
+   ],
+   [
+    "ALONE"
+   ]
+  ],
+  [
+   [
+    "CAN I PAY",
+    "FOR"
+   ],
+   [
+    "YOUR",
+    "DRINK?"
+   ]
+  ],
+  [
+   [
+    "BOU"
+   ],
+   [
+    "NCE"
+   ]
+  ],
+  [
+   [
+    "WHIS"
+   ],
+   [
+    "PER!"
+   ]
+  ],
+  [
+   [
+    "SUMMIT"
+   ],
+   [
+    "AT",
+    "HILLTOP"
+   ]
+  ],
+  [
+   [
+    "FUSION"
+   ],
+   [
+    "AT",
+    "BASSIANI"
+   ]
+  ],
+  [
+   [
+    "THREE,",
+    "TWO, ONE,"
+   ],
+   [
+    "AND ..."
+   ]
+  ],
+  [
+   [
+    "SISYPHOS"
+   ],
+   [
+    "IS OUT",
+    "OF WORK"
+   ]
+  ],
+  [
+   [
+    "CAN",
+    "THEY"
+   ],
+   [
+    "KISS?"
+   ]
+  ],
+  [
+   [
+    "HOLD",
+    "MY"
+   ],
+   [
+    "HAND AT",
+    "D-EDGE"
+   ]
+  ],
+  [
+   [
+    "THE",
+    "PERFECT"
+   ],
+   [
+    "SONG AT",
+    "OUTPUT"
+   ]
+  ],
+  [
+   [
+    "DRIVE",
+    "ME"
+   ],
+   [
+    "HOME FROM",
+    "THE ENDUP"
+   ]
+  ],
+  [
+   [
+    "FIREWORKS"
+   ],
+   [
+    "OVER",
+    "WAIKIKI"
+   ]
+  ],
+  [
+   [
+    "BREAKFAST"
+   ],
+   [
+    "AT",
+    "BAR 25"
+   ]
+  ]
+ ],
+ "seam": [
+  0.345,
+  0.395,
+  0.43,
+  0.5,
+  0.37,
+  0.52,
+  0.5,
+  0.35,
+  0.37,
+  0.5,
+  0.5,
+  0.5,
+  0.5,
+  0.5
+ ],
+ "beside": {
+  "8": {
+   "en": "It is about the man with the stone, not about the club.",
+   "zh": "说的是推石头的那个人，不是那家俱乐部。",
+   "fr": "Il s’agit de l’homme au rocher, pas du club.",
+   "de": "Es geht um den Mann mit dem Stein, nicht um den Club."
+  }
+ },
+ "spot": [
+  [
+   1.87,
+   -157.4,
+   14
+  ],
+  [
+   -37.85,
+   144.99,
+   11
+  ],
+  [
+   35.66,
+   139.7,
+   9
+  ],
+  [
+   31.2,
+   121.43,
+   8
+  ],
+  [
+   15.6,
+   73.75,
+   5.5
+  ],
+  [
+   41.72,
+   44.79,
+   4
+  ],
+  [
+   -26.2,
+   28.05,
+   2
+  ],
+  [
+   52.49,
+   13.49,
+   1
+  ],
+  [
+   51.52,
+   -0.1,
+   0
+  ],
+  [
+   -23.53,
+   -46.66,
+   -3
+  ],
+  [
+   40.72,
+   -73.96,
+   -5
+  ],
+  [
+   37.78,
+   -122.4,
+   -8
+  ],
+  [
+   21.28,
+   -157.83,
+   -10
+  ],
+  [
+   52.51,
+   13.43,
+   1
+  ]
+ ],
+ "card_alt": {
+  "0": "Breakfast by the river: the bouncer has put his counter down, it shows 0000. Beside him is a free plate.",
+  "14": "Breakfast by the river: the bouncer has put his counter down, it shows 0000. Beside him is a free plate."
+ }
+}

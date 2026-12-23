@@ -1,0 +1,254 @@
+{
+ "1": {
+  "en": [
+   "#rights",
+   "#consciousness"
+  ],
+  "de": [
+   "#Rechte",
+   "#Bewusstsein"
+  ],
+  "fr": [
+   "#droits",
+   "#conscience"
+  ],
+  "zh": [
+   "#权利",
+   "#意识"
+  ]
+ },
+ "2": {
+  "en": [
+   "#shopping",
+   "#money"
+  ],
+  "de": [
+   "#Einkaufen",
+   "#Geld"
+  ],
+  "fr": [
+   "#achats",
+   "#argent"
+  ],
+  "zh": [
+   "#购物",
+   "#钱"
+  ]
+ },
+ "3": {
+  "en": [
+   "#AIbuildsAI",
+   "#research"
+  ],
+  "de": [
+   "#KIbautKI",
+   "#Forschung"
+  ],
+  "fr": [
+   "#IAcréeIA",
+   "#recherche"
+  ],
+  "zh": [
+   "#AI造AI",
+   "#科研"
+  ]
+ },
+ "4": {
+  "en": [
+   "#surveillance",
+   "#privacy"
+  ],
+  "de": [
+   "#Überwachung",
+   "#Privatsphäre"
+  ],
+  "fr": [
+   "#surveillance",
+   "#vieprivée"
+  ],
+  "zh": [
+   "#摄像头",
+   "#隐私"
+  ]
+ },
+ "5": {
+  "en": [
+   "#science",
+   "#math"
+  ],
+  "de": [
+   "#Wissenschaft",
+   "#Mathematik"
+  ],
+  "fr": [
+   "#science",
+   "#maths"
+  ],
+  "zh": [
+   "#科学",
+   "#数学"
+  ]
+ },
+ "6": {
+  "en": [
+   "#energy",
+   "#fusion"
+  ],
+  "de": [
+   "#Energie",
+   "#Fusion"
+  ],
+  "fr": [
+   "#énergie",
+   "#fusion"
+  ],
+  "zh": [
+   "#能源",
+   "#核聚变"
+  ]
+ },
+ "7": {
+  "en": [
+   "#forecasts",
+   "#future"
+  ],
+  "de": [
+   "#Prognosen",
+   "#Zukunft"
+  ],
+  "fr": [
+   "#prévisions",
+   "#avenir"
+  ],
+  "zh": [
+   "#预测",
+   "#未来"
+  ]
+ },
+ "8": {
+  "en": [
+   "#labor",
+   "#jobs"
+  ],
+  "de": [
+   "#Arbeit",
+   "#Jobs"
+  ],
+  "fr": [
+   "#travail",
+   "#emplois"
+  ],
+  "zh": [
+   "#劳动",
+   "#工作"
+  ]
+ },
+ "9": {
+  "en": [
+   "#friendship",
+   "#love"
+  ],
+  "de": [
+   "#Freundschaft",
+   "#Liebe"
+  ],
+  "fr": [
+   "#amitié",
+   "#amour"
+  ],
+  "zh": [
+   "#友谊",
+   "#爱情"
+  ]
+ },
+ "10": {
+  "en": [
+   "#robotics",
+   "#home"
+  ],
+  "de": [
+   "#Robotik",
+   "#Zuhause"
+  ],
+  "fr": [
+   "#robotique",
+   "#maison"
+  ],
+  "zh": [
+   "#机器人",
+   "#家"
+  ]
+ },
+ "11": {
+  "en": [
+   "#music",
+   "#art"
+  ],
+  "de": [
+   "#Musik",
+   "#Kunst"
+  ],
+  "fr": [
+   "#musique",
+   "#art"
+  ],
+  "zh": [
+   "#音乐",
+   "#艺术"
+  ]
+ },
+ "12": {
+  "en": [
+   "#mobility",
+   "#selfdriving"
+  ],
+  "de": [
+   "#Mobilität",
+   "#Autos"
+  ],
+  "fr": [
+   "#mobilité",
+   "#voitures"
+  ],
+  "zh": [
+   "#出行",
+   "#自动驾驶"
+  ]
+ },
+ "13": {
+  "en": [
+   "#space",
+   "#robots"
+  ],
+  "de": [
+   "#Raumfahrt",
+   "#Roboter"
+  ],
+  "fr": [
+   "#espace",
+   "#robots"
+  ],
+  "zh": [
+   "#太空",
+   "#机器人"
+  ]
+ },
+ "14": {
+  "en": [
+   "#loneliness",
+   "#friends"
+  ],
+  "de": [
+   "#Einsamkeit",
+   "#Freunde"
+  ],
+  "fr": [
+   "#solitude",
+   "#amis"
+  ],
+  "zh": [
+   "#孤独",
+   "#朋友"
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+/* The machine of /about/ (night/machine.py): the drawing lies still, above it the layer that turns and flows. One ink, one orange, black. */
+.ma { position: relative; background: #0a0809; color: #ece6e1; overflow: clip; --ink: #ece6e1; --soft: #8d8480; --glow: #ff9440; --bg: #0a0809; }
+.mk > .ma { padding: 24px 0 16px; }
+.ma-sheet { position: relative; width: 100%; }
+.ma-sheet svg { display: block; width: 100%; height: auto; max-width: none; }
+.ma .ma-moves { position: absolute; inset: 0; overflow: visible; }
+.ma-tall { display: none; }
+.ma-still path, .ma-moves path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ma .W { fill: var(--bg); stroke-width: 2.6; } .ma .R { fill: var(--bg); stroke-width: 2; }
+.ma .A { fill: var(--bg); } .ma .N { fill: var(--bg); stroke: none; } .ma .z { stroke: #453d39; stroke-width: 1.1; } .ma .Q { fill: #6d6460; stroke: var(--soft); stroke-width: 1; }
+.ma .b { stroke-width: 1; } .ma .c { stroke: var(--soft); stroke-width: .9; }
+.ma .f { fill: var(--ink); stroke: none; } .ma .g { fill: #b9b1ab; stroke: none; }
+.ma .n { stroke: var(--bg); stroke-width: 2; } .ma .kk { fill: var(--bg); stroke: none; }
+.ma .K { fill: var(--ink); stroke: none; }
+.ma .o { fill: var(--glow); stroke: none; } .ma .O { fill: var(--bg); stroke: var(--glow); } .ma .L { fill: var(--glow); stroke: var(--glow); }
+.ma .oo { stroke: var(--glow); } .ma .o3 { stroke: var(--glow); stroke-width: 2.2; } .ma .oh { stroke: var(--glow); stroke-width: .9; opacity: .8; }
+.ma .ll { stroke-width: 3; } .ma .dd { stroke: var(--glow); stroke-dasharray: 5 5; }
+.ma .B { fill: #47291a; stroke-width: 2.4; } .ma .F { stroke-width: 1.8; }
+.ma .p1 { stroke-width: 10; stroke-linecap: butt; } .ma .p2 { stroke: var(--bg); stroke-width: 7; stroke-linecap: butt; }
+.ma .dr .p1 { stroke: var(--soft); }
+.ma .fl { stroke: var(--glow); stroke-width: 4.6; stroke-dasharray: 0 22; pointer-events: none; }
+.ma .fl.dr { stroke-width: 2.6; }
+.ma text { font: 500 16px/1 var(--text, Archivo, sans-serif); font-stretch: 76%; fill: var(--ink); stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.ma text.h, .ma text.H, .ma text.v { font-family: var(--cap); font-weight: 900; font-stretch: 66%; text-transform: uppercase; word-spacing: .05em; }
+.ma text.h { font-size: 19px; } .ma text.H { font-size: 25px; }
+.ma text.k { font-weight: 700; fill: var(--bg); stroke: none; } .ma .bar { letter-spacing: -.5px; }
+.ma text.s { font-stretch: 64%; }
+.ma text.m { text-anchor: middle; } .ma text.e { text-anchor: end; } .ma text.lit { fill: var(--glow); }
+/* the canon's links: each grows out of its first point, stays, and goes; the next one is already on its way */
+.ma .gw path { pointer-events: none; } .ma-wide { --n: 36; } .ma-tall { --n: 24; }
+.k0 { --k: 0; } .k1 { --k: 1; } .k2 { --k: 2; } .k3 { --k: 3; } .k4 { --k: 4; } .k5 { --k: 5; } .k6 { --k: 6; } .k7 { --k: 7; } .k8 { --k: 8; } .k9 { --k: 9; } .k10 { --k: 10; } .k11 { --k: 11; } .k12 { --k: 12; } .k13 { --k: 13; } .k14 { --k: 14; } .k15 { --k: 15; } .k16 { --k: 16; } .k17 { --k: 17; } .k18 { --k: 18; } .k19 { --k: 19; } .k20 { --k: 20; } .k21 { --k: 21; } .k22 { --k: 22; } .k23 { --k: 23; } .k24 { --k: 24; } .k25 { --k: 25; } .k26 { --k: 26; } .k27 { --k: 27; } .k28 { --k: 28; } .k29 { --k: 29; } .k30 { --k: 30; } .k31 { --k: 31; } .k32 { --k: 32; } .k33 { --k: 33; } .k34 { --k: 34; } .k35 { --k: 35; }
+@media (prefers-reduced-motion: no-preference) {
+  .ma .gw { animation: ma-stay calc(var(--n) * .5s) calc(var(--k) * -.5s) infinite linear; } .ma .gw .oh { stroke-dasharray: 1; animation: ma-grow calc(var(--n) * .5s) calc(var(--k) * -.5s) infinite linear; }
+}
+@keyframes ma-grow { 0% { stroke-dashoffset: 1; } 4%, 100% { stroke-dashoffset: 0; } }
+@keyframes ma-stay { 0%, 92% { opacity: 1; } 95%, 100% { opacity: 0; } }
+.ma text.u, .ma-tall text.k { font-size: 12px; stroke-width: 3px; font-stretch: 78%; } .ma-tall text.k { font-stretch: 68%; } .ma text.v { font-size: 15px; stroke-width: 3px; font-stretch: 70%; }
+/* one way at a time */
+.ma-sheet [data-p], .ma-sheet [data-e] { transition: opacity .18s; }
+.ma-sheet.lit [data-p]:not(.on), .ma-sheet.lit [data-e]:not(.on) { opacity: .2; }
+.ma-sheet.lit .pp.on .p1 { stroke: var(--glow); }
+.ma-hot rect { fill: transparent; stroke: none; cursor: pointer; }
+.ma-hot g:focus { outline: none; } .ma-hot g:focus-visible rect { stroke: var(--glow); stroke-width: 3; }
+/* what is real: beneath the drawing; while a part is lit it comes to where one looks (machine.js moves it), and lets the pointer through until it is held */
+.ma-more { position: relative; z-index: 2; background: var(--bg); }
+.ma-in { position: relative; box-sizing: border-box; max-width: 1440px; min-height: 124px; margin: 0 auto; padding: 16px max(44px, env(safe-area-inset-left)) 20px; }
+.ma-more.tells { pointer-events: none; border-top: 2px solid var(--glow); } .ma-more.held { pointer-events: auto; }
+.ma .ma-say { max-width: 46em; padding-right: 48px; font-size: 24px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.ma-real ul { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 12px; font-size: 18px; line-height: 1.4; }
+.ma-real li { display: flex; align-items: baseline; gap: .4em; } .ma-real li b { font-size: 32px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--glow); }
+.ma-real .ma-shut { padding: 0 10px; align-self: center; background: var(--ink); color: var(--bg); font-weight: 700; }
+.ma-real table { width: 100%; max-width: 1100px; margin-top: 12px; border-collapse: collapse; font-size: 17px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ma-real :is(th, td) { padding: 6px 0; text-align: right; font-weight: 500; vertical-align: baseline; border-bottom: 1px solid #453d39; } .ma-real td { padding-left: 24px; white-space: nowrap; }
+.ma-real thead th { padding-left: 24px; font-size: 15px; color: #b8afa9; } .ma-real tbody th, .ma-real tfoot th { text-align: left; }
+.ma-real th :is(a, b) { display: inline-block; min-width: 8.2em; font-weight: 800; } .ma-real th span { color: #cfc7c1; }
+.ma-real tfoot :is(th, td) { border-bottom: 0; font-weight: 800; color: var(--glow); }
+.ma-real .ma-media th { color: var(--ink); font-weight: 500; } .ma-real .ma-media :is(th, td) { border-top: 1px solid #453d39; }
+.ma-real .ma-by { margin-top: 6px; font-size: 15px; line-height: 1.4; color: #b8afa9; } .ma-hold { color: var(--glow); } .held .ma-hold { display: none; }
+.ma-close { position: absolute; top: 8px; right: max(36px, env(safe-area-inset-right)); width: 48px; height: 48px; padding: 0; background: none; color: inherit; border: 0; font: 400 34px/48px var(--text, sans-serif); cursor: pointer; } .ma-close[hidden] { display: none; }
+.ma-list { max-width: 1440px; box-sizing: border-box; margin: 0 auto; padding: 0 44px 24px; } .ma-list[hidden] { display: none; } .ma-list summary { min-height: 48px; line-height: 48px; font-size: 18px; font-weight: 700; cursor: pointer; } .ma-list > ul > li { margin-top: 32px; }
+@media (max-width: 1099px) {
+  .ma-wide { display: none; } .ma-tall { display: block; max-width: 620px; margin: 0 auto; }
+  .ma-tall path { stroke-width: 1.15; } .ma-tall .W, .ma-tall .R { stroke-width: 1.5; } .ma-tall .b { stroke-width: .8; } .ma-tall .c { stroke-width: .7; } .ma-tall .oh { stroke-width: .7; }
+  .ma-tall .ll { stroke-width: 2.2; } .ma-tall .p1 { stroke-width: 7; } .ma-tall .p2 { stroke-width: 4.8; } .ma-tall .fl { stroke-width: 3.4; stroke-dasharray: 0 17; } .ma-tall .fl.dr { stroke-width: 2.2; }
+  .mk > .ma { padding: 12px 0 16px; } .ma-in { min-height: 176px; padding: 12px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left)); } .ma .ma-say { padding-right: 40px; font-size: 19px; } .ma-close { right: max(8px, env(safe-area-inset-right)); top: 2px; } .ma-list { padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .ma-real ul { gap: 4px 20px; margin-top: 8px; font-size: 16px; } .ma-real li b { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .ma-sheet [data-p], .ma-sheet [data-e] { transition: none; } }
+@media (max-width: 599px) {
+  .ma-more.held .ma-in { max-height: 66dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .ma-real table { font-size: 14px; line-height: 1.3; margin-top: 4px; } .ma-real :is(th, td) { padding: 5px 0; } .ma-real :is(td, thead th) { padding-left: 10px; } .ma-real thead th { font-size: 12px; line-height: 1.2; vertical-align: bottom; }
+  .ma-real th :is(a, b) { display: block; min-width: 0; font-size: 15px; } .ma-real th span { display: block; font-size: 13px; } .ma-real .ma-by { font-size: 13px; }
+}
