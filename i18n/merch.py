@@ -117,6 +117,8 @@ def filled(page: str) -> str:
 
 def localised(page: str, language: str) -> str:
     """Links that lead to the shop in the page's own language, and prices written its way."""
+    if language == "en":  # Hard Felt's English pages have no /en/ in their address
+        return page
     if language in ("de", "fr"):
         page = re.sub(r'<span class="eur">€(\d+)\.(\d\d)</span>', r'<span class="eur">\1,\2 €</span>', page)
     return page.replace(f'href="{SHOP}', f'href="https://hard-felt.com/{language}/shop/')

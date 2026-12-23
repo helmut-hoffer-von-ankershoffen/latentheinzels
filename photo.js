@@ -546,7 +546,10 @@
     if (!first || !stage || !$(".named", stage)) wait -= gone; // before the first one only the film counts, not the sign over it
     if (taken_up(stage) || secret(n, at) || now < rested) return;
     const long = video.duration || LOOP;
-    const finest = loops(n) ? (((MOMENT[n].find(each => each < long - 3) - 1.5 - at) % long) + long) % long : rule.draws; // seconds until it, the film going round
+    // Seconds until it, the film going round. A film as long as its song brings its own; they count from its beginning, in the loop of the page too.
+    const { finest: own = [], from = 0 } = window.night.data().tracks[n - 1];
+    const until = each => (((each - 1.5 - at) % long) + long) % long;
+    const finest = loops(n) ? until(MOMENT[n].find(each => each < long - 3)) : Math.min(rule.draws, ...own.map(each => ("whole" in video.dataset ? each : each - from)).filter(each => each > 2 && each < long - 3).map(until));
     const due = first ? wait <= 0 : finest > long - 1.9 ? wait <= rule.draws : wait <= 0 && !(finest < rule.draws && wait > -rule.draws);
     const left = ((4 - (((beats(target) % 4) + 4) % 4)) * 60) / 129; // to the next bar
     if (!due || left > .24) return;

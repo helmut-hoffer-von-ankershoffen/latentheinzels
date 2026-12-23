@@ -34,6 +34,10 @@
 }
 @keyframes ma-grow { 0% { stroke-dashoffset: 1; } 4%, 100% { stroke-dashoffset: 0; } }
 @keyframes ma-stay { 0%, 92% { opacity: 1; } 95%, 100% { opacity: 0; } }
+/* the sign in the visitor's browser: four strokes of a brush, one after the other */
+.ma .gs { stroke: var(--glow); stroke-width: 4.6; pointer-events: none; } .ma-tall .gs { stroke-width: 3.8; } .s0 { --s: 0; } .s1 { --s: 1; } .s2 { --s: 2; } .s3 { --s: 3; }
+@media (prefers-reduced-motion: no-preference) { .ma .gs { stroke-dasharray: 1 2; animation: ma-paint 14s calc(var(--s) * .8s) infinite both linear; } }
+@keyframes ma-paint { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 6%, 94% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 .ma text.u, .ma-tall text.k { font-size: 12px; stroke-width: 3px; font-stretch: 78%; } .ma-tall text.k { font-stretch: 68%; } .ma text.v { font-size: 15px; stroke-width: 3px; font-stretch: 70%; }
 /* one way at a time */
 .ma-sheet [data-p], .ma-sheet [data-e] { transition: opacity .18s; }

@@ -448,7 +448,7 @@ class Night:
     def long(self, n):
         """A film as long as its song: its seconds (second 0 is the moment the set changes to the track), and where in it the loop of the page begins."""
         c = self.content(n)
-        return {"long": c["long"], "from": c.get("from", 0)} if c.get("long") else {}
+        return {"long": c["long"], "from": c.get("from", 0), "finest": c.get("finest", [])} if c.get("long") else {}
 
     def content(self, n):
         """Which films and short videos have arrived for a page."""
@@ -1619,7 +1619,7 @@ class Simple(Night):
             raise SystemExit("2027: the whole essay is not there")
         essay = self.night["opening"]
         title = (essay.get(f"whole_{lang}") or essay["whole"])["title"]
-        text, k = re.subn(r"<p>(?:(?!</p>).)*METR(?:(?!</p>).)*AI Futures Project(?:(?!</p>).)*</p>", lambda m: self.his(lang, m[0]) if "2028" in m[0] and ("50 " in m[0] or "50%" in m[0]) else m[0], whole[2], flags=re.DOTALL)
+        text, k = re.subn(r"<p>(?:(?!</p>).)*METR(?:(?!</p>).)*AI Futures Project(?:(?!</p>).)*</p>", lambda m: self.his(lang, m[0]) if "2028" in m[0] and re.search(rf"(?<!\d){self.night['links'].get('ten_years')}(?: |\xa0|\u202f|%)", m[0]) else m[0], whole[2], flags=re.DOTALL)
         if 'class="his"' not in text:
             raise SystemExit(f"2027 {lang}: Helmut's bet is not there")
         return page[:whole.start()] + f'<div class="open"><h3>{esc(title)}</h3>{self.author(lang, 0)}{whole[1]}{self.signed(lang, 0, text)}{whole[3]}</div>' + page[whole.end():]

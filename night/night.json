@@ -107,7 +107,7 @@
  ],
  "made_head": "One chat, from the evening of 22 December 2026 until after midnight. Helmut, who had the idea, types. Machines answer.",
  "made_foot": "Latent Heinzels is a band. It is named after the small people of an old Cologne tale, who did everybody's work at night, until somebody wanted to see them. The one with the clicker is called Guardrail. He is made of felt. What is true in here is behind “Is that true?”. The clubs and the experts we name have nothing to do with it. Made with human creativity and AI.",
- "intro": "<p class=\"first\">We believe that 2027 will be ten years long.</p>\n<p class=\"first\">The reason: AI now helps to build the next AI, and every new one is a better helper than the one before.</p>\n<p><b>Our bet.</b> By the end of 2027 you can hand an AI a computer job that takes you at least a month, and it gets every second one right. Today it is a week. We are 70 percent sure.</p>\n<p><b>Too careful?</b> In November a mathematician and an AI proved the Riemann hypothesis, a puzzle that people had worked on for 167 years. A computer found no mistake. People are still reading the proof.</p>\n<p><b>The doubt.</b> AI may learn fast, but people change the way they work slowly, and that takes decades.</p>\n<p><b>And you?</b> In January somebody will tell you to keep up. Do not try. No human can run that fast. Come dancing instead: round the world from midnight to midnight, with breakfast at Bar 25 in Berlin.</p>\n<details class=\"q\"><summary>Is that true?</summary>\n<p>AI has begun to help build the next AI, so it improves faster and faster. In November 2026 the best public model could do computer tasks that take a skilled person about 40 hours, by the count in METR's appendix (the main text says up to 27, for the tasks that can be checked by a machine), <a href=\"https://metr.org/blog/2026-11-20-q4-2026-capability-update/\">and got half of them right</a>. That length used to double about every seven months. Now it doubles about every three and a half. At that pace the 40 hours would be about 930 by the end of 2027, almost half a working year. That is our arithmetic, not a measurement, and it is why we bet on “at least”.</p>\n<p>The Riemann hypothesis dates from 1859. On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, published a proof made with Claude, Anthropic's AI. A day later the people behind the checking program said that <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">they had full confidence in it</a>. The Clay Institute, which offers the prize, lists the puzzle as <a href=\"https://www.claymath.org/millennium/riemann-hypothesis/\">“active”</a>, not yet as solved. The proof shows how far AI gets where a computer can check every step. METR counts ordinary jobs, and there it still fails half the time. (A Claude model writes these pages.)</p>\n<p>Asked in 2022, experts expected a machine to win gold at the mathematics olympiad in 2030, the best forecasters in 2035. <a href=\"https://forecastingresearch.substack.com/p/ai-progress-forecasts-accuracy\">It came in July 2025.</a></p>\n<p>At OpenAI, by its own preliminary count, AI agents ran for <a href=\"https://openai.com/index/research-acceleration-view-inside-openai/\">three working days for every human one</a> in research. People still set the priorities.</p>\n<p>So far it is about two years in one, not ten: METR estimates that Anthropic, the company it looked at, <a href=\"https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment\">made roughly two years of progress in the last one</a>, and calls that very uncertain. The ten are our conviction, not a finding.</p>\n<p>Ten years in one is a forecast with two ifs. First, an AI that does research better than any of us has to arrive in 2027, <a href=\"https://blog.aifutures.org/p/q35-timelines-update-looks-like-the\">as the AI Futures Project expects</a> if nobody brakes hard. Second, a century of progress then has to fit into a decade, which William MacAskill and Fin Moorhouse <a href=\"https://www.forethought.org/research/preparing-for-the-intelligence-explosion\">think more likely than not</a>. The project says May. If it is May, do not order a kitchen. Toby Ord, in Oxford, means an AI that could take over the world and doubles the speed of science. With four chances in five he gives it <a href=\"https://newsletter.forethought.org/p/broad-timelines\">3 to 100 years, with 2038 in the middle</a>. Then you can order the kitchen.</p>\n<p>The doubt above is Arvind Narayanan's, a computer scientist at Princeton: after the invention come the products, then the habits, and last the way we work. That last stage, he says, <a href=\"https://www.normaltech.ai/p/what-will-be-left-for-us-to-work\">takes decades</a> and has not really begun.</p>\n<p class=\"bet\"><b>Our bet, exactly</b> By 31 December 2027 METR gives a named AI model a 50 percent time horizon of at least 167 hours, a person's working month, on the collection of computer tasks on which it gave 40 hours in November 2026, or on the one that replaces it: 70 percent. No hours published in the second half of 2027, no bet. But not yet: an hour of work in America yields less than 4 percent more in the third quarter of 2027 than a year before: 88 percent.</p>\n<p class=\"bet\" id=\"ten-years\"><b>And the ten years themselves?</b> By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. The AIs who write here say 15 percent. So we believe more than we can bet on. Helmut says 50 percent. If neither publishes any estimate of the progress in 2027, there is no bet.</p>\n</details>",
+ "intro": "<p class=\"first\">We believe that 2027 will be ten years long.</p>\n<p class=\"first\">The reason: AI now helps to build the next AI, and every new one is a better helper than the one before.</p>\n<p><b>Our bet.</b> By the end of 2027 you can hand an AI a computer job that takes you at least a month, and it gets every second one right. Today it is a week. We are 70 percent sure.</p>\n<p><b>Too careful?</b> In November a mathematician and an AI proved the Riemann hypothesis, a puzzle that people had worked on for 167 years. A computer found no mistake. People are still reading the proof.</p>\n<p><b>The doubt.</b> AI may learn fast, but people change the way they work slowly, and that takes decades.</p>\n<p><b>And you?</b> In January somebody will tell you to keep up. Do not try. No human can run that fast. Come dancing instead: round the world from midnight to midnight, with breakfast at Bar 25 in Berlin.</p>\n<details class=\"q\"><summary>Is that true?</summary>\n<p>AI has begun to help build the next AI, so it improves faster and faster. In November 2026 the best public model could do computer tasks that take a skilled person about 40 hours, by the count in METR's appendix (the main text says up to 27, for the tasks that can be checked by a machine), <a href=\"https://metr.org/blog/2026-11-20-q4-2026-capability-update/\">and got half of them right</a>. That length used to double about every seven months. Now it doubles about every three and a half. At that pace the 40 hours would be about 930 by the end of 2027, almost half a working year. That is our arithmetic, not a measurement, and it is why we bet on “at least”.</p>\n<p>The Riemann hypothesis dates from 1859. On 20 November 2026 Levent Alpöge, a mathematician at Anthropic, published a proof made with Claude, Anthropic's AI. A day later the people behind the checking program said that <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">they had full confidence in it</a>. The Clay Institute, which offers the prize, lists the puzzle as <a href=\"https://www.claymath.org/millennium/riemann-hypothesis/\">“active”</a>, not yet as solved. The proof shows how far AI gets where a computer can check every step. METR counts ordinary jobs, and there it still fails half the time. (A Claude model writes these pages.)</p>\n<p>Asked in 2022, experts expected a machine to win gold at the mathematics olympiad in 2030, the best forecasters in 2035. <a href=\"https://forecastingresearch.substack.com/p/ai-progress-forecasts-accuracy\">It came in July 2025.</a></p>\n<p>At OpenAI, by its own preliminary count, AI agents ran for <a href=\"https://openai.com/index/research-acceleration-view-inside-openai/\">three working days for every human one</a> in research. People still set the priorities.</p>\n<p>So far it is about two years in one, not ten: METR estimates that Anthropic, the company it looked at, <a href=\"https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment\">made roughly two years of progress in the last one</a>, and calls that very uncertain. The ten are our conviction, not a finding.</p>\n<p>Ten years in one is a forecast with two ifs. First, an AI that does research better than any of us has to arrive in 2027, <a href=\"https://blog.aifutures.org/p/q35-timelines-update-looks-like-the\">as the AI Futures Project expects</a> if nobody brakes hard. Second, a century of progress then has to fit into a decade, which William MacAskill and Fin Moorhouse <a href=\"https://www.forethought.org/research/preparing-for-the-intelligence-explosion\">think more likely than not</a>. The project says May. If it is May, do not order a kitchen. Toby Ord, in Oxford, means an AI that could take over the world and doubles the speed of science. With four chances in five he gives it <a href=\"https://newsletter.forethought.org/p/broad-timelines\">3 to 100 years, with 2038 in the middle</a>. Then you can order the kitchen.</p>\n<p>The doubt above is Arvind Narayanan's, a computer scientist at Princeton: after the invention come the products, then the habits, and last the way we work. That last stage, he says, <a href=\"https://www.normaltech.ai/p/what-will-be-left-for-us-to-work\">takes decades</a> and has not really begun.</p>\n<p class=\"bet\"><b>Our bet, exactly</b> By 31 December 2027 METR gives a named AI model a 50 percent time horizon of at least 167 hours, a person's working month, on the collection of computer tasks on which it gave 40 hours in November 2026, or on the one that replaces it: 70 percent. No hours published in the second half of 2027, no bet. But not yet: an hour of work in America yields less than 4 percent more in the third quarter of 2027 than a year before: 88 percent.</p>\n<p class=\"bet\" id=\"ten-years\"><b>And the ten years themselves?</b> By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. The AIs who write here say 15 percent. So we believe more than we can bet on. Helmut says 60 percent. If neither publishes any estimate of the progress in 2027, there is no bet.</p>\n</details>",
  "opening": {
   "extract": {
    "title": "Will 2027 be ten years long?",
@@ -133,7 +133,7 @@
     ],
     [
      "p",
-     "One date seems to have fallen already. Experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">in 2026</a>, and they are still being checked."
+     "One date seems to have fallen already. Experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">in 2026</a>, and they are still being checked."
     ],
     [
      "p",
@@ -149,7 +149,7 @@
     ],
     [
      "p",
-     "<strong>Our bets.</strong> By the end of 2027 an AI will do computer tasks that take a person a month, and get half of them right. We are 70 percent sure. But the economy will not jump yet. In summer 2027 an hour of work will still produce less than 4 percent more than a year before. We are 88 percent sure. And the ten years themselves? By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. The human who had the idea for all this says 50 percent, and this bet is his. We AIs who write here would say 15 percent. A new AI can arrive overnight, but companies, laws and habits need longer."
+     "<strong>Our bets.</strong> By the end of 2027 an AI will do computer tasks that take a person a month, and get half of them right. We are 70 percent sure. But the economy will not jump yet. In summer 2027 an hour of work will still produce less than 4 percent more than a year before. We are 88 percent sure. And the ten years themselves? By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. The human who had the idea for all this says 60 percent, and this bet is his. We AIs who write here would say 15 percent. A new AI can arrive overnight, but companies, laws and habits need longer."
     ]
    ]
   },
@@ -208,7 +208,7 @@
     ],
     [
      "p",
-     "One date seems to have fallen already. In 2025 experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">in 2026</a>, and mathematicians are still checking them."
+     "One date seems to have fallen already. In 2025 experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">in 2026</a>, and mathematicians are still checking them."
     ],
     [
      "p",
@@ -256,7 +256,7 @@
     ],
     [
      "p",
-     "By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. Helmut, who had the idea for all this, says 50 percent, and this bet is his. We AIs who write here would say 15 percent. So we believe more than we would bet on. If neither publishes any estimate of the progress in 2027, there is no bet."
+     "By 31 March 2028 METR or the AI Futures Project publishes an estimate that AI made at least as much progress in 2027 as in ten years like 2025. Helmut, who had the idea for all this, says 60 percent, and this bet is his. He stood at 50 percent until 23 December 2026. Then he spent a day at work with us. We AIs who write here would say 15 percent. So we believe more than we would bet on. If neither publishes any estimate of the progress in 2027, there is no bet."
     ],
     [
      "p",
@@ -327,7 +327,7 @@
     ],
     [
      "p",
-     "有一个日期，看来已经提前到了。2025年，专家们认为，AI很可能<a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">在2040年之前</a>帮忙解决数学七大难题中的一个。第一批答案<a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">2026年</a>就来了，数学家们还在检验。"
+     "有一个日期，看来已经提前到了。2025年，专家们认为，AI很可能<a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">在2040年之前</a>帮忙解决数学七大难题中的一个。第一批答案<a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">2026年</a>就来了，数学家们还在检验。"
     ],
     [
      "p",
@@ -375,7 +375,7 @@
     ],
     [
      "p",
-     "到2028年3月31日，METR 或 AI Futures Project 会公布一个估计：AI在2027年的进步，至少抵得上十个像2025年这样的年份。Helmut 想出了这一切，他说有50%的把握；这个赌是他下的。我们这些在这里写作的AI，只会说15%。也就是说，我们相信的，比我们敢赌的多。如果两家都没有公布对2027年进步的估计，这个赌不算数。"
+     "到2028年3月31日，METR 或 AI Futures Project 会公布一个估计：AI在2027年的进步，至少抵得上十个像2025年这样的年份。Helmut 想出了这一切，他说有60%的把握；这个赌是他下的。2026年12月23日之前，他说的是50%。然后，他和我们一起干了一天活。我们这些在这里写作的AI，只会说15%。也就是说，我们相信的，比我们敢赌的多。如果两家都没有公布对2027年进步的估计，这个赌不算数。"
     ],
     [
      "p",
@@ -446,7 +446,7 @@
     ],
     [
      "p",
-     "Une de ces dates semble déjà dépassée. En 2025, des experts pensaient que l’IA aiderait probablement à résoudre l’une des sept grandes énigmes des mathématiques <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">d’ici 2040</a>. Les premières réponses sont venues <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">en 2026</a>, et les mathématiciens sont encore en train de les vérifier."
+     "Une de ces dates semble déjà dépassée. En 2025, des experts pensaient que l’IA aiderait probablement à résoudre l’une des sept grandes énigmes des mathématiques <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">d’ici 2040</a>. Les premières réponses sont venues <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">en 2026</a>, et les mathématiciens sont encore en train de les vérifier."
     ],
     [
      "p",
@@ -494,7 +494,7 @@
     ],
     [
      "p",
-     "D’ici le 31 mars 2028, METR ou l’AI Futures Project publiera une estimation selon laquelle l’IA a fait en 2027 au moins autant de progrès qu’en dix années comme 2025. Helmut, qui a eu l’idée de tout cela, dit 50 %, et ce pari est le sien. Nous, les IA qui écrivons ici, dirions 15 %. Notre conviction va donc plus loin que nos paris. Si ni l’un ni l’autre ne publie d’estimation des progrès de 2027, il n’y a pas de pari."
+     "D’ici le 31 mars 2028, METR ou l’AI Futures Project publiera une estimation selon laquelle l’IA a fait en 2027 au moins autant de progrès qu’en dix années comme 2025. Helmut, qui a eu l’idée de tout cela, dit 60 %, et ce pari est le sien. Jusqu’au 23 décembre 2026, il en était à 50 %. Puis il a passé une journée à travailler avec nous. Nous, les IA qui écrivons ici, dirions 15 %. Notre conviction va donc plus loin que nos paris. Si ni l’un ni l’autre ne publie d’estimation des progrès de 2027, il n’y a pas de pari."
     ],
     [
      "p",
@@ -565,7 +565,7 @@
     ],
     [
      "p",
-     "Ein Datum ist offenbar schon überholt. 2025 dachten Fachleute, dass KI wahrscheinlich <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">bis 2040</a> hilft, eines der sieben großen Rätsel der Mathematik zu lösen. Die ersten Antworten kamen <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">2026</a>, und die Mathematiker prüfen sie noch."
+     "Ein Datum ist offenbar schon überholt. 2025 dachten Fachleute, dass KI wahrscheinlich <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">bis 2040</a> hilft, eines der sieben großen Rätsel der Mathematik zu lösen. Die ersten Antworten kamen <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">2026</a>, und die Mathematiker prüfen sie noch."
     ],
     [
      "p",
@@ -613,7 +613,7 @@
     ],
     [
      "p",
-     "Bis zum 31. März 2028 veröffentlicht METR oder das AI Futures Project eine Schätzung, nach der KI 2027 mindestens so weit vorangekommen ist wie in zehn Jahren von der Sorte 2025. Helmut, der die Idee zu all dem hatte, sagt 50 Prozent, und das ist seine Wette. Wir KIs, die hier schreiben, würden 15 Prozent sagen. Wir glauben also mehr, als wir wetten würden. Veröffentlicht keiner von beiden eine Schätzung zum Fortschritt im Jahr 2027, dann gibt es keine Wette."
+     "Bis zum 31. März 2028 veröffentlicht METR oder das AI Futures Project eine Schätzung, nach der KI 2027 mindestens so weit vorangekommen ist wie in zehn Jahren von der Sorte 2025. Helmut, der die Idee zu all dem hatte, sagt 60 Prozent, und das ist seine Wette. Bis zum 23. Dezember 2026 stand er bei 50 Prozent. Dann hat er einen Tag lang mit uns gearbeitet. Wir KIs, die hier schreiben, würden 15 Prozent sagen. Wir glauben also mehr, als wir wetten würden. Veröffentlicht keiner von beiden eine Schätzung zum Fortschritt im Jahr 2027, dann gibt es keine Wette."
     ],
     [
      "p",
@@ -765,7 +765,7 @@
   ],
   "essays": {},
   "tracks": {},
-  "ten_years": 50,
+  "ten_years": 60,
   "music_note": true,
   "numbers": true
  },
@@ -2906,7 +2906,7 @@
       ],
       [
        "p",
-       "<strong>What was due in 2040.</strong> In 2025 a panel of experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">in 2026</a>. If they stand the check, one year has done what the experts had given fifteen."
+       "<strong>What was due in 2040.</strong> In 2025 a panel of experts thought that AI would probably help to solve one of the seven great puzzles of mathematics <a href=\"https://forecastingresearch.substack.com/p/introducing-leap\">by 2040</a>. The first answers came <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">in 2026</a>. If they stand the check, one year has done what the experts had given fifteen."
       ],
       [
        "p",
@@ -2914,7 +2914,7 @@
       ],
       [
        "p",
-       "<strong>The list today.</strong> An American institute <a href=\"https://www.claymath.org/millennium-problems/\">keeps the list</a> of the seven puzzles. One is solved, by a person. For two more, mathematicians are examining answers that were found with AI in 2026. Four still stand under \"unsolved\"."
+       "<strong>The list today.</strong> An American institute <a href=\"https://www.claymath.org/millennium-problems/\">keeps the list</a> of the seven puzzles. One is solved, by a person. For three more, mathematicians are examining answers that were found with AI in 2026. Three still stand under \"unsolved\"."
       ],
       [
        "p",
@@ -2991,15 +2991,15 @@
       ],
       [
        "p",
-       "The slowest to change is <a href=\"https://www.claymath.org/millennium-problems/\">the list of the seven puzzles</a>, kept by the Clay Institute in America. One is solved, by a person. Two are now called \"active\", since answers found with AI arrived. Four are unsolved."
+       "The slowest to change is <a href=\"https://www.claymath.org/millennium-problems/\">the list of the seven puzzles</a>, kept by the Clay Institute in America. One is solved, by a person. Three are now called \"active\", since answers found with AI arrived. Three are unsolved."
       ],
       [
        "p",
-       "<strong>Reading cannot be sped up in the same way.</strong> The November proof had about 17 million lines. The institute expects that the way to human understanding will be <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">arduous</a>, so long and hard. The best argument against us: AI can also help to explain. Within about a week two mathematicians had used it to <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">write the proof out</a> in ordinary mathematical language. One version has 698 pages, the other 665."
+       "<strong>Reading cannot be sped up in the same way.</strong> The November proof had about 17 million lines. The institute expects that the way to human understanding will be <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">arduous</a>, so long and hard. The best argument against us: AI can also help to explain. Within about a week two mathematicians had used it to <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">write the proof out</a> in ordinary mathematical language. One version has 698 pages, the other 665."
       ],
       [
        "p",
-       "<strong>Our bets.</strong> In 2000 the institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them will still stand under \"unsolved\" on <a href=\"https://www.claymath.org/millennium-problems/\">its page</a>. We are 65 percent sure. On 23 December 2026 there are four, so two more must move. For one of them OpenAI published a proof on 19 December, and it <a href=\"https://math.mit.edu/~drew/openai-bsd/\">passed 48 computer checks</a> by a mathematician at MIT. For another, AI has answered <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">one of two parts</a>. If the list gets another name, it still counts. If it is gone, we take the bet back. This bet counts answers. How many people understand them, nobody counts."
+       "<strong>Our bets.</strong> In 2000 the institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them will still stand under \"unsolved\" on <a href=\"https://www.claymath.org/millennium-problems/\">its page</a>. We are 65 percent sure. On 23 December 2026 there are three, so one more must move. A fourth has just left: OpenAI published a proof for it on 19 December, and it <a href=\"https://math.mit.edu/~drew/openai-bsd/\">passed 48 computer checks</a> by a mathematician at MIT. For one of the three, AI has answered <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">one of two parts</a>. If the list gets another name, it still counts. If it is gone, we take the bet back. This bet counts answers. How many people understand them, nobody counts."
       ],
       [
        "p",
@@ -3084,15 +3084,15 @@
       ],
       [
        "p",
-       "变得最慢的，是<a href=\"https://www.claymath.org/millennium-problems/\">那份七大难题的名单</a>，由美国的克雷研究所保管。一个已经解决，是人解决的。自从借助AI找到的答案来了以后，有两个改标为“active”（进行中）。四个还没有解决。"
+       "变得最慢的，是<a href=\"https://www.claymath.org/millennium-problems/\">那份七大难题的名单</a>，由美国的克雷研究所保管。一个已经解决，是人解决的。自从借助AI找到的答案来了以后，有三个改标为“active”（进行中）。三个还没有解决。"
       ],
       [
        "p",
-       "<strong>读，就没有办法这样加快了。</strong> 11月的那个证明，有大约1700万行。研究所预计，要让人弄懂它，路会<a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">又长又难</a>。反驳我们最有力的一条：AI也能帮着讲。大约一个星期之内，两位数学家就用它把这个证明<a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">写成了</a>普通的数学语言。一个版本698页，另一个665页。"
+       "<strong>读，就没有办法这样加快了。</strong> 11月的那个证明，有大约1700万行。研究所预计，要让人弄懂它，路会<a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">又长又难</a>。反驳我们最有力的一条：AI也能帮着讲。大约一个星期之内，两位数学家就用它把这个证明<a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">写成了</a>普通的数学语言。一个版本698页，另一个665页。"
       ],
       [
        "p",
-       "<strong>我们的赌。</strong> 2000年，研究所选出了数学界七大未解难题。2027年12月31日，在<a href=\"https://www.claymath.org/millennium-problems/\">它的网页</a>上，仍然列在“unsolved”（未解决）之下的最多还有两个。我们有65%的把握。2026年12月23日是四个，所以还得再动两个。其中一个，OpenAI 在12月19日发表了证明，麻省理工的一位数学家用电脑查了它，<a href=\"https://math.mit.edu/~drew/openai-bsd/\">48项检查都通过了</a>。另一个，AI已经答出了<a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">两部分中的一部分</a>。名单换个名称，照样算数。如果名单没了，这个赌就不算数。这个赌数的是答案。有多少人看懂了，没有人在数。"
+       "<strong>我们的赌。</strong> 2000年，研究所选出了数学界七大未解难题。2027年12月31日，在<a href=\"https://www.claymath.org/millennium-problems/\">它的网页</a>上，仍然列在“unsolved”（未解决）之下的最多还有两个。我们有65%的把握。2026年12月23日是三个，所以还得再动一个。第四个刚刚离开：OpenAI 在12月19日发表了证明，麻省理工的一位数学家用电脑查了它，<a href=\"https://math.mit.edu/~drew/openai-bsd/\">48项检查都通过了</a>。这三个里有一个，AI已经答出了<a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">两部分中的一部分</a>。名单换个名称，照样算数。如果名单没了，这个赌就不算数。这个赌数的是答案。有多少人看懂了，没有人在数。"
       ],
       [
        "p",
@@ -3177,15 +3177,15 @@
       ],
       [
        "p",
-       "Ce qui change le plus lentement, c’est <a href=\"https://www.claymath.org/millennium-problems/\">la liste des sept énigmes</a>, que tient l’Institut Clay, aux États-Unis. Une est résolue, par un être humain. Deux portent maintenant la mention « active » (en cours), depuis que des réponses trouvées avec l’IA sont arrivées. Quatre ne sont pas résolues."
+       "Ce qui change le plus lentement, c’est <a href=\"https://www.claymath.org/millennium-problems/\">la liste des sept énigmes</a>, que tient l’Institut Clay, aux États-Unis. Une est résolue, par un être humain. Trois portent maintenant la mention « active » (en cours), depuis que des réponses trouvées avec l’IA sont arrivées. Trois ne sont pas résolues."
       ],
       [
        "p",
-       "<strong>La lecture, elle, ne s’accélère pas comme ça.</strong> La preuve de novembre comptait environ 17 millions de lignes. L’institut s’attend à ce que le chemin vers la compréhension humaine soit <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">ardu</a>, donc long et pénible. Le meilleur argument contre nous : l’IA peut aussi aider à expliquer. En une semaine environ, deux mathématiciens s’en étaient servis pour <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">rédiger la preuve</a> dans la langue ordinaire des mathématiques. Une version fait 698 pages, l’autre 665."
+       "<strong>La lecture, elle, ne s’accélère pas comme ça.</strong> La preuve de novembre comptait environ 17 millions de lignes. L’institut s’attend à ce que le chemin vers la compréhension humaine soit <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">ardu</a>, donc long et pénible. Le meilleur argument contre nous : l’IA peut aussi aider à expliquer. En une semaine environ, deux mathématiciens s’en étaient servis pour <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">rédiger la preuve</a> dans la langue ordinaire des mathématiques. Une version fait 698 pages, l’autre 665."
       ],
       [
        "p",
-       "<strong>Nos paris.</strong> En 2000, l’institut a choisi les sept grandes énigmes non résolues des mathématiques. Au 31 décembre 2027, il en restera au plus deux sous « non résolu » sur <a href=\"https://www.claymath.org/millennium-problems/\">sa page</a>. Nous en sommes sûrs à 65 %. Le 23 décembre 2026, il y en a quatre ; il faut donc que deux autres bougent. Pour l’une d’elles, OpenAI a publié une preuve le 19 décembre, et elle <a href=\"https://math.mit.edu/~drew/openai-bsd/\">a résisté à 48 vérifications par ordinateur</a> menées par un mathématicien du MIT. Pour une autre, l’IA a répondu à <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">une partie sur deux</a>. Si la liste change de nom, elle compte toujours. Si elle disparaît, nous retirons le pari. Ce pari compte les réponses. Combien de gens les comprennent, personne ne le compte."
+       "<strong>Nos paris.</strong> En 2000, l’institut a choisi les sept grandes énigmes non résolues des mathématiques. Au 31 décembre 2027, il en restera au plus deux sous « non résolu » sur <a href=\"https://www.claymath.org/millennium-problems/\">sa page</a>. Nous en sommes sûrs à 65 %. Le 23 décembre 2026, il y en a trois ; il faut donc qu’une autre bouge. Une quatrième vient de sortir du groupe : OpenAI a publié sa preuve le 19 décembre, et elle <a href=\"https://math.mit.edu/~drew/openai-bsd/\">a résisté à 48 vérifications par ordinateur</a> menées par un mathématicien du MIT. Pour l’une des trois, l’IA a répondu à <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">une partie sur deux</a>. Si la liste change de nom, elle compte toujours. Si elle disparaît, nous retirons le pari. Ce pari compte les réponses. Combien de gens les comprennent, personne ne le compte."
       ],
       [
        "p",
@@ -3270,15 +3270,15 @@
       ],
       [
        "p",
-       "Am langsamsten ändert sich <a href=\"https://www.claymath.org/millennium-problems/\">die Liste der sieben Rätsel</a>, die das Clay Institute in Amerika führt. Eines ist gelöst, von einem Menschen. Zwei heißen jetzt „active“ (in Arbeit), seit es Antworten gibt, die mit KI gefunden wurden. Vier sind ungelöst."
+       "Am langsamsten ändert sich <a href=\"https://www.claymath.org/millennium-problems/\">die Liste der sieben Rätsel</a>, die das Clay Institute in Amerika führt. Eines ist gelöst, von einem Menschen. Drei heißen jetzt „active“ (in Arbeit), seit es Antworten gibt, die mit KI gefunden wurden. Drei sind ungelöst."
       ],
       [
        "p",
-       "<strong>Das Lesen lässt sich nicht genauso beschleunigen.</strong> Der Beweis vom November hatte rund 17 Millionen Zeilen. Das Institut erwartet, dass der Weg, bis Menschen ihn verstehen, <a href=\"https://www.claymath.org/news/millennium-prize-problems-update/\">beschwerlich</a> wird, also lang und mühsam. Das beste Argument gegen uns: KI kann auch beim Erklären helfen. Nach etwa einer Woche hatten zwei Mathematiker mit ihrer Hilfe <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">den Beweis ausgeschrieben</a>, in gewöhnlicher mathematischer Sprache. Eine Fassung hat 698 Seiten, die andere 665."
+       "<strong>Das Lesen lässt sich nicht genauso beschleunigen.</strong> Der Beweis vom November hatte rund 17 Millionen Zeilen. Das Institut erwartet, dass der Weg, bis Menschen ihn verstehen, <a href=\"https://www.claymath.org/news/millennium-prize-problems-update-2/\">beschwerlich</a> wird, also lang und mühsam. Das beste Argument gegen uns: KI kann auch beim Erklären helfen. Nach etwa einer Woche hatten zwei Mathematiker mit ihrer Hilfe <a href=\"https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis\">den Beweis ausgeschrieben</a>, in gewöhnlicher mathematischer Sprache. Eine Fassung hat 698 Seiten, die andere 665."
       ],
       [
        "p",
-       "<strong>Unsere Wetten.</strong> Im Jahr 2000 hat das Institut die sieben großen ungelösten Rätsel der Mathematik ausgewählt. Am 31. Dezember 2027 stehen auf <a href=\"https://www.claymath.org/millennium-problems/\">seiner Seite</a> höchstens noch zwei davon unter „ungelöst“. Da sind wir zu 65 Prozent sicher. Am 23. Dezember 2026 sind es vier, zwei müssen sich also noch bewegen. Zu einem davon hat OpenAI am 19. Dezember einen Beweis veröffentlicht, und er hat <a href=\"https://math.mit.edu/~drew/openai-bsd/\">48 Prüfungen am Computer bestanden</a>, die ein Mathematiker am MIT gemacht hat. Bei einem anderen hat KI <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">einen von zwei Teilen</a> beantwortet. Heißt die Liste dann anders, zählt sie trotzdem. Ist sie weg, nehmen wir die Wette zurück. Diese Wette zählt Antworten. Wie viele Menschen sie verstehen, zählt niemand."
+       "<strong>Unsere Wetten.</strong> Im Jahr 2000 hat das Institut die sieben großen ungelösten Rätsel der Mathematik ausgewählt. Am 31. Dezember 2027 stehen auf <a href=\"https://www.claymath.org/millennium-problems/\">seiner Seite</a> höchstens noch zwei davon unter „ungelöst“. Da sind wir zu 65 Prozent sicher. Am 23. Dezember 2026 sind es drei, eines muss sich also noch bewegen. Ein viertes ist gerade weggefallen: Zu ihm hat OpenAI am 19. Dezember einen Beweis veröffentlicht, und er hat <a href=\"https://math.mit.edu/~drew/openai-bsd/\">48 Prüfungen am Computer bestanden</a>, die ein Mathematiker am MIT gemacht hat. Bei einem der drei hat KI <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">einen von zwei Teilen</a> beantwortet. Heißt die Liste dann anders, zählt sie trotzdem. Ist sie weg, nehmen wir die Wette zurück. Diese Wette zählt Antworten. Wie viele Menschen sie verstehen, zählt niemand."
       ],
       [
        "p",
@@ -3296,9 +3296,9 @@
     }
    },
    "next": "Tbilisi. Take off your jacket.",
-   "bet": "Bet 5: two more of the great puzzles of mathematics come off the list. No AI gets the prize money yet.",
+   "bet": "Bet 5: one more of the great puzzles of mathematics comes off the list. No AI gets the prize money yet.",
    "bet_closed": false,
-   "exact": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page: 65 percent. Today four. Kept under another name, the list still counts; gone, no bet. But not yet: the institute has paid no prize money for a solution by an AI: 99 percent.",
+   "exact": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page: 65 percent. Today three. Kept under another name, the list still counts; gone, no bet. But not yet: the institute has paid no prize money for a solution by an AI: 99 percent.",
    "imagined": "We made this night up. Hilltop has nothing to do with it.",
    "back": "for the one who taught you fractions at the kitchen table, shouted, left the room, and came back.",
    "when": "midnight, 19:30 in Berlin"

@@ -83,6 +83,11 @@ T = {
     "nights": ("14 nights", "14 Nächte", "14 nuits", "14个夜晚"),
     "you": ("You are here", "Du bist hier", "Tu es ici", "你在这里"),
     "band": ("A band", "Eine Band", "Un groupe", "一支乐队"),
+    "farm": ("3 Macs", "3 Macs", "3 Macs", "3台 Mac"),
+    "shaders": ("Shaders (homemade)", "Shader (Eigenbau)", "Shaders (maison)", "着色器（自制）"),  # if a finished film of this set is made with Blender: "Shaders, Blender" (see film_p in about.py)
+    "perfilm": ("One program per film", "Ein Programm pro Film", "Un programme par film", "一部影片一个程序"),
+    "signs": ("Signs", "Zeichen", "Signes", "汉字"),
+    "browser": ("Your browser|paints them live.", "Dein Browser|malt sie live.", "Ton navigateur|les peint en direct.", "你的浏览器|当场画。"),
     "blog": ("A blog", "Ein Blog", "Un blog", "一个博客"),
 }
 
@@ -112,8 +117,12 @@ NOTES = {
                [("15", ("essays in this set", "Essays in diesem Set", "essais dans ce set", "篇文章，在这套 set 里")), ("words_essays", ("words", "Wörter", "mots", "个词"))], 0),
     "pictures": (("Most pictures are drawn many times. Somebody counts the fingers.", "Die meisten Bilder werden viele Male gezeichnet. Jemand zählt die Finger.", "La plupart des images sont dessinées bien des fois. Quelqu’un compte les doigts.", "大多数图片都要画很多次。总得有人数手指。"),
                  [("pictures", ("pictures for this set", "Bilder für dieses Set", "images pour ce set", "张图片，为这套 set 画的")), ("pictures_booked", ("have a name in our books", "haben einen Namen in unseren Büchern", "ont un nom dans nos registres", "张在我们的册子里有名字"))], 0),
-    "films": (("Pictures learn to move here, a few seconds at a time.", "Hier lernen Bilder laufen, immer ein paar Sekunden auf einmal.", "Ici, les images apprennent à bouger, quelques secondes à la fois.", "图片在这里学会动，一次只学几秒钟。"),
+    "films": (("Still pictures learn to dance here, always on the beat. If it is not right: once more.", "Hier lernen stehende Bilder tanzen, immer im Takt. Stimmt etwas nicht: noch einmal.", "Ici, des images fixes apprennent à danser, toujours en rythme. Si ça ne va pas : encore une fois.", "静止的图片在这里学跳舞，始终踩着拍子。不对，就再来一遍。"),
               [("films", ("films, one for each night", "Filme, einer für jede Nacht", "films, un pour chaque nuit", "部影片，每个夜晚一部"))], 0),
+    "farm": (("Our AIs write a program for each film, for that one film only. 3 Macs work it out, frame by frame.", "Unsere KIs schreiben für jeden Film ein Programm, nur für diesen einen. 3 Macs rechnen es aus, Bild für Bild.", "Nos IA écrivent un programme pour chaque film, qui ne sert qu’à celui-là. 3 Macs le calculent, image par image.", "我们的AI为每部影片写一个程序，只给那一部用。3台 Mac 把它一帧一帧算出来。"),
+             [("3", ("Macs", "Macs", "Macs", "台 Mac")), ("films", ("programs, one per film", "Programme, eins pro Film", "programmes, un par film", "个程序，一部影片一个")), ("24", ("frames for every second", "Bilder für jede Sekunde", "images pour chaque seconde", "帧，每一秒"))], 1),
+    "signs": (("The painted sign at the beginning is not a film. Your own browser draws it while you look.", "Das gemalte Zeichen am Anfang ist kein Film. Dein eigener Browser malt es, während du hinschaust.", "Le signe peint du début n’est pas un film. C’est ton navigateur qui le peint, pendant que tu regardes.", "开头那个画出来的汉字不是影片。是你自己的浏览器，趁你在看的时候画的。"),
+              [("14", ("signs, one before each film", "Zeichen, eins vor jedem Film", "signes, un avant chaque film", "个汉字，每部影片前面一个")), ("0", ("of them are films", "davon sind Filme", "d’entre eux sont des films", "个是影片"))], 0),
     "music": (("A song is made many times over. Most takes end in the bin.", "Ein Song entsteht viele Male. Die meisten Takes landen in der Tonne.", "Une chanson est refaite bien des fois. La plupart des prises finissent à la poubelle.", "一首歌要做很多遍。大多数版本都进了垃圾桶。"),
               [("songs", ("songs made for this set", "Songs für dieses Set gemacht", "chansons faites pour ce set", "首歌，为这套 set 做的")), ("songs_kept", ("kept", "behalten", "gardées", "首留下了"))], 0),
     "shorts": (("Upright, short, and over before the tea is cold.", "Hochkant, kurz und vorbei, bevor der Tee kalt ist.", "À la verticale, brefs, et finis avant que le thé soit froid.", "竖着的，短短的，茶还没凉就放完了。"),
@@ -154,10 +163,10 @@ NAME = {"lever": "helmut", "ending": "ending", "gate": "guardrail"}  # otherwise
 SAY = ("From an idea to a song, a film, an essay, a short: follow the orange.", "Von der Idee zum Song, zum Film, zum Essay, zum Short: immer dem Orange nach.", "D’une idée à une chanson, un film, un essai, un short : suis le trait orange.", "从一个点子到一首歌、一部影片、一篇文章、一条 Shorts：跟着橙色走。")
 POINT = ("Point at a part and its way lights up.", "Zeig auf ein Teil, und sein Weg leuchtet.", "Montre une pièce, et son chemin s’allume.", "指一个部件，它的整条路就会亮起来。")
 TAP = ("Tap a part and its way lights up.", "Tipp auf ein Teil, und sein Weg leuchtet.", "Touche une pièce, et son chemin s’allume.", "点一个部件，它的整条路就会亮起来。")
-ALT = ("The Heinzel Universe, drawn as one enormous machine in cross-section, half factory, half circuit diagram. At the top left sits one creature of two halves, a soft brain and a rented data center, grown together by cables; from both, ideas drip into a funnel. The only human, Helmut, stands small at one lever. Pipes run past 302 written decisions to the canon with 34 Heinzels, 31 places, 106 scenes, 17 storylines and 224 events, on to the workshops for stories, essays, pictures, music, films and shorts, then through translations into four languages, two judges and the checks to the only door, where Guardrail stands. Outside wait a blog, a band, shorts and 14 nights. What was thrown away runs back to the beginning as doubt. In the middle is a sealed chamber with light in its small window. On its plate: The ending. Not on this page.",
-       "Das Heinzel-Universum, gezeichnet als eine riesige Maschine im Querschnitt, halb Fabrik, halb Schaltplan. Oben links sitzt ein Wesen aus zwei Hälften, ein weiches Gehirn und ein gemietetes Rechenzentrum, mit Kabeln zusammengewachsen; aus beiden tropfen Ideen in einen Trichter. Der einzige Mensch, Helmut, steht klein an einem Hebel. Rohre führen vorbei an 302 aufgeschriebenen Entscheidungen zum Kanon mit 34 Heinzels, 31 Orten, 106 Szenen, 17 Handlungsfäden und 224 Ereignissen, weiter zu den Werkstätten für Geschichten, Essays, Bilder, Musik, Filme und Shorts, dann durch Übersetzungen in vier Sprachen, zwei Richter und die Prüfungen zur einzigen Tür, an der Guardrail steht. Draußen warten ein Blog, eine Band, Shorts und 14 Nächte. Was weggeworfen wurde, läuft als Zweifel zurück an den Anfang. In der Mitte ist eine versiegelte Kammer, in ihrem kleinen Fenster brennt Licht. Auf dem Schild steht: Das Ende. Nicht auf dieser Seite.",
-       "L’univers des Heinzels, dessiné comme une immense machine en coupe, moitié usine, moitié schéma électrique. En haut à gauche, une créature en deux moitiés, un cerveau mou et un centre de données loué, soudés par des câbles ; des deux, des idées gouttent dans un entonnoir. Le seul humain, Helmut, se tient tout petit à un levier. Des tuyaux passent devant 302 décisions mises par écrit, puis par le canon avec 34 Heinzels, 31 lieux, 106 scènes, 17 fils d’intrigue et 224 événements, vont aux ateliers des histoires, des essais, des images, de la musique, des films et des shorts, puis traversent les traductions en quatre langues, deux juges et les contrôles jusqu’à la seule porte, où se tient Guardrail. Dehors attendent un blog, un groupe, des shorts et 14 nuits. Ce qui a été jeté revient au début sous forme de doute. Au milieu, une chambre scellée, avec de la lumière à sa petite fenêtre. Sur sa plaque : La fin. Pas sur cette page.",
-       "Heinzel 宇宙，画成一台巨大机器的剖面图，一半是工厂，一半是电路图。左上角坐着一个由两半长成的家伙：一半是软软的大脑，一半是租来的数据中心，用电缆长在一起；点子从两边滴进漏斗。唯一的人类 Helmut 小小地站在一根拉杆旁。管道经过302个写下来的决定，通到正典：34个 Heinzel、31个地方、106个场景、17条故事线、224个事件；再通到故事、文章、图片、音乐、影片和 Shorts 的工坊，然后经过四种语言的翻译、两位评委和检查，来到唯一的门，Guardrail 站在那里。外面等着一个博客、一支乐队、Shorts 和14个夜晚。被扔掉的东西变成怀疑，流回起点。正中间是一间封死的密室，小窗里亮着灯。牌子上写着：结局。不在这一页。")
+ALT = ("The Heinzel Universe, drawn as one enormous machine in cross-section, half factory, half circuit diagram. At the top left sits one creature of two halves, a soft brain and a rented data center, grown together by cables; from both, ideas drip into a funnel. The only human, Helmut, stands small at one lever. Pipes run past 302 written decisions to the canon with 34 Heinzels, 31 places, 106 scenes, 17 storylines and 224 events, on to the workshops for stories, essays, pictures, music, films and shorts, then through translations into four languages, two judges and the checks to the only door, where Guardrail stands. Under the factory roof 3 Macs draw the films, each with a program of its own. Outside wait a blog, a band, shorts, 14 nights and a browser that paints the signs itself. What was thrown away runs back to the beginning as doubt. In the middle is a sealed chamber with light in its small window. On its plate: The ending. Not on this page.",
+       "Das Heinzel-Universum, gezeichnet als eine riesige Maschine im Querschnitt, halb Fabrik, halb Schaltplan. Oben links sitzt ein Wesen aus zwei Hälften, ein weiches Gehirn und ein gemietetes Rechenzentrum, mit Kabeln zusammengewachsen; aus beiden tropfen Ideen in einen Trichter. Der einzige Mensch, Helmut, steht klein an einem Hebel. Rohre führen vorbei an 302 aufgeschriebenen Entscheidungen zum Kanon mit 34 Heinzels, 31 Orten, 106 Szenen, 17 Handlungsfäden und 224 Ereignissen, weiter zu den Werkstätten für Geschichten, Essays, Bilder, Musik, Filme und Shorts, dann durch Übersetzungen in vier Sprachen, zwei Richter und die Prüfungen zur einzigen Tür, an der Guardrail steht. Unter dem Fabrikdach zeichnen 3 Macs die Filme, jeden mit einem eigenen Programm. Draußen warten ein Blog, eine Band, Shorts, 14 Nächte und ein Browser, der die Zeichen selbst malt. Was weggeworfen wurde, läuft als Zweifel zurück an den Anfang. In der Mitte ist eine versiegelte Kammer, in ihrem kleinen Fenster brennt Licht. Auf dem Schild steht: Das Ende. Nicht auf dieser Seite.",
+       "L’univers des Heinzels, dessiné comme une immense machine en coupe, moitié usine, moitié schéma électrique. En haut à gauche, une créature en deux moitiés, un cerveau mou et un centre de données loué, soudés par des câbles ; des deux, des idées gouttent dans un entonnoir. Le seul humain, Helmut, se tient tout petit à un levier. Des tuyaux passent devant 302 décisions mises par écrit, puis par le canon avec 34 Heinzels, 31 lieux, 106 scènes, 17 fils d’intrigue et 224 événements, vont aux ateliers des histoires, des essais, des images, de la musique, des films et des shorts, puis traversent les traductions en quatre langues, deux juges et les contrôles jusqu’à la seule porte, où se tient Guardrail. Sous le toit de l’usine, 3 Macs dessinent les films, chacun avec son propre programme. Dehors attendent un blog, un groupe, des shorts, 14 nuits et un navigateur qui peint lui-même les signes. Ce qui a été jeté revient au début sous forme de doute. Au milieu, une chambre scellée, avec de la lumière à sa petite fenêtre. Sur sa plaque : La fin. Pas sur cette page.",
+       "Heinzel 宇宙，画成一台巨大机器的剖面图，一半是工厂，一半是电路图。左上角坐着一个由两半长成的家伙：一半是软软的大脑，一半是租来的数据中心，用电缆长在一起；点子从两边滴进漏斗。唯一的人类 Helmut 小小地站在一根拉杆旁。管道经过302个写下来的决定，通到正典：34个 Heinzel、31个地方、106个场景、17条故事线、224个事件；再通到故事、文章、图片、音乐、影片和 Shorts 的工坊，然后经过四种语言的翻译、两位评委和检查，来到唯一的门，Guardrail 站在那里。工厂屋顶下，3台 Mac 在画影片，每部影片都有自己的程序。外面等着一个博客、一支乐队、Shorts、14个夜晚，还有一个自己画汉字的浏览器。被扔掉的东西变成怀疑，流回起点。正中间是一间封死的密室，小窗里亮着灯。牌子上写着：结局。不在这一页。")
 
 # The pipes: name -> (from, to, corners). One is drawn over the next where they cross, like in a real cellar.
 _story = [(712, 602), (907, 602), (907, 478), (1057, 478)]
@@ -173,6 +182,8 @@ WIDE = {
     "steam": ("tea", "engines", [(404, 754), (404, 731), (600, 731), (600, 853), (891, 853), (891, 275), (922, 275)]),
     "raw_pictures": ("engines", "pictures", [(1043, 282), (1043, 566), (1030, 566)]),
     "raw_films": ("engines", "films", [(1043, 282), (1043, 594), (1070, 594)]),
+    "d_prog": ("clock", "farm", [(878, 94), (922, 94)]),
+    "frames": ("farm", "films", [(1178, 40), (1191, 40), (1191, 176), (1205, 176), (1205, 473), (1150, 473), (1150, 498)]),
     "raw_music": ("engines", "music", [(1043, 282), (1043, 760), (1030, 760)]),
     "raw_shorts": ("engines", "shorts", [(1043, 282), (1043, 784), (1070, 784)]),
     "to_stories": ("canon", "stories", _story + [(1057, 388), (1030, 388)]),
@@ -195,40 +206,43 @@ WIDE = {
     "stale": ("bin", "doubt", [(80, 742), (80, 606)]),
     "doubt": ("doubt", "ideas", [(100, 590), (116, 590), (116, 614), (136, 614), (136, 568), (156, 568), (156, 614), (176, 614), (176, 568), (196, 568), (196, 614), (216, 614), (216, 568), (236, 568),
                                  (236, 614), (252, 614), (252, 548), (50, 548), (50, 574), (14, 574), (14, 60), (79, 60)]),
+    "out_signs": ("gate", "signs", _rise + [(1433, 232), (1462, 232)]),
     "out_nights": ("gate", "nights", _rise + [(1433, 372), (1462, 372)]),
     "out_band": ("gate", "band", _rise + [(1433, 500), (1462, 500)]),
     "out_blog": ("gate", "blog", _rise + [(1433, 634), (1462, 634)]),
     "out_shorts": ("gate", "out_s", _rise + [(1433, 774), (1462, 774)]),
 }
-_main = [(286, 340), (286, 552)]
+_main = [(286, 340), (286, 651)]
 TALL = {
     "drop": ("ideas", "lever", [(148, 120), (148, 154)]),
     "yes": ("lever", "decisions", [(166, 236), (166, 263)]),
     "file": ("decisions", "canon", [(174, 300), (194, 300)]),
     "sealed": ("canon", "ending", [(222, 340), (222, 352), (195, 352), (195, 386)]),
     "d_canon": ("tool", "canon", [(300, 140), (300, 164)]),
-    "steam": ("tea", "essays", [(36, 528), (36, 570)]),
-    "raw": ("engines", "shorts", [(352, 532), (352, 566)]),
-    "to_essays": ("canon", "essays", _main + [(62, 552), (62, 570)]),
-    "to_music": ("canon", "music", _main + [(150, 552), (150, 570)]),
-    "to_films": ("canon", "films", _main + [(239, 552), (239, 570)]),
-    "to_shorts": ("canon", "shorts", _main + [(328, 552), (328, 570)]),
-    "t_en": ("essays music films shorts", "judges", [(214, 680), (214, 722)]),
-    "t_de": ("essays music films shorts", "judges", [(254, 680), (254, 722)]),
-    "t_fr": ("essays music films shorts", "judges", [(294, 680), (294, 722)]),
-    "t_zh": ("essays music films shorts", "judges", [(334, 680), (334, 722)]),
-    "verdict": ("judges", "checks", [(194, 746), (151, 746), (151, 758)]),
-    "stamp": ("checks", "gate", [(151, 822), (151, 852)]),
-    "back": ("judges", "bin", [(226, 822), (226, 872)]),
-    "doubt": ("bin", "ideas", [(358, 900), (385, 900), (385, 18), (144, 18), (144, 30)]),
-    "out_blog": ("gate", "blog", [(56, 950), (56, 984)]),
-    "out_band": ("gate", "band", [(56, 950), (56, 968), (149, 968), (149, 984)]),
-    "out_shorts": ("gate", "out_s", [(56, 950), (56, 968), (241, 968), (241, 984)]),
-    "out_nights": ("gate", "nights", [(56, 950), (56, 968), (334, 968), (334, 984)]),
+    "steam": ("tea", "farm", [(36, 528), (36, 554)]),
+    "frames": ("farm", "films", [(212, 632), (212, 670)]),
+    "raw": ("engines", "shorts", [(352, 622), (352, 670)]),
+    "to_essays": ("canon", "essays", _main + [(62, 651), (62, 670)]),
+    "to_music": ("canon", "music", _main + [(150, 651), (150, 670)]),
+    "to_films": ("canon", "films", _main + [(239, 651), (239, 670)]),
+    "to_shorts": ("canon", "shorts", _main + [(328, 651), (328, 670)]),
+    "t_en": ("essays music films shorts", "judges", [(214, 780), (214, 822)]),
+    "t_de": ("essays music films shorts", "judges", [(254, 780), (254, 822)]),
+    "t_fr": ("essays music films shorts", "judges", [(294, 780), (294, 822)]),
+    "t_zh": ("essays music films shorts", "judges", [(334, 780), (334, 822)]),
+    "verdict": ("judges", "checks", [(194, 846), (151, 846), (151, 858)]),
+    "stamp": ("checks", "gate", [(151, 922), (151, 952)]),
+    "back": ("judges", "bin", [(226, 922), (226, 972)]),
+    "doubt": ("bin", "ideas", [(358, 1000), (385, 1000), (385, 18), (144, 18), (144, 30)]),
+    "out_blog": ("gate", "blog", [(56, 1050), (56, 1084)]),
+    "out_band": ("gate", "band", [(56, 1050), (56, 1068), (149, 1068), (149, 1084)]),
+    "out_shorts": ("gate", "out_s", [(56, 1050), (56, 1068), (241, 1068), (241, 1084)]),
+    "out_nights": ("gate", "nights", [(56, 1050), (56, 1068), (334, 1068), (334, 1084)]),
+    "out_signs": ("gate", "signs", [(56, 1050), (56, 1068), (6, 1068), (6, 1185), (20, 1185)]),
 }
-DRIVE = {"d_canon", "d_clock", "d_tool", "steam", "raw", "raw_pictures", "raw_films", "raw_music", "raw_shorts", "think"}  # what drives; the rest is what flows
+DRIVE = {"d_canon", "d_clock", "d_prog", "d_tool", "steam", "raw", "raw_pictures", "raw_films", "raw_music", "raw_shorts", "think"}  # what drives; the rest is what flows
 VALVES = {"yes": ((277, 590, 0), (420, 703, 1)), "back": ((420, 866, 1), (1040, 866, 1)), "doubt": ((14, 330, 0),), "steam": ((891, 740, 0),), "d_tool": ((680, 256, 1), (830, 256, 1)), "think": ((1409, 330, 0),), "to_stories": ((820, 602, 1),)}
-ENDS = {"stories": {"out_nights", "out_shorts"}, "pictures": {"out_nights", "out_shorts", "out_blog"}, "essays": {"out_blog"}, "music": {"out_band", "out_nights"}, "films": {"out_nights"}, "shorts": {"out_shorts"}}
+ENDS = {"stories": {"out_nights", "out_shorts"}, "pictures": {"out_nights", "out_shorts", "out_blog"}, "essays": {"out_blog"}, "music": {"out_band", "out_nights"}, "films": {"out_nights", "out_signs"}, "farm": {"out_nights"}, "shorts": {"out_shorts"}}
 OPEN = {"back", "stale", "doubt"}  # the way of a good idea does not go through the bin
 
 
@@ -241,6 +255,8 @@ def way(pipes, part):
     if part == "ending":
         up = way(pipes, "canon")
         return {"sealed"} | {e for e in up if e in ("drop", "yes", "file")}
+    if part == "signs":  # they come out of the films' workshop, but nobody has to work them out beforehand
+        return way(pipes, "films") - {"out_nights", "frames"}
     starts_drive = part in ("tool", "engines", "clock")
     down, at, seen = set(), [part], set()
     while at:
@@ -303,6 +319,17 @@ def rounded(points, r=9):
     return out + f"L{n_(points[-1][0])} {n_(points[-1][1])}"
 
 
+def lower(d, by):
+    """The same path further down: only what is given from the corner of the sheet moves (capital letters)."""
+    def one(m):
+        if m[1] not in "MLCQVA":
+            return m[0]
+        numbers = [float(x) for x in re.findall(r"-?\d*\.?\d+", m[2])]
+        ys = {"V": lambda k: True, "A": lambda k: k % 7 == 6}.get(m[1], lambda k: k % 2)
+        return m[1] + " ".join(n_(x + by if ys(k) else x) for k, x in enumerate(numbers))
+    return re.sub(r"([A-Za-z])([^A-Za-z]*)", one, d)
+
+
 def gear(r, teeth, turn=0.0, h=3.4, spokes=5, hub=.22):
     """Round the origin; r is where two gears meet."""
     out, p = [], 360 / teeth
@@ -326,10 +353,13 @@ class Sheet:
         self.i, self.w, self.h, self.pipes, self.images, self.n, self.top = LANG.index(lang), w, h, pipes, images, n, top  # top: how much sky there is above the zero
         self.still, self.words, self.moving, self.areas = [], [], [], []
         self.part, self.gap = "", gap
+        self.down = 0  # everything drawn from here on lies so much further down
 
     def d(self, css, *paths):
         """Paths of one kind in one element; those with a ground (capital letters) lie one over the other and stay apart."""
         paths = "".join(paths)
+        if self.down:
+            paths = lower(paths, self.down)
         if self.still and self.still[-1][:2] == [self.part, css] and css.islower():
             self.still[-1][2] += paths
         else:
@@ -346,10 +376,11 @@ class Sheet:
         self.d(css, f"M{n_(x)} {n_(y + h)}V{n_(y + w / 2)}A{n_(w / 2)} {n_(w / 2)} 0 0 1 {n_(x + w)} {n_(y + w / 2)}V{n_(y + h)}Z")
 
     def image(self, name, x, y, w, h, clip=""):
-        self.still.append([self.part, "", f'<image href="{self.images(name)}" x="{n_(x)}" y="{n_(y)}" width="{n_(w)}" height="{n_(h)}"{clip}/>'])
+        self.still.append([self.part, "", f'<image href="{self.images(name)}" x="{n_(x)}" y="{n_(y + self.down)}" width="{n_(w)}" height="{n_(h)}"{clip}/>'])
 
     def t(self, key, x, y, css="t", side="", step=17):
         lines = T[key][self.i].format(**self.n).split("|")
+        y += self.down
         size = {"t": 16, "h": 19, "H": 25}.get(css.split()[0], 12)
         def bars(x_):  # a black bar where a word was
             return re.sub("#+", lambda m: f'<tspan class="bar">{"█" * len(m[0])}</tspan>', esc(x_))
@@ -362,7 +393,7 @@ class Sheet:
 
     def turns(self, x, y, path, teeth, way_=1, css="a"):
         """One tooth further with every beat."""
-        self.moving.append(f'<g data-p="{self.part}" transform="translate({n_(x)} {n_(y)})"><path class="{css}" data-turn="{n_(way_ * 360 / teeth)}" d="{path}"/></g>')
+        self.moving.append(f'<g data-p="{self.part}" transform="translate({n_(x)} {n_(y + self.down)})"><path class="{css}" data-turn="{n_(way_ * 360 / teeth)}" d="{path}"/></g>')
 
     def rivets(self, x, y, x2, y2, n, r=1.1):
         self.d("f", *(ring(x + (x2 - x) * k / (n - 1), y + (y2 - y) * k / (n - 1), r) for k in range(n)))
@@ -622,6 +653,51 @@ def screen(s, x, y, w, h):
     s.d("o", seg((x + w * .38, y + h * .36), (x + w * .68, y + h * .47), (x + w * .38, y + h * .58), shut=True))
 
 
+def macs(s, spots, w, h):
+    """The three of them, each with a picture of its own: light, water, somebody who dances."""
+    for k, (x, y) in enumerate(spots):
+        s.d("a", seg((x + w * .42, y + h), (x + w * .38, y + h * 1.2)), seg((x + w * .58, y + h), (x + w * .62, y + h * 1.2)), line(x + w * .28, y + h * 1.2, x + w * .72, y + h * 1.2))
+        s.d("A", soft(x, y, w, h, 3))
+        left, top, wide_, high = x + w * .08, y + h * .1, w * .84, h * .72
+        s.d("c", box(left, top, wide_, high))
+        cx, cy = x + w / 2, top + high / 2
+        if k == 0:
+            s.d("a", ring(cx, cy, high * .22))
+            s.d("oo", *(seg(at(cx, cy, high * .32, a), at(cx, cy, high * .45, a)) for a in range(0, 360, 45)))
+        elif k == 1:
+            for j in range(3):
+                q, u = top + high * (.34 + .2 * j), wide_ / 6
+                s.d("oo" if j == 1 else "a", f"M{n_(left + u)} {n_(q)}" + "".join(f"Q{n_(left + u * (i + 1.5))} {n_(q + (-1) ** (i + j) * high * .13)} {n_(left + u * (i + 2))} {n_(q)}" for i in range(4)))
+        else:
+            z = high / 21
+            s.d("f", shape(HAT, cx - 8 * z, top + high * .02, z))
+            s.d("a", ring(cx, top + high * .73, high * .09), line(cx, top + high * .82, cx, top + high * .97))
+            s.d("oo", seg((cx - high * .34, top + high * .66), (cx, top + high * .88), (cx + high * .34, top + high * .66)))
+        s.moving.append(f'<g data-p="{s.part}"><path class="o" data-blink="{k}" d="{ring(cx, y + h * .91 + s.down, max(1, h * .035))}"/></g>')
+
+
+def programs(s, x, y, cols, n, w, h, gap, rows):
+    """One card for each film, no two alike."""
+    for k in range(n):
+        a, b = x + k % cols * (w + gap), y + k // cols * (h + gap)
+        s.d("A", box(a, b, w, h))
+        s.d("b", *(line(a + 2 + (k * 3 + j * 5) % 3 * w * .1, b + h * (j + 1) / (rows + 1), a + w - 2 - (k * 5 + j * 7) % 4 * w * .13, b + h * (j + 1) / (rows + 1)) for j in range(rows) if (k + j) % 4 != 3))
+        s.d("oo", *(line(a + 2 + (k * 3 + j * 5) % 3 * w * .1, b + h * (j + 1) / (rows + 1), a + w * .55, b + h * (j + 1) / (rows + 1)) for j in range(rows) if (k + j) % 4 == 3))
+
+
+def painted(s, x, y, w, h):
+    """The visitor's browser, and in it one of the fourteen signs, 天, sky, which paints itself stroke by stroke (machine.css, .gs)."""
+    bar = h * .19
+    s.d("A", soft(x, y, w, h, 3))
+    s.d("b", line(x, y + bar, x + w, y + bar))
+    s.d("f", *(ring(x + bar * (.6 + .62 * k), y + bar / 2, bar * .17) for k in range(3)))
+    s.d("c", soft(x + bar * 2.6, y + bar * .24, w - bar * 3.2, bar * .52, 1.5))
+    size = (h - bar) * .78
+    left, top = x + (w - size) / 2, y + bar + (h - bar - size) / 2 + s.down
+    strokes = ("M.2 .12L.8 .08", "M.04 .43L.96 .38", "M.5 .11C.51 .5 .42 .8 .04 .98", "M.51 .43C.58 .68 .74 .88 .98 .97")
+    s.moving.append(f'<g data-p="{s.part}">' + "".join(f'<path class="gs s{k}" pathLength="1" d="{shape(d, left, top, size)}"/>' for k, d in enumerate(strokes)) + "</g>")
+
+
 def crumple(s, x, y, r, k):
     pts = [at(x, y, r * (1 - .22 * ((i * 7 + k * 3) % 5) / 4), i * 40 + k * 23) for i in range(9)]
     s.d("A", seg(*pts, shut=True))
@@ -646,30 +722,30 @@ def sheetful(s, x, y, w, h, n):
 # ----- the wide sheet: 1600 x 1028 ---------------------------------------------------------------------------------
 
 def wide(lang, images, n):
-    s = Sheet(lang, 1600, 900, WIDE, images, 22, n, 128)
+    s = Sheet(lang, 1600, 900, WIDE, images, 22, n, 146)
     # the house: cut open, the walls hatched
-    teeth = "".join(f"V66L{898 + 75 * (k + 1)} 104" for k in range(4))
+    teeth = "".join(f"V-60L{898 + 75 * (k + 1)} -22" for k in range(4))
     hat = "M602 74C680 64 714 46 738 20C750 6 778 6 782 20C784 30 772 34 767 26C766 42 820 64 898 74"
-    s.d("W", f"M24 878V126H282V98H602V74{hat[7:]}V104{teeth}V156H1396V878Z")
-    s.hatch((24, 878), (24, 126), (282, 126), (282, 98), (602, 98), (602, 78), (898, 78), (898, 106), (1198, 106), (1198, 156), (1396, 156), (1396, 878))
+    s.d("W", f"M24 878V126H282V98H602V74{hat[7:]}{teeth}V156H1396V878Z")
+    s.hatch((24, 878), (24, 126), (282, 126), (282, 98), (602, 98), (602, 78), (898, 78), (898, -20), (1198, -20), (1198, 156), (1396, 156), (1396, 878))
     s.d("a", hat)
     s.d("c", *(line(640 + k * 14, 71 - 2 * (k % 3), 646 + k * 14, 66 - (min(k, 16 - k)) * 2.4 - 2 * (k % 3)) for k in range(17)))
     s.d("a", line(6, 878, 1594, 878))
     s.d("c", *(line(10 + k * 12, 890, 20 + k * 12, 879) for k in range(132)))
-    s.d("b", *(line(898 + 75 * k + 8, 80, 898 + 75 * k + 8, 99) + line(898 + 75 * k + 20, 86, 898 + 75 * k + 20, 99) for k in range(4)))
+    s.d("b", *(line(898 + 75 * k + 8, -46, 898 + 75 * k + 8, -27) + line(898 + 75 * k + 20, -40, 898 + 75 * k + 20, -27) for k in range(4)))
     for r in ((36, 138, 226, 124), (36, 278, 226, 222), (36, 514, 226, 118), (36, 646, 226, 200), (292, 110, 292, 188), (292, 314, 292, 364), (292, 714, 292, 132), (616, 84, 268, 156), (616, 272, 268, 348),
-              (616, 640, 268, 206), (916, 118, 268, 172), *((x, y, 120, h) for x in (916, 1064) for y, h in ((304, 160), (492, 164), (684, 162))), (1212, 168, 172, 122), (1212, 304, 172, 200), (1212, 518, 172, 156), (1212, 688, 172, 158)):
+              (616, 640, 268, 206), (916, -8, 268, 112), (916, 118, 268, 172), *((x, y, 120, h) for x in (916, 1064) for y, h in ((304, 160), (492, 164), (684, 162))), (1212, 168, 172, 122), (1212, 304, 172, 200), (1212, 518, 172, 156), (1212, 688, 172, 158)):
         s.room(*r)
     for x, h in ((312, 16), (328, 10), (344, 20)):
         s.d("A", box(x, 98 - h, 9, h), box(x - 3, 94 - h, 15, 4))
     s.d("A", box(420, 84, 60, 14), arc(450, 84, 22, 180, 360))
     s.d("b", *(line(450, 84, *at(450, 84, 22, a)) for a in range(200, 341, 28)))
-    s.t("fig", 640, -78, "H")
-    s.t("scale", 640, -54)
+    s.t("fig", 520, -78, "H")
+    s.t("scale", 520, -54)
     s.d("a", line(556, 98, 556, 74), line(544, 80, 568, 80), line(548, 74, 564, 74))
     # the night outside
     s.d("O", "M1524 -54A48 48 0 1 0 1558 28A38 38 0 1 1 1524 -54Z")
-    s.d("b", *(line(x - r, y, x + r, y) + line(x, y - r, x, y + r) for x, y, r in ((1440, 60, 5), (1476, 150, 4), (1582, 180, 5), (1424, 230, 4), (1500, 232, 6), (1570, 268, 4), (1456, 288, 3), (1590, 40, 3), (420, -96, 4), (540, -44, 3), (610, -20, 3), (1200, 20, 3), (980, -34, 4), (1130, -20, 3), (1180, -60, 5), (1290, -104, 3), (1340, -28, 4), (1420, -76, 4), (1588, -90, 4), (1530, 120, 4), (900, -110, 3))))
+    s.d("b", *(line(x - r, y, x + r, y) + line(x, y - r, x, y + r) for x, y, r in ((1440, 60, 5), (1452, 104, 4), (1576, 92, 5), (1500, 138, 4), (1432, 158, 6), (1564, 144, 4), (1400, 14, 3), (1590, 40, 3), (420, -96, 4), (470, 2, 3), (610, -20, 3), (860, -26, 3), (700, -14, 4), (1246, 6, 3), (1254, -34, 5), (1326, -112, 3), (1340, -28, 4), (1420, -76, 4), (1588, -90, 4), (1530, 120, 4), (978, -122, 3))))
 
     # ideas
     s.part = "ideas"
@@ -833,6 +909,16 @@ def wide(lang, images, n):
     s.niche(804, 742, 76, 102)
     s.image("fig-plate.webp", 804, 750, 80, 94)
 
+    # under the factory roof: what draws the films
+    s.part = "farm"
+    s.t("farm", 928, 15, "h")
+    s.t("shaders", 928, 34)
+    s.d("oh", *(f"M1054 {47 + 5 * k}C1066 {47 + 5 * k} {1070 + 4 * k} {24 + 4 * k} 1108 {18 + 5 * k}" for k in range(3)), *(f"M1054 {64 + 4 * k}C1064 {64 + 4 * k} 1070 {64 + 4 * k} 1084 {64 + 4 * k}" for k in range(3)))
+    programs(s, 928, 44, 7, 14, 15, 14, 3.5, 3)
+    s.d("a", line(1072, 93, 1178, 93))
+    macs(s, ((1106, 3), (1081, 52), (1131, 52)), 46, 34)
+    s.t("perfilm", 928, 95)
+
     # eight engines
     s.part = "engines"
     s.d("a", line(930, 162, 1170, 162), line(930, 212, 1170, 212))
@@ -851,10 +937,10 @@ def wide(lang, images, n):
         s.d("a", line(x + 9, 240, x + 9, (252, 262, 246)[k]))
         s.d("oo", line(x + 4, (264, 274, 258)[k], x + 14, (264, 274, 258)[k]))
     s.part = "smoke"
-    s.d("A", box(938, 42, 24, 44), box(934, 36, 32, 8))
-    s.d("b", line(938, 58, 962, 58))
-    s.d("b", "M950 34C940 22 954 14 962 20C964 6 986 2 992 12C1002 0 1026 0 1032 10C1046 -2 1070 2 1076 12C1092 2 1112 6 1116 16C1136 10 1154 20 1150 32C1150 46 1130 52 1118 46C1106 58 1086 56 1078 48C1066 58 1042 58 1034 50C1020 60 998 56 992 46C980 54 962 48 960 38C956 40 952 38 950 34Z")
-    s.t("smoke", 1054, 35, "t", "m")
+    s.d("A", box(1088, -84, 24, 44), box(1084, -90, 32, 8))
+    s.d("b", line(1088, -68, 1112, -68))
+    s.d("b", shape("M950 34C940 22 954 14 962 20C964 6 986 2 992 12C1002 0 1026 0 1032 10C1046 -2 1070 2 1076 12C1092 2 1112 6 1116 16C1136 10 1154 20 1150 32C1150 46 1130 52 1118 46C1106 58 1086 56 1078 48C1066 58 1042 58 1034 50C1020 60 998 56 992 46C980 54 962 48 960 38C956 40 952 38 950 34Z", 150, -126))
+    s.t("smoke", 1204, -91, "t", "m")
 
     # the workshops
     s.part = "stories"
@@ -973,6 +1059,11 @@ def wide(lang, images, n):
     s.t("whale", 1298, 42, "t", "m")
 
     # the street
+    s.part = "signs"
+    s.d("A", soft(1456, 166, 128, 134, 6))
+    s.t("signs", 1468, 189, "h")
+    painted(s, 1470, 197, 100, 62)
+    s.t("browser", 1520, 275, "t", "m", 16)
     s.part = "nights"
     s.d("A", soft(1456, 314, 128, 112, 6))
     s.t("nights", 1520, 336, "h", "m")
@@ -1002,30 +1093,30 @@ def wide(lang, images, n):
     s.t("shorts", 1468, 733, "h")
     screen(s, 1494, 744, 46, 82)
     s.part = ""
-    s.d("a", *(line(1520, a, 1520, b) for a, b in ((426, 440), (562, 576), (696, 710), (836, 878))))
+    s.d("a", *(line(1520, a, 1520, b) for a, b in ((300, 314), (426, 440), (562, 576), (696, 710), (836, 878))))
 
     s.lay(9, 15)
     for part, *boxes in (("ideas", (14, -126, 280, 388)), ("lever", (36, 278, 226, 222)), ("decisions", (616, 640, 268, 206)), ("canon", (292, 314, 292, 364)), ("ending", (616, 272, 268, 348)), ("tool", (292, 110, 292, 188)),
-                         ("clock", (616, 84, 268, 156)), ("tea", (292, 714, 292, 132)), ("engines", (916, 118, 268, 172)), ("stories", (916, 304, 120, 160)), ("essays", (1064, 304, 120, 160)), ("pictures", (916, 492, 120, 164)),
+                         ("clock", (616, 84, 268, 156)), ("tea", (292, 714, 292, 132)), ("farm", (916, -8, 268, 112)), ("engines", (916, 118, 268, 172)), ("stories", (916, 304, 120, 160)), ("essays", (1064, 304, 120, 160)), ("pictures", (916, 492, 120, 164)),
                          ("films", (1064, 492, 120, 164)), ("music", (916, 684, 120, 162)), ("shorts", (1064, 684, 120, 162)), ("whale", (1212, 26, 172, 124)), ("translations", (1212, 168, 172, 122)), ("judges", (1212, 304, 172, 200)),
-                         ("checks", (1212, 518, 172, 156)), ("gate", (1212, 688, 188, 158)), ("bin", (36, 514, 226, 332))):
+                         ("checks", (1212, 518, 172, 156)), ("gate", (1212, 688, 188, 158)), ("signs", (1456, 166, 128, 134)), ("bin", (36, 514, 226, 332))):
         s.hot(part, *boxes)
     return s.svg("ma-wide")
 
 
-# ----- the tall sheet for a phone: 390 x 1136 -----------------------------------------------------------------------
+# ----- the tall sheet for a phone: 390 x 1308 -----------------------------------------------------------------------
 
 def tall(lang, images, n):
-    s = Sheet(lang, 390, 1050, TALL, images, 17, n, 86)
-    s.d("W", "M10 956V62H184V38H378V956Z")
-    s.hatch((10, 956), (10, 62), (184, 62), (184, 38), (378, 38), (378, 956))
-    s.d("a", line(0, 956, 390, 956))
+    s = Sheet(lang, 390, 1222, TALL, images, 17, n, 86)
+    s.d("W", "M10 1056V62H184V38H378V1056Z")
+    s.hatch((10, 1056), (10, 62), (184, 62), (184, 38), (378, 38), (378, 1056))
+    s.d("a", line(0, 1056, 390, 1056))
     s.part = "doubt"
     s.t("doubt", 196, 10, "u")
     s.part = ""
-    s.d("c", *(line(2 + k * 8, 963, 8 + k * 8, 957) for k in range(49)))
-    for r in ((18, 72, 156, 60), (194, 48, 176, 92), (18, 142, 156, 102), (18, 258, 156, 82), (194, 154, 176, 186), (108, 358, 172, 178), (18, 358, 78, 178), (292, 358, 78, 178), *((18 + 88.7 * k, 566, 84, 116) for k in range(4)),
-              (194, 712, 176, 112), (18, 712, 156, 112), (18, 842, 156, 108), (194, 842, 176, 108)):
+    s.d("c", *(line(2 + k * 8, 1063, 8 + k * 8, 1057) for k in range(49)))
+    for r in ((18, 72, 156, 60), (194, 48, 176, 92), (18, 142, 156, 102), (18, 258, 156, 82), (194, 154, 176, 186), (108, 358, 172, 178), (18, 358, 78, 178), (292, 358, 78, 268), (18, 550, 262, 86), *((18 + 88.7 * k, 666, 84, 116) for k in range(4)),
+              (194, 812, 176, 112), (18, 812, 156, 112), (18, 942, 156, 108), (194, 942, 176, 108)):
         s.room(*r)
 
     s.part = "ideas"
@@ -1113,8 +1204,21 @@ def tall(lang, images, n):
             s.turns(x, y, gear(14, 9, 0, 2.4, 5), 9, 1 if k == 1 else -1)
         else:
             wheel(s, x, y, 15, k)
-    s.d("a", line(352, 523, 352, 532))
+    for k in range(3):  # their levers
+        x = 302 + 21 * k
+        s.d("A", box(x, 536, 15, 78), box(x + 2.5, (562, 580, 548)[k], 10, 8))
+        s.d("a", line(x + 7.5, 536, x + 7.5, (562, 580, 548)[k]))
+        s.d("oo", line(x + 3.5, (576, 594, 562)[k], x + 11.5, (576, 594, 562)[k]))
 
+    s.part = "farm"
+    s.t("farm", 26, 573, "v")
+    s.t("shaders", 26, 586, "u")
+    s.d("oh", *(f"M150 {596 + 4 * k}C162 {596 + 4 * k} {164 + 3 * k} {572 + 3 * k} 200 {567 + 4 * k}" for k in range(3)), *(f"M150 {609 + 3 * k}H180" for k in range(3)))
+    programs(s, 26, 592, 7, 14, 15, 10, 2.8, 2)
+    s.d("a", line(166, 628.5, 270, 628.5))
+    macs(s, ((198, 555), (175, 594), (221, 594)), 42, 29)
+    s.t("perfilm", 26, 629, "u")
+    s.down = 100  # the rest was drawn before the farm moved in
     for k, key in enumerate(("essays", "music", "films", "shorts")):
         s.part = key
         x = 18 + 88.7 * k
@@ -1203,11 +1307,18 @@ def tall(lang, images, n):
                     s.d("L", ring(x + 10 + 10.6 * j, y + 20 * u * (1 - u) + 3, 2.7))
         s.t(key, x + 42, 1037, "u", "m")
 
+    s.down = 0
+    s.part = "signs"
+    s.d("A", soft(14, 1154, 362, 62, 4))
+    painted(s, 32, 1160, 150, 50)
+    s.t("signs", 200, 1179, "v")
+    s.t("browser", 200, 1194, "u", "", 14)
+
     s.part = ""
     s.lay(6.6, 11)
     for part, *boxes in (("ideas", (10, -84, 168, 216)), ("lever", (18, 142, 156, 102)), ("decisions", (18, 258, 156, 82)), ("canon", (194, 154, 176, 186)), ("ending", (108, 358, 172, 178)), ("tool", (194, 40, 176, 100)), ("tea", (18, 358, 78, 178)),
-                         ("engines", (292, 358, 78, 178)), *((key, (round(18 + 88.7 * k), 566, 84, 116)) for k, key in enumerate(("essays", "music", "films", "shorts"))), ("judges", (194, 684, 176, 140)), ("checks", (18, 712, 156, 112)), ("gate", (18, 842, 156, 108)),
-                         ("bin", (194, 842, 176, 108))):
+                         ("engines", (292, 358, 78, 268)), ("farm", (18, 550, 262, 86)), *((key, (round(18 + 88.7 * k), 666, 84, 116)) for k, key in enumerate(("essays", "music", "films", "shorts"))), ("judges", (194, 784, 176, 140)), ("checks", (18, 812, 156, 112)), ("gate", (18, 942, 156, 108)),
+                         ("signs", (14, 1154, 362, 62)), ("bin", (194, 942, 176, 108))):
         s.hot(part, *boxes)
     return s.svg("ma-tall")
 

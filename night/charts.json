@@ -771,7 +771,7 @@
     },
     {
      "name": "Clay Institute",
-     "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+     "url": "https://www.claymath.org/news/millennium-prize-problems-update-2/"
     }
    ]
   }
@@ -1669,10 +1669,10 @@
    },
    "skip": 1,
    "title": {
-    "en": "Of the seven great puzzles of mathematics, four are still called unsolved.",
-    "de": "Von den sieben großen Rätseln der Mathematik gelten vier noch als ungelöst.",
-    "fr": "Des sept grandes énigmes des mathématiques, quatre sont encore dites non résolues.",
-    "zh": "数学七大难题里，还有四个标着“没有解决”。"
+    "en": "Of the seven great puzzles of mathematics, three are still called unsolved.",
+    "de": "Von den sieben großen Rätseln der Mathematik gelten drei noch als ungelöst.",
+    "fr": "Des sept grandes énigmes des mathématiques, trois sont encore dites non résolues.",
+    "zh": "数学七大难题里，还有三个标着“没有解决”。"
    },
    "unit": {
     "en": "One square is one puzzle, as the Clay Institute lists it.",
@@ -1690,26 +1690,26 @@
      },
      "groups": [
       {
-       "value": 4,
+       "value": 3,
        "kind": "measured",
        "label": {
-        "en": "4 unsolved: Birch and Swinnerton-Dyer, Hodge, P against NP, Yang-Mills",
-        "de": "4 ungelöst: Birch und Swinnerton-Dyer, Hodge, P gegen NP, Yang-Mills",
-        "fr": "4 non résolues : Birch et Swinnerton-Dyer, Hodge, P contre NP, Yang-Mills",
-        "zh": "4个没有解决：BSD 猜想、霍奇猜想、P/NP 问题、杨–米尔斯问题"
+        "en": "3 unsolved: Hodge, P against NP, Yang-Mills",
+        "de": "3 ungelöst: Hodge, P gegen NP, Yang-Mills",
+        "fr": "3 non résolues : Hodge, P contre NP, Yang-Mills",
+        "zh": "3个没有解决：霍奇猜想、P/NP 问题、杨–米尔斯问题"
        },
        "source": 0
       },
       {
-       "value": 2,
+       "value": 3,
        "kind": "forecast",
        "plain": 1,
        "nokind": 1,
        "label": {
-        "en": "2 “active”, answers found with AI are being checked: Navier-Stokes, Riemann",
-        "de": "2 „active“ (in Arbeit), mit KI gefundene Antworten werden geprüft: Navier-Stokes, Riemann",
-        "fr": "2 « active » (en cours), des réponses trouvées avec l’IA sont à l’examen : Navier-Stokes, Riemann",
-        "zh": "2个“active”（进行中），借助AI找到的答案还在检验：纳维–斯托克斯方程、黎曼猜想"
+        "en": "3 “active”, answers found with AI are being checked: Birch and Swinnerton-Dyer, Navier-Stokes, Riemann",
+        "de": "3 „active“ (in Arbeit), mit KI gefundene Antworten werden geprüft: Birch und Swinnerton-Dyer, Navier-Stokes, Riemann",
+        "fr": "3 « active » (en cours), des réponses trouvées avec l’IA sont à l’examen : Birch et Swinnerton-Dyer, Navier-Stokes, Riemann",
+        "zh": "3个“active”（进行中），借助AI找到的答案还在检验：BSD 猜想、纳维–斯托克斯方程、黎曼猜想"
        },
        "source": 0
       },

@@ -28,7 +28,7 @@
      "probability": 15,
      "settled_by": "https://metr.org/blog/",
      "if_silent": "If neither publishes any estimate of the progress in 2027, there is no bet.",
-     "helmut": 50
+     "helmut": 60
     }
    ],
    "url": "https://latent-heinzels.com/stay-close-until-we-see-the-light/bets/0/",
@@ -137,7 +137,7 @@
   {
    "n": 5,
    "question": "Will AI discover things that nobody understands?",
-   "bet": "Bet 5: two more of the great puzzles of mathematics come off the list. No AI gets the prize money yet.",
+   "bet": "Bet 5: one more of the great puzzles of mathematics comes off the list. No AI gets the prize money yet.",
    "sides": [
     "Doron Zeilberger",
     "Terence Tao"

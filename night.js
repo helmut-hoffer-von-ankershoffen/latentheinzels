@@ -1532,6 +1532,8 @@
     if (video.paused) video.play().catch(() => {});
     if (video.seeking || video.readyState < 3) return;
     if (film_.jumped) { film_.jumped = false; if (Math.abs(off) < 3) film_.ahead = Math.min(2.5, Math.max(0, (film_.ahead ?? .1) + off)); }
+    // A little ahead, as after a jump, when the sound takes a moment longer: it waits for the music.
+    if (off < -.12 && off > -.6) { film_.stands = true; video.pause(); setTimeout(() => { if (video.isConnected) step_(film_); }, -off * 1000); return; }
     if (Math.abs(off) > .35) { film_.jumped = true; video.playbackRate = 1; video.currentTime = Math.min(end, want_ + (film_.ahead ?? .1)); } else video.playbackRate = Math.abs(off) < .03 ? 1 : 1 + Math.max(-.08, Math.min(.08, off * .5));
   }
   // Somebody jumps, stops or goes on: at once, not at the next look.
