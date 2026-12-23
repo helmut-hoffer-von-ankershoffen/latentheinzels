@@ -60,12 +60,12 @@ def teaser() -> str:
     return (
         "\n"
         f"{styles()}"
-        '<section class="merch-teaser">\n'
-        f'  <a class="merch-shot" href="{SHOP}#latent-heinzels" tabindex="-1" aria-hidden="true">{picture(shown, "")}</a>\n'
+        '<section id="merch" class="merch-teaser">\n'
+        f'  <a class="merch-shot" href="/merch/" tabindex="-1" aria-hidden="true">{picture(shown, "")}</a>\n'
         "  <div>\n"
         "    <h2>Merch</h2>\n"
         "    <p>Souvenirs from our journey to the singularity.</p>\n"
-        f'    <p><a class="merch-all" href="{SHOP}#latent-heinzels">Shop the band merch</a></p>\n'
+        f'    <p><a class="merch-all" href="/merch/">Shop the band merch</a></p>\n'
         "  </div>\n"
         "</section>\n"
     )
@@ -107,7 +107,8 @@ def filled(page: str) -> str:
     Raises:
         ValueError: When the page has lost its marks.
     """
-    for name, part in (("merch", section), ("merch-link", link), ("merch-teaser", teaser)):
+    # the owner, 23 December 2026: the products stand on /merch/ only; an album ends with one small card that leads there
+    for name, part in (("merch", teaser), ("merch-link", link), ("merch-teaser", lambda: "")):
         page, count = MARKS[name].subn(lambda m, part=part, name=name: m.group(1) + (part() or ("" if name == "merch-link" else "\n")) + m.group(2), page)
         if count != 1:
             message = f"index.html: the two {name} marks are missing"

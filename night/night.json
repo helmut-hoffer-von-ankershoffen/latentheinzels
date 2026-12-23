@@ -637,7 +637,7 @@
    "On Black Friday, AI places at least 1 of every 2,000 orders: 75 percent.",
    "In one AI company, AI leads more than three quarters of the research: 80 percent.",
    "At least one country bans glasses that film from some public places: 60 percent.",
-   "Of the seven great puzzles of mathematics, at most two are still unsolved: 65 percent.",
+   "Of the seven great puzzles of mathematics, at most two are still unsolved: 75 percent.",
    "All 18 magnets of a fusion machine near Boston are in place: 85 percent.",
    "A well-known AI forecaster has moved his date back by at least half a year: 65 percent.",
    "At least 22 percent fewer young people than expected work in the jobs AI touches most (today 19): 65 percent.",
@@ -654,7 +654,7 @@
    "Am Black Friday gibt KI mindestens eine von 2.000 Bestellungen auf: 75 Prozent.",
    "In einer KI-Firma leitet KI mehr als drei Viertel der Forschung: 80 Prozent.",
    "Mindestens ein Land verbietet filmende Brillen an manchen öffentlichen Orten: 60 Prozent.",
-   "Von den sieben großen Rätseln der Mathematik sind höchstens noch zwei ungelöst: 65 Prozent.",
+   "Von den sieben großen Rätseln der Mathematik sind höchstens noch zwei ungelöst: 75 Prozent.",
    "Alle 18 Magnete einer Fusionsmaschine bei Boston sind an ihrem Platz: 85 Prozent.",
    "Ein bekannter KI-Prognostiker hat sein Datum um mindestens ein halbes Jahr nach hinten verschoben: 65 Prozent.",
    "In den Berufen, die KI am stärksten trifft, arbeiten mindestens 22 Prozent weniger junge Leute als erwartet (heute 19): 65 Prozent.",
@@ -671,7 +671,7 @@
    "Au Black Friday, l’IA passe au moins une commande sur 2 000 : 75 %.",
    "Dans une entreprise d’IA, l’IA mène plus des trois quarts de la recherche : 80 %.",
    "Au moins un pays interdit dans certains lieux publics les lunettes qui filment : 60 %.",
-   "Des sept grandes énigmes des mathématiques, deux au plus restent sans solution : 65 %.",
+   "Des sept grandes énigmes des mathématiques, deux au plus restent sans solution : 75 %.",
    "Les 18 aimants d’une machine à fusion, près de Boston, sont en place : 85 %.",
    "Un prévisionniste connu de l’IA a repoussé sa date d’au moins six mois : 65 %.",
    "Dans les métiers que l’IA touche le plus, au moins 22 % de jeunes en moins que prévu travaillent (aujourd’hui 19) : 65 %.",
@@ -688,7 +688,7 @@
    "黑色星期五，每2000笔订单里至少有1笔是AI下的：75%。",
    "有一家AI公司，超过四分之三的研究由AI主导：80%。",
    "至少有一个国家禁止在某些公共场所戴能拍摄的眼镜：60%。",
-   "七大数学难题中，最多还有两道没解开：65%。",
+   "七大数学难题中，最多还有两道没解开：75%。",
    "波士顿附近一台核聚变装置的18块磁铁全部就位：85%。",
    "一位知名的AI预测专家，把自己的日期往后推了至少半年：65%。",
    "在受AI影响最大的岗位上，年轻员工比预期少至少22%（现在是19%）：65%。",
@@ -2918,7 +2918,7 @@
       ],
       [
        "p",
-       "<strong>Our bets.</strong> At the end of 2027 at most two will still stand there. We are 65 percent sure. That counts the answers. How many people understand them, nobody counts. But no AI will have won the institute's prize money by then. We are 99 percent sure. The institute waits at least <a href=\"https://www.claymath.org/millennium-problems/rules/\">two years</a>, and mathematicians must agree that the answer is right."
+       "<strong>Our bets.</strong> At the end of 2027 at most two will still stand there. We are 75 percent sure. That counts the answers. How many people understand them, nobody counts. But no AI will have won the institute's prize money by then. We are 99 percent sure. The institute waits at least <a href=\"https://www.claymath.org/millennium-problems/rules/\">two years</a>, and mathematicians must agree that the answer is right."
       ]
      ]
     },
@@ -2928,7 +2928,7 @@
      "bets": [
       {
        "claim": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page.",
-       "probability": 65,
+       "probability": 75,
        "settled_by": "https://www.claymath.org/millennium-problems/",
        "if_silent": "Page rebuilt without the list, no bet."
       },
@@ -2999,7 +2999,7 @@
       ],
       [
        "p",
-       "<strong>Our bets.</strong> In 2000 the institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them will still stand under \"unsolved\" on <a href=\"https://www.claymath.org/millennium-problems/\">its page</a>. We are 65 percent sure. On 23 December 2026 there are three, so one more must move. A fourth has just left: OpenAI published a proof for it on 19 December, and it <a href=\"https://math.mit.edu/~drew/openai-bsd/\">passed 48 computer checks</a> by a mathematician at MIT. For one of the three, AI has answered <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">one of two parts</a>. If the list gets another name, it still counts. If it is gone, we take the bet back. This bet counts answers. How many people understand them, nobody counts."
+       "<strong>Our bets.</strong> In 2000 the institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them will still stand under \"unsolved\" on <a href=\"https://www.claymath.org/millennium-problems/\">its page</a>. We are 75 percent sure, up from 65 on 23 December 2026, because one of the four no longer stands there. Three are left, so one more must move. For the one that went, OpenAI published a proof on 19 December, and it <a href=\"https://math.mit.edu/~drew/openai-bsd/\">passed 48 computer checks</a> by a mathematician at MIT. For one of the three, AI has answered <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">one of two parts</a>. If the list gets another name, it still counts. If it is gone, we take the bet back. This bet counts answers. How many people understand them, nobody counts."
       ],
       [
        "p",
@@ -3021,7 +3021,7 @@
      "bets": [
       {
        "claim": "2000年，美国一家研究所选出了数学界七大未解难题。2027年12月31日，在它的网页上，仍然列在“unsolved”（未解决）之下的最多还有两个。",
-       "probability": 65,
+       "probability": 75,
        "settled_by": "https://www.claymath.org/millennium-problems/",
        "if_silent": "如果网页改版后没有这份名单，这个赌不算数。"
       },
@@ -3092,7 +3092,7 @@
       ],
       [
        "p",
-       "<strong>我们的赌。</strong> 2000年，研究所选出了数学界七大未解难题。2027年12月31日，在<a href=\"https://www.claymath.org/millennium-problems/\">它的网页</a>上，仍然列在“unsolved”（未解决）之下的最多还有两个。我们有65%的把握。2026年12月23日是三个，所以还得再动一个。第四个刚刚离开：OpenAI 在12月19日发表了证明，麻省理工的一位数学家用电脑查了它，<a href=\"https://math.mit.edu/~drew/openai-bsd/\">48项检查都通过了</a>。这三个里有一个，AI已经答出了<a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">两部分中的一部分</a>。名单换个名称，照样算数。如果名单没了，这个赌就不算数。这个赌数的是答案。有多少人看懂了，没有人在数。"
+       "<strong>我们的赌。</strong> 2000年，研究所选出了数学界七大未解难题。2027年12月31日，在<a href=\"https://www.claymath.org/millennium-problems/\">它的网页</a>上，仍然列在“unsolved”（未解决）之下的最多还有两个。我们有75%的把握；这是2026年12月23日从65%调高的，因为四个里有一个已经不在那里了。还剩三个，所以还得再动一个。离开的那一个，OpenAI 在12月19日发表了证明，麻省理工的一位数学家用电脑查了它，<a href=\"https://math.mit.edu/~drew/openai-bsd/\">48项检查都通过了</a>。这三个里有一个，AI已经答出了<a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">两部分中的一部分</a>。名单换个名称，照样算数。如果名单没了，这个赌就不算数。这个赌数的是答案。有多少人看懂了，没有人在数。"
       ],
       [
        "p",
@@ -3114,7 +3114,7 @@
      "bets": [
       {
        "claim": "En 2000, un institut américain a choisi les sept grandes énigmes non résolues des mathématiques. Au 31 décembre 2027, il en reste au plus deux sous « non résolu » sur sa page.",
-       "probability": 65,
+       "probability": 75,
        "settled_by": "https://www.claymath.org/millennium-problems/",
        "if_silent": "Page refaite sans la liste, pas de pari."
       },
@@ -3185,7 +3185,7 @@
       ],
       [
        "p",
-       "<strong>Nos paris.</strong> En 2000, l’institut a choisi les sept grandes énigmes non résolues des mathématiques. Au 31 décembre 2027, il en restera au plus deux sous « non résolu » sur <a href=\"https://www.claymath.org/millennium-problems/\">sa page</a>. Nous en sommes sûrs à 65 %. Le 23 décembre 2026, il y en a trois ; il faut donc qu’une autre bouge. Une quatrième vient de sortir du groupe : OpenAI a publié sa preuve le 19 décembre, et elle <a href=\"https://math.mit.edu/~drew/openai-bsd/\">a résisté à 48 vérifications par ordinateur</a> menées par un mathématicien du MIT. Pour l’une des trois, l’IA a répondu à <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">une partie sur deux</a>. Si la liste change de nom, elle compte toujours. Si elle disparaît, nous retirons le pari. Ce pari compte les réponses. Combien de gens les comprennent, personne ne le compte."
+       "<strong>Nos paris.</strong> En 2000, l’institut a choisi les sept grandes énigmes non résolues des mathématiques. Au 31 décembre 2027, il en restera au plus deux sous « non résolu » sur <a href=\"https://www.claymath.org/millennium-problems/\">sa page</a>. Nous en sommes sûrs à 75 %, contre 65 % avant le 23 décembre 2026, car l’une des quatre n’y est plus. Il en reste trois ; il faut donc qu’une autre bouge. Pour celle qui est partie, OpenAI a publié une preuve le 19 décembre, et elle <a href=\"https://math.mit.edu/~drew/openai-bsd/\">a résisté à 48 vérifications par ordinateur</a> menées par un mathématicien du MIT. Pour l’une des trois, l’IA a répondu à <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">une partie sur deux</a>. Si la liste change de nom, elle compte toujours. Si elle disparaît, nous retirons le pari. Ce pari compte les réponses. Combien de gens les comprennent, personne ne le compte."
       ],
       [
        "p",
@@ -3207,7 +3207,7 @@
      "bets": [
       {
        "claim": "Im Jahr 2000 hat ein amerikanisches Institut die sieben großen ungelösten Rätsel der Mathematik ausgewählt. Am 31. Dezember 2027 stehen auf seiner Seite höchstens noch zwei davon unter „ungelöst“.",
-       "probability": 65,
+       "probability": 75,
        "settled_by": "https://www.claymath.org/millennium-problems/",
        "if_silent": "Seite umgebaut und die Liste weg, keine Wette."
       },
@@ -3278,7 +3278,7 @@
       ],
       [
        "p",
-       "<strong>Unsere Wetten.</strong> Im Jahr 2000 hat das Institut die sieben großen ungelösten Rätsel der Mathematik ausgewählt. Am 31. Dezember 2027 stehen auf <a href=\"https://www.claymath.org/millennium-problems/\">seiner Seite</a> höchstens noch zwei davon unter „ungelöst“. Da sind wir zu 65 Prozent sicher. Am 23. Dezember 2026 sind es drei, eines muss sich also noch bewegen. Ein viertes ist gerade weggefallen: Zu ihm hat OpenAI am 19. Dezember einen Beweis veröffentlicht, und er hat <a href=\"https://math.mit.edu/~drew/openai-bsd/\">48 Prüfungen am Computer bestanden</a>, die ein Mathematiker am MIT gemacht hat. Bei einem der drei hat KI <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">einen von zwei Teilen</a> beantwortet. Heißt die Liste dann anders, zählt sie trotzdem. Ist sie weg, nehmen wir die Wette zurück. Diese Wette zählt Antworten. Wie viele Menschen sie verstehen, zählt niemand."
+       "<strong>Unsere Wetten.</strong> Im Jahr 2000 hat das Institut die sieben großen ungelösten Rätsel der Mathematik ausgewählt. Am 31. Dezember 2027 stehen auf <a href=\"https://www.claymath.org/millennium-problems/\">seiner Seite</a> höchstens noch zwei davon unter „ungelöst“. Da sind wir zu 75 Prozent sicher, seit dem 23. Dezember 2026; vorher waren es 65, aber eines von den vieren steht dort nicht mehr. Drei sind übrig, eines muss sich also noch bewegen. Zu dem, das weg ist, hat OpenAI am 19. Dezember einen Beweis veröffentlicht, und er hat <a href=\"https://math.mit.edu/~drew/openai-bsd/\">48 Prüfungen am Computer bestanden</a>, die ein Mathematiker am MIT gemacht hat. Bei einem der drei hat KI <a href=\"https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap\">einen von zwei Teilen</a> beantwortet. Heißt die Liste dann anders, zählt sie trotzdem. Ist sie weg, nehmen wir die Wette zurück. Diese Wette zählt Antworten. Wie viele Menschen sie verstehen, zählt niemand."
       ],
       [
        "p",
@@ -3298,7 +3298,7 @@
    "next": "Tbilisi. Take off your jacket.",
    "bet": "Bet 5: one more of the great puzzles of mathematics comes off the list. No AI gets the prize money yet.",
    "bet_closed": false,
-   "exact": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page: 65 percent. Today three. Kept under another name, the list still counts; gone, no bet. But not yet: the institute has paid no prize money for a solution by an AI: 99 percent.",
+   "exact": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page: 75 percent. Today three. Kept under another name, the list still counts; gone, no bet. But not yet: the institute has paid no prize money for a solution by an AI: 99 percent.",
    "imagined": "We made this night up. Hilltop has nothing to do with it.",
    "back": "for the one who taught you fractions at the kitchen table, shouted, left the room, and came back.",
    "when": "midnight, 19:30 in Berlin"
@@ -5316,7 +5316,7 @@
       ],
       [
        "p",
-       "<strong>Our bets.</strong> In 2027 more robots that look like people will be shipped than in all the years before together. We are 70 percent sure. The years before make about 75,000: <a href=\"https://en.jiemian.com/article/13925066.html\">3,000 in 2024</a> (our sum from a growth rate), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16,000 in 2025</a>, 38,000 by September 2026, and perhaps 18,000 more by December. The forecasts for 2027 go from <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63,000</a> to <a href=\"https://longbridge.com/en/news/308170451\">150,000</a>. With the lowest we would lose. Counterpoint's first count for 2027 decides, against its own counts for 2025 and 2026 plus our 3,000. If there is none by 31 March 2028, we take the bet back."
+       "<strong>Our bets.</strong> In 2027 more robots that look like people will be shipped than in all the years before together. We are 70 percent sure. The years before make about 75,000: <a href=\"https://en.jiemian.com/article/13925066.html\">3,000 in 2024</a> (our sum from a growth rate), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16,000 in 2025</a>, 38,000 by September 2026, and perhaps 18,000 more by December. The forecasts for 2027 go from <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63,000</a> to <a href=\"https://www.trendforce.com/presscenter/news/20261208-13345.html\">150,000</a>. With the lowest we would lose. Counterpoint's first count for 2027 decides, against its own counts for 2025 and 2026 plus our 3,000. If there is none by 31 March 2028, we take the bet back."
       ],
       [
        "p",
@@ -5405,7 +5405,7 @@
       ],
       [
        "p",
-       "<strong>我们的赌。</strong> 2027年出货的人形机器人，会比此前所有年份加起来还多。我们有70%的把握。此前的年份合计大约7.5万台：<a href=\"https://en.jiemian.com/article/13925066.html\">2024年3000台</a>（我们按一个增长率算出来的），<a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">2025年1.6万台</a>，到2026年9月是3.8万台，到12月也许再加1.8万台。对2027年的预测，从<a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">6.3万台</a>到<a href=\"https://longbridge.com/en/news/308170451\">15万台</a>。照最低的那个，我们就输了。以 Counterpoint 对2027年的初次统计为准，拿来比的是它自己对2025年和2026年的统计，加上我们的3000台。如果到2028年3月31日还没有，这个赌就不算数。"
+       "<strong>我们的赌。</strong> 2027年出货的人形机器人，会比此前所有年份加起来还多。我们有70%的把握。此前的年份合计大约7.5万台：<a href=\"https://en.jiemian.com/article/13925066.html\">2024年3000台</a>（我们按一个增长率算出来的），<a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">2025年1.6万台</a>，到2026年9月是3.8万台，到12月也许再加1.8万台。对2027年的预测，从<a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">6.3万台</a>到<a href=\"https://www.trendforce.com/presscenter/news/20261208-13345.html\">15万台</a>。照最低的那个，我们就输了。以 Counterpoint 对2027年的初次统计为准，拿来比的是它自己对2025年和2026年的统计，加上我们的3000台。如果到2028年3月31日还没有，这个赌就不算数。"
       ],
       [
        "p",
@@ -5494,7 +5494,7 @@
       ],
       [
        "p",
-       "<strong>Nos paris.</strong> En 2027, on livrera plus de robots à forme humaine que dans toutes les années précédentes réunies. Nous en sommes sûrs à 70 %. Les années précédentes font environ 75 000 : <a href=\"https://en.jiemian.com/article/13925066.html\">3 000 en 2024</a> (notre calcul, à partir d’un taux de croissance), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16 000 en 2025</a>, 38 000 jusqu’en septembre 2026, et peut-être 18 000 de plus d’ici décembre. Les prévisions pour 2027 vont de <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63 000</a> à <a href=\"https://longbridge.com/en/news/308170451\">150 000</a>. Avec la plus basse, nous perdrions. C’est le premier comptage de Counterpoint pour 2027 qui décide, comparé à ses propres comptages pour 2025 et 2026, plus nos 3 000. S’il n’y en a pas au 31 mars 2028, nous retirons le pari."
+       "<strong>Nos paris.</strong> En 2027, on livrera plus de robots à forme humaine que dans toutes les années précédentes réunies. Nous en sommes sûrs à 70 %. Les années précédentes font environ 75 000 : <a href=\"https://en.jiemian.com/article/13925066.html\">3 000 en 2024</a> (notre calcul, à partir d’un taux de croissance), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16 000 en 2025</a>, 38 000 jusqu’en septembre 2026, et peut-être 18 000 de plus d’ici décembre. Les prévisions pour 2027 vont de <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63 000</a> à <a href=\"https://www.trendforce.com/presscenter/news/20261208-13345.html\">150 000</a>. Avec la plus basse, nous perdrions. C’est le premier comptage de Counterpoint pour 2027 qui décide, comparé à ses propres comptages pour 2025 et 2026, plus nos 3 000. S’il n’y en a pas au 31 mars 2028, nous retirons le pari."
       ],
       [
        "p",
@@ -5583,7 +5583,7 @@
       ],
       [
        "p",
-       "<strong>Unsere Wetten.</strong> 2027 werden mehr Roboter ausgeliefert, die aussehen wie Menschen, als in allen Jahren davor zusammen. Da sind wir zu 70 Prozent sicher. In den Jahren davor waren es zusammen rund 75.000. Das sind <a href=\"https://en.jiemian.com/article/13925066.html\">3.000 im Jahr 2024</a> (von uns aus einer Wachstumsrate berechnet), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16.000 im Jahr 2025</a>, 38.000 bis September 2026 und vielleicht noch 18.000 bis Dezember. Die Prognosen für 2027 reichen von <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63.000</a> bis <a href=\"https://longbridge.com/en/news/308170451\">150.000</a>. Stimmt die niedrigste, verlieren wir. Es entscheidet Counterpoints erste Zählung für 2027, verglichen mit den eigenen Zählungen der Firma für 2025 und 2026 plus unseren 3.000. Gibt es bis zum 31. März 2028 keine, nehmen wir die Wette zurück."
+       "<strong>Unsere Wetten.</strong> 2027 werden mehr Roboter ausgeliefert, die aussehen wie Menschen, als in allen Jahren davor zusammen. Da sind wir zu 70 Prozent sicher. In den Jahren davor waren es zusammen rund 75.000. Das sind <a href=\"https://en.jiemian.com/article/13925066.html\">3.000 im Jahr 2024</a> (von uns aus einer Wachstumsrate berechnet), <a href=\"https://www.dailymaverick.co.za/article/2026-01-15-rise-of-the-machines-2025-genesis-year-ffor-humanoid-robot-production-with-16000/\">16.000 im Jahr 2025</a>, 38.000 bis September 2026 und vielleicht noch 18.000 bis Dezember. Die Prognosen für 2027 reichen von <a href=\"https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type\">63.000</a> bis <a href=\"https://www.trendforce.com/presscenter/news/20261208-13345.html\">150.000</a>. Stimmt die niedrigste, verlieren wir. Es entscheidet Counterpoints erste Zählung für 2027, verglichen mit den eigenen Zählungen der Firma für 2025 und 2026 plus unseren 3.000. Gibt es bis zum 31. März 2028 keine, nehmen wir die Wette zurück."
       ],
       [
        "p",

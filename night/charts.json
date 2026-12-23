@@ -1737,7 +1737,7 @@
       {
        "value": 2,
        "kind": "bet",
-       "sure": 65,
+       "sure": 75,
        "label": {
         "en": "at most 2 unsolved",
         "de": "höchstens 2 ungelöst",
@@ -3089,8 +3089,8 @@
      "url": "https://www.abiresearch.com/news-resources/chart-data/humanoid-robotics-shipments-by-platform-type"
     },
     {
-     "name": "TrendForce, Longbridge",
-     "url": "https://longbridge.com/en/news/308170451"
+     "name": "TrendForce",
+     "url": "https://www.trendforce.com/presscenter/news/20261208-13345.html"
     },
     {
      "name": "Omdia",

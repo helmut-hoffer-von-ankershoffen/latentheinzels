@@ -163,3 +163,6 @@ video { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; } .r
   .has-screen .key { margin: 0 calc(-1 * var(--edge)); }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }
+
+/* three words beside the name on a phone (Albums, Band, Merch), in French, too */
+@media (max-width: 480px) { .top nav { gap: 11px; } .top a { font-size: 14.5px; font-stretch: 78%; } .top .us { font-size: 17px; } .top { padding-right: 2px; } .tongue summary { padding: 0 8px; } }

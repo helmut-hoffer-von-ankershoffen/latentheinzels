@@ -119,7 +119,7 @@ class Pages:
         w, ui = WORDS[lang], self.night.ui
         here = lambda k: ' aria-current="page"' if k == key else ""  # noqa: E731
         tongues = "".join(f'<a href="{at(o, key)}" lang="{ui[o]["lang"]}" hreflang="{ui[o]["lang"]}"{" aria-current=" + chr(34) + "true" + chr(34) if o == lang else ""}>{ui[o]["short"]}</a>' for o in ORDER)
-        return f'''<header class="top"><nav aria-label="{w["main_nav"]}"><a class="us" href="{at(lang, "home")}"{here("home")} translate="no">Latent Heinzels</a><a href="{at(lang, "band")}"{here("band")}>{w["band"]}</a><a href="{at(lang, "merch")}"{here("merch")}>{w["merch"]}</a></nav>
+        return f'''<header class="top"><nav aria-label="{w["main_nav"]}"><a class="us" href="{at(lang, "home")}" translate="no">Latent Heinzels</a><a href="{at(lang, "home")}"{here("home")}>{w["albums"]}</a><a href="{at(lang, "band")}"{here("band")}>{w["band"]}</a><a href="{at(lang, "merch")}"{here("merch")}>{w["merch"]}</a></nav>
 <nav class="tongues" aria-label="{w["langs"]}">{tongues}</nav>
 <details class="tongue"><summary aria-label="{w["langs"]}">{ui[lang]["short"]}</summary><div>{tongues}</div></details></header>
 '''

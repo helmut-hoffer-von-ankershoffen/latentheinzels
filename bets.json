@@ -145,7 +145,7 @@
    "bets": [
     {
      "claim": "In 2000 an American institute chose the seven great unsolved puzzles of mathematics. On 31 December 2027 at most two of them still stand under \"unsolved\" on its page.",
-     "probability": 65,
+     "probability": 75,
      "settled_by": "https://www.claymath.org/millennium-problems/",
      "if_silent": "Page rebuilt without the list, no bet."
     },
