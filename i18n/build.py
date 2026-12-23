@@ -307,6 +307,8 @@ def moved(page: str, language: str, path: str) -> str:
     """
     page = rooted(page)
     page = page.replace(f'data-share-url="/{SHARE}"', f'data-share-url="/{language}/{SHARE}"')
+    if language == "de":  # his homepage speaks German too
+        page = page.replace('<a href="https://helmut.hoffer-von-ankershoffen.me/"', '<a href="https://helmut.hoffer-von-ankershoffen.me/de/"')
     # The language switch already names every language, so its links stay as they are.
     switch = re.search(r'<nav class="langs".*?</nav>', page, flags=re.DOTALL)
     if not switch:
@@ -369,7 +371,7 @@ def artwork_ld(page: str, folder: str) -> str:
     if not images or not ARTWORK_LD.search(page):
         message = f"/{folder}{ARTWORK}: no pictures or no place for their data"
         raise BuildError(message)
-    holder = {"@type": "Person", "name": "Helmut Hoffer von Ankershoffen"}
+    holder = {"@type": "Person", "@id": "https://helmut.hoffer-von-ankershoffen.me/#person", "name": "Helmut Hoffer von Ankershoffen", "url": "https://helmut.hoffer-von-ankershoffen.me/"}
     band = {"@type": "MusicGroup", "name": "Latent Heinzels", "url": f"{SITE}/"}
     data = {
         "@context": "https://schema.org",
