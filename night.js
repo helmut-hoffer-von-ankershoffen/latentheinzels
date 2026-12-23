@@ -70,6 +70,8 @@
   const kind = () => stop_?.dataset.stop || document.body.dataset.start || "";
   const section = key => $(`main > [data-stop="${key}"]`);
   const filming = () => Boolean($(".stage:not([hidden])"));
+  // Chrome on an iPhone keeps the page away from the camera's side by itself and still names that distance: it must not be kept twice (simple.css, .boxed).
+  document.documentElement.classList.toggle("boxed", /CriOS|EdgiOS|FxiOS/.test(navigator.userAgent));
   // Seconds since 1970 as every phone knows them. A test can move the clock: ?clock=2027-01-03T03:00:00+01:00
   const shift = (() => {
     const set_ = Date.parse(new URLSearchParams(location.search).get("clock") || "");

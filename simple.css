@@ -1102,3 +1102,14 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .wt-end.flat { overflow: auto; transition: none; padding-bottom: 180px; }
 .flat .we-card { position: static; min-height: 0; padding-block: 48px; opacity: 1; visibility: visible; transition: none; }
 @media (max-width: 700px) { .wt-day { bottom: calc(10vh + env(safe-area-inset-bottom)); max-width: 252px; } }
+/* ----- Chrome on an iPhone held sideways: the page ends beside the camera, its edges are free (night.js, boxed) ----- */
+@media (orientation: landscape) and (max-height: 520px) {
+  .boxed { --side: 16px; background: #000; }
+  .boxed .calm, .boxed.calm { --edge: 20px; }
+  .boxed .night-bar.night-bar .nb-play { padding-left: 14px; }
+  .boxed .watch .wt-bar { padding-left: 14px; }
+  .boxed .watch .wt-drawer { padding-left: 14px; }
+  .boxed .watch .tr:not(.plain) > .wall { left: 0; }
+  .boxed .watch .wt-name, .boxed .watch:not(.runs) .wt-name { left: calc(min(50vw, 98svh) + 24px); }
+  .boxed .watch .st-first { left: calc(min(50vw, 98svh) + 24px); }
+}
