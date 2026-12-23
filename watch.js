@@ -170,6 +170,45 @@
     listen($(".wt-share"), "click", event => share(event.currentTarget));
     listen($(".wt-info"), "click", () => info(true));
     listen($(".wt-full"), "click", whole);
+    // The large button over the round sign: always there in a window; in full screen it goes with the pointer after three quiet seconds, and any movement brings both back.
+    let leaves = 0;
+    const wake = event => {
+      box.classList.remove("unwatched");
+      if (event?.pointerType !== "touch") box.classList.add("handled"); // the band's name, the way home, stands there as long as a hand is at the mouse
+      clearTimeout(leaves);
+      leaves = setTimeout(() => { box.classList.remove("handled"); if (night.full.on() && !open()) box.classList.add("unwatched"); }, 3000);
+    };
+    for (const type of ["pointermove", "pointerdown", "keydown", "fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, wake, { signal, passive: true });
+    // Once in a visit, some seconds after the painted sign has gone, Guardrail's own hand points to it. A press on the hand is a press on the button.
+    const ONCE = "stay-close-pointed";
+    const pointed = change => { try { if (change) sessionStorage.setItem(ONCE, "1"); return sessionStorage.getItem(ONCE) === "1"; } catch { return Boolean(change); } };
+    let seen_ = 0;
+    const looks = setInterval(() => {
+      if (pointed()) { clearInterval(looks); return; }
+      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .consent:not([hidden]) button:not([hidden])")?.offsetParent;
+      seen_ = free ? seen_ + 1 : 0;
+      if (seen_ < 8) return; // four seconds
+      pointed(true);
+      clearInterval(looks);
+      const hand = document.createElement("button");
+      Object.assign(hand, { type: "button", className: "wt-point", tabIndex: -1, innerHTML: '<span><img alt="" width="420" height="401"></span>' });
+      hand.setAttribute("aria-hidden", "true");
+      const picture = $("img", hand);
+      picture.src = night.asset("/assets/choose/point.webp");
+      picture.decode().then(() => {
+        box.append(hand);
+        void hand.offsetWidth;
+        hand.classList.add("on");
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const beat = 60000 / 129;
+        const taps = still ? null : hand.firstElementChild.animate([{ transform: "none", easing: "cubic-bezier(.4, 0, 1, .7)" }, { offset: .4, transform: "translate(7px, -7px)", easing: "cubic-bezier(0, .5, .4, 1)" }, { transform: "none" }], { duration: beat, delay: 1500, iterations: 12 });
+        const away = () => { taps?.cancel(); hand.classList.remove("on"); setTimeout(() => hand.remove(), 1200); };
+        const later = setTimeout(away, 1500 + beat * 13);
+        hand.addEventListener("click", () => { clearTimeout(later); away(); whole(); });
+        for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => { clearTimeout(later); away(); }, { signal, once: true });
+      }).catch(() => {});
+    }, 500);
+    signal.addEventListener("abort", () => clearInterval(looks));
 
     // ----- the line of the whole set (seek.js) -----
     const line = window.nightSeek(bar, { signal, at: () => (film.started() ? film.place() : film.moment()), seek: film.seek, moves: seen => { $(".wt-t0").textContent = night.clock(seen); $(".wt-t1").textContent = night.clock(night.data().set.length); } });

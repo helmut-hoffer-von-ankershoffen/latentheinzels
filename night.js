@@ -69,6 +69,7 @@
   const here = () => Number(stop_?.dataset.n ?? document.body.dataset.n ?? 0);
   const kind = () => stop_?.dataset.stop || document.body.dataset.start || "";
   const section = key => $(`main > [data-stop="${key}"]`);
+  const opening = () => calm && kind() === "stay-close" && !filming() && scrollY < innerHeight * .55; // as long as the cover is what one sees
   const filming = () => Boolean($(".stage:not([hidden])"));
   // Chrome on an iPhone keeps the page away from the camera's side by itself and still names that distance: it must not be kept twice (simple.css, .boxed).
   document.documentElement.classList.toggle("boxed", /CriOS|EdgiOS|FxiOS/.test(navigator.userAgent));
@@ -523,6 +524,10 @@
       const [movie, explore] = all(".two a", bar);
       movie.href = address(`play/${n}`);
       explore.href = address(n);
+      // On the start nobody has gone anywhere yet: there the movie is what Play means. From the first night on it is the page.
+      const [now_, other] = opening() ? [movie, explore] : [explore, movie];
+      now_.setAttribute("aria-current", "true");
+      other.removeAttribute("aria-current");
     }
     const away = $(".nb-away", bar);
     away.hidden = !(on && here() !== night.tracks[i].n && !filming());
@@ -1084,6 +1089,7 @@
       if (on || play === "now") jump(String(night.tracks[indexAt(place())].n));
       return;
     }
+    if (hit(".nb-play, .nb-mini") && opening() && !playing()) { from = null; if (started()) audio.play().catch(() => {}); else start(moment); film(true); return; }
     if (hit(".nb-play")) { if (calm && here() && !started()) { from = null; start(night.tracks[here() - 1].at); } else whole(); return; }
     if (hit(".nb-mini")) { if (started()) press(); else { from = null; start(night.tracks[here() - 1].at); } return; }
     button = hit(".love");
@@ -1390,12 +1396,19 @@
       if (a.closest(".two, .ways") && !playing()) { from = null; if (started()) audio.play().catch(() => {}); else start(moment); }
       return;
     }
-    // The two ways of the start both begin with the music, or go on where it was.
-    if (a.closest(".ways")) {
+    // The two ways of the start both begin with the music, or go on where it was. The nights begin right below: the page only moves down a little, to its first words.
+    if (a.closest(".ways") || (a.closest(".two") && opening())) {
       from = null;
       if (!started()) start(place()); else if (!playing()) audio.play().catch(() => {});
       store.set(WAY, "page");
-      jump(String(night.tracks[indexAt(place())].n));
+      byHand = performance.now();
+      const words_ = $(".t00 .cv-text");
+      if (words_) {
+        words_.scrollIntoView({ behavior: still.matches ? "instant" : "smooth", block: "start" });
+        // A browser that does not glide (or was stopped by the bar's change of height) goes there at once.
+        const from_ = scrollY;
+        setTimeout(() => { if (Math.abs(scrollY - from_) < 8) words_.scrollIntoView({ behavior: "instant", block: "start" }); }, 350);
+      } else jump(goal.key);
       return;
     }
     jump(goal.key, { part: goal.part });

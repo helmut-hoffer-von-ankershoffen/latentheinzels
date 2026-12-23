@@ -477,7 +477,7 @@
       const left = Math.floor(free.left + (free.right - free.left - w) * x);
       const top = Math.floor(free.top + (free.bottom - free.top - h) * y);
       return { i, x, y, left, top, right: left + w, bottom: top + h };
-    }).filter(each => !meets(each, middle) && allowed(each, never) && !things.some(thing => meets(largest(each), thing, 4)));
+    }).filter(each => !(each.x === 1 && each.y === 0 && $(".stage:not([hidden]) .wt-big:not([hidden])")) && !meets(each, middle) && allowed(each, never) && !things.some(thing => meets(largest(each), thing, 4)));
     const noise = each => (seen_ ? unrest(seen_, each, r) : 0) + (each.i === 8 ? 6 : 0) + (each.i === before ? 1000 : 0) + (column && each.left < column.right && each.right > column.left ? 30 : 0) + Math.random();
     return spots.map(each => ({ ...each, noise: noise(each) })).sort((a, b) => a.noise - b.noise);
   }

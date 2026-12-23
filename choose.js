@@ -133,7 +133,7 @@
       if (!side || !film || !ways.contains(event.target)) return;
       chosen = true;
       try { sessionStorage.setItem(KEY, "1"); } catch { /* as above */ }
-      if (still.matches) { again(); return; } // no waiting time: the way opens as ever
+      if (still.matches || side === "red") { again(); return; } // no waiting time: the nights begin right below, the page moves there at once (night.js)
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!film.started()) film.start(film.place()); else if (!film.playing()) window.night.play();

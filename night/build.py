@@ -830,15 +830,15 @@ class Night:
         if not about.get("name"):
             return ""
         w, own = self.ui[lang], "" if lang == "en" else ' lang="en"'
-        name, number = about["name"], w["short_no"].format(n=about["n"]) if about.get("n") else ""
-        kicker = f'<span{own}>{esc(name)}</span>' + (f' <i>· {number}</i>' if number else "")
+        name = about["name"]  # without a number: Hard Felt counts its Shorts by itself
+        kicker = f'<span{own}>{esc(name)}</span>'
         words = "".join(f"<p>{esc(x)}</p>" for x in about["words"])
         sources = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener noreferrer">{esc(x)}</a></li>' for x, u in about["sources"])
         folder = "" if lang == "en" else f"{lang}/"
         there = folder in about.get("page", [])
         out = lambda path, text: f'<a href="{HARD_FELT}/{folder}shorts/{path}" target="_blank" rel="noopener">{text}</a>'  # noqa: E731
         more = (out(about["series"] + "/", w["short_items"].format(name=esc(name))) + "<br>" if there else "") + out("", w["short_all"])
-        return (f'<template><p class="short-kicker">{kicker}</p><h2{own}>{esc(about["title"] or name + (f", No. {about["n"]}" if about.get("n") else ""))}</h2>'
+        return (f'<template><p class="short-kicker">{kicker}</p><h2{own}>{esc(about["title"] or name)}</h2>'
                 + (f'<h3>{w["short_words"]}</h3><div{own}>{words}</div>' if words else "") + (f'<p class="note"{own}>{esc(about["caption"])}</p>' if about["caption"] else "")
                 + f'<p class="note"{own}>AI-made. Written at night, while you slept.</p>' + (f'<p class="note">{w["short_door"]}</p>' if about.get("door") else "")
                 + (f'<h3>{w["short_sources"]}</h3><ol{own}>{sources}</ol>' if sources else "") + f'<p class="go">{more}</p></template>')
@@ -1535,7 +1535,7 @@ class Simple(Night):
 <div class="wt-bar"><span class="wt-t0" aria-hidden="true"></span>{self.seek(lang)}<span class="wt-t1" aria-hidden="true"></span></div>
 <div class="wt-drawer" id="wt-drawer" inert><div class="wt-1"><p><b lang="en"></b><span></span></p>{sign("wt-back", w["prev_track"], '<path d="M18 6v12l-9-6zM6 6v12"/>')}</button>{sign("wt-play", w["pause"], '<path class="go" d="M8 5v14l11-7z"/><path class="rest" d="M8 5v14M16 5v14"/>')}</button>{sign("wt-on", w["next_track"], '<path d="M6 6v12l9-6zM18 6v12"/>')}</button></div>
 <div class="wt-2">{sign("wt-love", w["love"], '<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/>', ' aria-pressed="false"')}<span class="short-count"></span></button>{sign("wt-share", w["share"], '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>')}</button>{sign("wt-photo", w["photo"], '<path d="M4 8h3l1.7-2.5h6.6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.2" r="3.6"/>', " data-photo")}</button>{sign("wt-info", w["info"], '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>', ' aria-expanded="false" aria-controls="wt-sheet"')}</button>{sign("wt-full", w["full_go"], '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', " hidden")}</button>{self.two(lang, 1, film=True)}</div></div></div>
-<button class="wt-sign" type="button" aria-label="{w["show_ctl"]}" aria-expanded="false" aria-controls="wt-drawer"><span class="wt-word" aria-hidden="true">{w["menu"]}</span><span class="wt-disc"><img src="/assets/night/lock-1.jpg" width="40" height="40" alt=""><i class="wt-ring"></i></span><svg class="wt-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><svg class="wt-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<a class="wt-home" href="{self.base(lang)}" translate="no">Latent Heinzels</a>{self.full(lang, "wt-big")}<button class="wt-sign" type="button" aria-label="{w["show_ctl"]}" aria-expanded="false" aria-controls="wt-drawer"><span class="wt-word" aria-hidden="true">{w["menu"]}</span><span class="wt-disc"><img src="/assets/night/lock-1.jpg" width="40" height="40" alt=""><i class="wt-ring"></i></span><svg class="wt-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><svg class="wt-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <section class="wt-sheet" id="wt-sheet" role="dialog" aria-label="{w["info"]}" hidden><div class="wt-top"><p><b lang="en"></b><span></span></p><button class="short-btn wt-close" type="button" aria-label="{w["close"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button class="wt-now" type="button" hidden></button>
 <div class="wt-body" tabindex="-1"></div><template><details class="row wt-story"><summary>{w["story"]}</summary><div></div></details><details class="row wt-essay"><summary>{w["bets_essay"]}</summary><div class="body"></div></details><details class="row wt-shorts"><summary>Shorts</summary><div class="clips"><ul></ul></div></details></template></section>
 </section>
