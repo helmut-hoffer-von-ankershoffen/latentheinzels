@@ -341,8 +341,9 @@
       paper.width = Math.round(innerWidth * scale);
       paper.height = Math.round(innerHeight * scale);
       const { data, figures, photo, clips, swing } = ready_;
+      const tall_ = innerHeight > innerWidth;
       const cover = (pen, q, W, H) => { if (swing.paused) swing.play().catch(() => {}); if (swing.readyState < 2) { pen.fillStyle = "#000"; pen.fillRect(0, 0, W, H); return; } const k = Math.max(W / swing.videoWidth, H / swing.videoHeight); pen.drawImage(swing, (W - swing.videoWidth * k) / 2, (H - swing.videoHeight * k) / 2, swing.videoWidth * k, swing.videoHeight * k); };
-      const roll = window.nightRoll(paper, { items: data.items, figures, photo, last: cover, clips: clips.map(({ video, line, seconds, shape }) => ({ line, seconds, shape, picture: () => { if (video.paused && !video.ended) video.play().catch(() => {}); return video.readyState >= 2 ? video : null; } })) });
+      const roll = window.nightRoll(paper, { items: data.items, figures, photo, last: cover, low: tall_ ? (innerHeight - ($(".wt-sign", box)?.getBoundingClientRect().top || innerHeight) + 8) * scale : 0, clips: clips.map(({ video, line, seconds, shape, sound }) => ({ line, seconds, shape, sound, picture: q => { video.loop = tall_; if (q >= 0 && video.paused && !video.ended) video.play().catch(() => {}); return video.readyState >= 2 ? video : null; } })) });
       return { roll, part };
     }
     async function credits(on) {
@@ -396,6 +397,7 @@
         const t = Math.max(0, (show_.sound ? show_.sound.currentTime : performance.now() / 1000) - show_.from);
         if (t >= show_.roll.length) { over(); return; }
         for (const event of show_.roll.events) if (event.clip !== undefined && event.start - t < 5 && event.start > t) { const { video } = ready_.clips[event.clip]; if (video.preload === "none") { video.preload = "auto"; video.load(); } }
+        for (const event of show_.roll.events) if (event.clip !== undefined && t > event.start + event.seconds + .2 && !ready_.clips[event.clip].video.paused) ready_.clips[event.clip].video.pause();
         if (show_.roll.off - t < 6 && ready_.swing.preload === "none") { ready_.swing.preload = "auto"; ready_.swing.load(); }
         show_.roll.draw(t);
         if (t > show_.roll.stop) $(".we-skip", end).hidden = true; // ten seconds are left, and somebody sweeps there
@@ -409,7 +411,7 @@
     listen(film.audio, "ended", () => { if (film.on()) credits(true); });
     for (const type of ["play", "seeking"]) listen(film.audio, type, () => { if (!end.hidden || !$(".wt-day").hidden) credits(false); });
     listen(window, "night:film", () => { if (!film.on() && !end.hidden) credits(false); }); // somebody has left the movie
-    window.nightCredits = { start: () => credits(true), at: t => { if (show_ && !show_.sound) show_.from = performance.now() / 1000 - t; }, state: () => show_ && { t: (show_.sound ? show_.sound.currentTime : performance.now() / 1000) - show_.from, sound: Boolean(show_.sound), length: show_.roll.length, off: show_.roll.off } }; // for a test
+    window.nightCredits = { playing: () => (ready_?.clips || []).filter(({ video }) => !video.paused).length, start: () => credits(true), at: t => { if (show_ && !show_.sound) show_.from = performance.now() / 1000 - t; }, state: () => show_ && { t: (show_.sound ? show_.sound.currentTime : performance.now() / 1000) - show_.from, sound: Boolean(show_.sound), length: show_.roll.length, off: show_.roll.off } }; // for a test
     signal.addEventListener("abort", () => credits(false));
     follow();
   });

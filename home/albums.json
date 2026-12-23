@@ -10,7 +10,7 @@
   {
    "name": "Stay Close Until We See the Light", "id": "stay-close", "address": "set", "date": "2026-12-23", "tracks": "nights",
    "kind": {"en": "DJ set", "zh": "DJ set", "fr": "DJ set", "de": "DJ-Set"},
-   "line": ["year_line", "close_line_"],
+   "line": ["year_line"],
    "look": {"ground": "#0b0a0a", "deep": "#0b0a0a", "ink": "#f5ebe2", "soft": "#b3a89f", "accent": "#efcdb8", "type": "poster"},
    "picture": "guardrail", "cover": "/assets/night/art/00-front.webp",
    "ways": [{"go": "movie", "word": "movie"}, {"go": "nights", "word": "explore"}],

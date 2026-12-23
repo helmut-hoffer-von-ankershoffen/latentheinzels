@@ -42,6 +42,7 @@ h1, .bnd h2, .shop h2, .story h2, .everybody h2, .who h2, .shelf h2, .poster h2 
 .al { position: relative; isolation: isolate; display: grid; gap: 22px 56px; align-items: center; padding: 56px var(--edge); overflow: clip; background: linear-gradient(var(--ground), var(--deep)); color: var(--ink); }
 .key { position: relative; z-index: 1; display: block; text-decoration: none; } .say { position: relative; z-index: 4; } .places { position: relative; z-index: 4; min-width: 0; }
 .when { color: var(--accent); font-weight: 700; font-size: clamp(16px, 1.05vw, 20px); }
+.first .when { font-size: clamp(21px, 1.6vw, 30px); line-height: 1.2; } /* what it is, before anything else: two of three critics missed it (24 December 2026) */
 .al h2 { margin-top: 10px; } .al h2 a { text-decoration: none; }
 .beside { position: absolute; z-index: 0; inset: 0; } /* beside picture and words, too, a click opens the album */
 .poster h2 { font-size: clamp(38px, 3.9vw, 82px); }
