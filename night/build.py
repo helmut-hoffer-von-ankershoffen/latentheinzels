@@ -26,6 +26,7 @@ import charts  # noqa: E402  (python3 -I does not look beside the file)
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))  # python -I leaves it out
 import about  # noqa: E402  the page /about/ of the calm site
+import roll  # noqa: E402  the closing credits
 RELEASED = "2026-12-23"  # as in home/albums.json
 SITE = os.environ.get("NIGHT_SITE", "https://latent-heinzels.com")  # a test page has its own address
 ADDRESSES = json.loads((HERE / "addresses.json").read_text(encoding="utf-8"))
@@ -1308,7 +1309,7 @@ class Simple(Night):
         if re.fullmatch(r"([1-9]|1[0-4])/", a[1]):  # /13/?t=93 is the movie at this second: before anything is drawn, so without defer
             page = page.replace('<meta name="theme-color"', f'<script src="/second.js{self.v.get("second.js", "")}" data-to="{self.base(a[0])}play/{a[1]}"></script>\n<meta name="theme-color"', 1)
         page = page.replace("</head>", f'<link rel="stylesheet" href="/nudge.css{self.v.get("nudge.css", "")}">\n<script src="/nudge.js{self.v.get("nudge.js", "")}" defer></script>\n<link rel="stylesheet" href="/scroll.css{self.v.get("scroll.css", "")}">\n<script src="/scroll.js{self.v.get("scroll.js", "")}" defer></script>\n</head>')  # who points to Play
-        return page.replace("</head>", f'<link rel="stylesheet" href="/{sheet}">\n<script src="/seek.js{self.v.get("seek.js", "")}" defer></script>\n<script src="/{script}" defer></script>\n<script src="/{film}" defer></script>\n</head>')
+        return page.replace("</head>", f'<link rel="stylesheet" href="/{sheet}">\n<script src="/seek.js{self.v.get("seek.js", "")}" defer></script>\n<script src="/{script}" defer></script>\n<script src="/{film}" defer></script>\n<script src="/roll.js{self.v.get("roll.js", "")}" defer></script>\n<link rel="stylesheet" href="/last.css{self.v.get("last.css", "")}">\n<script src="/last.js{self.v.get("last.js", "")}" defer></script>\n</head>')
 
     def preview(self, lang, key):
         if key.startswith("play/"):  # the film, from this track on
@@ -1390,6 +1391,9 @@ class Simple(Night):
         pictures = self.pictures()
         if f'const V = "{pictures}"' not in (ROOT / "choose.js").read_text(encoding="utf-8"):
             raise SystemExit(f'the pictures of assets/choose have changed: const V = "{pictures}" in choose.js')
+        last = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/last").iterdir()) if f.suffix in (".webp", ".m4a"))).hexdigest()[:8]
+        if f'const V = "{last}"' not in (ROOT / "last.js").read_text(encoding="utf-8"):
+            raise SystemExit(f'the files of assets/last have changed: const V = "{last}" in last.js')
         for path, page in super().pages():
             yield path, self.asked(path, page)
         if MIDNIGHT:
@@ -1549,19 +1553,21 @@ class Simple(Night):
                 + "<i><u></u></i>" * len(self.tracks) + '<b class="wt-knob"></b><span class="wt-tip" aria-hidden="true"></span></div>')
 
     def credits(self, lang):
-        """The closing credits of the movie, five cards on black (watch.js turns them, simple.css draws them): the title, who did what, the guests of the films that
-        are in, the line, and his photograph as it is. After them the offer for the day."""
-        w, g = self.ui[lang], json.loads((HERE / "guests.json").read_text(encoding="utf-8"))
-        seen = list(dict.fromkeys(who for n in range(1, 15) if self.content(n).get("long") for who in g["tracks"].get(str(n), [])))
-        guests = f'<div class="we-card"><dl><dt>{w["end_guests"]}</dt>' + "".join(f"<dd>{esc(g['names'][who][lang][0].upper() + g['names'][who][lang][1:])}</dd>" for who in seen) + "</dl></div>\n" if seen else ""
-        face = lambda k: f"/assets/night/helmut-end-{k}.webp{FACES.get(f'helmut-end-{k}.webp', '')}"  # noqa: E731
-        return f'''<section class="wt-end" aria-label="{w["end_h"]}" hidden>
-<div class="we-card we-title"><p lang="en"><span>{TITLE.split(" We ")[0]}</span> <span>We {TITLE.split(" We ")[1]}</span></p><p lang="en">Latent Heinzels</p></div>
-<div class="we-card"><dl><dt>{w["end_1"]}</dt><dd>{w["end_1b"]}</dd><dt>{w["end_2"]}</dt><dd>{w["end_2b"]}</dd><dt>{w["end_3"]}</dt><dd>{w["end_3b"]}</dd><dt>{w["end_4"]}</dt><dd>Guardrail</dd></dl></div>
-{guests}<div class="we-card we-line"><p>{w["credit"].rstrip(".。")}</p></div>
-<div class="we-card we-him"><figure><img src="{face("s")}" srcset="{face("s")} 540w, {face("l")} 1080w" sizes="(min-width: 700px) 480px, 62vw" width="1080" height="1440" loading="lazy" alt="Helmut"><figcaption>Helmut</figcaption></figure><p><a href="{self.base(lang)}about/">{w["end_made"]}</a></p></div>
-</section>
+        """The closing credits of the movie: a black window with a picture that roll.js draws and watch.js starts; the lines come in a file of their own (roll-en.json ...)."""
+        w = self.ui[lang]
+        return f'''<section class="wt-end" aria-label="{w["end_h"]}" data-roll="/roll-{lang}.json?v={self.rolled(lang)[1]}" hidden><canvas></canvas><div class="we-list"></div><button class="we-skip" type="button">{w["end_skip"]}</button></section>
 '''
+
+    def rolled(self, lang):
+        """The file for one language: lines, outtakes, sizes of nothing. Without the counted numbers (NIGHT_NUMBERS) there are no credits to roll."""
+        if lang not in self.__dict__.setdefault("rolls", {}):
+            folder, clips = os.environ.get("NIGHT_NUMBERS"), self.media["content"].get("roll", {})
+            authors = [(a["name"], "") for _, a in sorted(self.authors["authors"].items(), key=lambda x: int(x[0]))]
+            lines = roll.items(lang, [(t["title"], self.place(t, lang)) for t in self.tracks], authors, roll.counted(Path(folder))) if folder else []
+            face = f"/assets/night/helmut-end-l.webp{FACES.get('helmut-end-l.webp', '')}"
+            text = json.dumps({"items": lines, "photo": face, "figures": "/assets/night/roll/", "v": clips.get("v", ""), "clips": [{"src": c["file"], "seconds": c["seconds"], "shape": c["shape"], "line": c["line"][lang], **({"sound": c["sound"]} if "sound" in c else {})} for c in clips.get("clips", [])]}, ensure_ascii=False, separators=(",", ":"))
+            self.rolls[lang] = (text, hashlib.sha256(text.encode()).hexdigest()[:8])
+        return self.rolls[lang]
 
     def stage(self, lang):
         """The whole set as a film. Over it only a small round sign and a line as thin as a hair; a press opens a low drawer, and from there the card of the place."""
@@ -1905,7 +1911,7 @@ def write(kind: str, out: Path, media: Path) -> None:
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
-        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", *(("midnight.js", "midnight.css") if MIDNIGHT else ()), "consent.js", "choose.css", "choose.js", *(() if PREVIEW else ("analytics.js",)))
+        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "roll.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", "consent.js", "choose.css", "choose.js", "last.js", "last.css", *(() if PREVIEW else ("analytics.js",)))
     files = tuple(f for f in files if (ROOT / f).exists())
     if kind == "site":  # the only kind there is
         night.v = {f: "?v=" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8] for f in files}
@@ -1917,6 +1923,9 @@ def write(kind: str, out: Path, media: Path) -> None:
                 page = out / where.strip("/") / "index.html"
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text(what, encoding="utf-8")
+        if SIMPLE:
+            for lang in LANGS:
+                (out / f"roll-{lang}.json").write_text(night.rolled(lang)[0], encoding="utf-8")
         (out / "bets.json").write_text(json.dumps(night.bets_data(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         # what a heart may count for: the fourteen places and the short films that are out (the counter reads this list, infra/shorts of heinzel-hard-felt)
         films = [a["key"] for n in range(15) for a in night.content(n).get("about") or [] if a.get("key")]

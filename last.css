@@ -1,0 +1,57 @@
+/* The last picture of the movie (last.js): fourteen doors, the morning, one thing to do. */
+.nl { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: #000; color: #fbeee0; font-family: Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; cursor: pointer; }
+/* the movie's line, sign and corner button rest meanwhile */
+.nl-there :is(.wt-foot, .wt-sign, .wt-big, .wt-home) { opacity: 0 !important; visibility: hidden; transition: opacity .5s; }
+.nl-pic { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nl-side { position: absolute; left: max(5vw, env(safe-area-inset-left) + 20px); width: 47vw; top: 25%; }
+.nl p { margin: 0; }
+.nl-say { min-height: 1.25em; font: 600 clamp(19px, min(2.05vw, 3.9vh), 40px)/1.25 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; text-wrap: balance; opacity: 0; transition: opacity .45s; }
+.nl-line .nl-say { opacity: 1; } .nl-line .nl-say.nl-turn { opacity: 0; }
+.nl :is(a, button) { color: inherit; font: inherit; cursor: pointer; } .nl button { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; }
+/* the button: as wide as its column, two lines like the cover; it lands on the beat, and the light makes it bright */
+.nl .nl-go { container-type: inline-size; display: block; width: 100%; margin: clamp(12px, 2.6vh, 28px) 0 0; background: #ff7a3c; color: #0b0a0a; text-decoration: none; opacity: 0; transform: scale(1.09); transform-origin: 50% 60%; pointer-events: none; transition: opacity .08s, transform .22s cubic-bezier(.2, 1.5, .4, 1), background-color .6s, box-shadow .6s; }
+.nl .nl-go { color: #0b0a0a; }
+.nl-light .nl-go { pointer-events: auto; opacity: 1; transform: none; box-shadow: 0 0 9vw rgb(255 150 80 / .22); } /* it comes with the light, in the colour of the first door */
+.nl-go b { display: block; padding: .13em .16em 0; font: 900 min(calc(100cqi / var(--n) / .468), 21vh)/.86 var(--cap, Archivo); font-stretch: 62%; letter-spacing: -.012em; word-spacing: .05em; text-transform: uppercase; }
+.nl:lang(de) .nl-go b { padding-top: .24em; line-height: .92; }
+.nl-go b span { display: block; white-space: nowrap; }
+.nl-go small { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: .55em .7em .75em; font: 700 clamp(17px, min(4.1cqi, 3.7vh), 34px)/1.2 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; }
+.nl-go svg { flex: none; width: 2em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 3; transition: transform .25s; }
+.nl :is(.nl-go, .nl-low *):focus-visible { outline: 4px solid #f6e3d0; outline-offset: 4px; }
+@media (hover: hover) { .nl .nl-go:hover { background: #f6e3d0; } .nl-go:hover svg { transform: translateX(8px); } .nl .nl-low :hover { color: #fff; } }
+.nl .nl-go:active { transform: scale(.985); }
+.nl-low { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.4vw, 40px); margin-top: clamp(8px, 1.8vh, 20px) !important; opacity: 0; transition: opacity .8s .9s; }
+.nl-light .nl-low { opacity: 1; }
+.nl .nl-low > * { padding: 10px 0; color: #b9a99c; text-decoration: underline; font-size: clamp(15px, min(1.25vw, 2.5vh), 22px); line-height: 1.3; text-underline-offset: 4px; }
+/* Guardrail's hand, only for whoever took the blue one: he stands beside the door, out of sight */
+.nl-hand { position: absolute; right: -1.5vw; bottom: 26%; width: min(25vw, 40vh); height: auto; transform: scaleX(-1) translateX(-110%); filter: brightness(.55) saturate(.9); transition: transform 1.5s cubic-bezier(.22, .7, .2, 1) .5s, filter 1s; }
+.nl-light .nl-hand { transform: scaleX(-1); filter: brightness(1) sepia(.12); }
+/* Async: along the floor, a little at a time */
+.nl-snail { position: absolute; left: 0; bottom: 2.2%; width: clamp(74px, 12.5vh, 170px); height: auto; transform: translateX(-110%); filter: brightness(.42); transform-origin: 30% 100%; }
+.nl-comes { transform: translateX(min(50vw, 52vw)); filter: brightness(.86); transition: transform 15s linear, filter 11s 4s; animation: nl-crawl 1.86s ease-in-out infinite; }
+.nl-comes.nl-here { animation: none; }
+.nl-here { transform: translateX(min(50vw, 52vw)); filter: brightness(.86); }
+@keyframes nl-crawl { 0%, 100% { scale: 1 1; } 50% { scale: 1.05 .97; } }
+.nl-plain .nl-side { left: 50%; translate: -50% 0; }
+/* through the doors */
+.nl-go-in { position: fixed; z-index: 2147483000; pointer-events: none; }
+.nl-go-in :is(.nl-side, .nl-hand, .nl-snail) { opacity: 0; transition: opacity .22s; }
+.nl-out { opacity: 0; transition: opacity .6s; }
+/* a phone upright: the door above, the button where the thumb is */
+@media (max-aspect-ratio: 1/1) {
+  .nl-side { left: 0; right: 0; top: auto; bottom: 0; width: auto; padding: 0 6vw calc(max(10px, env(safe-area-inset-bottom)) + 1.2vh); }
+  .nl-say { font-size: clamp(17px, 4.7vw, 34px); text-align: center; }
+  .nl-go b { font-size: min(calc(100cqi / var(--n) / .468), 11.5vh); }
+  .nl-go small { font-size: clamp(14px, 4.5cqi, 32px); gap: 8px; } .nl:lang(fr) .nl-go small { font-size: clamp(13px, 4.05cqi, 30px); }
+  .nl-low { justify-content: center; } .nl .nl-low > * { font-size: clamp(15px, 4vw, 24px); }
+  .nl-hand { bottom: 49%; width: 40vw; }
+  .nl-snail { bottom: 39.4%; width: 17vw; } .nl-comes, .nl-here { transform: translateX(8vw); }
+}
+/* a phone sideways */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .nl-side { top: 50%; translate: 0 -50%; width: 50vw; }
+  .nl-say { font-size: 17px; } .nl-go b { font-size: min(calc(100cqi / var(--n) / .468), 23vh); } .nl-go small { font-size: 16px; padding-block: .4em .55em; }
+  .nl-low { margin-top: 4px !important; } .nl .nl-low > * { padding: 7px 0; }
+  .nl-snail { width: 62px; }
+}
+@media (prefers-reduced-motion: reduce) { .nl, .nl * { transition: none !important; animation: none !important; } .nl .nl-go { transform: none; } }

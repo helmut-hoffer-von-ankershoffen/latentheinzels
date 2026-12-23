@@ -132,6 +132,7 @@
       const film = window.night?.film;
       if (!side || !film || !ways.contains(event.target)) return;
       chosen = true;
+      window.nightSide = side; // for the end of the movie (last.js); this page only, never kept
       try { sessionStorage.setItem(KEY, "1"); } catch { /* as above */ }
       if (still.matches || side === "red") { again(); return; } // no waiting time: the nights begin right below, the page moves there at once (night.js)
       event.preventDefault();

@@ -2051,6 +2051,15 @@
   window.night.hearts = () => Object.entries(counts).reduce((sum, [key, k]) => sum + (key.startsWith("night/") ? k : 0), 0); // all hearts of the set
   window.night.heart = (button, n) => heart(button, `night/${n}`, loved().includes(n), say(loved().includes(n) ? "loved" : "love"));
   window.night.land = land;
+  // From the last picture of the movie (last.js) into the first night, whose sign was on the first door: its track from the first beat, inside the press; what it gives
+  // back brings the page there, when the picture is ready for it. Full screen stays.
+  window.night.nights = () => {
+    const [{ n, at, first }] = night.tracks;
+    from = null;
+    start(at + (first || 0));
+    store.set(WAY, "page");
+    return () => { byHand = performance.now(); jump(String(n), { sudden: true }); };
+  };
   window.night.count = counted;
   // For watch.js, the hands of the film.
   window.night.film = { on: filming, leave: () => film(false), go, start, started, press: whole,

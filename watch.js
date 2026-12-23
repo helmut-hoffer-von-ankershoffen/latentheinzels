@@ -280,36 +280,137 @@
     listen(window, "night:counts", hearts);
     for (const type of ["play", "pause", "ended"]) listen(film.audio, type, tick);
     listen(film.audio, "ended", () => { if (film.on() && began && !over) { over = true; night.count("movie_ended", began); } });
-    // The night is over: the closing credits, one card after the other, a tap goes on to the next; then the way into the day. With reduced motion the cards stand
-    // under each other and somebody scrolls them himself.
+    // The night is over: the closing credits (roll.js draws them, a scroll of about two minutes), then the last picture (last.js), without it the way into the day. They are
+    // got ready while the last song runs. The groove under them needs a sound that a press has opened: the first one in the movie does it (an iPhone gives it to nothing
+    // else); where it stays shut they are silent. With reduced motion the lines stand still and somebody scrolls them himself.
     const end = $(".wt-end");
-    const cards = [...end.children];
-    const LONG = card => (card.matches(".we-him") ? 8000 : card.matches(".we-title, .we-line") ? 4800 : 7000);
-    let turns = 0;
-    function card_(i) {
-      clearTimeout(turns);
-      cards.forEach((card, k) => card.classList.toggle("on", k === i));
-      if (i < cards.length) { turns = setTimeout(card_, LONG(cards[i]), i + 1); return; }
+    const paper = $("canvas", end);
+    let ready_ = null; // {data, figures, photo, clips, swing, groove}
+    let show_ = null; // the scroll that runs: {roll, from, source}
+    let paint_ = 0;
+    const opens = () => { if (window.nightRollSound || !film.on()) return; const Sound = window.AudioContext || window.webkitAudioContext; if (Sound) try { window.nightRollSound = new Sound(); window.nightRollSound.resume?.(); } catch { /* silent */ } };
+    for (const type of ["pointerup", "keydown"]) listen(document, type, opens, { capture: true });
+    const film_ = (src, size) => { const video = document.createElement("video"); Object.assign(video, { muted: true, playsInline: true, preload: "none", src }); for (const word of ["muted", "playsinline"]) video.setAttribute(word, ""); video.width = size; return video; };
+    async function prepare() {
+      if (ready_) return;
+      ready_ = { clips: [] };
+      const data = await fetch(end.dataset.roll).then(response => response.json());
+      const picture = src => new Promise(done => { const image = new Image(); image.onload = () => done(image); image.onerror = () => done(null); image.src = src; });
+      window.nightRoll.load.v = data.v ? `?v=${data.v}` : "";
+      const [figures, photo] = await Promise.all([window.nightRoll.load(data.figures), picture(data.photo), ...["900 extra-condensed 40px Archivo", "700 40px Archivo", "600 40px Archivo", "500 40px Archivo"].map(face => document.fonts?.load(face))]);
+      const tall = innerHeight > innerWidth;
+      Object.assign(ready_, { data, figures, photo, clips: data.clips.map(clip => ({ ...clip, video: film_(clip.src, 640) })), swing: film_(`/media/night/roll-a3bc51a4499f/swing-${tall ? "tall" : "wide"}.mp4${window.nightRoll.load.v}`, 1280) });
+      ready_.swing.loop = true;
+      const sound = window.nightRollSound;
+      const hear = (src, keep) => fetch(src).then(response => response.arrayBuffer()).then(bytes => sound.decodeAudioData(bytes, keep, () => {})).catch(() => {});
+      if (sound) {
+        hear(`/media/night/roll-a3bc51a4499f/groove.mp3${window.nightRoll.load.v}`, buffer => { ready_.groove = buffer; });
+        for (const clip of ready_.clips) if (clip.sound) hear(clip.sound, buffer => { clip.cry = buffer; });
+      }
+    }
+    listen(film.audio, "timeupdate", () => { if (film.on() && film.audio.duration - film.audio.currentTime < 45) prepare().catch(() => {}); });
+    // One line under the other, for whoever wants nothing to move.
+    function plain() {
+      const list = $(".we-list", end);
+      if (list.childElementCount || !ready_?.data) return;
+      const line = (css, text, lang) => { if (!text) return; const p = document.createElement("p"); p.className = css; p.textContent = text; if (lang) p.lang = lang; list.append(p); };
+      for (const item of ready_.data.items) {
+        if (item.k === "title") { line("t", item.t.join(" "), "en"); line("b", item.by, "en"); } else if (item.k === "columns") line("a", item.t.join(", "));
+        else if (item.k === "sum") line("a", `${item.b} ${item.a}`);
+        else if (item.k === "last") { const image = document.createElement("img"); Object.assign(image, { src: ready_.data.photo, alt: "" }); list.append(image); line("a", item.a); line("b", item.b); } else if (item.k === "pair") { line("b", item.a); line("a", item.b); } else { line(item.k === "head" || item.k === "night" ? "h" : item.k === "small" ? "s" : "a", [item.a, item.k === "model" && item.n].filter(Boolean).join(" ")); line("b", item.b); }
+      }
+    }
+    const hush = () => { for (const source of show_?.sources || []) try { source.stop(); } catch { /* it has ended */ } };
+    function over() { // the scroll has gone, or somebody has skipped it
+      hush();
+      cancelAnimationFrame(paint_);
+      show_ = null;
+      for (const { video } of ready_?.clips || []) video.pause();
+      ready_?.swing?.pause();
+      paper.hidden = true;
+      $(".we-skip", end).hidden = true;
+      end.classList.remove("flat"); // the standing list goes, too
+      end.scrollTop = 0;
+      if (window.nightLast) { window.nightLast(end); return; }
       end.classList.remove("on");
       $(".wt-day").hidden = false;
-      turns = setTimeout(() => { end.hidden = true; }, still.matches ? 0 : 1200);
+      setTimeout(() => { if (!show_) end.hidden = true; }, still.matches ? 0 : 1200);
     }
-    function credits(on) {
-      clearTimeout(turns);
-      end.hidden = !on;
-      end.classList.toggle("flat", still.matches);
-      end.classList.toggle("on", on);
-      $(".wt-day").hidden = true;
-      if (!on) return;
-      end.scrollTop = 0;
+    function build(part = 0) {
+      const scale = Math.min(2, devicePixelRatio);
+      paper.width = Math.round(innerWidth * scale);
+      paper.height = Math.round(innerHeight * scale);
+      const { data, figures, photo, clips, swing } = ready_;
+      const cover = (pen, q, W, H) => { if (swing.paused) swing.play().catch(() => {}); if (swing.readyState < 2) { pen.fillStyle = "#000"; pen.fillRect(0, 0, W, H); return; } const k = Math.max(W / swing.videoWidth, H / swing.videoHeight); pen.drawImage(swing, (W - swing.videoWidth * k) / 2, (H - swing.videoHeight * k) / 2, swing.videoWidth * k, swing.videoHeight * k); };
+      const roll = window.nightRoll(paper, { items: data.items, figures, photo, last: cover, clips: clips.map(({ video, line, seconds, shape }) => ({ line, seconds, shape, picture: () => { if (video.paused && !video.ended) video.play().catch(() => {}); return video.readyState >= 2 ? video : null; } })) });
+      return { roll, part };
+    }
+    async function credits(on) {
+      if (!on) {
+        hush();
+        cancelAnimationFrame(paint_);
+        show_ = null;
+        end.hidden = true;
+        end.classList.remove("on", "flat");
+        $(".wt-day").hidden = true;
+        return;
+      }
       draw(false);
-      if (!still.matches) { cards.forEach(card => card.classList.remove("on")); turns = setTimeout(card_, 900, 0); }
+      $(".wt-day").hidden = true;
+      end.hidden = false;
+      end.classList.toggle("flat", still.matches);
+      requestAnimationFrame(() => end.classList.add("on"));
+      $(".we-skip", end).hidden = false;
+      paper.hidden = still.matches;
+      await prepare().catch(() => {});
+      for (let i = 0; i < 40 && !ready_?.data; i += 1) await new Promise(done => setTimeout(done, 100));
+      if (end.hidden || show_) return;
+      if (!ready_?.data?.items.length || !window.nightRoll) { over(); return; }
+      if (still.matches) { plain(); end.scrollTop = 0; return; }
+      const { roll } = build();
+      const sound = window.nightRollSound?.state === "running" && ready_.groove ? window.nightRollSound : null;
+      show_ = { roll, sound, from: (sound ? sound.currentTime + .08 : performance.now() / 1000) };
+      if (sound) {
+        const source = sound.createBufferSource();
+        const level = sound.createGain();
+        level.gain.setValueAtTime(0, show_.from);
+        level.gain.linearRampToValueAtTime(film.audio.muted ? 0 : film.audio.volume, show_.from + 1.2);
+        Object.assign(source, { buffer: ready_.groove, loop: true, loopEnd: 64 * 240 / 129 });
+        source.connect(level).connect(sound.destination);
+        source.start(show_.from);
+        source.stop(show_.from + roll.off);
+        show_.sources = [source];
+        for (const event of roll.events) { // the one outtake with a sound of its own, softly
+          const cry = event.clip !== undefined && ready_.clips[event.clip].cry;
+          if (!cry) continue;
+          const [voice, soft] = [sound.createBufferSource(), sound.createGain()];
+          soft.gain.value = film.audio.muted ? 0 : film.audio.volume * .4;
+          voice.buffer = cry;
+          voice.connect(soft).connect(sound.destination);
+          voice.start(show_.from + event.start);
+          show_.sources.push(voice);
+        }
+      }
+      const paint = () => {
+        if (!show_) return;
+        const t = Math.max(0, (show_.sound ? show_.sound.currentTime : performance.now() / 1000) - show_.from);
+        if (t >= show_.roll.length) { over(); return; }
+        for (const event of show_.roll.events) if (event.clip !== undefined && event.start - t < 5 && event.start > t) { const { video } = ready_.clips[event.clip]; if (video.preload === "none") { video.preload = "auto"; video.load(); } }
+        if (show_.roll.off - t < 6 && ready_.swing.preload === "none") { ready_.swing.preload = "auto"; ready_.swing.load(); }
+        show_.roll.draw(t);
+        if (t > show_.roll.stop) $(".we-skip", end).hidden = true; // ten seconds are left, and somebody sweeps there
+        paint_ = requestAnimationFrame(paint);
+      };
+      paint();
     }
-    listen(end, "click", event => { if (event.target.closest("a") || still.matches) return; card_(cards.findIndex(card => card.matches(".on")) + 1); });
-    listen(end, "scroll", () => { if (still.matches && !end.hidden) $(".wt-day").hidden = end.scrollTop + end.clientHeight < end.scrollHeight - 60; }, { passive: true }); // under the last card
+    // A phone that is turned: the same share of the way.
+    listen(window, "resize", () => { if (!show_) return; const now_ = show_.sound ? show_.sound.currentTime : performance.now() / 1000; const share = (now_ - show_.from) / show_.roll.off; const { roll } = build(); show_.roll = roll; if (!show_.sound) show_.from = now_ - share * roll.off; });
+    listen($(".we-skip", end), "click", over);
     listen(film.audio, "ended", () => { if (film.on()) credits(true); });
     for (const type of ["play", "seeking"]) listen(film.audio, type, () => { if (!end.hidden || !$(".wt-day").hidden) credits(false); });
-    signal.addEventListener("abort", () => clearTimeout(turns));
+    listen(window, "night:film", () => { if (!film.on() && !end.hidden) credits(false); }); // somebody has left the movie
+    window.nightCredits = { start: () => credits(true), at: t => { if (show_ && !show_.sound) show_.from = performance.now() / 1000 - t; }, state: () => show_ && { t: (show_.sound ? show_.sound.currentTime : performance.now() / 1000) - show_.from, sound: Boolean(show_.sound), length: show_.roll.length, off: show_.roll.off } }; // for a test
+    signal.addEventListener("abort", () => credits(false));
     follow();
   });
 })();
