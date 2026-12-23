@@ -1,0 +1,29 @@
+{
+ "note": "The guests of the Heinzel Universe in the long films, for the closing credits of the movie: who is seen in which track, in the order of the film (films-new/NN/notes.md). The build names only those whose film is in.",
+ "names": {
+  "async": {"en": "Async the snail", "de": "Async, die Schnecke", "fr": "Async, l’escargot", "zh": "蜗牛 Async"},
+  "whale": {"en": "the Whale", "de": "der Wal", "fr": "la Baleine", "zh": "鲸鱼"},
+  "crab": {"en": "the Crab", "de": "die Krabbe", "fr": "le Crabe", "zh": "螃蟹"},
+  "round-crabs": {"en": "the Round Crabs", "de": "die runden Krabben", "fr": "les Crabes ronds", "zh": "圆螃蟹"},
+  "technoking": {"en": "the Technoking", "de": "der Technoking", "fr": "le Technoking", "zh": "Technoking"},
+  "leather-jacket": {"en": "the Leather Jacket", "de": "die Lederjacke", "fr": "le Blouson de cuir", "zh": "皮夹克"},
+  "cat": {"en": "the Cat in a Box", "de": "die Katze in der Kiste", "fr": "le Chat dans la boîte", "zh": "盒子里的猫"},
+  "rocket": {"en": "the Rocket", "de": "die Rakete", "fr": "la Fusée", "zh": "火箭"},
+  "parrot": {"en": "the Parrot", "de": "der Papagei", "fr": "le Perroquet", "zh": "鹦鹉"},
+  "number-25": {"en": "Somebody from number 25", "de": "Jemand mit der 25", "fr": "Quelqu’un du numéro 25", "zh": "25 号来的某人"},
+  "bust": {"en": "the Bust", "de": "die Büste", "fr": "le Buste", "zh": "半身像"}
+ },
+ "tracks": {
+  "1": ["async", "whale", "crab"],
+  "2": ["crab", "async", "technoking", "whale"],
+  "3": ["crab", "async", "whale"],
+  "4": ["whale", "number-25"],
+  "5": ["async"],
+  "9": ["whale", "async", "cat"],
+  "10": ["technoking", "crab", "async", "whale"],
+  "11": ["parrot", "cat", "whale"],
+  "12": ["async", "cat", "whale", "crab", "number-25"],
+  "13": ["crab", "whale", "cat", "rocket", "number-25"],
+  "14": ["crab", "async", "technoking", "round-crabs", "rocket", "whale", "number-25"]
+ }
+}

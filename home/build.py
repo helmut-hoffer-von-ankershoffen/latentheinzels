@@ -16,7 +16,6 @@ import json
 import os
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,10 +30,6 @@ ORDER = ("en", "zh", "fr", "de")
 VERIFY = '<meta name="google-site-verification" content="Z-TWp9RoM1yikdGE8LuN8B3k8p0YO4BKSMAORk6xDyg">\n'
 CHANNELS = (("SoundCloud", "https://soundcloud.com/latentheinzels"), ("YouTube Music", "https://music.youtube.com/@latentheinzels"),
             ("YouTube", "https://www.youtube.com/@latentheinzels"), ("Instagram", "https://www.instagram.com/latent_heinzels_ai/"))
-CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; "
-       "base-uri 'none'; form-action 'none'; manifest-src 'self'")
-MONTHS = {"en": "January February March April May June July August September October November December", "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
-          "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"}
 # what a slim piece of each night's picture shows best, from the left edge (0) to the right (100)
 EYE = {1: 0, 2: 35, 3: 33, 4: 25, 5: 100, 6: 11, 7: 80, 8: 94, 9: 52, 10: 50, 11: 89, 12: 52, 13: 77, 14: 60}
 
@@ -44,16 +39,18 @@ spec.loader.exec_module(nb)
 esc = nb.esc
 WORDS, CAST, FILMS = (json.loads((HERE / f).read_text(encoding="utf-8")) for f in ("words.json", "cast.json", "films.json"))
 ALBUMS = TABLE["albums"]
+
+
+def policy():
+    """The security policy of the set's pages, to the letter: front.js puts the movie into the front page without leaving it, and the policy of the first
+    page stays in force. It names Google because the set's pages ask about Analytics; these pages load nothing of it."""
+    page = f'<meta http-equiv="Content-Security-Policy" content="{nb.CSP}">'
+    for a, b in {}.items() if nb.PREVIEW else nb.GOOGLE.items():
+        page = page.replace(a, b, 1)
+    return page
 for mine, its in (("set", "stay-close/"), ("night", "8/"), ("movie", "play/"), ("essay", "2027/"), ("bets", "bets/"), ("making", "about/"), ("press", "press/")):
     if "/" + path(mine, n=8) != nb.real("/" + its):
         raise SystemExit(f'home/albums.json says /{path(mine, n=8)}, the set says {nb.real("/" + its)} (night/addresses.json)')
-
-
-def day(iso, lang):
-    d = date.fromisoformat(iso)
-    if lang == "zh":
-        return f"{d.year}年{d.month}月{d.day}日"
-    return f"{d.day}{'.' if lang == 'de' else ''} {MONTHS[lang].split()[d.month - 1]} {d.year}"
 
 
 def mark(name, folder=ROOT):
@@ -88,7 +85,7 @@ class Pages:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+{policy()}
 {'<meta name="robots" content="noindex, nofollow">' + chr(10) if nb.PREVIEW else ""}<meta name="referrer" content="strict-origin-when-cross-origin">
 {VERIFY if key == "home" and lang == "en" else ""}<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0a0a">
@@ -136,7 +133,8 @@ class Pages:
 '''
 
     def page(self, lang, key, title, line, card, graph, css, main):
-        text = "".join([self.head(lang, key, title, line, card, graph), f'<body class="{css}">\n<a class="skip" href="#main">{WORDS[lang]["skip"]}</a>\n', self.top(lang, key), f'<main id="main">\n{main}</main>\n', self.foot(lang), "</body>\n</html>\n"])
+        sound = "" if key != "home" else f' data-set="{esc(self.night.media["src"])}" data-light="{esc(self.night.media["light"])}"'
+        text = "".join([self.head(lang, key, title, line, card, graph), f'<body class="{css}"{sound}>\n<a class="skip" href="#main">{WORDS[lang]["skip"]}</a>\n', self.top(lang, key), f'<main id="main">\n{main}</main>\n', self.foot(lang), "</body>\n</html>\n"])
         return nb.aside(text)
 
     # ----- the template of an album -----
@@ -163,7 +161,7 @@ class Pages:
         """The slim strip: the nights with their films, or the cities."""
         w = WORDS[lang]
         if album.get("places") == "nights":
-            rows = [(at(lang, "night", n=t["n"]), f'night-{t["n"]:02}.webp', self.night.place(t, lang), t["title"], f' data-film="/media/home/night-{t["n"]:02}.mp4?v={FILMS[f"night-{t["n"]:02}.mp4"]}"', f' class="e{t["n"]}{" on" if t["n"] == 8 else ""}"') for t in self.night.tracks]
+            rows = [(at(lang, "movie") + f'{t["n"]}/', f'night-{t["n"]:02}.webp', self.night.place(t, lang), t["title"], f' data-film="/media/home/night-{t["n"]:02}.mp4?v={FILMS[f"night-{t["n"]:02}.mp4"]}"{self.movie(t["n"])}', f' class="e{t["n"]}{" on" if t["n"] == 8 else ""}"') for t in self.night.tracks]
         elif album.get("places") == "cities":
             names = {"berlin": "柏林", "paris": "巴黎", "san-francisco": "旧金山", "shenzhen": "深圳"}
             rows = [(at(lang, "city", city=c), f"city-{c}.webp", names[c] if lang == "zh" else c.replace("-", " ").title(), "", "", "") for c in names]
@@ -172,13 +170,34 @@ class Pages:
         cells = "".join(f'<li{css}><a href="{to}"{film}><span class="pic">{img(pic)}</span><b>{esc(name)}</b>{f"<small lang={chr(34)}en{chr(34)}>{nb.kept(title)}</small>" if title else ""}</a></li>' for to, pic, name, title, film, css in rows)
         return f'<div class="places"><h3>{w[album["places_word"]].format(n=len(rows))}</h3><ol class="strip {album["places"]}">{cells}</ol></div>\n'
 
-    def play(self, album, lang):
-        w, p = WORDS[lang], album.get("play")
-        if not p:
-            return ""
-        minutes = self.night.minutes(0) if p.get("sound") == "set" else p["minutes"]
-        what = f'data-sound="{esc(self.night.media["src"])}"' if p.get("sound") == "set" else f'data-loud="{esc(p["film"])}"'
-        return (f'<button class="play" type="button" {what} data-pause="{w["pause"]}" aria-pressed="false" hidden><i aria-hidden="true"></i><span><b>{w[album["play_word"]]}</b><small>{w["minutes"].format(m=minutes)}</small></span></button>')
+    def movie(self, n=0):
+        """What front.js needs to begin the movie inside the press: the second of the set, and that this link is one."""
+        return f' data-movie="{self.night.media["marks"][n - 1] if n else 0:g}"'
+
+    def ways(self, album, lang):
+        """The two buttons, in the words and the look of the set's own start page."""
+        w, out = WORDS[lang], ""
+        here = at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
+        for way in album.get("ways", [{"go": "album", "word": "open"}]):
+            word, more = w[way["word"]]
+            text = f'<b>{esc(word)}</b><small>{esc(more.format(m=self.night.minutes(0)))}</small>'
+            if way["go"] == "film":
+                out += f'<button class="way play" type="button" data-loud="{esc(album["play"]["film"])}" data-pause="{w["pause"]}" aria-pressed="false" hidden>{text}</button>'
+            else:
+                to, more_ = {"movie": (at(lang, "movie"), self.movie()), "nights": (at(lang, "night", n=1), ""), "album": (here, "")}[way["go"]]
+                out += f'<a class="way" href="{to}"{more_}>{text}</a>'
+        return f'<div class="ways">{out}</div>'
+
+    def newest(self, lang):
+        """On the band's page: the newest album and where it is out."""
+        a = next((a for a in self.albums if any(a.get("out", {}).values())), None)
+        return self.out_now(a, lang).replace('<p class="out">', f'<p class="out"><a href="{at(lang, a["address"])}" lang="en">{esc(a["name"])}</a><br>').strip() if a else ""
+
+    def out_now(self, album, lang):
+        """Where the album is out; a channel without an address is not named (home/albums.json)."""
+        w = WORDS[lang]
+        links = [f'<a href="{esc(u)}">{n}</a>' for n, u in album.get("out", {}).items() if u]
+        return f'<p class="out">{w["out"].format(w["out_and"].join(links))}</p>\n' if links else ""
 
     def album(self, album, lang, k):
         w, to = WORDS[lang], at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
@@ -188,10 +207,11 @@ class Pages:
         film = f' data-film="{quiet}" data-from="{album["play"]["from"]}"' if quiet else ""
         snow = '<canvas class="snow" aria-hidden="true"></canvas>\n' if album.get("moves") == "snow" else ""
         return f'''<section class="al {size} {album["look"]["type"]} has-{kind}" id="{album["id"]}"><a class="beside" href="{to}" tabindex="-1" aria-hidden="true"></a>{snow}<a class="key" href="{to}" tabindex="-1" aria-hidden="true"{film}>{picture}</a>
-<div class="say"><p class="when">{esc(album["kind"][lang])}<span aria-hidden="true"> · </span><time datetime="{album["date"]}">{day(album["date"], lang)}</time></p>
+<div class="say"><p class="when">{esc(album["kind"][lang])}</p>
 <h2 lang="en"><a href="{to}">{nb.kept(album["name"])}</a></h2>
 <p class="line">{self.line(album, lang)}</p>
-<p class="do">{self.play(album, lang)}<a class="open" href="{to}">{w[album["open_word"]]}</a></p></div>
+{self.ways(album, lang)}
+{self.out_now(album, lang)}</div>
 {self.places(album, lang) if k < 3 else ""}</section>
 '''
 
@@ -228,7 +248,7 @@ class Pages:
             words = re.sub(r"<[^>]+>", "", person["caption"])
             pair += (f'<figure>{link}<picture><source type="image/webp" srcset="/assets/about/{face}.webp"><img src="/assets/about/{face}.jpg" width="400" height="400" loading="lazy" decoding="async" alt="{person["alt"]}"></picture></a>'
                      f'<figcaption>{link}{words}</a></figcaption></figure>')
-        main = f'''<section class="four-of-us" id="band"><h1 id="cast-band">{first["title"]}</h1><p class="felt">{w["felt"]}</p><ul class="faces">{four}</ul></section>
+        main = f'''<section class="four-of-us" id="band"><h1 id="cast-band">{first["title"]}</h1><p class="felt">{w["felt"]}</p>{self.newest(lang)}<ul class="faces">{four}</ul></section>
 <section class="story" id="helmi"><h2>{h["title"]}</h2><p class="motto">{h["motto"]}</p><div>{"".join(f"<p>{x}</p>" for x in h["text"])}<p class="hobby">{c["hobby"]}</p></div></section>
 <section class="everybody" id="crew"><h2 id="cast">{c["cast"]}</h2>{groups}</section>
 <section class="who" id="about"><h2>{w["who_h"]}</h2><div class="pair">{pair}</div><div class="said"><p id="saga">{w["tale"]}</p><p>{c["who"]}</p><p class="quiet"><a href="{at(lang, "making")}">{w["making"]}</a></p></div></section>

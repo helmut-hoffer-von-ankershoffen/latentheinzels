@@ -1,5 +1,6 @@
 // A photograph of the moment on the screen: the frame of the film as it was seen, on white paper, with the name of the track.
-// Everything happens in this browser; nothing is sent anywhere until somebody shares the picture himself.
+// Everything happens in this browser; nothing of the picture is sent anywhere until somebody shares it himself. That one was taken, saved or shared is
+// counted, a number for each night (night.js).
 // The hook for the page: a button with data-photo takes a picture of the film it stands in. Where a film or the movie has none, this file puts one there.
 (() => {
   if (window.nightPhoto) return;
@@ -217,12 +218,15 @@
       const blob = await blobOf(canvas, "image/jpeg", .9);
       note({ taken: 1 });
       wait = later_();
+      window.night.count?.("photo_taken", n);
       const url = `${location.origin}${window.night.address(window.night.data().stops[`play/${n}`] ? `play/${n}` : n)}?t=${at}`;
-      show({ canvas, blob, text: said(n), url, name: `${FILE[n]}-${n === 14 ? "breakfast" : "midnight"}-stay-close.jpg`, image: await dataOf(blob) }, go);
+      show({ canvas, blob, n, text: said(n), url, name: `${FILE[n]}-${n === 14 ? "breakfast" : "midnight"}-stay-close.jpg`, image: await dataOf(blob) }, go);
     } catch { go(); } finally { busy = false; }
   }
-  function show({ canvas, blob, text, url, name, image }, go) {
+  function show({ canvas, blob, n, text, url, name, image }, go) {
     const w = words();
+    const told = new Set(); // a photograph counts once for each thing done with it
+    const tell = kind => { if (!told.has(kind)) { told.add(kind); window.night.count?.(kind, n); } };
     const file = new File([blob], name, { type: "image/jpeg" });
     const [x, y, width, height] = canvas.window_.map(value => `${(value * 100).toFixed(3)}%`);
     const button = (css, sign, text) => `<button type="button" class="ph-btn ${css}">${icon(sign)}<span>${text}</span></button>`;
@@ -247,12 +251,15 @@
       if (event.target === box || on(".ph-close")) { box.close(); return; }
       if (on(".ph-share")) {
         // straight from the press: the file has been ready since the print lay there
-        if (navigator.canShare?.({ files: [file] })) navigator.share({ files: [file], title: document.title, text, url }).catch(error => { if (error.name !== "AbortError") panel.hidden = false; });
+        if (navigator.canShare?.({ files: [file] })) navigator.share({ files: [file], title: document.title, text, url }).then(() => tell("photo_shared")).catch(error => { if (error.name !== "AbortError") panel.hidden = false; });
         else panel.hidden = !panel.hidden;
       } else if (on(".ph-copy")) {
-        navigator.clipboard.write([new ClipboardItem({ "image/png": blobOf(canvas, "image/png") })]).then(() => done($(".ph-copy", box)), () => $(".ph-keep", box).click());
-      } else if (on(".ph-link")) navigator.clipboard.writeText(url).then(() => done($(".ph-link", box)), () => prompt(w.link, url));
-      else if (!on(".ph-panel")) panel.hidden = true;
+        navigator.clipboard.write([new ClipboardItem({ "image/png": blobOf(canvas, "image/png") })]).then(() => { tell("photo_saved"); done($(".ph-copy", box)); }, () => $(".ph-keep", box).click());
+      } else if (on(".ph-link")) navigator.clipboard.writeText(url).then(() => { tell("link_copied_photo"); done($(".ph-link", box)); }, () => prompt(w.link, url));
+      else {
+        if (on(".ph-save, .ph-keep")) tell("photo_saved");
+        if (!on(".ph-panel")) panel.hidden = true;
+      }
     });
     box.addEventListener("close", () => { go(); rested = performance.now() / 1000 + rule.rest; setTimeout(() => URL.revokeObjectURL(address), 60000); box.remove(); });
     document.body.append(box);
@@ -365,7 +372,7 @@
   // Something else has the screen: a window, a sheet, a drawer, the movie's controls, the painted sign at the beginning of a track, the one who points to
   // the play button (nudge.js).
   const taken_up = stage => Boolean($("dialog[open], .nudge") || busy || document.hidden
-    || (stage && (!stage.matches(".runs") || stage.matches(".ctl") || $(".named, .dark, .wt-drawer:not([inert]), .wt-sheet:not([hidden]), [data-open]", stage))));
+    || (stage && (!stage.matches(".runs") || stage.matches(".ctl") || $(".named, .dark, .wt-end:not([hidden]), .wt-drawer:not([inert]), .wt-sheet:not([hidden]), [data-open]", stage))));
 
   // The beats since the first one of the track, by the music. Where none plays, by the film: it is cut to the same beat.
   function beats(target_) {

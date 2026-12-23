@@ -1,34 +1,178 @@
 {
- "en": {"title": "Latent Heinzels: small people made of felt", "line": "The albums of Latent Heinzels, the newest first: a DJ set for New Year’s Eve and one winter day in four cities. Free to hear.",
-  "albums": "Albums", "band": "Band", "merch": "Merch", "langs": "Language", "skip": "Skip to the text", "main_nav": "Pages",
-  "play_set": "Play the set", "open_set": "Open the set", "play_film": "Play the film", "open_album": "Open the album", "pause": "Pause", "minutes": "{m} minutes",
-  "nights": "{n} nights, {n} places", "cities": "One day, {n} cities",
+ "en": {
+  "title": "Latent Heinzels: small people made of felt",
+  "line": "The albums of Latent Heinzels, the newest first: a DJ set for New Year’s Eve and one winter day in four cities. Free to hear.",
+  "albums": "Albums",
+  "band": "Band",
+  "merch": "Merch",
+  "langs": "Language",
+  "skip": "Skip to the text",
+  "main_nav": "Pages",
+  "pause": "Pause",
+  "nights": "{n} nights, {n} places, {n} stories",
+  "cities": "One day, {n} cities",
   "tale": "The Heinzels of the old Cologne tale were small helpers who did everybody’s work at night, unseen. This band is named after them.",
-  "meet": "Meet the band", "all_merch": "All merch", "four_alt": "The band in the snow: Helmi in a red hat, Epoch in dark glasses, Backprop with grey braids, Bit with a triangle",
-  "felt": "Small people made of felt.", "band_title": "The band · Latent Heinzels", "band_line": "Four who play and everybody else who turns up. Small people made of felt.", "who_h": "Who makes this", "making": "How Stay Close was made",
-  "merch_title": "Merch · Latent Heinzels", "all_shop": "All band merch in the shop", "of_band": "The band", "foot": "The end of the page"},
- "zh": {"title": "Latent Heinzels：毛毡小精灵乐队", "line": "Latent Heinzels 的全部专辑，最新的排在最前：一套跨年夜的 DJ set，和四座城市里的一个冬日。免费收听。",
-  "albums": "专辑", "band": "乐队", "merch": "周边", "langs": "语言", "skip": "跳到正文", "main_nav": "页面",
-  "play_set": "播放整套", "open_set": "进入这一夜", "play_film": "播放影片", "open_album": "打开专辑", "pause": "暂停", "minutes": "{m}分钟",
-  "nights": "{n}夜，{n}个地方", "cities": "一天，{n}座城市",
+  "meet": "Meet the band",
+  "all_merch": "All merch",
+  "four_alt": "The band in the snow: Helmi in a red hat, Epoch in dark glasses, Backprop with grey braids, Bit with a triangle",
+  "felt": "Small people made of felt.",
+  "band_title": "The band · Latent Heinzels",
+  "band_line": "Four who play and everybody else who turns up. Small people made of felt.",
+  "who_h": "Who makes this",
+  "making": "How Stay Close was made",
+  "merch_title": "Merch · Latent Heinzels",
+  "all_shop": "All band merch in the shop",
+  "of_band": "The band",
+  "foot": "The end of the page",
+  "movie": [
+   "Watch the movie",
+   "13 midnights and a breakfast, {m} minutes"
+  ],
+  "explore": [
+   "Explore the nights",
+   "14 places: stories, essays, shorts"
+  ],
+  "extended": [
+   "Watch the Extended Version",
+   "11 minutes"
+  ],
+  "album": [
+   "Open the album",
+   "37 tracks in four cities"
+  ],
+  "out": "Out now on {}",
+  "out_and": " and "
+ },
+ "zh": {
+  "title": "Latent Heinzels：毛毡小精灵乐队",
+  "line": "Latent Heinzels 的全部专辑，最新的排在最前：一套跨年夜的 DJ set，和四座城市里的一个冬日。免费收听。",
+  "albums": "专辑",
+  "band": "乐队",
+  "merch": "周边",
+  "langs": "语言",
+  "skip": "跳到正文",
+  "main_nav": "页面",
+  "pause": "暂停",
+  "nights": "{n}夜，{n}个地方，{n}个故事",
+  "cities": "一天，{n}座城市",
   "tale": "在科隆的古老传说里，Heinzel 是一群小帮手，每晚悄悄替所有人把活干完，谁也没看见。这支乐队就以他们命名。",
-  "meet": "认识乐队", "all_merch": "全部周边", "four_alt": "雪中的乐队：戴红帽子的 Helmi，戴墨镜的 Epoch，扎灰辫子的 Backprop，拿三角铁的 Bit",
-  "felt": "毛毡做的小精灵。", "band_title": "乐队 · Latent Heinzels", "band_line": "四位演奏者，和所有不请自来的人。毛毡做的小精灵。", "who_h": "这些是谁做的", "making": "Stay Close 是怎么做出来的",
-  "merch_title": "周边 · Latent Heinzels", "all_shop": "到商店查看全部乐队周边", "of_band": "乐队", "foot": "页面结尾"},
- "fr": {"title": "Latent Heinzels : de petits personnages en feutre", "line": "Les albums de Latent Heinzels, le plus récent d’abord : un DJ set pour le réveillon et une journée d’hiver dans quatre villes. Écoute libre.",
-  "albums": "Albums", "band": "Le groupe", "merch": "Boutique", "langs": "Langue", "skip": "Aller au texte", "main_nav": "Pages",
-  "play_set": "Lancer le set", "open_set": "Ouvrir le set", "play_film": "Lancer le film", "open_album": "Ouvrir l’album", "pause": "Pause", "minutes": "{m} minutes",
-  "nights": "{n} nuits, {n} lieux", "cities": "Une journée, {n} villes",
+  "meet": "认识乐队",
+  "all_merch": "全部周边",
+  "four_alt": "雪中的乐队：戴红帽子的 Helmi，戴墨镜的 Epoch，扎灰辫子的 Backprop，拿三角铁的 Bit",
+  "felt": "毛毡做的小精灵。",
+  "band_title": "乐队 · Latent Heinzels",
+  "band_line": "四位演奏者，和所有不请自来的人。毛毡做的小精灵。",
+  "who_h": "这些是谁做的",
+  "making": "Stay Close 是怎么做出来的",
+  "merch_title": "周边 · Latent Heinzels",
+  "all_shop": "到商店查看全部乐队周边",
+  "of_band": "乐队",
+  "foot": "页面结尾",
+  "movie": [
+   "看电影",
+   "十三个午夜和一顿早餐，{m}分钟"
+  ],
+  "explore": [
+   "探索这些夜晚",
+   "14个地方：故事、文章、Shorts"
+  ],
+  "extended": [
+   "观看 Extended Version",
+   "11分钟"
+  ],
+  "album": [
+   "打开专辑",
+   "四座城市，37首曲子"
+  ],
+  "out": "现已上线：{}",
+  "out_and": "、"
+ },
+ "fr": {
+  "title": "Latent Heinzels : de petits personnages en feutre",
+  "line": "Les albums de Latent Heinzels, le plus récent d’abord : un DJ set pour le réveillon et une journée d’hiver dans quatre villes. Écoute libre.",
+  "albums": "Albums",
+  "band": "Le groupe",
+  "merch": "Boutique",
+  "langs": "Langue",
+  "skip": "Aller au texte",
+  "main_nav": "Pages",
+  "pause": "Pause",
+  "nights": "{n} nuits, {n} lieux, {n} histoires",
+  "cities": "Une journée, {n} villes",
   "tale": "Dans un vieux conte de Cologne, les Heinzels étaient de petits êtres serviables qui faisaient la nuit le travail de tout le monde, sans être vus. Ce groupe porte leur nom.",
-  "meet": "Découvrir le groupe", "all_merch": "Toute la boutique", "four_alt": "Le groupe sous la neige : Helmi au bonnet rouge, Epoch aux lunettes noires, Backprop aux tresses grises, Bit et son triangle",
-  "felt": "De petits personnages en feutre.", "band_title": "Le groupe · Latent Heinzels", "band_line": "Quatre qui jouent, et tous ceux qui passent. De petits personnages en feutre.", "who_h": "Qui fait tout ça", "making": "Comment Stay Close a été fait",
-  "merch_title": "Boutique · Latent Heinzels", "all_shop": "Tous les articles du groupe en boutique", "of_band": "Le groupe", "foot": "Fin de la page"},
- "de": {"title": "Latent Heinzels: kleine Leute aus Filz", "line": "Die Alben der Latent Heinzels, das neueste zuerst: ein DJ-Set für Silvester und ein Wintertag in vier Städten. Kostenlos zu hören.",
-  "albums": "Alben", "band": "Band", "merch": "Merch", "langs": "Sprache", "skip": "Zum Text springen", "main_nav": "Seiten",
-  "play_set": "Set abspielen", "open_set": "Zum Set", "play_film": "Film abspielen", "open_album": "Zum Album", "pause": "Pause", "minutes": "{m} Minuten",
-  "nights": "{n} Nächte, {n} Orte", "cities": "Ein Tag, {n} Städte",
+  "meet": "Découvrir le groupe",
+  "all_merch": "Toute la boutique",
+  "four_alt": "Le groupe sous la neige : Helmi au bonnet rouge, Epoch aux lunettes noires, Backprop aux tresses grises, Bit et son triangle",
+  "felt": "De petits personnages en feutre.",
+  "band_title": "Le groupe · Latent Heinzels",
+  "band_line": "Quatre qui jouent, et tous ceux qui passent. De petits personnages en feutre.",
+  "who_h": "Qui fait tout ça",
+  "making": "Comment Stay Close a été fait",
+  "merch_title": "Boutique · Latent Heinzels",
+  "all_shop": "Tous les articles du groupe en boutique",
+  "of_band": "Le groupe",
+  "foot": "Fin de la page",
+  "movie": [
+   "Voir le film",
+   "13 minuits et un petit déjeuner, {m} minutes"
+  ],
+  "explore": [
+   "Explorer les nuits",
+   "14 lieux : histoires, essais, Shorts"
+  ],
+  "extended": [
+   "Voir l’Extended Version",
+   "11 minutes"
+  ],
+  "album": [
+   "Ouvrir l’album",
+   "37 morceaux dans quatre villes"
+  ],
+  "out": "Disponible sur {}",
+  "out_and": " et "
+ },
+ "de": {
+  "title": "Latent Heinzels: kleine Leute aus Filz",
+  "line": "Die Alben der Latent Heinzels, das neueste zuerst: ein DJ-Set für Silvester und ein Wintertag in vier Städten. Kostenlos zu hören.",
+  "albums": "Alben",
+  "band": "Band",
+  "merch": "Merch",
+  "langs": "Sprache",
+  "skip": "Zum Text springen",
+  "main_nav": "Seiten",
+  "pause": "Pause",
+  "nights": "{n} Nächte, {n} Orte, {n} Geschichten",
+  "cities": "Ein Tag, {n} Städte",
   "tale": "Die Heinzelmännchen der alten Kölner Sage waren kleine Helfer, die nachts ungesehen allen die Arbeit abnahmen. Nach ihnen heißt diese Band.",
-  "meet": "Zur Band", "all_merch": "Alle Artikel", "four_alt": "Die Band im Schnee: Helmi mit rotem Hut, Epoch mit dunkler Brille, Backprop mit grauen Zöpfen, Bit mit Triangel",
-  "felt": "Kleine Leute aus Filz.", "band_title": "Die Band · Latent Heinzels", "band_line": "Vier, die spielen, und alle, die sonst auftauchen. Kleine Leute aus Filz.", "who_h": "Wer das macht", "making": "Wie Stay Close entstand",
-  "merch_title": "Merch · Latent Heinzels", "all_shop": "Alle Band-Artikel im Shop", "of_band": "Die Band", "foot": "Ende der Seite"}
+  "meet": "Zur Band",
+  "all_merch": "Alle Artikel",
+  "four_alt": "Die Band im Schnee: Helmi mit rotem Hut, Epoch mit dunkler Brille, Backprop mit grauen Zöpfen, Bit mit Triangel",
+  "felt": "Kleine Leute aus Filz.",
+  "band_title": "Die Band · Latent Heinzels",
+  "band_line": "Vier, die spielen, und alle, die sonst auftauchen. Kleine Leute aus Filz.",
+  "who_h": "Wer das macht",
+  "making": "Wie Stay Close entstand",
+  "merch_title": "Merch · Latent Heinzels",
+  "all_shop": "Alle Band-Artikel im Shop",
+  "of_band": "Die Band",
+  "foot": "Ende der Seite",
+  "movie": [
+   "Den Film ansehen",
+   "13 Mitternächte und ein Frühstück, {m} Minuten"
+  ],
+  "explore": [
+   "Die Nächte erkunden",
+   "14 Orte: Geschichten, Essays, Shorts"
+  ],
+  "extended": [
+   "Extended Version ansehen",
+   "11 Minuten"
+  ],
+  "album": [
+   "Zum Album",
+   "37 Tracks in vier Städten"
+  ],
+  "out": "Jetzt auf {}",
+  "out_and": " und "
+ }
 }

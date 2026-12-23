@@ -1,7 +1,7 @@
 """The night: "Stay Close Until We See the Light" as one long page, in four languages.
 
     python3 -I night/build.py import BOOKLET CONTENT  texts of the booklet, the essays and the links -> night/night.json
-    python3 -I night/build.py site OUT AUDIO          the page at each of its addresses (night/addresses.json), and the short ones that forward (/8/, /play/8/, /stay-close/)
+    python3 -I night/build.py site OUT AUDIO          the page at each of its addresses (night/addresses.json), and the short ones that forward (/8/, /stay-close/8/, /play/8/, /stay-close/)
     python3 -I night/build.py club N OUT TRACK.mp3    one place alone, for the club's own eyes: no way to any other page, no player of the set
 
 Cover, 2027, all tracks with the globe, fourteen places, how it was made, the Fire Goat: one below the other. Every address is that same page, opened at
@@ -1339,6 +1339,7 @@ class Simple(Night):
         path = f"{n}/" if n else f"{page}/"
         tongues = "".join(f'<a href="{self.base(o)}{path}" lang="{self.ui[o]["lang"]}" hreflang="{self.ui[o]["lang"]}" aria-label="{self.ui[o]["lang_name"]}"{here if o == lang else ""}><b>{self.ui[o]["short"]}</b></a>' for o in LANGS)
         return f'''<dialog class="all" aria-label="{w["menu"]}"><div class="all-top"><nav class="m-main" aria-label="{w["menu"]}">{tab("stay-close", w["tab_start"])}<a href="{b}stay-close/#list">{w["tab_all"]}</a>{tab("2027", w["tab_2027"], f' aria-label="{w["tab_2027_say"]}"')}{tab("about", w["tab_about"])}</nav><button class="cross" type="button" aria-label="{w["close"]}">{self.CROSS}</button></div>
+{self.ups(lang)}
 <ol>{rows}</ol>
 <div class="m-more">{self.hands(lang, n, " m-hands", True)}<div class="m-lang" role="group" aria-label="{w["langs"]}">{tongues}</div><button class="turn" type="button" aria-pressed="true"><span>{w["turn_on"]}</span> <b>{w["on"]}</b></button>{self.full(lang, "m-full", True)}</div>
 </dialog>'''
@@ -1365,7 +1366,16 @@ class Simple(Night):
                         "" if beside else self.stage(lang), '<main id="main">\n', *main, "</main>\n", foot, self.view(lang), "" if beside else self.large_globe(lang), self.bar(lang, start, n), "</body>\n</html>\n"])
 
     def top(self, lang):
-        return re.sub(r'<p class="n-draft">.*?</p>\n', "", super().top(lang))  # "only the buttons are translated so far": no longer true
+        top = re.sub(r'<p class="n-draft">.*?</p>\n', "", super().top(lang))  # "only the buttons are translated so far": no longer true
+        # the way back to the band, where its name stands on the front page (the owner, 23 December 2026: "How does one go back to the band page?")
+        return top + f'<a class="up" href="{self.base(lang)}" translate="no">Latent Heinzels</a>\n'
+
+    UP = {"en": ("Albums", "Band", "Merch"), "de": ("Alben", "Band", "Merch"), "fr": ("Albums", "Le groupe", "Boutique"), "zh": ("专辑", "乐队", "周边")}
+
+    def ups(self, lang):
+        """In the phone's menu: the band's own pages, the row under the four of the set."""
+        b, (albums, band, merch) = self.base(lang), self.UP[lang]
+        return f'<nav class="m-up" aria-label="Latent Heinzels"><a class="m-us" href="{b}" translate="no">Latent Heinzels</a><a href="{b}">{albums}</a><a href="{b}band/">{band}</a><a href="{b}merch/">{merch}</a></nav>'
 
     def pages(self):
         pictures = self.pictures()
@@ -1491,13 +1501,28 @@ class Simple(Night):
         return (f'<div class="wt-line{css}" role="slider" tabindex="0" aria-label="{self.ui[lang]["seek"]}" aria-valuemin="0" aria-valuemax="{int(self.media["length"])}" aria-valuenow="0">'
                 + "<i><u></u></i>" * len(self.tracks) + '<b class="wt-knob"></b><span class="wt-tip" aria-hidden="true"></span></div>')
 
+    def credits(self, lang):
+        """The closing credits of the movie, five cards on black (watch.js turns them, simple.css draws them): the title, who did what, the guests of the films that
+        are in, the line, and his photograph as it is. After them the offer for the day."""
+        w, g = self.ui[lang], json.loads((HERE / "guests.json").read_text(encoding="utf-8"))
+        seen = list(dict.fromkeys(who for n in range(1, 15) if self.content(n).get("long") for who in g["tracks"].get(str(n), [])))
+        guests = f'<div class="we-card"><dl><dt>{w["end_guests"]}</dt>' + "".join(f"<dd>{esc(g['names'][who][lang][0].upper() + g['names'][who][lang][1:])}</dd>" for who in seen) + "</dl></div>\n" if seen else ""
+        face = lambda k: f"/assets/night/helmut-end-{k}.webp{FACES.get(f'helmut-end-{k}.webp', '')}"  # noqa: E731
+        return f'''<section class="wt-end" aria-label="{w["end_h"]}" hidden>
+<div class="we-card we-title"><p lang="en"><span>{TITLE.split(" We ")[0]}</span> <span>We {TITLE.split(" We ")[1]}</span></p><p lang="en">Latent Heinzels</p></div>
+<div class="we-card"><dl><dt>{w["end_1"]}</dt><dd>{w["end_1b"]}</dd><dt>{w["end_2"]}</dt><dd>{w["end_2b"]}</dd><dt>{w["end_3"]}</dt><dd>{w["end_3b"]}</dd><dt>{w["end_4"]}</dt><dd>Guardrail</dd></dl></div>
+{guests}<div class="we-card we-line"><p>{w["credit"].rstrip(".。")}</p></div>
+<div class="we-card we-him"><figure><img src="{face("s")}" srcset="{face("s")} 540w, {face("l")} 1080w" sizes="(min-width: 700px) 480px, 62vw" width="1080" height="1440" loading="lazy" alt="Helmut"><figcaption>Helmut</figcaption></figure><p><a href="{self.base(lang)}about/">{w["end_made"]}</a></p></div>
+</section>
+'''
+
     def stage(self, lang):
         """The whole set as a film. Over it only a small round sign and a line as thin as a hair; a press opens a low drawer, and from there the card of the place."""
         w = self.ui[lang]
         sign = lambda css, name, paths, more="": f'<button type="button" class="short-btn {css}" aria-label="{name}"{more}><svg viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'  # noqa: E731
         return f'''<section class="stage watch" aria-label="{w["tab_play"]}" hidden><div class="st-pic"></div><button class="st-tap" type="button" aria-label="{w["show_ctl"]}"></button>
 <div class="st-first"><p class="door" hidden></p><button type="button" data-play="film" aria-pressed="false"><span><b>{w["play_all"]}</b><small class="more"></small></span></button></div>
-<a class="wt-day" href="{self.base(lang)}dreaming-of-electric-snow/" hidden><small>{w["good_morning"]}</small><b>{w["stay_day"]}</b></a>
+{self.credits(lang)}<a class="wt-day" href="{self.base(lang)}dreaming-of-electric-snow/" hidden><small>{w["good_morning"]}</small><b>{w["stay_day"]}</b></a>
 <div class="wt-foot">
 <div class="wt-bar"><span class="wt-t0" aria-hidden="true"></span>{self.seek(lang)}<span class="wt-t1" aria-hidden="true"></span></div>
 <div class="wt-drawer" id="wt-drawer" inert><div class="wt-1"><p><b lang="en"></b><span></span></p>{sign("wt-back", w["prev_track"], '<path d="M18 6v12l-9-6zM6 6v12"/>')}</button>{sign("wt-play", w["pause"], '<path class="go" d="M8 5v14l11-7z"/><path class="rest" d="M8 5v14M16 5v14"/>')}</button>{sign("wt-on", w["next_track"], '<path d="M6 6v12l9-6zM18 6v12"/>')}</button></div>
@@ -1839,7 +1864,8 @@ def write(kind: str, out: Path, media: Path) -> None:
         known()
         for path, text in night.pages():
             ready(path, text)
-            for where, what in ((real(path), placed(chinese(curly(aside(text))))), (path, forward(path))):
+            named = re.sub(r"^(/(?:de/|fr/|zh/)?)(\d+/)$", r"\1stay-close/\2", path)  # /stay-close/8/: the short address we post, with the album in it (/8/ stays for what is out already)
+            for where, what in ((real(path), placed(chinese(curly(aside(text))))), (path, forward(path)), (named, forward(path))):
                 page = out / where.strip("/") / "index.html"
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text(what, encoding="utf-8")

@@ -654,7 +654,7 @@
    "模块合成器",
    "三角铁"
   ],
-  "hobby": "我们中的三个把这个爱好如何失控写了下来：<a href=\"https://hard-felt.com/zh/we-made-an-album/\">到 Hard Felt 上读</a>。",
+  "hobby": "我们当中有三个，把这个爱好怎么一发不可收拾写了下来：<a href=\"https://hard-felt.com/zh/we-made-an-album/\">到 Hard Felt 上读</a>。",
   "cast": "全体角色",
   "groups": [
    {
@@ -702,7 +702,7 @@
    },
    {
     "id": "waiting-room",
-    "title": "候诊室",
+    "title": "等候室",
     "intro": "乐队之前，先有一条队伍：几个 Heinzel 攥着号码牌，坐在柏林的市民办事处里，每人守着一条说话规矩，从不破例。",
     "people": [
      {
@@ -711,7 +711,7 @@
       "role": "拿着号码牌",
       "motto": "",
       "text": [
-       "只用问句说话。手里是 847 号，相信未来还没定下来——这正是好消息。"
+       "只用问句说话。手里是847号，相信未来还没定下来，这正是好消息。"
       ]
      },
      {
@@ -770,7 +770,7 @@
      },
      {
       "id": "waiting-room-cat",
-      "name": "候诊室的猫",
+      "name": "等候室的猫",
       "role": "旁观者",
       "motto": "",
       "text": [
@@ -796,10 +796,10 @@
      {
       "id": "vector",
       "name": "Vector",
-      "role": "班车司机",
+      "role": "摆渡车司机",
       "motto": "这是要往哪儿去，我心里有数。",
       "text": [
-       "隔着后视镜给的建议，比多数董事会围着桌子给的都靠谱。"
+       "从后视镜里给的建议，比多数董事会围着桌子给的都靠谱。"
       ]
      },
      {
@@ -922,7 +922,7 @@
      {
       "id": "guardrail",
       "name": "Guardrail",
-      "role": "门卫",
+      "role": "看门人",
       "motto": "这样不行。进来吧。",
       "text": [
        "拦下的比你想的少，而且每一个都温柔地记着。"
@@ -934,7 +934,7 @@
       "role": "傍晚的那个身影",
       "motto": "",
       "text": [
-       "一身黑，背带加墨镜。用力稍微过了头，还没有座右铭。"
+       "一身黑，皮束带加墨镜。用力稍微过了头，还没有座右铭。"
       ]
      },
      {
@@ -995,7 +995,7 @@
       "role": "蹲在摊位顶上",
       "motto": "",
       "text": [
-       "一只圆滚滚的黑猫。先损你一句，然后它是对的。"
+       "一只圆滚滚的黑猫。先损你一句，偏偏还说对了。"
       ]
      },
      {
@@ -1163,7 +1163,7 @@
    {
     "id": "props",
     "title": "认道具识人",
-    "intro": "戴着 Heinzel 帽子的恶搞嘉宾，每位只凭一件道具认出来，别无其他。",
+    "intro": "戴着 Heinzel 帽子的恶搞嘉宾，每位只凭一件道具就认得出来。",
     "people": [
      {
       "id": "technoking",
@@ -1237,7 +1237,7 @@
     "people": [
      {
       "id": "number-512",
-      "name": "512 号",
+      "name": "512号",
       "role": "在排队",
       "motto": "挺好。我的合同周五到期。",
       "text": [
@@ -1259,7 +1259,7 @@
       "role": "柜台后面",
       "motto": "下一位。",
       "text": [
-       "她在那儿的时间比这栋楼还长。谁的反派都不是：她也在等下班。"
+       "她在那儿的时间比这栋楼还长。她不是坏人：她也在等下班。"
       ]
      },
      {
@@ -1293,7 +1293,7 @@
     "alt": "Helmi，一个毛毡 Heinzel，戴铁锈红尖帽和头戴式耳麦，站在夜晚的雪中"
    }
   ],
-  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/zh/\" rel=\"me author noopener\">Helmut</a> 出点子、出品味、出预算，最后由他决定。Heinzel 们写作、演奏、画画。由人类创造力与 AI 共同创作。"
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/zh/\" rel=\"me author noopener\">Helmut</a> 出点子、出品味、出预算，最后由他决定。Heinzel 们写作、演奏、画画。由人类创造力与AI共同完成。"
  },
  "fr": {
   "plays": [
@@ -1302,7 +1302,7 @@
    "Synthé modulaire",
    "Triangle"
   ],
-  "hobby": "Trois d&#x27;entre nous ont écrit comment le passe-temps a mal tourné : <a href=\"https://hard-felt.com/fr/we-made-an-album/\">à lire sur Hard Felt</a>.",
+  "hobby": "Trois d’entre nous ont écrit comment le passe-temps a mal tourné : <a href=\"https://hard-felt.com/fr/we-made-an-album/\">à lire sur Hard Felt</a>.",
   "cast": "La distribution",
   "groups": [
    {
@@ -1351,7 +1351,7 @@
    {
     "id": "waiting-room",
     "title": "La salle d’attente",
-    "intro": "Avant le groupe, il y avait une file d’attente : des Heinzels, ticket en main, dans un bureau des citoyens à Berlin, chacun avec une règle de parole qu’il n’enfreint jamais.",
+    "intro": "Avant le groupe, il y avait une file d’attente : des Heinzels, ticket en main, dans une mairie de quartier à Berlin, chacun avec une règle de parole qu’il n’enfreint jamais.",
     "people": [
      {
       "id": "pip",
@@ -1393,7 +1393,7 @@
       "id": "horizon",
       "name": "Horizon",
       "role": "seulement au futur",
-      "motto": "Déjà l’an prochain.",
+      "motto": "Dès l’an prochain.",
       "text": [
        "Joue d’un carillon à l’envers."
       ]
@@ -1436,7 +1436,7 @@
       "id": "batch",
       "name": "Batch",
       "role": "au fournil",
-      "motto": "Prêt avant votre réveil.",
+      "motto": "Prêt avant ton réveil.",
       "text": [
        "Perpétue le plus ancien métier de Heinzel, sans attendre de merci."
       ]
@@ -1501,16 +1501,16 @@
       "role": "reine du comptoir",
       "motto": "Vingt minutes. Je l’ai en rayon.",
       "text": [
-       "Trouve n’importe quelle pièce avant que vous ayez fini de la décrire."
+       "Trouve n’importe quelle pièce avant qu’on ait fini de la décrire."
       ]
      },
      {
       "id": "occam",
       "name": "Occam",
       "role": "première d’atelier",
-      "motto": "Dans le doute, coupez.",
+      "motto": "Dans le doute, couper.",
       "text": [
-       "Parle très peu. Votre chapeau a raccourci, et il vous va bien."
+       "Parle très peu. Ton chapeau a raccourci, et il te va bien."
       ]
      },
      {
@@ -1614,7 +1614,7 @@
       "id": "whale",
       "name": "La baleine",
       "role": "en visite",
-      "motto": "Attendez. Je réfléchis.",
+      "motto": "Attends. Je réfléchis.",
       "text": [
        "Pense tout haut, en bulles, très longtemps. Ça vaut souvent la peine d’attendre."
       ]
@@ -1785,7 +1785,7 @@
       "role": "assistants",
       "motto": "",
       "text": [
-       "Petits assistants ronds, bien à eux les Heinzels, à ne pas confondre avec le crabe."
+       "Petits assistants ronds des Heinzels, à ne pas confondre avec le crabe."
       ]
      },
      {
@@ -1881,7 +1881,7 @@
    {
     "id": "humans",
     "title": "Les humains",
-    "intro": "Eux aussi attendent au bureau des citoyens.",
+    "intro": "Eux aussi attendent à la mairie de quartier.",
     "people": [
      {
       "id": "number-512",
@@ -1898,7 +1898,7 @@
       "role": "une chaise vide",
       "motto": "Ici, l’annonce est arrivée avant l’électricité.",
       "text": [
-       "Parfois occupée. Chaque phrase commence par « Ici, » et ne rapporte que ce qu’elle a sous les yeux."
+       "Parfois occupée. Commence chaque phrase par « Ici, » et ne rapporte que ce qu’il a sous les yeux."
       ]
      },
      {
@@ -1907,13 +1907,13 @@
       "role": "derrière le guichet",
       "motto": "Au suivant, s’il vous plaît.",
       "text": [
-       "Elle est là depuis plus longtemps que le bâtiment. La méchante de personne : elle aussi attend la fin de son service."
+       "Elle est là depuis plus longtemps que le bâtiment. Ce n’est la méchante de personne : elle aussi attend la fin de son service."
       ]
      },
      {
       "id": "baroness",
       "name": "La Baroness",
-      "role": "jamais vu",
+      "role": "jamais vue",
       "motto": "",
       "text": [
        "Ne parle jamais du flocon fondu. Tend la main."
@@ -1941,7 +1941,7 @@
     "alt": "Helmi, un Heinzel en feutre au bonnet rouille, casque-micro sur la tête, la nuit sous la neige"
    }
   ],
-  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/fr/\" rel=\"me author noopener\">Helmut</a> apporte les idées, le goût, le budget, et décide. Les Heinzels écrivent, jouent et peignent. Créé avec la créativité humaine et l’IA."
+  "who": "<a href=\"https://helmut.hoffer-von-ankershoffen.me/fr/\" rel=\"me author noopener\">Helmut</a> apporte les idées, le goût, le budget, et décide. Les Heinzels écrivent, jouent et peignent. Fait avec la créativité humaine et l’IA."
  },
  "de": {
   "plays": [

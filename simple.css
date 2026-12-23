@@ -1057,5 +1057,40 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .st-scene .t06 .wt-name p { transition: opacity .6s linear; }
 .st-scene .t06 .wt-name.burnt p { opacity: 0; }
 /* The movie is over: the way into the day. */
-.wt-day { position: absolute; z-index: 4; left: 50%; top: 50%; translate: -50% -50%; max-width: calc(100vw - 32px); padding: 18px 28px; background: #efcdb8; color: #0b0a0a; text-align: center; text-decoration: none; }
+.wt-day { position: absolute; z-index: 4; left: 50%; bottom: calc(clamp(52px, 7vh, 72px) + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: min(calc(100vw - 32px), 420px); padding: 14px 24px 16px; background: #efcdb8; color: #0b0a0a; text-align: center; text-decoration: none; }
 .wt-day small { display: block; font-size: 16px; font-weight: 600; } .wt-day b { font-size: 26px; line-height: 1.15; } .wt-day[hidden] { display: none; }
+
+/* the way back to the band: its name at the top left on wide windows, as on the front page; on a phone a row at the top of the menu; on a night the painted sign has that corner */
+.up { display: none; }
+@media (min-width: 861px) {
+  .up { display: none; }
+  body:is([data-start="stay-close"], [data-start="about"], [data-start="bets"]) .up { display: block; position: absolute; z-index: 5; top: 20px; left: clamp(20px, 3.6vw, 46px); padding: 8px 0; color: #f5ebe2; font: 800 25px/1 Archivo, "Arial Narrow", Arial, sans-serif; font-stretch: 62%; text-transform: uppercase; text-decoration: none; text-shadow: 0 0 12px rgb(0 0 0 / .55); }
+  .up:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  body.watch .up, body[data-start="play"] .up { display: none; }
+}
+.calm .m-up { display: flex; align-items: baseline; gap: 18px; margin: 0; padding: 8px 20px 10px; border-bottom: 1px solid #3a3432; background: #171110; }
+.m-up a { color: inherit; font: 700 16px/1.2 Archivo, Arial, sans-serif; font-stretch: 84%; text-decoration: none; padding: 6px 0; }
+.m-up .m-us { font-weight: 800; font-stretch: 62%; font-size: 18px; text-transform: uppercase; }
+/* the closing credits of the movie (watch.js): one card after the other on black, small lines in gold, names in peach */
+.wt-end { position: absolute; z-index: 3; inset: 0; overflow: hidden; background: #0b0a0a; color: #efcdb8; opacity: 0; transition: opacity 1.2s; }
+.wt-end[hidden] { display: none; }
+.wt-end.on { opacity: 1; }
+.we-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(14px, 2.4vh, 26px); padding: calc(24px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-left)) calc(44px + env(safe-area-inset-bottom)); text-align: center; opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; }
+.we-card.on { opacity: 1; visibility: visible; transition: opacity .9s .5s, visibility 0s .5s; }
+.we-card :is(p, dl, dd, figure) { margin: 0; }
+.we-title p:first-child > span { display: block; text-wrap: balance; }
+.we-title p:first-child { font: 900 clamp(64px, min(13.5vw, 25vh), 230px)/.86 var(--cap); font-stretch: 62%; letter-spacing: -.01em; word-spacing: .06em; text-transform: uppercase; }
+@media (max-aspect-ratio: 1/1) { .we-title p:first-child { max-width: 4.7em; font-size: min(19.5vw, 15vh); } }
+.we-title p + p, .we-line p { color: #d8ab62; font: 600 clamp(20px, 2.4vw, 34px)/1.3 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; text-wrap: balance; }
+.we-line p { max-width: 24ch; font-size: clamp(26px, 3.6vw, 52px); }
+.we-card dt { color: #d8ab62; font: 500 clamp(15px, 1.75vw, 27px)/1.35 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; text-wrap: balance; }
+.we-card dt ~ dt { margin-top: clamp(16px, 2.8vh, 32px); }
+.we-card dd { font: 700 clamp(24px, min(3.5vw, 5.4vh), 54px)/1.22 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; }
+.we-him { gap: 10px; }
+.we-him img { display: block; width: auto; height: min(64vh, 640px); max-width: 78vw; aspect-ratio: 3 / 4; object-fit: cover; }
+.we-him figcaption { margin-top: 14px; font: 700 clamp(22px, 2.2vw, 30px)/1.2 Archivo, "Helvetica Neue", Arial, sans-serif; }
+.we-him a { display: inline-block; padding: 10px; color: #d8ab62; font: 500 clamp(16px, 1.3vw, 20px)/1.3 Archivo, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif; text-underline-offset: 4px; }
+@media (max-height: 520px) { .we-card dt ~ dt { margin-top: 8px; } .we-card dd { font-size: 20px; } .we-him { flex-direction: row; gap: 28px; } .we-him img { height: calc(100vh - 110px); } }
+.wt-end.flat { overflow: auto; transition: none; padding-bottom: 180px; }
+.flat .we-card { position: static; min-height: 0; padding-block: 48px; opacity: 1; visibility: visible; transition: none; }
+@media (max-width: 700px) { .wt-day { bottom: calc(10vh + env(safe-area-inset-bottom)); max-width: 252px; } }

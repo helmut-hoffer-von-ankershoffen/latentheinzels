@@ -2,6 +2,8 @@
 (() => {
   const root = document.documentElement;
   const front = document.body?.classList.contains("home") ?? true;
+  const gone = new AbortController(); // the page's own ears close when the movie takes its place
+  const { signal } = gone;
   const lang = (location.pathname.match(/^\/(?:zh|fr|de)\//) || ["/"])[0];
 
   // ----- old addresses: the first home page held everything, and links to its parts are out there -----
@@ -17,12 +19,12 @@
     if (group && !group.open) { group.open = true; who.scrollIntoView({ block: who.matches("h3") ? "start" : "center" }); }
   };
   open();
-  addEventListener("hashchange", open);
+  addEventListener("hashchange", open, { signal });
 
   // The menu of languages closes by a press beside it or by Escape.
   const tongue = document.querySelector(".tongue");
-  addEventListener("click", e => { if (tongue?.open && !tongue.contains(e.target)) tongue.open = false; });
-  addEventListener("keydown", e => { if (e.key === "Escape" && tongue?.open) { tongue.open = false; tongue.querySelector("summary").focus(); } });
+  addEventListener("click", e => { if (tongue?.open && !tongue.contains(e.target)) tongue.open = false; }, { signal });
+  addEventListener("keydown", e => { if (e.key === "Escape" && tongue?.open) { tongue.open = false; tongue.querySelector("summary").focus(); } }, { signal });
 
   const albums = [...document.querySelectorAll(".al")];
   if (!albums.length) return;
@@ -38,7 +40,7 @@
     quiet = null;
     was.classList.remove("runs");
     video.pause();
-    setTimeout(() => { if (quiet?.video !== video) { video.removeAttribute("src"); video.load(); video.remove(); } }, 400); // the picture is back by then
+    video.removeAttribute("src"); video.load(); video.remove();
   };
   const film = (link, loud = "") => {
     const video = Object.assign(document.createElement("video"), { muted: !loud, playsInline: true, loop: !loud, preload: "auto", disableRemotePlayback: !loud });
@@ -58,7 +60,7 @@
     video.play().catch(() => hush(link)); // no power, no data: the picture is enough
   };
 
-  // ----- with sound, by the button: the set, or an album's film in its picture. One at a time -----
+  // ----- with sound, by the button: an album's film in its picture. One at a time -----
   let sound = null; // { button, media, link }
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const name = (button, on) => {
@@ -75,8 +77,9 @@
       if (media && !media.paused) return media.pause();
       if (sound && sound.button !== button) stop();
       if (!media) {
-        link = button.dataset.loud ? button.closest(".al").querySelector(".key") : null;
-        if (link) { hush(link); media = film(link, button.dataset.loud); } else { media = new Audio(button.dataset.sound); }
+        link = button.closest(".al").querySelector(".key");
+        hush(link);
+        media = film(link, button.dataset.loud);
         media.addEventListener("play", () => name(button, true));
         media.addEventListener("pause", () => { name(button, false); });
         media.addEventListener("timeupdate", () => { small.textContent = media.currentTime ? clock(media.currentTime) : length; });
@@ -86,6 +89,70 @@
       media.play().catch(() => name(button, false));
     });
   }
+
+  // ----- the movie of the set begins with the press, with its sound -----
+  // A browser gives sound only inside a press, and only to what was started there; a new page would have to ask for a second one. So the sound starts here
+  // and now, this document stays, and the movie's page is put into it. night.js finds its sound in window.nightSound. Whatever fails: an ordinary link.
+  const { set, light } = document.body.dataset;
+  const thin = () => { const l = navigator.connection; return Boolean(l && (l.saveData || /2g|3g/.test(l.effectiveType || "") || l.downlink < 1)); }; // as night.js chooses its file
+  const pages = new Map(); // fetched as soon as somebody is about to press
+  const page = href => {
+    if (!pages.has(href)) pages.set(href, fetch(href, { credentials: "same-origin" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
+    pages.get(href).catch(() => pages.delete(href));
+    return pages.get(href);
+  };
+  async function enter(url, at) {
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.src = `${thin() ? light : set}#t=${at.toFixed(1)}`;
+    const plays = audio.play().catch(() => {}); // refused after all: the movie has its own button
+    audio.addEventListener("loadedmetadata", () => { if (Math.abs(audio.currentTime - at) > .75) audio.currentTime = at; }, { once: true });
+    window.nightSound = { audio, at };
+    root.classList.add("leaving");
+    stop(); hush();
+    try {
+      const doc = new DOMParser().parseFromString(await page(url.href), "text/html");
+      const policy = d => d.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content;
+      if (policy(doc) !== policy(document)) throw new Error("another policy");
+      const old = [...document.head.children].filter(node => !node.matches("meta[charset], meta[http-equiv], link[rel=preload]"));
+      const sheets = [...doc.head.querySelectorAll("link[rel=stylesheet]")].map(link => {
+        const mine = document.createElement("link");
+        return new Promise(done => { mine.rel = "stylesheet"; mine.media = "not all"; mine.onload = mine.onerror = () => done(mine); setTimeout(() => done(mine), 6000); mine.href = link.getAttribute("href"); document.head.append(mine); });
+      });
+      const styles = await Promise.all(sheets);
+      gone.abort();
+      history.pushState(null, "", url.href);
+      const scripts = [...doc.querySelectorAll("script[src]")].map(s => s.getAttribute("src"));
+      for (const node of old) node.remove();
+      for (const node of doc.head.children) if (!node.matches("meta[charset], meta[http-equiv], link[rel=stylesheet], link[rel=preload], script[src]")) document.head.append(document.importNode(node, true));
+      for (const link of styles) link.media = "all";
+      for (const { name, value } of [...doc.documentElement.attributes]) root.setAttribute(name, value);
+      root.classList.remove("come");
+      scrollTo({ top: 0, behavior: "instant" });
+      document.body.replaceWith(document.adoptNode(doc.body));
+      for (const src of scripts) await new Promise(done => { const s = document.createElement("script"); s.onload = s.onerror = done; s.src = src; document.head.append(s); });
+      await plays;
+      root.classList.remove("leaving");
+    } catch (error) {
+      console.error(error);
+      audio.pause();
+      delete window.nightSound;
+      location.assign(url.href);
+    }
+  }
+  // Whoever comes by the front page begins at the beginning, not where they left off (owner): the place the set keeps in this browser goes with the press.
+  const anew = event => {
+    if (!event.target.closest?.("#stay-close a[href^='/']")) return;
+    try { for (const key of ["stay-close", "stay-close-way"]) localStorage.removeItem(key); } catch { /* nothing is kept */ }
+  };
+  for (const type of ["click", "auxclick"]) addEventListener(type, anew, { signal, capture: true });
+  addEventListener("click", event => {
+    const link = event.target.closest?.("a[data-movie]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    enter(new URL(link.href), Number(link.dataset.movie));
+  }, { signal });
+  for (const type of ["pointerdown", "focusin"]) addEventListener(type, event => { const link = event.target.closest?.("a[data-movie]"); if (link) page(link.href); }, { signal, passive: true });
 
   // ----- a mouse or the keyboard: what is under it comes alive -----
   const awake = (al, on) => al?.classList.toggle("awake", on);
@@ -134,10 +201,10 @@
     const soon = () => { clearTimeout(timer); timer = setTimeout(look, 160); };
     const watch = new IntersectionObserver(list => { for (const x of list) x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); soon(); }, { threshold: [0, .6] });
     for (const link of all) watch.observe(link);
-    addEventListener("scroll", soon, { passive: true });
+    addEventListener("scroll", soon, { passive: true, signal });
     for (const strip of document.querySelectorAll(".strip")) strip.addEventListener("scroll", soon, { passive: true });
-    document.addEventListener("visibilitychange", soon);
-  } else document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); });
+    document.addEventListener("visibilitychange", soon, { signal });
+  } else document.addEventListener("visibilitychange", () => { if (document.hidden) hush(); }, { signal });
 
   // ----- Guardrail comes out from behind the cover, once -----
   if (!still.matches && document.querySelector(".first .gate") && scrollY < 200) {

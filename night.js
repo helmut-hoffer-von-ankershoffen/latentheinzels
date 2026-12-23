@@ -21,16 +21,20 @@
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* it remembers nothing, and plays the same */ } },
     drop() { try { for (const key of [KEY, LOVED, TURN, SEEN, WAY, LIKED, "stay-close-night", "stay-close-photo"]) localStorage.removeItem(key); } catch { /* there was nothing */ } },
   };
-  const audio = new Audio();
+  const audio = window.nightSound?.audio || new Audio(); // the front page has begun it inside the press (front.js)
   audio.preload = "none";
   let night = read();
   if (!night) return;
   const { set } = night;
   const calm = Boolean(night.simple); // the calm page: no tickets, no globe, one way to share
   const file = light() ? set.light : set.src;
-  let want = null; // where to begin once the file's length is known
+  let want = window.nightSound && window.nightSound.audio.readyState < 1 ? window.nightSound.at : null; // where to begin once the file's length is known
   let with_ = null; // the friend's place: {at, sent}
   let heard = -1; // the midnight the music is in, by index
+  // Who comes from the front page begins at the beginning (the owner, 23 December 2026): the place of the last visit and the choice at the start are gone, hearts
+  // and answers stay. A reload, the way back and every way within the set keep the place.
+  const front_ = () => { try { const { origin, pathname } = new URL(document.referrer); return origin === location.origin && /^\/(?:(?:zh|fr|de)\/)?$/.test(pathname) && performance.getEntriesByType("navigation")[0]?.type === "navigate"; } catch { return false; } };
+  if (window.nightSound || front_()) try { localStorage.removeItem(KEY); sessionStorage.removeItem("stay-close-chosen"); } catch { /* nothing is kept */ }
   let kept = recall(); // the place of a visit before a reload
   let waiting = 0;
   let trimmed = 0; // how often a start beside a friend was corrected
@@ -573,6 +577,24 @@
       likes();
     }).catch(() => { /* no network: it stays kept here */ });
   }
+  // The other numbers, at /count: one per day, night and kind (infra/shorts/counts.mjs there has the list), nothing about who, and only the owner reads them.
+  // Whoever asks not to be tracked is not counted. Google hears the same only after a yes: window.gtag is there from then on (analytics.js).
+  const silent = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver;
+  const GOOGLE = { photo_taken: "photo_taken", movie_started: "movie_start", movie_ended: "movie_end" };
+  function counted(kind, n) {
+    if (silent) return;
+    fetch("/count", { method: "POST", body: JSON.stringify({ key: `night/${n}`, kind }), credentials: "omit", keepalive: true }).catch(() => { /* then it is not counted */ });
+    const [, what, how, place] = /^(photo|link)_(shared|copied)_?(\w*)$/.exec(kind) || [];
+    if (what) window.gtag?.("event", "share", { night: n, content_type: what, method: how, ...(place && { place }) });
+    else if (GOOGLE[kind]) window.gtag?.("event", GOOGLE[kind], { night: n });
+  }
+  // A night is explored when somebody has stayed at it for five seconds: once in a visit, and not in the movie.
+  const explored = new Set();
+  let staying = 0;
+  addEventListener("night:place", ({ detail: { n } }) => {
+    clearTimeout(staying);
+    if (n > 0 && !explored.has(n)) staying = setTimeout(() => { if (document.hidden || filming() || here() !== n) return; explored.add(n); counted("night_explored", n); }, 5000);
+  });
   function heart(button, key, on, name) {
     const n = Math.max(counts[key] || 0, on ? 1 : 0);
     button.setAttribute("aria-pressed", String(on));
@@ -627,12 +649,16 @@
   // ----- sharing: the page, or this second of the music. Half a ticket is something else: one person, one half -----
 
   async function send(title, text, url, button, done = say("link_copied")) {
+    // Counted with the place where the button stands, and only what really went out.
+    const n = Number(button?.dataset.n ?? (filming() ? $(".st-pic").dataset.n : here()));
+    const from_ = filming() ? "movie" : button?.closest(".read") ? "essay" : n ? "night" : "set";
     // The phone's own sheet first; copying only where there is none.
     if (navigator.share) {
-      try { await navigator.share({ title, text, url }); return; } catch (error) { if (error.name === "AbortError") return; }
+      try { await navigator.share({ title, text, url }); counted(`link_shared_${from_}`, n); return; } catch (error) { if (error.name === "AbortError") return; }
     }
     try {
       await navigator.clipboard.writeText(url);
+      counted(`link_copied_${from_}`, n);
       status(done, 8000);
     } catch {
       const box = $(".night-link");
@@ -744,11 +770,12 @@
     return open.length > 0;
   }
   async function pass({ button, el }) {
+    const { n } = shown;
     const url = link(address(page_(shown.n)), `#${button.closest("[id^='short-']")?.id || `shorts-${shown.n}`}`);
     const line = button.dataset.say;
     if (navigator.share) {
       sharing = true;
-      try { await navigator.share({ title: line, text: line, url }); return; } catch (error) { if (error.name === "AbortError") return; } finally { sharing = false; setTimeout(onward, 500); }
+      try { await navigator.share({ title: line, text: line, url }); counted("link_shared_short", n); return; } catch (error) { if (error.name === "AbortError") return; } finally { sharing = false; setTimeout(onward, 500); }
     }
     const box = $(".share-fallback", el);
     box.dataset.url = url;
@@ -758,7 +785,8 @@
   }
   async function copy(button) {
     const { url } = button.parentElement.dataset;
-    try { await navigator.clipboard.writeText(url); } catch {
+    const { n } = shown;
+    try { await navigator.clipboard.writeText(url); counted("link_copied_short", n); } catch {
       const box = $(".night-link");
       $("input", box).value = url;
       box.showModal();
@@ -1999,6 +2027,7 @@
   window.night.hearts = () => Object.entries(counts).reduce((sum, [key, k]) => sum + (key.startsWith("night/") ? k : 0), 0); // all hearts of the set
   window.night.heart = (button, n) => heart(button, `night/${n}`, loved().includes(n), say(loved().includes(n) ? "loved" : "love"));
   window.night.land = land;
+  window.night.count = counted;
   // For watch.js, the hands of the film.
   window.night.film = { on: filming, leave: () => film(false), go, start, started, press: whole,
     // To this very second of the night, wherever it falls.

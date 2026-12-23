@@ -1,5 +1,5 @@
 {
- "note": "The front page is made from this file: one entry per album, the newest first. One more album is one more entry; its colours, type, picture and movement stand in it. Addresses stand only here (home/addresses.py).",
+ "note": "The front page is made from this file: one entry per album, the newest first. One more album is one more entry; its colours, type, picture and movement stand in it. \"ways\": the two buttons. \"out\": the album on the channels; an empty address is not shown, so put it in when it is really out. Addresses stand only here (home/addresses.py).",
  "addresses": {
   "home": "", "band": "band/", "merch": "merch/", "artwork": "artwork/", "imprint": "imprint/", "privacy": "privacy/",
   "set": "stay-close-until-we-see-the-light/", "night": "stay-close-until-we-see-the-light/{n}/", "movie": "stay-close-until-we-see-the-light/movie/", "essay": "stay-close-until-we-see-the-light/2027/", "bets": "stay-close-until-we-see-the-light/bets/", "making": "stay-close-until-we-see-the-light/making-of/", "press": "stay-close-until-we-see-the-light/press/",
@@ -13,7 +13,8 @@
    "line": ["year_line", "close_line_"],
    "look": {"ground": "#0b0a0a", "deep": "#0b0a0a", "ink": "#f5ebe2", "soft": "#b3a89f", "accent": "#efcdb8", "type": "poster"},
    "picture": "guardrail", "cover": "/assets/night/art/00-front.webp",
-   "play": {"sound": "set"}, "play_word": "play_set", "open_word": "open_set",
+   "ways": [{"go": "movie", "word": "movie"}, {"go": "nights", "word": "explore"}],
+   "out": {"SoundCloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light", "YouTube": ""},
    "places": "nights", "places_word": "nights"
   },
   {
@@ -22,7 +23,9 @@
    "line": {"en": "One winter day in four cities. Quiet music to work to.", "zh": "四座城市里的一个冬日。适合工作时听的安静音乐。", "fr": "Une journée d’hiver dans quatre villes. Une musique calme pour travailler.", "de": "Ein Wintertag in vier Städten. Ruhige Musik zum Arbeiten."},
    "look": {"ground": "#0c1431", "deep": "#1c2a57", "ink": "#eef1fb", "soft": "#aab4d6", "accent": "#f2b860", "type": "wide"},
    "picture": "film-extended", "moves": "snow", "cover": "/assets/stills/album-31dedb0d-960.webp",
-   "play": {"film": "/media/films/wide-720-306c4b7f.mp4", "quiet": "/media/films/wide-360-3cfdf970.mp4", "from": 48, "minutes": 11}, "play_word": "play_film", "open_word": "open_album",
+   "play": {"film": "/media/films/wide-720-306c4b7f.mp4", "quiet": "/media/films/wide-360-3cfdf970.mp4", "from": 48, "minutes": 11},
+   "ways": [{"go": "film", "word": "extended"}, {"go": "album", "word": "album"}],
+   "out": {"SoundCloud": "https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow", "YouTube": "https://www.youtube.com/playlist?list=PLX-ahC2S2yV4"},
    "places": "cities", "places_word": "cities", "merch": "-lh-album"
   }
  ]

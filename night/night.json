@@ -764,7 +764,11 @@
    }
   ],
   "essays": {},
-  "tracks": {},
+  "tracks": {
+   "0": {
+    "soundcloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light"
+   }
+  },
   "ten_years": 60,
   "music_note": true,
   "numbers": true

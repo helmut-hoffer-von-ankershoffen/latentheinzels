@@ -276,6 +276,7 @@ if (/[?&]clear(&|=|$)/.test(location.search)) {
   addEventListener("popstate", event => {
     // A move between anchors of the same page is the browser's and the page's own.
     if (location.pathname === shown) return;
+    if (!PAGES.test(location.pathname)) { location.reload(); return; } // back to the front page: it loads by itself
     // The night is one page with many addresses: night.js goes there itself.
     if (window.nightOwns?.(location.href) && document.querySelector("main > [data-stop]")) return;
     scrolls.set(entry, scrollY);

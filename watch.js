@@ -2,6 +2,8 @@
 // the film opens a low drawer; (i) in it opens the card of the place. night.js keeps the music, the scenes and the address.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let began = 0; // the night at which this visit began the movie: that counts once, and so does the end, for the same night
+  let over = false;
   (window.sitePage || (init => init(new AbortController().signal)))(signal => {
     const box = document.querySelector(".stage.watch");
     const night = window.night;
@@ -226,6 +228,7 @@
       if (!film.on()) return;
       line();
       const on = film.playing();
+      if (on && !began) { began = here(); night.count("movie_started", began); }
       const play = $(".wt-play");
       if (play.getAttribute("aria-pressed") !== String(on)) { play.setAttribute("aria-pressed", String(on)); play.setAttribute("aria-label", say(on ? "pause" : "play")); }
     }
@@ -233,8 +236,37 @@
     listen(window, "night:tick", () => { tick(); wakes(); });
     listen(window, "night:counts", hearts);
     for (const type of ["play", "pause", "ended"]) listen(film.audio, type, tick);
-    // The night is over: the way into the day.
-    for (const [type, hidden] of [["ended", false], ["play", true], ["seeking", true]]) listen(film.audio, type, () => { $(".wt-day").hidden = hidden; });
+    listen(film.audio, "ended", () => { if (film.on() && began && !over) { over = true; night.count("movie_ended", began); } });
+    // The night is over: the closing credits, one card after the other, a tap goes on to the next; then the way into the day. With reduced motion the cards stand
+    // under each other and somebody scrolls them himself.
+    const end = $(".wt-end");
+    const cards = [...end.children];
+    const LONG = card => (card.matches(".we-him") ? 8000 : card.matches(".we-title, .we-line") ? 4800 : 7000);
+    let turns = 0;
+    function card_(i) {
+      clearTimeout(turns);
+      cards.forEach((card, k) => card.classList.toggle("on", k === i));
+      if (i < cards.length) { turns = setTimeout(card_, LONG(cards[i]), i + 1); return; }
+      end.classList.remove("on");
+      $(".wt-day").hidden = false;
+      turns = setTimeout(() => { end.hidden = true; }, still.matches ? 0 : 1200);
+    }
+    function credits(on) {
+      clearTimeout(turns);
+      end.hidden = !on;
+      end.classList.toggle("flat", still.matches);
+      end.classList.toggle("on", on);
+      $(".wt-day").hidden = true;
+      if (!on) return;
+      end.scrollTop = 0;
+      draw(false);
+      if (!still.matches) { cards.forEach(card => card.classList.remove("on")); turns = setTimeout(card_, 900, 0); }
+    }
+    listen(end, "click", event => { if (event.target.closest("a") || still.matches) return; card_(cards.findIndex(card => card.matches(".on")) + 1); });
+    listen(end, "scroll", () => { if (still.matches && !end.hidden) $(".wt-day").hidden = end.scrollTop + end.clientHeight < end.scrollHeight - 60; }, { passive: true }); // under the last card
+    listen(film.audio, "ended", () => { if (film.on()) credits(true); });
+    for (const type of ["play", "seeking"]) listen(film.audio, type, () => { if (!end.hidden || !$(".wt-day").hidden) credits(false); });
+    signal.addEventListener("abort", () => clearTimeout(turns));
     follow();
   });
 })();
