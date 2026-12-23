@@ -307,8 +307,8 @@ def moved(page: str, language: str, path: str) -> str:
     """
     page = rooted(page)
     page = page.replace(f'data-share-url="/{SHARE}"', f'data-share-url="/{language}/{SHARE}"')
-    if language == "de":  # his homepage speaks German too
-        page = page.replace('<a href="https://helmut.hoffer-von-ankershoffen.me/"', '<a href="https://helmut.hoffer-von-ankershoffen.me/de/"')
+    if language in {"de", "fr", "zh"}:  # his homepage speaks these languages too
+        page = page.replace('<a href="https://helmut.hoffer-von-ankershoffen.me/"', f'<a href="https://helmut.hoffer-von-ankershoffen.me/{language}/"')
     # The language switch already names every language, so its links stay as they are.
     switch = re.search(r'<nav class="langs".*?</nav>', page, flags=re.DOTALL)
     if not switch:
