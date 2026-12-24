@@ -49,6 +49,7 @@ AS_TEXT = re.compile("[\u2194-\u2199\u21a9\u21aa\u25b6\u25c0\u2600\u2601\u260e\u
 def placed(page: str) -> str:
     """The very last step: every link, canonical address and language link gets its real address. The band's own site is this site, under any host."""
     page = re.sub(r'(<a\b[^>]*href=")https://latent-heinzels\.com(?=/)', r"\1", page)
+    page = re.sub(r" (?=(?:<[^<>]+>)?[\u2192\u2197])", "\u00a0", page)  # the arrow behind a link never stands alone on the next line
     page = AS_TEXT.sub("\\g<0>\ufe0e", page)
     return re.sub(rf'(\b(?:href|content|data-to)="(?:{re.escape(SITE)})?)(/[^"]*)', lambda m: m[1] + real(m[2]), page)
 

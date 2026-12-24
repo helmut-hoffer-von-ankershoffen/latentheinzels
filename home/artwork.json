@@ -912,7 +912,7 @@
     {
      "id": "four-on-a-banknote",
      "file": "stay-close-until-we-see-the-light-can-i-pay-for-your-drink-melbourne-four-on-a-banknote",
-     "at": 195.79,
+     "at": 196.4,
      "title": {
       "en": "Four on a banknote",
       "de": "Vier auf einem Geldschein",
@@ -920,10 +920,10 @@
       "zh": "钞票上的四个"
      },
      "alt": {
-      "en": "Four small Heinzels, cross, startled, sceptical and happy, look over a banknote with the bar printed in its middle.",
-      "de": "Vier kleine Heinzel, grimmig, erschrocken, skeptisch und froh, schauen über einen Geldschein, in dessen Mitte die Bar gedruckt ist.",
-      "fr": "Quatre petits Heinzels, fâché, surpris, sceptique et ravi, regardent par-dessus un billet où le bar est imprimé au milieu.",
-      "zh": "四个毛毡小人从一张钞票上方探出头，一个生气，一个吃惊，一个怀疑，一个高兴；钞票中央印着那家酒吧。"
+      "en": "Four small Heinzels, happy, cross, startled and sceptical, look over a banknote; in its middle the next banknote is printed.",
+      "de": "Vier kleine Heinzel, froh, grimmig, erschrocken und skeptisch, schauen über einen Geldschein; in seiner Mitte ist der nächste Geldschein gedruckt.",
+      "fr": "Quatre petits Heinzels, ravi, fâché, surpris et sceptique, regardent par-dessus un billet ; en son milieu est imprimé le billet suivant.",
+      "zh": "四个毛毡小人从一张钞票上方探出头，一个高兴，一个生气，一个吃惊，一个怀疑；钞票中央又印着下一张钞票。"
      }
     },
     {
@@ -959,10 +959,10 @@
       "zh": "独舞的皮短裤"
      },
      "alt": {
-      "en": "Empty lederhosen with braces dance alone in the spotlight and lift a leg; a small Heinzel stands beside them.",
-      "de": "Eine leere Lederhose mit Trägern tanzt allein im Licht und hebt ein Bein; daneben steht ein kleiner Heinzel.",
-      "fr": "Une culotte de peau vide, à bretelles, danse seule sous le projecteur et lève la jambe ; un petit Heinzel à côté.",
-      "zh": "一条带背带的空皮短裤在聚光灯下独自跳舞，抬起一条腿，旁边站着一个毛毡小人。"
+      "en": "Empty lederhosen with braces dance alone in the spotlight and lift a leg; three small Heinzels stand beside them.",
+      "de": "Eine leere Lederhose mit Trägern tanzt allein im Licht und hebt ein Bein; daneben stehen drei kleine Heinzel.",
+      "fr": "Une culotte de peau vide, à bretelles, danse seule sous le projecteur et lève la jambe ; trois petits Heinzels à côté.",
+      "zh": "一条带背带的空皮短裤在聚光灯下独自跳舞，抬起一条腿，旁边站着三个毛毡小人。"
      }
     },
     {
@@ -976,27 +976,27 @@
       "zh": "银色长裤"
      },
      "alt": {
-      "en": "Empty silver trousers dance on a mirror floor in pink and turquoise light, more of them hang from the ceiling.",
-      "de": "Leere silberne Hosen tanzen auf einem Spiegelboden in rosa und türkisem Licht, weitere hängen von der Decke.",
-      "fr": "Des pantalons argentés vides dansent sur un sol miroir, dans une lumière rose et turquoise ; d’autres pendent du plafond.",
-      "zh": "粉色和青绿色灯光下，空荡荡的银色长裤在镜面地板上跳舞，天花板上还倒挂着几条。"
+      "en": "Empty silver trousers dance on a glowing floor in pink and turquoise light, white and pink ones hang from the ceiling.",
+      "de": "Leere silberne Hosen tanzen auf einem leuchtenden Boden in rosa und türkisem Licht, weiße und rosa Hosen hängen von der Decke.",
+      "fr": "Des pantalons argentés vides dansent sur un sol lumineux, dans une lumière rose et turquoise ; des blancs et des roses pendent du plafond.",
+      "zh": "粉色和青绿色灯光下，空荡荡的银色长裤在发光的地板上跳舞，天花板上倒挂着白色和粉色的裤子。"
      }
     },
     {
-     "id": "all-trousers-one-floor",
-     "file": "stay-close-until-we-see-the-light-bounce-tokyo-all-trousers-one-floor",
-     "at": 228.12,
+     "id": "trousers-on-turning-floors",
+     "file": "stay-close-until-we-see-the-light-bounce-tokyo-trousers-on-turning-floors",
+     "at": 195.85,
      "title": {
-      "en": "All of them on one floor",
-      "de": "Alle auf einer Tanzfläche",
-      "fr": "Tous sur la même piste",
-      "zh": "全体上场"
+      "en": "Upstairs, downstairs",
+      "de": "Oben und unten",
+      "fr": "En haut, en bas",
+      "zh": "楼上楼下"
      },
      "alt": {
-      "en": "Two floors of a club full of dancers and dancing trousers, a mirror ball, a felt whale, and Guardrail, the felt bouncer, with his camera in front.",
-      "de": "Zwei Etagen eines Clubs voller Tänzer und tanzender Hosen, eine Discokugel, ein Filzwal und vorn Guardrail, der Türsteher aus Filz, mit seiner Kamera.",
-      "fr": "Deux étages d’un club pleins de danseurs et de pantalons qui dansent, une boule à facettes, une baleine de feutre et, devant, Guardrail, le videur de feutre, avec son appareil photo.",
-      "zh": "两层楼的夜店挤满舞者和跳舞的裤子，有镜球和毛毡鲸鱼，前面是拿着相机的毛毡门卫 Guardrail。"
+      "en": "Empty trousers, tartan, leather, denim and pink fur, dance on round floors one above the other in green light; a felt whale swims past.",
+      "de": "Leere Hosen, kariert, aus Leder, aus Jeans und aus rosa Pelz, tanzen im grünen Licht auf runden Böden übereinander; ein Filzwal schwimmt vorbei.",
+      "fr": "Des pantalons vides, écossais, en cuir, en jean et en fourrure rose, dansent dans une lumière verte sur des pistes rondes superposées ; une baleine de feutre passe.",
+      "zh": "绿光里，格子的、皮的、牛仔的和粉色毛绒的空裤子在上下叠起的圆形舞台上跳舞，一头毛毡鲸鱼游过。"
      }
     },
     {
@@ -1010,10 +1010,10 @@
       "zh": "牛仔裤里没有人"
      },
      "alt": {
-      "en": "A small Heinzel stands on a dark dance floor and looks up at a pair of jeans that stands there with nobody in it.",
-      "de": "Ein kleiner Heinzel steht auf der dunklen Tanzfläche und schaut zu einer Jeans auf, die dort steht, ohne dass jemand darin ist.",
-      "fr": "Un petit Heinzel, sur une piste sombre, lève les yeux vers un jean qui tient debout sans personne dedans.",
-      "zh": "昏暗的舞池里，一个毛毡小人抬头看着一条自己站着、里面却没有人的牛仔裤。"
+      "en": "Seen from inside a pair of jeans: eight people stand round the waistband and look down, puzzled.",
+      "de": "Blick aus dem Inneren einer Jeans: acht Leute stehen um den Hosenbund und schauen ratlos hinein.",
+      "fr": "Vu de l’intérieur d’un jean : huit personnes autour de la ceinture regardent dedans, perplexes.",
+      "zh": "从牛仔裤里面往外看：八个人围在裤腰边，疑惑地往里张望。"
      }
     }
    ]
@@ -1024,7 +1024,7 @@
     {
      "id": "one-eye-in-the-fog",
      "file": "stay-close-until-we-see-the-light-whisper-shanghai-one-eye-in-the-fog",
-     "at": 49.71,
+     "at": 57.06,
      "title": {
       "en": "One eye in the fog",
       "de": "Ein Auge im Nebel",
@@ -1032,16 +1032,16 @@
       "zh": "雾中独眼"
      },
      "alt": {
-      "en": "A tall shaggy monster with one glowing green eye like a lens stands in the fog of a tunnel; red beams come from two more eyes.",
-      "de": "Ein hohes zotteliges Monster mit einem grün glühenden Auge wie ein Objektiv steht im Nebel eines Tunnels; aus zwei weiteren Augen kommen rote Strahlen.",
-      "fr": "Un grand monstre hirsute à l’œil unique, vert et brillant comme un objectif, dans le brouillard d’un tunnel ; deux autres yeux lancent des rayons rouges.",
-      "zh": "隧道的雾里站着一只高大蓬乱的怪物，独眼像镜头一样发着绿光，另外两只眼睛射出红色光束。"
+      "en": "A shaggy giant with a camera lens for an eye fills the tunnel, orange light falls through the fog.",
+      "de": "Ein zotteliger Riese mit einem Kameraobjektiv als Auge füllt den Tunnel, oranges Licht fällt durch den Nebel.",
+      "fr": "Un géant hirsute, un objectif d’appareil photo en guise d’œil, remplit le tunnel ; une lumière orange traverse le brouillard.",
+      "zh": "一个毛茸茸的巨怪堵住了隧道，眼睛是一只相机镜头，橙色的光穿过雾气。"
      }
     },
     {
      "id": "inside-the-ear",
      "file": "stay-close-until-we-see-the-light-whisper-shanghai-inside-the-ear",
-     "at": 163.39,
+     "at": 150.1,
      "title": {
       "en": "Inside the ear",
       "de": "Im Inneren des Ohrs",
@@ -1049,10 +1049,10 @@
       "zh": "耳朵里面"
      },
      "alt": {
-      "en": "Deep inside an ear: a ball of white light in the dark, thin bright threads run out from it to all sides.",
-      "de": "Tief im Inneren eines Ohrs: eine Kugel aus weißem Licht im Dunkeln, von ihr laufen dünne helle Fäden nach allen Seiten.",
-      "fr": "Au plus profond d’une oreille : une boule de lumière blanche dans le noir, de fins fils brillants en partent de tous côtés.",
-      "zh": "耳朵深处，黑暗中有一团白光，细细的亮线向四面八方伸展。"
+      "en": "Deep inside an ear: three dancers as black shadows before a round glowing eardrum.",
+      "de": "Tief im Inneren eines Ohrs: drei Tänzer als schwarze Schatten vor einem runden, leuchtenden Trommelfell.",
+      "fr": "Au plus profond d’une oreille : trois danseurs en ombres noires devant un tympan rond et lumineux.",
+      "zh": "耳朵深处：发光的圆形耳膜前，三个舞者的黑色剪影。"
      }
     },
     {
@@ -1066,16 +1066,16 @@
       "zh": "天上的耳朵"
      },
      "alt": {
-      "en": "A huge stone ear hangs in the night sky, small lights fly into it, a felt whale swims past, below people look up.",
-      "de": "Ein riesiges steinernes Ohr hängt am Nachthimmel, kleine Lichter fliegen hinein, ein Filzwal schwimmt vorbei, unten schauen Leute hinauf.",
-      "fr": "Une immense oreille de pierre dans le ciel nocturne, de petites lumières y entrent, une baleine de feutre passe ; en bas, on lève les yeux.",
-      "zh": "夜空中悬着一只巨大的石耳朵，点点光亮飞进去，一头毛毡鲸鱼游过，下面的人抬头望着。"
+      "en": "A huge stone ear hangs in the night sky among coloured rings, small lights fly into it, below people whisper and dance.",
+      "de": "Ein riesiges steinernes Ohr hängt zwischen bunten Ringen am Nachthimmel, kleine Lichter fliegen hinein, unten flüstern und tanzen Leute.",
+      "fr": "Une immense oreille de pierre dans le ciel nocturne, parmi des anneaux de couleur ; de petites lumières y entrent ; en bas, on chuchote et on danse.",
+      "zh": "夜空中，彩色圆环之间悬着一只巨大的石耳朵，点点光亮飞进去，下面的人在低语、跳舞。"
      }
     },
     {
      "id": "smile-you-are-data",
      "file": "stay-close-until-we-see-the-light-whisper-shanghai-smile-you-are-data",
-     "at": 165.79,
+     "at": 174.85,
      "title": {
       "en": "Smile, you are data",
       "de": "Lächle, du bist Daten",
@@ -1083,10 +1083,10 @@
       "zh": "笑一个，你是数据"
      },
      "alt": {
-      "en": "A crowd dances in a tunnel with raised arms; in front a man in a white T-shirt that says: Smile, you are data.",
-      "de": "Eine Menge tanzt mit erhobenen Armen in einem Tunnel; vorn ein Mann im weißen T-Shirt mit den Worten: Smile, you are data.",
-      "fr": "Une foule danse les bras levés dans un tunnel ; devant, un homme en t-shirt blanc où l’on lit : Smile, you are data.",
-      "zh": "人群在隧道里举手跳舞，前面的男人穿着白色 T 恤，上面写着“Smile, you are data”。"
+      "en": "A crowd dances in a dark tunnel, lamps glow on their glasses; in front a man in a white T-shirt that says: Smile, you are data.",
+      "de": "Eine Menge tanzt in einem dunklen Tunnel, an ihren Brillen leuchten Lampen; vorn ein Mann im weißen T-Shirt mit den Worten: Smile, you are data.",
+      "fr": "Une foule danse dans un tunnel sombre, des lampes brillent sur leurs lunettes ; devant, un homme en t-shirt blanc où l’on lit : Smile, you are data.",
+      "zh": "人群在黑暗的隧道里跳舞，眼镜上亮着灯，前面的男人穿着白色 T 恤，上面写着“Smile, you are data”。"
      }
     }
    ]
@@ -1105,10 +1105,10 @@
       "zh": "音箱之间"
      },
      "alt": {
-      "en": "Two small Heinzels dance on a red hill, seen through the gap between two walls of huge black speakers.",
-      "de": "Zwei kleine Heinzel tanzen auf einem roten Hügel, gesehen durch die Lücke zwischen zwei Wänden aus riesigen schwarzen Boxen.",
-      "fr": "Deux petits Heinzels dansent sur une colline rouge, vus entre deux murs d’énormes enceintes noires.",
-      "zh": "透过两面巨大黑色音箱墙之间的缝隙，看见两个毛毡小人在红土山坡上跳舞。"
+      "en": "A red hill, seen through the gap between two walls of huge black speakers; on top small Heinzels and a felt snail.",
+      "de": "Ein roter Hügel, gesehen durch die Lücke zwischen zwei Wänden aus riesigen schwarzen Boxen; oben kleine Heinzel und eine Filzschnecke.",
+      "fr": "Une colline rouge, vue entre deux murs d’énormes enceintes noires ; en haut, de petits Heinzels et un escargot de feutre.",
+      "zh": "透过两面巨大黑色音箱墙之间的缝隙看到一座红土山坡，坡顶有几个毛毡小人和一只毛毡蜗牛。"
      }
     },
     {
@@ -1139,10 +1139,10 @@
       "zh": "舞池星球"
      },
      "alt": {
-      "en": "A small planet covered in palms and glowing dance floors floats in black space, others beside it.",
-      "de": "Ein kleiner Planet voller Palmen und leuchtender Tanzflächen schwebt im schwarzen All, andere neben ihm.",
-      "fr": "Une petite planète couverte de palmiers et de pistes lumineuses flotte dans l’espace noir, d’autres à côté.",
-      "zh": "漆黑的太空里漂浮着一颗小星球，上面长满棕榈树和发光的舞池，旁边还有别的星球。"
+      "en": "A small planet covered in palms and glowing dance floors floats in black space, striped and patterned planets round it.",
+      "de": "Ein kleiner Planet voller Palmen und leuchtender Tanzflächen schwebt im schwarzen All, um ihn gestreifte und gemusterte Planeten.",
+      "fr": "Une petite planète couverte de palmiers et de pistes lumineuses flotte dans l’espace noir, entourée de planètes à rayures et à motifs.",
+      "zh": "漆黑的太空里漂浮着一颗小星球，上面长满棕榈树和发光的舞池，周围是带条纹和花纹的星球。"
      }
     },
     {
@@ -1156,10 +1156,10 @@
       "zh": "他托着它"
      },
      "alt": {
-      "en": "A Heinzel on a plastic chair balances a small glowing planet on his hand, dancers under palms around him.",
-      "de": "Ein Heinzel auf einem Plastikstuhl balanciert einen kleinen leuchtenden Planeten auf der Hand, um ihn Tänzer unter Palmen.",
-      "fr": "Un Heinzel sur une chaise en plastique tient en équilibre une petite planète lumineuse, des danseurs sous les palmiers autour de lui.",
-      "zh": "一个毛毡小人站在塑料椅上，手上托着一颗发光的小星球，周围的人在棕榈树下跳舞。"
+      "en": "A Heinzel on a plastic chair balances a small glowing planet on one finger, dancers under palms around him.",
+      "de": "Ein Heinzel auf einem Plastikstuhl balanciert einen kleinen leuchtenden Planeten auf einem Finger, um ihn Tänzer unter Palmen.",
+      "fr": "Un Heinzel sur une chaise en plastique tient en équilibre une petite planète lumineuse sur un doigt, des danseurs sous les palmiers autour de lui.",
+      "zh": "一个毛毡小人站在塑料椅上，一根手指顶着一颗发光的小星球，周围的人在棕榈树下跳舞。"
      }
     }
    ]
@@ -1462,7 +1462,7 @@
     {
      "id": "the-robot-leads",
      "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-the-robot-leads",
-     "at": 78.08,
+     "at": 77.32,
      "title": {
       "en": "The robot leads",
       "de": "Der Roboter führt",
@@ -1511,9 +1511,9 @@
      }
     },
     {
-     "id": "two-hands-of-stars",
-     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-two-hands-of-stars",
-     "at": 145.92,
+     "id": "two-hands-of-light",
+     "file": "stay-close-until-we-see-the-light-hold-my-hand-sao-paulo-two-hands-of-light",
+     "at": 139.68,
      "title": {
       "en": "Nearly",
       "de": "Fast",
@@ -1521,10 +1521,10 @@
       "zh": "差一点"
      },
      "alt": {
-      "en": "Two giant hands of fire and blue light reach for each other among the stars; a Heinzel flies past.",
-      "de": "Zwei riesige Hände aus Feuer und blauem Licht greifen zwischen den Sternen nacheinander; ein Heinzel fliegt vorbei.",
-      "fr": "Deux mains géantes, de feu et de lumière bleue, se cherchent parmi les étoiles ; un Heinzel passe en volant.",
-      "zh": "星空中，一只火焰的巨手和一只蓝光的巨手伸向彼此，一个毛毡小人飞过。"
+      "en": "Two giant hands of golden and white strokes of light reach for each other among the stars; a woman in a white dress leads us past them.",
+      "de": "Zwei riesige Hände aus goldenen und weißen Lichtstrichen greifen zwischen den Sternen nacheinander; eine Frau im weißen Kleid führt uns an ihnen vorbei.",
+      "fr": "Deux mains géantes, faites de traits de lumière dorés et blancs, se cherchent parmi les étoiles ; une femme en robe blanche nous mène devant elles.",
+      "zh": "星空中，金色和白色光条组成的两只巨手伸向彼此，一个白裙女子牵着我们从旁边飞过。"
      }
     }
    ]
@@ -1586,7 +1586,7 @@
     {
      "id": "all-djs-at-one-desk",
      "file": "stay-close-until-we-see-the-light-the-perfect-song-at-output-new-york-all-djs-at-one-desk",
-     "at": 190.21,
+     "at": 192.52,
      "title": {
       "en": "All of them at one desk",
       "de": "Alle an einem Pult",
@@ -1594,10 +1594,10 @@
       "zh": "全体 DJ"
      },
      "alt": {
-      "en": "The DJs of the night sing together at one desk, small felt people with hats, headphones, a fan, a cup of tea and wild grey curls.",
-      "de": "Die DJs der Nacht singen zusammen an einem Pult, kleine Leute aus Filz mit Hüten, Kopfhörern, Fächer, Teetasse und wilden grauen Locken.",
-      "fr": "Les DJ de la nuit chantent ensemble derrière un pupitre, petits personnages de feutre avec chapeaux, casques, éventail, tasse de thé et boucles grises en bataille.",
-      "zh": "当晚的 DJ 们挤在一张台子后一起唱歌，都是戴帽子的毛毡小人，有的戴耳机，有的拿扇子，有的端着茶，还有一头乱蓬蓬的灰卷发。"
+      "en": "The DJs of the night sing together at one desk, small felt people with hats, headphones, a record, round glasses and wild grey curls.",
+      "de": "Die DJs der Nacht singen zusammen an einem Pult, kleine Leute aus Filz mit Hüten, Kopfhörern, Schallplatte, runder Brille und wilden grauen Locken.",
+      "fr": "Les DJ de la nuit chantent ensemble derrière un pupitre, petits personnages de feutre avec chapeaux, casques, disque, lunettes rondes et boucles grises en bataille.",
+      "zh": "当晚的 DJ 们挤在一张台子后一起唱歌，都是戴帽子的毛毡小人，有的戴耳机，有的拿唱片，有的戴圆眼镜，还有一头乱蓬蓬的灰卷发。"
      }
     }
    ]

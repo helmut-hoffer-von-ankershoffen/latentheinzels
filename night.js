@@ -1815,8 +1815,10 @@
       const old = [...box.children].filter(each => each.dataset.n !== String(n));
       box.dataset.n = String(n);
       if (plain_ !== n) plain_ = 0;
-      box.classList.remove("dark");
       const next = $(`.st-scene[data-n="${n}"]`, box) || make(n);
+      if (box.classList.contains("dark")) for (const each of old) each.style.visibility = "hidden"; // after the black before track 8 the film before it must not come back for a moment
+      next.style.visibility = "";
+      box.classList.remove("dark");
       for (const one of all("[id]", box)) one.removeAttribute("id");
       next.classList.remove("goes"); // somebody came back before it had left: it stays
       if (!next.isConnected) box.append(next);

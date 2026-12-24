@@ -18,6 +18,7 @@
     const [tap, foot, sign, drawer, sheet, body, now] = [".st-tap", ".wt-foot", ".wt-sign", ".wt-drawer", ".wt-sheet", ".wt-body", ".wt-now"].map(css => $(css));
     const tracks = () => night.data().tracks;
     const here = () => Number($(".st-pic").dataset.n) || 1;
+    const left_ = () => (tracks()[here()]?.at ?? night.data().set.length) - film.place(); // seconds until the next night: no hint begins right before it and hangs over its title
     let shown = 0; // whose card lies in the sheet
     let quiet = 0;
     let signs = false; // the round sign has had the picture of a night
@@ -190,7 +191,7 @@
     let seen_ = 0;
     const looks = setInterval(() => {
       if (pointed()) { clearInterval(looks); return; }
-      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .ph-print, .wt-turn") && performance.now() > (window.nightHint || 0) && !document.querySelector(".consent")?.getBoundingClientRect().height;
+      const free = left_() > 14 && night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .ph-print, .wt-turn") && performance.now() > (window.nightHint || 0) && !document.querySelector(".consent")?.getBoundingClientRect().height;
       seen_ = free ? seen_ + 1 : 0;
       if (seen_ < 8) return; // four seconds
       pointed(true);
@@ -264,7 +265,8 @@
       if (document.querySelector(".ph-hint, .ph-print, .wt-point")) other = performance.now();
       const due = begun === null ? ran >= rule.after : begun >= rule.nights && since < 90; // at once when the title has gone, before anybody else asks for something
       waits = due && !turn;
-      if (turn || !due || since < 1 || performance.now() < other + 40000 || open() || reads() || $(".signed, .named") || (word.classList.contains("on") && !box.classList.contains("unwatched")) || performance.now() < (window.nightHint || 0) || document.querySelector("dialog[open]")) return;
+      if (turn && $(".signed")) hush_();
+      if (turn || !due || since < 1 || left_() < 8 || performance.now() < other + 40000 || open() || reads() || $(".signed, .named") || (word.classList.contains("on") && !box.classList.contains("unwatched")) || performance.now() < (window.nightHint || 0) || document.querySelector("dialog[open]")) return;
       say_();
     }, 500);
     signal.addEventListener("abort", () => { clearInterval(tips); hush_(); });
