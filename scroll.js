@@ -22,11 +22,17 @@
   let page = location.pathname;
   const hide = () => { box.classList.remove("on"); };
   const shown = node => { const r = node?.getBoundingClientRect(); return r && r.width && r.height && r.bottom > 0 && r.top < innerHeight && getComputedStyle(node).visibility !== "hidden" && Number(getComputedStyle(node).opacity) > .1 ? r : null; };
+  // The sentence of the start, where the bar leaves it whole.
+  const low_ = () => {
+    const low = document.querySelector(".gd-low");
+    const words = shown(low) && [...low.children].map(shown).find(Boolean);
+    return Boolean(words && words.bottom <= (shown(document.querySelector(".night-bar"))?.top ?? innerHeight) + 2);
+  };
   // Something else has the screen, or already says the same (the sentence under the two buttons of the start).
   const busy = () => document.hidden || root.classList.contains("films") || Boolean(document.querySelector("dialog[open], .stage:not([hidden]), .ph-hint, .nb-lang[open], .gd-done")) || Boolean(window.nightNudge?.state().here)
-    || Boolean(shown(document.querySelector(".gd-low")));
+    || low_() || (shown(document.querySelector(".consent"))?.height ?? 0) > innerHeight * .12; // on a phone the question about Analytics leaves no room for a second hint
   // The first screen of a page or of a night: a large title stands in it.
-  const first = () => scrollY < innerHeight * .6 || /\/(explore|nights)\/$/.test(location.pathname) || [...document.querySelectorAll("main h1, main h2")].some(h => parseFloat(getComputedStyle(h).fontSize) > 38 && shown(h));
+  const first = () => scrollY < innerHeight * .6 || /\/(explore|nights)\/$/.test(location.pathname) || [...document.querySelectorAll("main h1, main h2")].some(h => parseFloat(getComputedStyle(h).fontSize) > 30 && shown(h));
   const moved = () => { rest = now(); hide(); };
   addEventListener("scroll", () => { if (Math.abs(scrollY - at) > 4) { at = scrollY; moved(); } }, { passive: true });
   for (const type of ["wheel", "touchmove", "resize"]) addEventListener(type, moved, { passive: true });

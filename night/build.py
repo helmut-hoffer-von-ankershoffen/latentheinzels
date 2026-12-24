@@ -13,6 +13,7 @@ import copy
 import datetime
 import hashlib
 import html
+import itertools
 import json
 import os
 import re
@@ -446,7 +447,7 @@ class Night:
                  "land": f"land.js{self.v.get('land.js', '')}", "globe": f"globe.js{self.v.get('globe.js', '')}", "moves": {n: [s + self.v.get(s, "") for s in ("place.js", f"{int(n):02}.js") if (ROOT / s).exists()] for n in map(str, range(1, 15)) if (ROOT / f"{int(n):02}.js").exists()},
                  "nights": self.nights(lang),
                  "stops": {k: list(self.preview(lang, k)) for k in ("stay-close", *(("explore", "list") if SIMPLE else ()), "2027", "about", "play", *map(str, range(1, 15)))},
-                 "tracks": [{"n": t["n"], "at": self.media["marks"][t["n"] - 1], "title": t["title"], "place": self.place(t, lang), "tz": t["tz"], "spot": self.names["spot"][t["n"] - 1],
+                 "tracks": [{"n": t["n"], "at": self.media["marks"][t["n"] - 1], "title": t["title"].replace("'", "’"), "place": self.place(t, lang), "tz": t["tz"], "spot": self.names["spot"][t["n"] - 1],
                              "bpm": music[str(t["n"])]["bpm"], "first": music[str(t["n"])]["first"], "loop": music[str(t["n"])]["loop"], "film": self.content(t["n"]).get("film_from", 0), **self.long(t["n"])}
                             for t in self.tracks]}
         return json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -1044,7 +1045,8 @@ class Night:
         # the orange field is the short essay; behind it only the whole one, on a press
         whole = re.search(r'<details class="whole">.*</details>', self.essay(lang, 0, self.night["opening"]), flags=re.DOTALL)
         whole = f'<div class="long" id="essay-0">{whole[0]}</div>' if whole else ""
-        return f'''<section class="es stop" id="y2027" data-n="0" data-stop="2027"><div class="up">{self.above("x1")}<div class="w"><h2 class="ti">{self.drawn("x1", "The year with ten years in it")}</h2></div></div><div class="w col"{own}>{self.night["intro"]}</div>
+        head = f'<div class="up">{self.above("x1")}<div class="w"><h2 class="ti">{self.drawn("x1", "The year with ten years in it")}</h2></div></div>'.replace(' loading="lazy"', "")  # the first screen
+        return f'''<section class="es stop" id="y2027" data-n="0" data-stop="2027">{head}<div class="w col"{own}>{self.night["intro"]}</div>
 <div class="w">{whole}</div>{self.film(lang, 0)}{self.shorts(lang, 0)}</section>
 '''
 
@@ -1372,11 +1374,11 @@ class Simple(Night):
         film = start.removeprefix("play/") if start.startswith("play/") else ""
         title, line = self.preview(lang, start)
         beside = start in ("2027", "about")
-        only = "" if start in ("stay-close", "explore", "play") else f' data-track="{film}"' if film else f' data-only="{start}"'
+        only = "" if start == "stay-close" else f' data-track="{film}" data-only="play"' if film else f' data-only="{start}"'
         main = [self.opening(lang)] if start == "2027" else [self.about(lang), self.goat(lang)] if beside else [
             self.cover(lang), self.list(lang), *(self.track(lang, k, k == n) for k in range(1, 15)), self.ways_out(lang)]
         foot = self.foot(lang) if beside else self.without(self.foot(lang), r'<nav class="chan".*?</nav>\n')
-        return "".join([self.head(lang, f"{start}/", title, line, f"assets/night/card-{dict(explore='explore', list='nights').get(start, film or n)}.jpg"), f'<body class="calm" data-n="{n}" data-start="{"play" if film else start}"{only}>\n', self.top(lang),
+        return "".join([self.head(lang, f"{start}/", title, line, f"assets/night/card-{dict(explore='explore', list='nights').get(start, film or n)}.jpg"), f'<body class="calm" data-n="{n}" data-start="{"play" if film else start}"{only}>\n', self.top(lang).replace("#list", "#main" if beside else "#list"),
                         "" if beside else self.stage(lang), '<main id="main">\n', *main, "</main>\n", foot, self.view(lang), "" if beside else self.large_globe(lang), self.bar(lang, start, n), "</body>\n</html>\n"])
 
     def top(self, lang):
@@ -1601,7 +1603,7 @@ class Simple(Night):
 <a class="half" href="{b}play/" tabindex="-1" aria-hidden="true"></a><a class="half" href="{b}explore/" tabindex="-1" aria-hidden="true"></a>
 <a class="way" href="{b}play/"><b>{w["movie_go"]}</b><small>{w["movie_more"].format(m=self.minutes(0))}</small></a><a class="way" href="{b}explore/"><b>{w["explore_go"]}</b><small>{w["explore_more"]}</small></a></div>
 <div class="cv-text" id="explore" data-n="0" data-stop="explore"><noscript><p>{w["nojs"]}</p><audio controls preload="none" src="{self.media["src"]}"></audio></noscript>
-{f'<p class="cv-tonight" hidden><a href="{b}midnight/">{json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))[lang]["tonight"]}</a></p>' if MIDNIGHT else ""}<p class="cv-big"><a href="{b}2027/">{w["year_line"]}</a><br>{w["close_line_"]}</p>
+{f'<p class="cv-tonight" hidden><a href="{b}midnight/">{json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))[lang]["tonight"]}</a></p>' if MIDNIGHT else ""}<p class="cv-big"><a href="{b}2027/">{w["year_line"]}</a> <span>{w["close_line_"]}</span></p>
 <a class="cv-tease" href="{b}2027/">{self.face("", "author-0.webp", 56)}<span><b>{w["tease"]}</b> <span>{w["tease_more"]}</span></span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M19 2l6 6-6 6"/></svg></a>
 <div class="cv-two"><p><b>{w["count_line"]}</b></p><p>{ask}</p></div>
 <p class="cv-soft">{soft}</p>
@@ -1649,28 +1651,34 @@ class Simple(Night):
         films = re.findall(r'<li id="short-.*?</li>(?=<li |</ul>)', row, flags=re.DOTALL)
         films = [x for x in re.split(r'(?=<li id="short-|<li class="hf")', re.search(r"<ul>(.*)</ul>", row, flags=re.DOTALL)[1]) if x.startswith('<li id="short-')] if row else []
         every = re.search(r'<li class="hf">.*?</li>', row, flags=re.DOTALL)
-        # how high a paragraph stands in a column of 620 pixels, in lines of 30
+        # how high a paragraph stands in a column of 620 pixels, in lines of 32 with 72 letters
         wide = lambda x: sum(2 if ord(c) > 0x2e80 else 1 for c in html.unescape(re.sub(r"<[^>]+>", "", x)))  # noqa: E731
-        high = lambda k, x: 640 if k == "fig" else 80 if k == "h" else sum(-(-wide(y) // 66) * 30 + 8 for y in x) + 20 if k == "ul" else -(-wide(x) // 66) * 30 + 20  # noqa: E731
+        high = lambda k, x: 560 if k == "fig" else 80 if k == "h" else sum(-(-wide(y) // 72) * 32 + 8 for y in x) + 16 if k == "ul" else -(-wide(x) // 72) * 32 + 16  # noqa: E731
         blocks_ = charts.into(whole["parts"], CHARTS.get(str(n)), "en" if far else lang, n, b)
-        total = sum(high(k, x) for k, x in blocks_)
-        # Six at most stand with the text. Beside it the last one needs its own height; the others share what is above it. As wide as that allows.
+        # Six at most stand with the text.
         # What is more forms a block of its own after the essay, in full rows of five, four or three: a night may carry as many as it likes.
         rows = lambda r: next((c for c in (5, 4, 3) if r % c == 0), 0)  # noqa: E731
         beside = films[:len(films) if len(films) <= 6 else next(m for m in range(6, 2, -1) if rows(len(films) - m))]
-        count = max(1, len(beside))
-        tall = next((x for x in (300, 270, 240, 210, 180) if (x * 16 / 9 + 125) * count <= total - 20), 180)
-        last = tall * 16 / 9 + 90
-        cuts = [(total - last) * i / max(1, count - 1) for i in range(1, count)]
-        parts, now, sum_ = [], [], 0
-        for i, (k, x) in enumerate(blocks_):
-            # cut before the paragraph that begins nearest to the place of the next Short, never after a heading
-            if now and now[-1][0] != "h" and k != "fig" and len(parts) < count - 1 and (sum_ + high(k, x) / 2 >= cuts[len(parts)] or len(blocks_) - i <= count - 1 - len(parts)):
-                parts.append(now)
-                now = []
-            now.append((k, x))
-            sum_ += high(k, x)
-        parts.append(now)
+        # Where to cut: before a paragraph, never after a heading nor before a chart. A part lower than its Short leaves a hole in the text: that costs most (at the very end, under
+        # the author's line, half as much); then the parts are as even as they can be. The Shorts are as large as leaves no hole worth speaking of.
+        sums = [0]
+        for k, x in blocks_:
+            sums.append(sums[-1] + high(k, x))
+        may = [i for i in range(1, len(blocks_)) if blocks_[i - 1][0] != "h" and blocks_[i][0] != "fig"]
+        count = min(max(1, len(beside)), len(may) + 1)
+
+        def cut(tall):
+            hole = lambda a, z: max(0, tall * 16 / 9 + 125 - (sums[z] - sums[a])) if z < len(blocks_) else max(0, tall * 16 / 9 + 35 - (sums[z] - sums[a])) / 2  # noqa: E731
+            cost = lambda a, z: hole(a, z) ** 2 + .02 * (sums[z] - sums[a] - sums[-1] / count) ** 2  # noqa: E731
+            best = {0: (0, [0])}  # up to which block: what it costs, where was cut
+            for turn in range(1, count + 1):
+                best = {z: min((c + cost(a, z), [*cuts, z]) for a, (c, cuts) in best.items() if a < z) for z in (may if turn < count else [len(blocks_)]) if any(a < z for a in best)}
+            cuts = best[len(blocks_)][1]
+            return max(hole(a, z) for a, z in itertools.pairwise(cuts)), -tall, cuts
+        tried = [cut(x) for x in (300, 270, 240, 210, 180)]
+        _, tall, cuts = next((x for x in tried if x[0] <= 70), min(tried))
+        tall = -tall
+        parts = [blocks_[a:z] for a, z in itertools.pairwise(cuts)]
         link = lambda x: re.sub(r'href="/(?=[\d])', f'href="{b}', x)  # noqa: E731
         out = ""
         for i, part in enumerate(parts):
@@ -1728,7 +1736,7 @@ class Simple(Night):
             "read": self.credit(lang, n, f"#essay-{n}"),
             "real": f'<div class="cd-real"><h3>{esc(name)}<small>{esc(what)}</small></h3><p{own}>{line} <a href="{esc(told.get("site") or t["source"])}" rel="noreferrer">{esc(w["see"].format(name=name))}</a></p><div class="cd-where"><div class="globe small" data-n="{n}" data-calm>'
                     f'<canvas tabindex="0" role="button" aria-label="{w["menu_globe"]}: {esc(self.place(t, lang))}"></canvas></div><p>{midnight} {self.offset(lang, n)}</p></div></div>',
-            "sign": f'<p class="cd-sign"{self.own(lang, t["imagined"])}><b lang="zh-Hant">{sign}</b><span>{esc(means)}. {esc(why)}</span></p>',
+            "sign": f'<p class="cd-sign"{self.own(lang, t["imagined"])}><b lang="zh-Hant">{sign}</b><span>{re.sub(r"(?<![^ ])([^\W\d_]) ", "\\1\u00a0", f"{esc(means)}. {esc(why)}")}</span></p>',
             "made": f'<p class="made-up">{esc(t["imagined"])}</p>',
         }
 
@@ -1915,7 +1923,9 @@ def write(kind: str, out: Path, media: Path) -> None:
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
-        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "roll.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", "consent.js", "choose.css", "choose.js", "last.js", "last.css", *(() if PREVIEW else ("analytics.js",)))
+        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "roll.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", *(("midnight.js", "midnight.css") if MIDNIGHT else ()), "consent.js", "choose.css", "choose.js", "last.js", "last.css", *(() if PREVIEW else ("analytics.js",)))
+    if SIMPLE and MIDNIGHT and "midnight.js" not in files:
+        raise SystemExit("/midnight/ is built, but midnight.js is not in the list of files")
     files = tuple(f for f in files if (ROOT / f).exists())
     if kind == "site":  # the only kind there is
         night.v = {f: "?v=" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8] for f in files}

@@ -372,7 +372,7 @@
     const text = quiet ? say("silence") : some ? say("on_track", { n: track.n, place: track.place, time: clock(at - track.at) }) : say("set_long", { m: minutesTo(0) });
     // On the calm page the bar says in two short lines what will sound: in a place that place, elsewhere the set; then where the music is.
     const short = !calm ? text : quiet ? say("silence") : some && (started() || !here()) ? `${track.place}, ${clock(at - track.at)}` : here() ? night.tracks[here() - 1].place : say("set_short", { m: minutesTo(0) });
-    if ($(".nb-play small", bar).textContent !== short) $(".nb-play small", bar).textContent = short;
+    if ($(".nb-play small", bar).textContent !== short) { $(".nb-play small", bar).textContent = short; fitPlay(); }
     // The line of this page's own track
     const own = stop_ && $(".ln", stop_);
     if (own && !dragging) {
@@ -467,7 +467,20 @@
     }
     if (finger.matches) { bar.dataset.tight = "1 3"; bar.dataset.menu = ""; }
   }
-  if (calm) { addEventListener("resize", () => fitBar(true)); document.fonts?.ready.then(() => fitBar(true)); }
+  // On a phone the button for play has what the two ways leave, in German less than in English: "Johannesburg, 3:24" stands in narrower letters there, and is never cut.
+  let played = "";
+  function fitPlay(again) {
+    const bar = calm && $(".night-bar");
+    if (!bar || flat.matches) return;
+    const [two, words] = [$(".two", bar).offsetWidth, $(".nb-play small", bar)];
+    const now_ = `${innerWidth} ${two} ${words.textContent.length}`;
+    if (!again && now_ === played) return;
+    played = now_;
+    bar.style.setProperty("--two", `${two}px`);
+    delete bar.dataset.narrow;
+    if (words.scrollWidth > words.clientWidth) bar.dataset.narrow = "";
+  }
+  if (calm) { addEventListener("resize", () => { fitBar(true); fitPlay(true); }); document.fonts?.ready.then(() => { fitBar(true); fitPlay(true); }); }
 
   // ----- full screen: the whole page, never one part of it, so the bar, the menu and every window are inside, and it stays from page to page and into the movie -----
   function full() {
@@ -488,8 +501,22 @@
   if (calm) for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => {
     fullShow();
     // Chrome gives Escape to the page while it is asked for: so a window closes first, and only the next press leaves the full screen.
-    if (full.on()) navigator.keyboard?.lock?.(["Escape"])?.catch?.(() => {}); else navigator.keyboard?.unlock?.();
+    if (full.on()) navigator.keyboard?.lock?.(["Escape"])?.catch?.(() => {}); else { navigator.keyboard?.unlock?.(); stay(); }
   });
+  // Safari goes back to the height at which the full screen began, however far somebody has read since: then the page returns to what stood under the eye.
+  function stay() {
+    if (!eye?.[0].isConnected || filming()) return;
+    clearTimeout(rested);
+    const [node, share_] = eye;
+    const back = () => {
+      const top = Math.round(topOf(node) + share_ * node.offsetHeight - innerHeight * .38);
+      if (!node.isConnected || filming() || full.on() || Math.abs(top - scrollY) < innerHeight * .5) return;
+      moving = performance.now() + 300;
+      scrollTo({ top, behavior: "instant" });
+      settle();
+    };
+    for (const ms of [0, 120, 400]) setTimeout(back, ms);
+  }
 
   let was_on = false;
   function show() {
@@ -536,6 +563,7 @@
     else if (!away.hidden) away.textContent = say("away", { place: night.tracks[i].place });
     fitBar();
     line();
+    fitPlay();
     lockline();
     for (const big of all("main .play [data-play], .st-first [data-play]")) {
       if (big.hidden) big.hidden = false;
@@ -635,6 +663,7 @@
     }
     const box = $(".loved");
     if (box) box.hidden = !list.length;
+    fitBar(); // a number beside the heart takes room
     dispatchEvent(new Event("night:counts"));
   }
   function love(button, n = Number(button.dataset.n)) {
@@ -1198,7 +1227,8 @@
   // ----- one long page: where I am, and the ways about it -----
 
   // A height in pixels is wrong as soon as a letter arrives above it. What is remembered is the part, and how far into it.
-  const topOf = node => node.getBoundingClientRect().top + scrollY;
+  // Rounded up: a part begins between two pixels, and half a pixel of the one before would stand over it as a line.
+  const topOf = node => Math.ceil(node.getBoundingClientRect().top + scrollY - .02);
   const spot_ = () => (stop_ ? [kind(), Math.round(scrollY - topOf(stop_))] : null);
   const heightOf = at => { const part = at && section(at[0]); return part ? Math.max(0, Math.round(topOf(part) + at[1])) : null; };
   // A page is called by its key: "stay-close", 8, "play/8", "2027". Its address comes from the table (night/addresses.json), and an address says which page it is.
@@ -1263,15 +1293,14 @@
   let eye = null;
   let rested = 0;
   let wide_ = innerWidth;
-  addEventListener("scroll", () => {
-    clearTimeout(rested);
-    rested = setTimeout(() => {
-      if (!ready || filming()) return;
-      const at = innerHeight * .38;
-      const node = document.elementFromPoint(innerWidth / 2, at)?.closest("main p, main h2, main h3, main li, main .film, main .ticket, main .in.top, main section");
-      if (node) { const box = node.getBoundingClientRect(); eye = [node, box.height ? (at - box.top) / box.height : 0]; }
-    }, 150);
-  }, { passive: true });
+  const see = (tries = 6) => {
+    if (!ready || filming()) return;
+    const at = innerHeight * .38;
+    const node = document.elementFromPoint(innerWidth / 2, at)?.closest("main p, main h2, main h3, main li, main .film, main .ticket, main .in.top, main section");
+    if (node) { const box = node.getBoundingClientRect(); eye = [node, box.height ? (at - box.top) / box.height : 0]; }
+    else if (tries) rested = setTimeout(() => see(tries - 1), 200); // the pages are still changing over
+  };
+  addEventListener("scroll", () => { clearTimeout(rested); rested = setTimeout(see, 150); }, { passive: true });
   addEventListener("resize", () => {
     if (innerWidth === wide_) return;
     wide_ = innerWidth;
@@ -1598,7 +1627,8 @@
   const hevc = Boolean(document.createElement("video").canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"'));
   function reel(video) {
     const which = large.matches ? "wide" : "tall";
-    const size = innerWidth * Math.min(2, devicePixelRatio) > 2000 && which === "wide" ? ["wideL", "wide"] : [which];
+    // 1080 lines from 1600 pixels on: a phone held sideways has them, too, and must not look softer than upright
+    const size = innerWidth * Math.min(2, devicePixelRatio) > 1600 && which === "wide" ? ["wideL", "wide"] : [which];
     const of = name => video.dataset["whole" in video.dataset ? `long${name[0].toUpperCase()}${name.slice(1)}` : name]; // the whole film, or the loop of the page
     for (const each of size) if (hevc ? of(`${each}H`) : of(`${each}S`) && of(`${which}H`)) return of(`${each}${hevc ? "H" : "S"}`);
     return (innerWidth <= 700 && of(`${which}S`)) || of(which) || of(`${which}S`);
@@ -1765,6 +1795,7 @@
     where.textContent = $(".hd .wh", place_).textContent;
     const means = document.createElement("p");
     means.append(...[...$(".cd-sign", place_).childNodes].flatMap((node, i) => (i ? [" ", node.cloneNode(true)] : [node.cloneNode(true)])));
+    for (const walk = document.createTreeWalker(means, NodeFilter.SHOW_TEXT); walk.nextNode();) walk.currentNode.data = walk.currentNode.data.replace(/(^|\s)(\p{L}) /gu, "$1$2\u00a0"); // no line ends with a lonely "A"
     const topics = document.createElement("p");
     topics.className = "wt-tags";
     topics.textContent = all(".in.top .tags a", place_).map(each => each.textContent).join(" ");
@@ -1826,7 +1857,11 @@
       const next = make(n + 1);
       box.append(next);
       const film_ = $("video", next);
-      if (!still.matches) film_.play().then(() => { if (Number(box.dataset.n) === n + 1) return; film_.pause(); if ("whole" in film_.dataset) film_.currentTime = 0; }).catch(() => {});
+      if (!still.matches) film_.play().then(() => setTimeout(() => { // stopped in the very moment in which it starts, WebKit's player runs on unseen, and at the change its twelfth second stands there
+        if (Number(box.dataset.n) === n + 1) return;
+        film_.pause();
+        if ("whole" in film_.dataset) film_.currentTime = 0;
+      }, 200)).catch(() => {});
     }
     const due = sign ? signEnd(track) - place() : left;
     if (!kick && due < 1) kick = setTimeout(() => {

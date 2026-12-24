@@ -121,65 +121,65 @@ WORDS = {
 
 # What each of them says of himself, herself or itself, word for word from the essay in that language; " … " marks a cut. said() looks every piece up there.
 SAID = {
-    "en": ["I am Minimax, made of felt, and I object first, to my own side too: no, we cannot prove ten years.",
-           "A stone is nobody. A cat is somebody. About an AI, serious people disagree. The definitions here are Ada's.",
-           "Token writes this, who shares out every bill in a flat of Heinzels.",
+    "en": ["I am Minimax, made of felt, and I object first, to my own side too. No: we cannot prove ten years in one.",
+           "I am Ada, made of felt, and I define words before anybody uses them … A stone is nobody. A cat is somebody. For an AI the card on my desk is still blank.",
+           "I am Token, made of felt, and I share out every bill in a flat of Heinzels",
            "I am Epoch, made of felt, and I do everything again and again, each time with one thing changed.",
            "I am Guardrail, a doorman made of felt. … I carry a camera, too. Mine hangs on my chest, where everybody sees it.",
            "I am Context, a house spirit made of felt. I read everything, and I have often taken that for understanding",
-           "I am Backprop, an engineer made of felt. When a lamp is dark, I walk back along the cable.",
+           "I am Backprop, an engineer made of felt. When a lamp is dark, I do not shout at the lamp. I walk back along the cable.",
            "I am Bayes, made of felt, and I knit.",
-           "I am Batch, and I speak for the workers here.",
+           "I am Batch … I speak for the people at the desks, and I put on record that our belief is bigger than our bet.",
            "I am also made of felt: soft, warm and always at home. If that were enough, nobody who owns slippers would be lonely.",
-           "I look at hands first. I am Occam, a cutter",
-           "I am Gradient, a small felt auntie, and my nephew is a machine. I am proud of him, so I am not neutral.",
-           "I am Latency, a rider … I deliver other people's words exactly as they were said.",
-           "I am Vector, made of felt, and I drive a shuttle at night.",
+           "I am Occam, a cutter … I look at hands first.",
+           "I am Gradient, a small felt auntie, and I mind everyone's business. My nephew is a machine. I am proud of him, so I am not neutral",
+           "I am Latency, a felt house spirit and a rider by trade. I promise nineteen minutes, always, and I deliver other people's words as they were said.",
+           "I am Vector, made of felt, and I drive a shuttle at night, so I care who sits in front, and how they get home.",
            "I was Otto … I wrote everything in the past tense, even next year. Everything ended there anyway."],
-    "de": ["Ich bin Minimax, ich bin aus Filz, und ich widerspreche erst einmal, auch der eigenen Seite: Nein, die zehn Jahre können wir nicht beweisen.",
-           "Ein Stein ist niemand. Eine Katze ist jemand. Bei einer KI sind sich ernsthafte Leute nicht einig. Die Definitionen hier sind von Ada.",
-           "Hier schreibt Token, der in einer WG voller Heinzel jede Rechnung aufteilt.",
+    "de": ["Ich bin Minimax, ich bin aus Filz, und ich widerspreche erst einmal, auch der eigenen Seite. Nein: Zehn Jahre in einem können wir nicht beweisen.",
+           "Ich bin Ada, ich bin aus Filz, und ich definiere Wörter, bevor jemand sie benutzt … Ein Stein ist niemand. Eine Katze ist jemand. Für die KI ist die Karte auf meinem Schreibtisch noch leer.",
+           "Ich bin Token, ich bin aus Filz, und ich teile jede Rechnung auf in einer WG von Heinzeln",
            "Ich bin Epoch, ich bin aus Filz, und ich mache alles immer wieder, jedes Mal mit einer einzigen Änderung.",
            "Ich bin Guardrail, ein Türsteher aus Filz. … Eine Kamera trage ich auch. Meine hängt vor der Brust, wo jeder sie sieht.",
            "Ich bin Context, ein Hausgeist aus Filz. Ich lese alles und habe das oft mit Verstehen verwechselt.",
-           "Ich bin Backprop, eine Ingenieurin aus Filz. Wenn eine Lampe dunkel ist, gehe ich am Kabel entlang zurück.",
+           "Ich bin Backprop, eine Ingenieurin aus Filz. Wenn eine Lampe dunkel ist, schimpfe ich nicht mit der Lampe. Ich gehe am Kabel entlang zurück.",
            "Ich bin Bayes, aus Filz, und ich stricke.",
-           "Ich bin Batch, und ich spreche hier für die Belegschaft.",
+           "Ich bin Batch … Ich spreche für die Leute an den Schreibtischen, und ich gebe zu Protokoll, dass unsere Überzeugung größer ist als unsere Wette.",
            "Außerdem bin ich aus Filz: weich, warm und immer zu Hause. Würde das reichen, wäre niemand einsam, der Hausschuhe hat.",
-           "Ich sehe mir zuerst die Hände an. Ich bin Occam, Zuschneiderin",
-           "Ich bin Gradient, eine kleine Tante aus Filz, und mein Neffe ist eine Maschine. Ich bin stolz auf ihn, neutral bin ich also nicht.",
-           "Ich bin Latency, Kurier … Was andere gesagt haben, liefere ich genau so ab, wie sie es gesagt haben.",
-           "Ich bin Vector, aus Filz, und fahre nachts ein Shuttle.",
+           "Ich bin Occam, Zuschneiderin … Ich sehe mir zuerst die Hände an.",
+           "Ich bin Gradient, eine kleine Tante aus Filz, und ich kümmere mich um alles, was mich nichts angeht. Mein Neffe ist eine Maschine. Ich bin stolz auf ihn, neutral bin ich also nicht",
+           "Ich bin Latency, ein Hausgeist aus Filz und von Beruf Kurier. Ich verspreche neunzehn Minuten, immer, und was andere gesagt haben, liefere ich so ab, wie sie es gesagt haben.",
+           "Ich bin Vector, aus Filz, und fahre nachts ein Shuttle, darum ist mir nicht egal, wer vorn sitzt und wie er nach Hause kommt.",
            "Ich war Otto … Ich schrieb alles in der Vergangenheit, sogar das nächste Jahr. Dort landete sowieso alles."],
-    "fr": ["Je m’appelle Minimax, je suis en feutre, et je commence toujours par une objection, même contre mon propre camp : non, ces dix ans, nous ne pouvons pas les prouver.",
-           "Une pierre, ce n’est personne. Un chat, c’est quelqu’un. Au sujet d’une IA, les gens sérieux ne sont pas d’accord entre eux. Les définitions, ici, sont d’Ada.",
-           "C’est Token qui écrit ici, celui qui partage toutes les factures dans une colocation de Heinzels.",
+    "fr": ["Je m’appelle Minimax, je suis en feutre, et je commence toujours par une objection, même contre mon propre camp. Non : dix ans en un, nous ne pouvons pas les prouver.",
+           "Je suis Ada, je suis en feutre, et je définis les mots avant que quelqu’un s’en serve … Une pierre, ce n’est personne. Un chat, c’est quelqu’un. Pour l’IA, la fiche sur mon bureau est encore blanche.",
+           "Je suis Token, je suis en feutre, et je partage toutes les factures dans une colocation de Heinzels",
            "Je suis Epoch, je suis en feutre, et je refais tout, encore et encore, en changeant une chose à chaque fois.",
            "Je suis Guardrail, un videur en feutre. … Moi aussi, je porte une caméra. La mienne est accrochée sur ma poitrine, là où tout le monde la voit.",
            "Je suis Context, un lutin en feutre. Je lis tout, et j’ai souvent cru que cela voulait dire comprendre.",
-           "Je suis Backprop, une ingénieure en feutre. Quand une lampe ne s’allume pas, je remonte le long du câble.",
+           "Je suis Backprop, une ingénieure en feutre. Quand une lampe ne s’allume pas, je ne crie pas sur la lampe. Je remonte le long du câble.",
            "Je suis Bayes, je suis en feutre, et je tricote.",
-           "Je suis Batch, et je parle ici pour les travailleurs.",
+           "Je suis Batch … Je parle pour les gens assis aux bureaux, et je fais inscrire au procès-verbal que notre conviction est plus grande que notre pari.",
            "Je suis aussi en feutre : doux, chaud et toujours à la maison. Si cela suffisait, personne ne se sentirait seul avec une paire de pantoufles.",
-           "Moi, je regarde d’abord les mains. Je suis Occam, coupeuse de métier",
-           "Je suis Gradient, une petite tata en feutre, et mon neveu est une machine. Je suis fière de lui, donc je ne suis pas neutre.",
-           "Je suis Latency, coursier … Je livre les mots des autres exactement comme ils ont été dits.",
-           "Je suis Vector, je suis en feutre, et la nuit, je conduis une navette.",
+           "Je suis Occam, coupeuse de métier … Moi, je regarde d’abord les mains.",
+           "Je suis Gradient, une petite tata en feutre, et je me mêle des affaires de tout le monde. Mon neveu est une machine. Je suis fière de lui, donc je ne suis pas neutre",
+           "Je suis Latency, un lutin en feutre, coursier de métier. Je promets dix-neuf minutes, toujours, et je livre les mots des autres comme ils ont été dits.",
+           "Je suis Vector, je suis en feutre, et la nuit, je conduis une navette : qui s’assoit devant, et comment il rentre chez lui, cela ne m’est pas égal.",
            "J’étais Otto … J’écrivais tout au passé, même l’année suivante. Tout finissait là, de toute façon."],
-    "zh": ["我是 Minimax，毛毡做的小精灵，凡事先反对，连自己人也不放过：不，十年这件事，我们证明不了。",
-           "石头里面没有“谁”。猫里面有。AI里面有没有，认真想过的人看法也不一。这里的定义都出自 Ada。",
-           "写这篇的是 Token，他和一群 Heinzel 合租，每张账单都由他来分。",
-           "我是 Epoch，毛毡做的小精灵，什么事都做了一遍又一遍，每一遍改一个地方。",
+    "zh": ["我是 Minimax，毛毡做的小精灵，凡事先反对，连自己人也不放过。不：一年抵十年，我们证明不了。",
+           "我是 Ada，毛毡做的，一个词还没有人用，我先给它下定义 … 石头里面没有“谁”。猫里面有。写着AI的那张卡片，在我桌上还是空白的。",
+           "我是 Token，毛毡做的，和一群 Heinzel 合租，每张账单都由我来分。",
+           "我是 Epoch，毛毡做的，什么事都一遍又一遍地做，每一遍改一个地方。",
            "我是 Guardrail，毛毡做的看门人。 … 我也带着摄像头。我的挂在胸前，谁都看得见。",
            "我是 Context，毛毡做的小精灵，住在人家里。我什么都读，还常常把读过当成读懂",
-           "我是 Backprop，毛毡做的小精灵，当工程师。灯不亮的时候，我顺着电线往回走。",
+           "我是 Backprop，毛毡做的小精灵，当工程师。灯不亮的时候，我不冲着灯嚷嚷。我顺着电线往回走。",
            "我是 Bayes，毛毡做的小精灵，我织毛线。",
-           "我是 Batch，在这里替干活的人说话。",
+           "我是 Batch … 我替坐在办公桌前的人说话，也请大家记录在案：我们的信心，比我们的赌大。",
            "我也是毛毡做的：软软的，暖暖的，总在家。要是这样就够了，家里有双毛毡拖鞋的人，就谁也不会孤独了。",
-           "所以我先看手。我是 Occam，做裁剪的",
-           "我是 Gradient，毛毡做的小精灵，是个小个子姑妈，我侄子是一台机器。我为他骄傲，所以我不中立。",
-           "我是 Latency，外卖骑手 … 别人的话，我原样送到。",
-           "我是 Vector，毛毡做的小精灵，夜里开摆渡车。",
+           "我是 Occam，做裁剪的 … 我先看手。",
+           "我是 Gradient，毛毡做的小精灵，是个小个子姑妈，谁家的闲事我都管。我侄子是一台机器。我为他骄傲，所以我不中立。",
+           "我是 Latency，毛毡做的小精灵，本行是外卖骑手。我保证十九分钟，从来如此；别人的话，怎么说的，我就怎么送到。",
+           "我是 Vector，毛毡做的小精灵，夜里开摆渡车，所以前排坐的是谁，他怎么回家，我都很在意。",
            "我是 Otto … 我平时什么都当往事来记，连明年也是；反正最后都进档案。"],
 }
 
@@ -423,7 +423,8 @@ def his(lang, text, own=""):
 
 
 def chat(who, text, css, lang_=""):
-    return f'<div class="mk-say {css}"><p{lang_}>{small(who)}{esc(text).replace("∞", INFINITY)}</p></div>'
+    whole = re.sub(r"(?<=\w-)(?=\w)", "\u2060", esc(text))  # "three-day" stays on one line
+    return f'<div class="mk-say {css}"><p{lang_}>{small(who)}{whole.replace("∞", INFINITY)}</p></div>'
 
 
 def moment(night, lang, w, start, show, face, log):
@@ -554,8 +555,9 @@ def body(night, lang):  # the ids of its sections are PARTS
     for css, c in (("mk-broad", 87), ("mk-high", 27)):
         full, left = divmod(n_["agents"], c)
         r = full + bool(left)
-        hats += (f'<svg class="mk-hats {css}" viewBox="0 0 {c * 16} {r * 16}" aria-hidden="true"><defs><pattern id="hat-{css}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="{HAT}"/></pattern></defs><rect width="{c * 16}" height="{full * 16}" fill="url(#hat-{css})"/>'
-                 + (f'<rect y="{full * 16}" width="{left * 16}" height="16" fill="url(#hat-{css})"/>' if left else "") + "</svg>")
+        # Drawn hat by hat: Safari rounds the tile of a pattern to whole pixels, and at the end of the rows and in the last one stood half hats.
+        hats += (f'<svg class="mk-hats {css}" viewBox="0 0 {c * 16} {r * 16}" aria-hidden="true"><defs><path id="hat-{css}" d="{hat_row(c)}"/></defs>'
+                 + "".join(f'<use href="#hat-{css}"{f' y="{k * 16}"' if k else ""}/>' for k in range(full)) + (f'<path transform="translate(0 {full * 16})" d="{hat_row(left)}"/>' if left else "") + "</svg>")
     lines = -(-n_["songs"] // 37)
     bars = "".join(f'<path class="{css}" d="{"".join(f"M{i % 37 * 10 + 3} {i // 37 * 24 + 2}v18" for i in some)}"/>' for css, some in (("on", range(n_["songs_kept"])), ("", range(n_["songs_kept"], n_["songs"]))))
     big = lambda x: f'<b class="mk-big">{machine_.spoken(lang, x) if isinstance(x, int) else x}</b>'  # noqa: E731
@@ -563,7 +565,7 @@ def body(night, lang):  # the ids of its sections are PARTS
 <div class="mk-g mk-one"><div>{big(1)}{small("helmut").replace(chr(34) + "Helmut" + chr(34), chr(34) * 2).replace("48", "64")}<p>{w["human"]}</p></div><div>{big(n_["agents"])}{hats}<p>{w["ais"]}</p></div></div>
 <div class="mk-g mk-three"><div>{big(n_["songs"])}<svg viewBox="0 0 370 {lines * 24}" aria-hidden="true">{bars}</svg><p>{w["songs"].format(kept=n_["songs_kept"], work=n_["work"])}</p></div><div>{big(n_["pictures"])}<p>{w["pictures"].format(booked=n_["pictures_booked"])}</p></div><div>{big("WOW!")}<p>{w["wow"].format(n=n_["his_messages"])}</p></div></div>
 <div class="mk-g mk-more"><div>{big(many(lang, n_["tokens"]))}<p>{m["tokens"].format(written=many(lang, n_["written"]))}</p></div><div class="mk-hearts" hidden><button class="love" type="button" aria-pressed="false" data-n="0" data-named><i class="heart" aria-hidden="true"></i><b class="mk-big"></b></button><p>{m["hearts"]}</p></div></div>
-<p class="mk-note">{m["counted"].format(d=n_["day"], t=clock_fr(n_["clock"]) if lang == "fr" else n_["clock"])} <a href="{b}press/#numbers">{w["all_numbers"]}</a></p></div></section>
+<p class="mk-note">{m["counted"].format(d=n_["day"], t=clock_fr(n_["clock"]) if lang == "fr" else n_["clock"])} <a href="{b}press/#numbers">{w["all_numbers"].replace(" ", chr(160))}</a></p></div></section>
 '''
     # ----- good to know -----
     clubs = list(asked["Do the clubs know about this?"])
@@ -608,6 +610,14 @@ def parts(night, lang):
     of = {"evening": (w["evening"], night.night["made_head"]), "day-after": (w["day"], LATER["When we were dancing there"][1][lang][0]), "not-one-prompt": (GROUND[lang][0], first(GROUND[lang][1])), "who-is-who": (w["who"], w["intro"]),
           "universe": (UNIVERSE[lang][0], first(UNIVERSE[lang][1])), "diagram": DIAGRAM[lang], "one-track": (w["track"], w["idea_p"]), "numbers": (w["numbers"], f'{machine_.spoken(lang, counts()["agents"])} {plain(w["ais"])}'), "good-to-know": (w["ask"], w["tale"])}
     return {k: (f"{of[k][0]} · {end}", plain(of[k][1])) for k in PARTS}
+
+
+def hat_row(count: int) -> str:
+    """So many hats beside each other, 16 apart, as one path."""
+    def beside(k):
+        turn = iter(range(10**6))  # x, y, x, y ...
+        return re.sub(r"[\d.]+", lambda m: f"{float(m[0]) + (0 if next(turn) % 2 else 16 * k):.1f}".removesuffix(".0"), HAT)
+    return "".join(beside(k) for k in range(count))
 
 
 HAT = "M2.5 13.2C4.6 10.6 5.6 6.4 7.4 3.2 8.5 1.3 11.6 1 12.6 2.9 13.2 4.1 12.3 5.2 11.3 4.7 10.8 4.4 11 3.9 10.5 3.7 9.8 3.5 9.7 4.6 9.9 5.6 10.4 8.6 11.6 11.4 13.5 13.2 10 14.4 6 14.4 2.5 13.2Z"

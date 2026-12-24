@@ -33,4 +33,5 @@ def items(lang: str, tracks: list, authors: list, numbers: dict) -> list:
             out.append({"k": "columns", "t": [name for name, _ in authors]})
         else:
             out.append(item)
-    return out
+    curly = lambda v: v.replace("'", "’") if isinstance(v, str) else [curly(x) for x in v] if isinstance(v, list) else v  # noqa: E731  as everywhere on the page
+    return [{k: curly(v) for k, v in item.items()} for item in out]

@@ -30,7 +30,7 @@
 .ph-view { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); border: 0; background: none; color: #fff; overflow: hidden; }
 .ph-view[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
 .ph-view:focus, .ph-view:focus-visible { outline: none; }
-.ph-view::backdrop { background: rgba(10,8,9,.86); }
+.ph-view::backdrop { background: rgba(10,8,9,.95); } /* no word of the page shines through behind the three buttons */
 /* as large as the window allows, with room for the buttons and for the tilt */
 .ph-print { position: relative; flex: none; margin: 0; --w: min(92vw, (100dvh - 206px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * var(--r), 1500px); width: var(--w); aspect-ratio: var(--r); transform: rotate(-1.4deg); box-shadow: 0 2px 4px rgba(0,0,0,.4), 0 26px 60px -12px rgba(0,0,0,.75); animation: ph-lay .3s ease-out both; }
 .ph-view.tall .ph-print { transform: rotate(1.2deg); }

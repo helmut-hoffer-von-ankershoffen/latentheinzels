@@ -40,7 +40,7 @@
 @media (hover: hover) { .calm .ls a:hover b { text-decoration: underline; text-underline-offset: 4px; } }
 
 /* ----- the painted sign: title, city and club, Play, one quiet line ----- */
-.calm .tr .wh { margin: 12px 0 0; font: 500 18px/1.35 var(--text); font-stretch: 100%; }
+.calm .tr .wh { margin: 12px 0 0; font: 500 18px/1.35 var(--text); font-stretch: 100%; text-wrap: balance; }
 .calm .tr .wh span { background: none; padding: 0; color: inherit; }
 .calm .play b { font: 700 21px/1.2 var(--text); font-stretch: 100%; letter-spacing: 0; word-spacing: 0; text-transform: none; }
 .calm .play small { font: 500 15px/1.3 var(--text); }
@@ -73,6 +73,7 @@
 .calm .t11 .over .nt { font-size: 1.04rem; }
 .calm .t12 .over .nt { font-size: 1.02rem; }
 .calm .t13 .over .nt { font-size: 1rem; }
+.calm .t13::after { background: linear-gradient(rgb(255 236 198 / .27), #ffecc6 56vw, #ffb277); } /* the rocket's thread goes on as pale as the painting leaves it */
 .calm .t14 .over .nt { font-size: 1.75rem; line-height: 1.22; }
 
 /* ----- the card. One for every place; a class per place gives it a form of its own ----- */
@@ -356,16 +357,16 @@
   .calm .t00 > .in { padding: 12px var(--side) 24px; }
   .calm .t00 .ways { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 12px 24px; width: auto; max-width: none; }
   .calm .t00 .cover { grid-column: 1; grid-row: 1 / 3; }
-  .calm .t00 .cover img { width: auto; height: calc(100svh - 84px); }
-  .calm .t00 .half { width: calc((100svh - 84px) * .39); }
-  .calm .t00 .half + .half { left: calc((100svh - 84px) * .39); }
+  .calm .t00 .cover img { width: auto; height: calc(100svh - 84px - env(safe-area-inset-bottom)); }
+  .calm .t00 .half { width: calc((100svh - 84px - env(safe-area-inset-bottom)) * .39); }
+  .calm .t00 .half + .half { left: calc((100svh - 84px - env(safe-area-inset-bottom)) * .39); }
   .calm .t00 .way { grid-column: 2; min-height: 0; padding: 10px 20px; }
   .calm .t00 .cv-text { max-width: none; padding: 16px 0 0; }
   /* the globe at the left, the list at the right */
   .calm .ls { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding-inline: var(--side); padding-top: 12px; }
   .calm .ls > :is(h2, p, ol) { grid-column: 2; }
   .calm .ls-globe { grid-column: 1; }
-  .calm .ls-globe .globe { top: 8px; width: min(100%, 100svh - var(--bar) - 8px); }
+  .calm .ls-globe .globe { top: 8px; width: min(100%, 100svh - var(--bar) - 32px); }
 }
 @media (min-width: 1400px) and (min-height: 800px) { .calm .over .nt { zoom: 1.25; } .calm .sheet { zoom: 1.1; } }
 @media (prefers-reduced-motion: reduce) { .sky .ball, .pola.on > .po { transition: none; } }
@@ -676,7 +677,8 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .calm .t00 .cv-text { max-width: min(664px, 100vw); padding: 40px var(--edge) 0; }
 .calm .t00 .cv-line { margin-top: 24px; font-size: 19px; line-height: 28px; } .calm .t00 .cv-line + .cv-line { margin-top: 16px; } .calm .t00 .cv-small { margin-top: 24px; font-size: 15px; line-height: 24px; }
 .calm .t00 > .in { padding-bottom: 64px; }
-.calm .ls { padding-block: 0 64px; }
+.calm .ls { padding-block: 40px 64px; } /* /nights/ begins here: not at the very edge */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) { .calm .ls { padding-top: 16px; } }
 .calm .ls h2 { margin-bottom: 16px; font: 700 28px/32px var(--text); }
 .calm .ls > p { font-size: 16px; line-height: 24px; margin-bottom: 24px; }
 /* the line of a place under its title */
@@ -724,8 +726,10 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 @media (hover: hover) { .calm :is(.next, .shorts-more a):hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; } }
 .calm .read .on { margin-top: 8px; } .calm .read .on a { font-size: 16px; }
 /* 2027 */
+@media (max-width: 860px) { .calm .es .up { min-height: calc(100svh - var(--bar) - env(safe-area-inset-bottom)); } } .calm .es .up .w { width: 100%; padding-bottom: 60px; } /* as wide before its picture is there as with it; room for "More below" (scroll.js) under the title */
 .calm .es .col { padding-top: 40px; font: 500 19px/28px var(--text); }
 .calm .es .w { max-width: calc(var(--col) + 2 * var(--edge)); padding: 0 var(--edge) 40px; }
+.calm .es .col { padding-top: 40px; } /* once more: the line above takes it away */
 .calm .es .first:first-child { font: 700 28px/32px var(--text); font-stretch: 100%; margin-bottom: 16px; }
 .calm .es .first { font: 500 19px/28px var(--text); font-stretch: 100%; }
 .calm .es .col p + p { margin-top: 16px; }
@@ -747,7 +751,8 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar .nb-row { grid-template-columns: minmax(0, 1fr) 68px; }
   .calm .night-bar .two, .bar-small .night-bar.has-mini .two, .bar-small .night-bar:not(.has-mini) .two { visibility: visible; right: calc(68px + env(safe-area-inset-right)); height: 56px; border-right: 1px solid #3a3432; }
   .calm .night-bar .two a { padding: 0 9px; }
-  .calm .nb-play { margin-right: 132px; padding: 0 4px 0 max(14px, env(safe-area-inset-left)); } .calm .nb-play b { font-size: 16px; } .calm .nb-play small { font-size: 14px; }
+  .calm .nb-play { margin-right: var(--two, 156px); padding: 0 4px 0 max(14px, env(safe-area-inset-left)); } .calm .nb-play b { font-size: 16px; } .calm .nb-play small { font-size: 14px; }
+  .night-bar[data-narrow] .nb-play small { font-size: 13.5px; font-stretch: 62%; } .calm .night-bar[data-narrow] .nb-play { gap: 7px; padding-right: 2px; padding-left: max(10px, env(safe-area-inset-left)); }
   .calm .nb-play .mark { width: 18px; height: 20px; }
 }
 @media (max-width: 959px) and (orientation: landscape) and (max-height: 520px) {
@@ -756,7 +761,8 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar .nb-row { grid-template-columns: minmax(0, 1fr) calc(68px + env(safe-area-inset-right)); }
   .calm .nb-away, .bar-small .night-bar.has-mini .nb-away { right: calc(216px + env(safe-area-inset-right)); }
 }
-@media (max-width: 359px) { .calm .nb-play .mark { display: none; } .calm .night-bar .two a { padding: 0 7px; } .calm .nb-play { margin-right: 124px; padding-left: 10px; } }
+@media (max-width: 359px) { .calm .nb-play .mark { display: none; } .calm .night-bar .two a { padding: 0 7px; } .calm .nb-play { padding-left: 10px; } }
+@media (max-width: 400px) { .calm:is(:lang(de), :lang(fr)) .night-bar .two a { padding: 0 6px; } .calm:is(:lang(de), :lang(fr)) .night-bar .two a:not([aria-current]) .plug { display: none; } .calm:is(:lang(de), :lang(fr)) .night-bar .two { grid-template-columns: auto auto; } }
 /* the camera clear of the bar, and only once the film is there */
 .ph-spot { bottom: calc(var(--bar) + 24px + env(safe-area-inset-bottom)); }
 @media (max-width: 860px) { .calm .cd-where { grid-template-columns: minmax(0, 138px) minmax(0, 1fr); gap: 16px; align-items: center; } }
@@ -771,7 +777,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .read .body h3, .calm .es .open .body h3 { font-size: 20px; line-height: 32px; }
   .calm .read .q > summary, .calm .es .q > summary, .calm .gt .q > summary, .calm .shorts-more a { font-size: 20px; }
   .calm .tr .wh-row { margin-top: 24px; } .calm .in.top .tags { margin-top: 0; } .calm .tr:not(.plain) .play { margin-top: 32px; }
-  .calm .es .up .top img { height: 360px; object-fit: cover; object-position: 50% 20%; } .calm .es .up .w { max-width: calc(var(--col) + 2 * var(--edge)); padding: 0 var(--edge) 40px; }
+  .calm .es .up .top img { height: 360px; object-fit: cover; object-position: 50% 100%; } .calm .es .up .w { max-width: calc(var(--col) + 2 * var(--edge)); padding: 0 var(--edge) 64px; }
   .calm .es .col { padding-top: 64px; }
   .watch.drawn .wt-name { bottom: calc(152px + var(--low)); } .watch.reads .wt-name { opacity: 0; }
 }
@@ -797,13 +803,16 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm main .card:not(.e02, .e03, .e04, .e08) .cd-jump { grid-column: 1; grid-row: 4; } .calm main .card:not(.e02, .e03, .e04, .e08) .made-up { grid-column: 2; grid-row: 4; margin: 0; padding-top: 13px; border-top: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
 }
 /* the bets */
+.bets-page h1, .bets-list .duel h3 { text-wrap: balance; }
 .bets-choose { margin: 40px 0 64px; border-bottom: 1px solid var(--rule); }
-.bets-choose a { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--rule); font-size: 19px; line-height: 24px; font-weight: 600; text-decoration: none; }
+.bets-choose a { display: flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 8px 0; text-wrap: balance; border-top: 1px solid var(--rule); font-size: 19px; line-height: 24px; font-weight: 600; text-decoration: none; }
 .bets-page > .to-set a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
 /* a row of the list: hour, place, zone on its first line; title and topics on its second. All of it lies in one grid, so nothing can lie on anything */
 .calm .ls li:not(.day) { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; column-gap: 0; align-items: baseline; padding: 8px 0; }
 .calm .ls li:not(.day) > a { display: contents; }
+/* a link without a box is passed over by Tab: where the browser can, it is a grid within the grid */
+@supports (grid-template-rows: subgrid) { .calm .ls li:not(.day) > a { display: grid; grid-area: 1 / 1 / span 2 / -1; grid-template: subgrid / subgrid; padding: 0; outline: 0; } }
 .calm .ls li:not(.day) > a::after { content: ""; position: absolute; inset: 0; }
 .calm .ls li:has(> a:focus-visible) { outline: 3px solid var(--hot); outline-offset: 2px; }
 .calm .ls li i { grid-area: 1 / 1; } .calm .ls li .ls-where { grid-area: 1 / 2; } .calm .ls li .tz { grid-area: 1 / 3; padding-left: 12px; text-align: right; } .calm .ls li small { grid-area: 2 / 2; font: 500 15px/1.35 var(--text); color: var(--soft); }
@@ -834,11 +843,11 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 @media (max-width: 480px) { .calm .card .credit { flex-wrap: wrap; } .calm .card .credit > div { flex: 1 1 calc(100% - 70px); max-width: calc(100% - 70px); } }
 @media (min-width: 861px) and (min-height: 521px) { .calm main .card:not(.e02, .e03, .e04, .e08) .credit { grid-column: 1 / -1; grid-row: 4; } .calm main .card:not(.e02, .e03, .e04, .e08) .made-up { grid-column: 1 / -1; grid-row: 5; padding-top: 0; border: 0; } }
 /* ----- the start's words: one column as wide as the two buttons, on the cover's own edge ----- */
-.calm .t00 > .in { --wide: min(100vw, (100svh - var(--bar) - env(safe-area-inset-bottom) - 118px) * .78, 700px); }
+.calm .t00 > .in { --wide: min(100vw, (100svh - var(--bar) - env(safe-area-inset-bottom) - 140px) * .78, 700px); } /* 140: the two buttons with two lines each, and the sentence under them whole above the bar */
 .calm .t00 .ways { width: var(--wide); }
-.calm .t00 .cv-text { box-sizing: border-box; width: var(--wide); max-width: none; margin: 0 auto; padding: 40px 0 0; }
+.calm .t00 .cv-text { box-sizing: border-box; width: var(--wide); max-width: none; margin: 2px auto 0; padding: 38px 0 0; }
 .calm .t00 .cv-text p { margin: 0; font: 500 19px/28px var(--text); text-wrap: pretty; }
-.calm .t00 .cv-text p.cv-big { margin: 0; font: 700 34px/38px var(--text); text-wrap: balance; }
+.calm .t00 .cv-text p.cv-big { margin: 0; font: 700 34px/38px var(--text); text-wrap: balance; } .cv-big span { display: block; text-wrap: balance; } /* a line of its own, so that Chrome evens it out, too */
 .calm .t00 .cv-two { margin: 40px 0; } .calm .t00 .cv-two p + p { margin-top: 8px; } .calm .t00 .cv-two b { font-weight: 700; }
 .calm .t00 .cv-text p.cv-soft { color: var(--soft); } .calm .t00 .cv-soft a { color: inherit; }
 @media (max-width: 860px) and (orientation: portrait) { .calm .t00 .cv-text { width: 100%; max-width: 700px; padding-inline: var(--edge); } }
@@ -846,7 +855,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 @media (min-width: 861px) and (min-height: 521px) {
   .calm .t00 > .in { --wide: min(700px, (100svh - var(--bar) - env(safe-area-inset-bottom) - 144px) * .78); }
   .calm .t00 .cv-text { padding-inline: 0; } .calm .t00 .cv-text p { font-size: 20px; line-height: 32px; }
-  .calm .t00 .cv-text p.cv-big { font-size: min(56px, calc(var(--wide) / 13.4)); line-height: 1.08; text-wrap: pretty; }
+  .calm .t00 .cv-text p.cv-big { font-size: min(56px, calc(var(--wide) / 13.4)); line-height: 1.08; text-wrap: balance; }
 }
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) { .calm .t00 .ways { width: auto; } .calm .t00 .cv-text { width: auto; max-width: 664px; margin: 0; padding: 32px 0 0; } }
 /* ----- the foot ----- */
@@ -882,7 +891,8 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .calm .t00 .cv-text p.cv-by { margin-top: 40px; color: var(--soft); } .cv-by b { color: #f5ebe2; font-weight: 700; } .cv-by a { color: inherit; white-space: nowrap; }
 /* the line under each button: two lines at most, on both the same */
 @media (max-width: 860px) and (orientation: portrait) { .calm .t00 .way { padding-right: 4px; } .calm .t00 .way b { font-size: min(20px, calc(var(--wide) * .058)); } .calm .t00 .way small { font-size: min(13.5px, calc(var(--wide) * .0415)); } }
-@media (min-width: 861px) and (min-height: 521px) { .calm .t00 .way { padding-inline: min(22px, calc(var(--wide) / 24)) 6px; } .calm .t00 .way small { font-size: min(16px, calc(var(--wide) / 30)); } }
+@media (min-width: 861px) and (min-height: 521px) { .calm .t00 .way { padding-inline: min(22px, calc(var(--wide) / 24)) 6px; } .calm .t00 .way b { font-size: min(23px, calc(var(--wide) * .049)); } .calm .t00 .way small { font-size: min(16px, calc(var(--wide) / 30)); }
+  .calm:lang(de) .t00 .way b { font-size: min(23px, calc(var(--wide) * .043)); } .calm:lang(de) .t00 .way small { font-size: min(16px, calc(var(--wide) / 33)); } }
 .calm .cd-sign span { text-wrap: balance; }
 .bets-list .credit > a:first-child { display: block; }
 @media (min-width: 861px) { .calm .closing > p:last-child { min-height: 64px; } .calm .closing .face { margin-top: 4px; } }
@@ -897,7 +907,9 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar .nb-row { height: auto; grid-template-rows: auto 56px; }
   .calm .nb-away { grid-column: 1 / -1; grid-row: 1; border-bottom: 1px solid #3a3432; } .calm .nb-play { grid-column: 1; grid-row: 2; } .calm .nb-menu { grid-column: 2; grid-row: 2; }
 }
-@media (max-width: 959px) and (orientation: landscape) and (max-height: 520px) { .calm .night-bar .nb-row { height: auto; grid-template-rows: auto 44px; } .calm .nb-away { border: 0; } }
+@media (max-width: 959px) and (orientation: landscape) and (max-height: 520px) { .calm .night-bar .nb-row { height: auto; grid-template-rows: auto 44px; } .calm .nb-away { border: 0; }
+  /* the whole sentence has no room beside the two ways: only "Go there" */
+  .calm .aw-long { display: none; } .calm .aw-short { display: flex; align-items: center; gap: 10px; white-space: nowrap; } .aw-short > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .aw-short svg { width: 20px; height: 12px; } }
 @media (min-width: 720px) and (min-height: 521px), (min-width: 961px) {
   :root.calm, :root.calm:has(.nb-away:not([hidden])) { --bar: 64px; }
   .calm .night-bar { --pad: 15px; --cell: 114px; --name: 150px; --way: 48px; display: grid; grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr); grid-template-rows: 4px 60px; font-size: 18px; }
@@ -940,7 +952,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .calm .m-main a[aria-current] { background: none; color: #fff; box-shadow: inset 0 -4px #ece6e1; } .calm .m-main a:is(:hover, :focus-visible) { background: #ece6e1; color: #0a0809; }
 .calm .all li a { grid-template-columns: 24px minmax(0, 1fr) auto auto; grid-template-rows: auto auto; align-content: center; gap: 1px 10px; min-height: 52px; padding: 5px 20px; }
 .calm .all li a > i:first-child { grid-row: 1 / 3; } .calm .all .pl { grid-area: 1 / 2; display: flex; align-items: baseline; gap: 8px; min-width: 0; } .calm .all .pl b { font: 700 17px/21px Archivo, "Helvetica Neue", Arial, "PingFang SC", sans-serif; text-transform: none; white-space: nowrap; color: #f5ebe2; }
-.calm .all .pl em { margin: 0; font-size: 14px; } .calm .all .tt { grid-area: 2 / 2; overflow: hidden; font-size: 15px; line-height: 19px; font-stretch: 90%; white-space: nowrap; text-overflow: ellipsis; }
+.calm .all .pl em { margin: 0; font-size: 14px; } .calm .all .tt { grid-area: 2 / 2; width: auto; margin: 0; overflow: hidden; font-size: 15px; line-height: 19px; font-stretch: 90%; white-space: nowrap; text-overflow: ellipsis; }
 .calm .all .heart { grid-area: 1 / 3 / 3; } .calm .all .tg { justify-self: end; font: 600 14px/19px Archivo, "Helvetica Neue", Arial, "PingFang SC", sans-serif; font-stretch: 90%; color: var(--topic); white-space: nowrap; } .calm .all .g1 { grid-area: 1 / 4; } .calm .all .g2 { grid-area: 2 / 4; }
 .calm .all a:is(:hover, :focus-visible) :is(.pl b, .tg) { color: #0a0809; }
 .calm .m-more { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 14px 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid #3a3432; }
@@ -960,7 +972,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .calm .m-full { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0; border: 0; background: none; color: #ece6e1; font: inherit; font-size: 16.5px; font-weight: 700; flex-direction: row-reverse; } .calm .m-full[hidden] { display: none; }
 @media (hover: hover) { .calm .night-bar .nb-full:hover { color: #fff; } }
 /* ----- the earplug of the way one has chosen: before its word; the other shows its own under the pointer. Its place is always kept ----- */
-.two .plug { display: none; width: auto; height: 16px; visibility: hidden; } .two a:is([aria-current], :focus-visible) .plug { visibility: visible; } @media (hover: hover) { .two a:hover .plug { visibility: visible; } }
+.two .plug { display: none; width: auto; height: 16px; visibility: hidden; } .two a:is([aria-current], :focus-visible) .plug { visibility: visible; } @media (hover: hover) { .two a:hover .plug { visibility: visible; } } @media (hover: none) { .two .plug { visibility: visible; } }
 @media (min-width: 720px) and (min-height: 521px), (min-width: 961px) {
   .calm .night-bar .two a { display: flex; align-items: center; justify-content: center; gap: 5px; padding-right: 4px; } .calm .two .plug { display: block; }
   .calm .night-bar[data-tight~="4"] .two a { gap: 3px; } .calm .night-bar[data-tight~="4"] .two .plug { height: 14px; }
@@ -973,6 +985,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar .two a, .watch .wt-2 .two a { display: flex; align-items: center; justify-content: center; gap: 4px; }
 }
 @media (max-width: 430px) { .watch .wt-2 .two { grid-template-columns: auto auto; } .watch .wt-2 .two a { min-width: 0; gap: 3px; padding: 0 6px; font-size: 14px; } .watch .wt-2 .two .plug { height: 11px; } }
+@media (min-width: 370px) and (max-width: 430px) { .watch .wt-2 .two a { padding: 0 9px; } }
 @media (max-width: 384px) { .watch .wt-2 .two a:not([aria-current]) .plug { display: none; } }
 @media (max-width: 374px) { .calm .night-bar .two .plug, .watch .wt-2 .two .plug { display: none; } }
 /* ----- under the headline of the start: the way to the essay on the year, on its own orange ----- */
@@ -993,7 +1006,9 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
    room and for a finger (pointer: coarse). */
 
 /* ----- the start in German: its two buttons have a line more ----- */
-@media (max-width: 860px) and (orientation: portrait) { .calm:lang(de) .t00 > .in { --wide: min(100vw, (100svh - var(--bar) - env(safe-area-inset-bottom) - 134px) * .78, 700px); } .calm:lang(de) .t00 .way b { font-size: min(20px, calc(var(--wide) * .053)); } }
+@media (max-width: 370px) and (orientation: portrait) { .calm .t00 > .in { --wide: min(100vw, (100svh - var(--bar) - env(safe-area-inset-bottom) - 157px) * .78); } }
+@media (max-width: 400px) and (orientation: portrait) { .calm:lang(de) .t00 > .in { --wide: min(100vw, (100svh - var(--bar) - env(safe-area-inset-bottom) - 157px) * .78); } }
+@media (max-width: 860px) and (orientation: portrait) { .calm:lang(de) .t00 .way b { font-size: min(20px, calc(var(--wide) * .053)); } }
 
 /* ----- the bar of a window between a phone and a desk (an iPad upright, or half of one): play, the two ways, this night, and Menu for all the rest. Nothing is squeezed.
    A wider window gets the same as soon as a finger would find its parts too small (night.js, fitBar: data-menu) ----- */
@@ -1008,16 +1023,25 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm .night-bar .nb-menu { display: grid; grid-column: 3; grid-row: 2; justify-self: end; width: 88px; height: 60px; border-left: 1px solid #3a3432; font: inherit; }
   .calm .night-bar .nb-away { min-width: 44px; justify-content: center; padding: 0; } .calm .aw-short > span { display: none; }
 }
-@media (min-width: 720px) and (max-width: 819px) and (min-height: 521px) { .calm .night-bar { --cell: 92px; --name: min(130px, 100vw - 616px); } .calm .night-bar .nb-play { width: 158px; padding: 0 4px 0 14px; gap: 11px; } .calm .night-bar .nb-night { margin: 0 8px; } .calm .night-bar .nb-menu { width: 80px; } }
+@media (min-width: 720px) and (max-width: 819px) and (min-height: 521px) { .calm .night-bar { --cell: 92px; --name: min(130px, 100vw - 616px); } .calm .night-bar .nb-play { width: 158px; padding: 0 4px 0 14px; gap: 11px; } .calm .night-bar .nb-night { margin: 0 8px; } .calm .night-bar .nb-menu { width: 80px; }
+  /* German and French words are longer */ .calm:is(:lang(de), :lang(fr)) .night-bar { --cell: 98px; --name: min(118px, 100vw - 628px); } .calm:is(:lang(de), :lang(fr)) .night-bar .two a { gap: 4px; padding: 0; } .calm:is(:lang(de), :lang(fr)) .night-bar .two .plug { height: 14px; } }
 
 /* ----- a large iPad upright: the wide painting over the whole width, title and Play under it, not beside it with an empty half below ----- */
 @media (min-width: 861px) and (max-width: 1099px) and (min-height: 1100px) and (orientation: portrait) {
   .calm .tr:not(.plain) > .in.top.top { display: block; padding: calc(70vw + 24px) 44px 48px; }
   .calm .tr:not(.plain) > .in.top.top > .hd { max-width: 640px; }
+  .calm .tr:not(.plain) > .wall { -webkit-mask-image: linear-gradient(#000 57vw, transparent 69.5vw); mask-image: linear-gradient(#000 57vw, transparent 69.5vw); } /* no edge where it ends */
+}
+
+/* the movie there: title and words stand right under the painting, as on the page, not far below it with an empty half between them */
+@media (min-width: 861px) and (min-height: 1100px) and (orientation: portrait) {
+  .watch.watch .st-scene > .tr > .wt-name { top: calc(70vw + 24px); right: 44px; bottom: auto; left: 44px; }
+  .watch .wt-name .ti { max-width: 640px; } .watch .wt-name p { font-size: 22px; } .watch .wt-name p + p, .watch .wt-name p.wt-tags { font-size: 19px; }
+  .watch .st-first { right: auto; bottom: calc(76px + var(--low)); left: 44px; width: 420px; }
 }
 
 /* ----- the movie on an iPad: the card of the place is a sheet of its own width, not a phone's from edge to edge ----- */
-@media (min-width: 700px) and (orientation: portrait) { .wt-sheet { right: auto; left: calc(50% - 320px); width: 640px; } }
+@media (min-width: 700px) and (orientation: portrait) { .wt-sheet { right: auto; left: calc(50% - 235px); width: 470px; } } /* as wide as the card in it */
 
 /* ----- 2027: strokes and title stand on the first screen, however low the window ----- */
 @media (min-width: 861px) and (min-height: 521px) and (max-height: 960px) {
@@ -1028,7 +1052,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 /* ----- a phone on its side ----- */
 @media (max-width: 960px) and (orientation: landscape) and (max-height: 520px) {
   .calm .tr:not(.plain) > .in.top.top { padding-left: var(--side); padding-right: calc(50vw + 8px); }
-  .calm .es .up { min-height: calc(100svh - var(--bar) - env(safe-area-inset-bottom)); } .calm .es .up .top { min-height: 56px; } .calm .es .up .ti img { max-height: 46svh; }
+  .calm .es .up { min-height: calc(100svh - var(--bar) - env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: flex-end; } .calm .es .up .top { flex: 1 1 0; min-height: 56px; overflow: hidden; display: block; } .calm .es .up .top img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; } .calm .es .up .ti img { width: 100%; max-height: 46svh; object-fit: contain; object-position: 50% 100%; } .calm .es .up .w { padding-bottom: 60px; }
   .calm .knees > .wall { left: 50vw; }
   /* the drawer of the movie: the name has a line of its own, the buttons one row */
   .wt-drawer { grid-template-columns: auto minmax(0, 1fr); row-gap: 4px; }
@@ -1050,6 +1074,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .clip-view .short-btn { min-width: 44px; height: 44px; border-radius: 22px; }
 @media (pointer: coarse) {
   .calm .tags a[href] { position: relative; } .calm .tags a[href]::before { content: ""; position: absolute; inset: -9px -4px -9px 0; }
+  .calm :is(.au-name, .credit p, .body figure) a[href] { position: relative; } .calm :is(.au-name, .credit p, .body figure) a[href]::before { content: ""; position: absolute; inset: -12px -4px; }
   .watch .wt-line::before { content: ""; position: absolute; inset: -16px 0 0; }
   /* the question about Analytics stands on the bar: its two answers keep clear of the 28 pixels in which the line catches a finger */
   .may-ask .consent:not([hidden]) { padding-bottom: 32px; }
@@ -1067,18 +1092,20 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 .st-scene .t06 .wt-name.burnt p { opacity: 0; }
 /* The movie is over: the way into the day. */
 .wt-day { position: absolute; z-index: 4; left: 50%; bottom: calc(clamp(52px, 7vh, 72px) + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: min(calc(100vw - 32px), 420px); padding: 14px 24px 16px; background: #efcdb8; color: #0b0a0a; text-align: center; text-decoration: none; }
+.wt-card .cd-where.cd-where { align-items: center; }
 .wt-day small { display: block; font-size: 16px; font-weight: 600; } .wt-day b { font-size: 26px; line-height: 1.15; } .wt-day[hidden] { display: none; }
 
 /* the way back to the band: its name at the top left on wide windows, as on the front page; on a phone a row at the top of the menu; on a night the painted sign has that corner */
-.up { display: none; }
-@media (min-width: 861px) {
-  .up { display: none; }
-  body:is([data-start="stay-close"], [data-start="about"], [data-start="bets"]) .up { display: block; position: absolute; z-index: 5; top: 20px; left: clamp(20px, 3.6vw, 46px); padding: 8px 0; color: #f5ebe2; font: 800 25px/1 Archivo, "Arial Narrow", Arial, sans-serif; font-stretch: 62%; text-transform: uppercase; text-decoration: none; text-shadow: 0 0 12px rgb(0 0 0 / .55); }
-  .up:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  body.watch .up, body[data-start="play"] .up { display: none; }
+a.up { display: none; } /* a.up: the painted head of 2027 is called .up, too */
+@media (min-width: 861px) and (min-height: 521px) {
+  body:is([data-start="stay-close"], [data-start="about"], [data-start="bets"]) a.up { display: block; position: absolute; z-index: 5; top: 20px; left: clamp(20px, 3.6vw, 46px); padding: 8px 0; color: #f5ebe2; font: 800 25px/1 Archivo, "Arial Narrow", Arial, sans-serif; font-stretch: 62%; text-transform: uppercase; text-decoration: none; text-shadow: 0 0 12px rgb(0 0 0 / .55); }
+  body[data-start="about"] a.up { color: #0a0809; text-shadow: none; } /* on its light blue */
+  @media (max-width: 1099px) and (min-height: 1000px) { body[data-start="stay-close"] a.up { left: 16px; font-size: 20px; } } /* beside the cover, not on it */
+  a.up:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  body.watch a.up, body[data-start="play"] a.up { display: none; }
 }
-.calm .m-up { display: flex; align-items: baseline; gap: 18px; margin: 0; padding: 8px 20px 10px; border-bottom: 1px solid #3a3432; background: #171110; }
-.m-up a { color: inherit; font: 700 16px/1.2 Archivo, Arial, sans-serif; font-stretch: 84%; text-decoration: none; padding: 6px 0; }
+.calm .m-up { display: flex; align-items: center; gap: 18px; margin: 0; padding: 3px 20px; border-bottom: 1px solid #3a3432; background: #171110; }
+.m-up a { color: inherit; font: 700 16px/1.2 Archivo, Arial, sans-serif; font-stretch: 84%; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .m-up .m-us { font-weight: 800; font-stretch: 62%; font-size: 18px; text-transform: uppercase; }
 /* the closing credits of the movie (roll.js draws them on the canvas); standing still they are a list */
 .wt-end { position: absolute; z-index: 3; inset: 0; overflow: hidden; background: #0b0a0a; color: #efcdb8; opacity: 0; transition: opacity .5s; }
@@ -1130,3 +1157,12 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
 @media (min-width: 861px) and (min-height: 521px) { .wt-home { top: 18px; left: clamp(20px, 3.6vw, 46px); } }
 @media (orientation: landscape) and (max-height: 520px) { .boxed .wt-home { left: 20px; } }
 @media (prefers-reduced-motion: reduce) { .wt-home { transition: none; } }
+/* a phone held upright: "Turn it", low in the middle, on the height of the round sign, in the look of "More below"; the small phone in it tips over with every second beat (watch.js) */
+.wt-turn { position: absolute; z-index: 5; bottom: calc(64px + var(--low)); left: 50%; display: flex; align-items: center; gap: 10px; height: 44px; margin: 0; padding: 0 18px 0 13px; border: 0; border-radius: 24px; background: #f3efe6; color: #0b0a0a; box-shadow: 0 6px 30px rgb(0 0 0 / .45); font: 700 17px/1 var(--text); white-space: nowrap; cursor: pointer; opacity: 0; transform: translate(-50%, 10px); transition: opacity .25s, transform .25s; -webkit-tap-highlight-color: transparent; }
+.wt-turn.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .4s, transform .4s; }
+.wt-turn svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: wt-turn .9302326s infinite; }
+@keyframes wt-turn { 0%, 12%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.5, 0, .3, 1.25); } 46%, 68% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
+.drawn .wt-turn, .reads .wt-turn { display: none; }
+@media (prefers-reduced-motion: reduce) { .wt-turn, .wt-turn.on { transition: none; } .wt-turn svg { animation: none; } }
+/* until night.js has the page in its hands: under /explore/ the words without the cover, under /movie/ black, never for a moment the start (night.css has the same for the other addresses) */
+@media (scripting: enabled) { body[data-only="explore"] :is(.t00 .ways, main > :not(.t00)), body[data-only="play"] :is(main, .night-bar) { display: none; } }

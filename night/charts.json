@@ -542,10 +542,10 @@
     {
      "who": "MIDiA:",
      "label": {
-      "en": "38 of every 100 dollars for music tools go to AI",
-      "de": "38 von je 100 Dollar für Musikprogramme gehen an KI",
-      "fr": "38 dollars sur 100 dépensés en outils de musique vont à l’IA",
-      "zh": "音乐工具的钱，每100美元有38美元归AI"
+      "en": "38 of every 100 dollars earned with music software and sounds come from AI",
+      "de": "38 von je 100 Dollar, die Musikprogramme und Klänge einbringen, kommen von KI",
+      "fr": "38 dollars sur 100 gagnés avec des logiciels et des sons de musique viennent de l’IA",
+      "zh": "音乐软件和声音素材的收入，每100美元有38美元来自AI"
      },
      "date": "2033-12-31",
      "text": {
@@ -872,10 +872,10 @@
     "zh": "目前的数字怎么说？"
    },
    "title": {
-    "en": "In 14 of the 50 American states a chatbot has to say that it is not human.",
-    "de": "In 14 der 50 amerikanischen Bundesstaaten muss ein Chatbot sagen, dass er kein Mensch ist.",
-    "fr": "Dans 14 des 50 États américains, un chatbot doit dire qu’il n’est pas humain.",
-    "zh": "美国50个州里，有14个州要求聊天机器人说明自己不是人。"
+    "en": "In 14 of the 50 American states certain chatbots have to say that they are not human.",
+    "de": "In 14 der 50 amerikanischen Bundesstaaten müssen bestimmte Chatbots sagen, dass sie keine Menschen sind.",
+    "fr": "Dans 14 des 50 États américains, certains chatbots doivent dire qu’ils ne sont pas humains.",
+    "zh": "美国50个州里，有14个州要求某些聊天机器人说明自己不是人。"
    },
    "unit": {
     "en": "One square is one state.",
@@ -1285,10 +1285,10 @@
     }
    ],
    "note": {
-    "en": "This is the company’s own count, not yet checked, and its own AI gives the marks. The numbers for May, June and July are read from the company’s chart by the AI Futures Project. Our bet holds for any AI company that publishes such a count.",
-    "de": "Das ist die eigene Zählung der Firma, noch nicht geprüft, und ihre eigene KI vergibt die Noten. Die Zahlen für Mai, Juni und Juli hat das AI Futures Project aus dem Schaubild der Firma abgelesen. Unsere Wette gilt für jede KI-Firma, die so eine Zählung veröffentlicht.",
-    "fr": "C’est le compte de l’entreprise elle-même, pas encore vérifié, et c’est sa propre IA qui note. Les chiffres de mai, juin et juillet ont été lus sur le graphique de l’entreprise par l’AI Futures Project. Notre pari vaut pour toute entreprise d’IA qui publie un tel compte.",
-    "zh": "这是公司自己数的，还没有人核对过，打分的也是它自己的AI。5月、6月、7月的数字，是 AI Futures Project 从这家公司的图上读出来的。我们的赌，对任何一家公布这种统计的AI公司都算数。"
+    "en": "This is the company’s own count; its own AI gives the marks, and people still supervise. The numbers for May, June and July are read from the company’s chart by the AI Futures Project. Our bet holds for any AI company that publishes such a count.",
+    "de": "Das ist die eigene Zählung der Firma; ihre eigene KI vergibt die Noten, und Menschen beaufsichtigen die Arbeit weiter. Die Zahlen für Mai, Juni und Juli hat das AI Futures Project aus dem Schaubild der Firma abgelesen. Unsere Wette gilt für jede KI-Firma, die so eine Zählung veröffentlicht.",
+    "fr": "C’est le compte de l’entreprise elle-même ; c’est sa propre IA qui note, et des humains surveillent toujours le travail. Les chiffres de mai, juin et juillet ont été lus sur le graphique de l’entreprise par l’AI Futures Project. Notre pari vaut pour toute entreprise d’IA qui publie un tel compte.",
+    "zh": "这是公司自己数的，打分的是它自己的AI，活仍由人监督。5月、6月、7月的数字，是 AI Futures Project 从这家公司的图上读出来的。我们的赌，对任何一家公布这种统计的AI公司都算数。"
    },
    "sources": [
     {
@@ -1317,10 +1317,10 @@
     "zh": "从3月到10月，AI不靠人帮忙做完的研究任务，多了一倍。"
    },
    "unit": {
-    "en": "Of 100 tasks in the research of OpenAI in 2026, so many AI finished alone; the company’s own estimate",
-    "de": "Von 100 Aufgaben in der Forschung von OpenAI im Jahr 2026 schaffte KI so viele allein; Schätzung der Firma selbst",
-    "fr": "Sur 100 tâches de recherche chez OpenAI en 2026, celles que l’IA a finies seule ; estimation de l’entreprise",
-    "zh": "2026年 OpenAI 每100个研究任务里，AI自己做完的有多少；公司自己的估计"
+    "en": "Of 100 research tasks that people at OpenAI handed to AI in 2026, so many it finished alone; the company’s own estimate",
+    "de": "Von 100 Forschungsaufgaben, die Menschen bei OpenAI 2026 einer KI gaben, schaffte sie so viele allein; Schätzung der Firma selbst",
+    "fr": "Sur 100 tâches de recherche confiées à l’IA chez OpenAI en 2026, celles qu’elle a finies seule ; estimation de l’entreprise",
+    "zh": "2026年，OpenAI 的人每交给AI100个研究任务，它自己做完的有多少；公司自己的估计"
    },
    "phrase": {
     "en": "{v} percent",
@@ -1500,10 +1500,10 @@
    "points": [
     {
      "label": {
-      "en": "Without a screen, the usual kind, by IDC",
-      "de": "Ohne Bildschirm, die übliche Art, laut IDC",
-      "fr": "Sans écran, le modèle courant, selon IDC",
-      "zh": "不带屏幕，最普通的一种，IDC 统计"
+      "en": "IDC’s group “Glasses”",
+      "de": "Die Gruppe „Glasses“ von IDC",
+      "fr": "Le groupe « Glasses » d’IDC",
+      "zh": "IDC 的“Glasses”一类"
      },
      "value": -1.3,
      "text": {
@@ -1551,10 +1551,10 @@
     },
     {
      "label": {
-      "en": "Without a screen, by IDC, July to September 2027",
-      "de": "Ohne Bildschirm, laut IDC, Juli bis September 2027",
-      "fr": "Sans écran, selon IDC, juillet à septembre 2027",
-      "zh": "不带屏幕，IDC 统计，2027年7月至9月"
+      "en": "IDC’s group “Glasses”, July to September 2027",
+      "de": "Die Gruppe „Glasses“ von IDC, Juli bis September 2027",
+      "fr": "Le groupe « Glasses » d’IDC, juillet à septembre 2027",
+      "zh": "IDC 的“Glasses”一类，2027年7月至9月"
      },
      "value": 0,
      "dir": "up",
@@ -1606,16 +1606,16 @@
     "zh": "目前的数字怎么说？"
    },
    "title": {
-    "en": "A computer has checked fewer than half of the new answers.",
-    "de": "Ein Computer hat weniger als die Hälfte der neuen Antworten geprüft.",
-    "fr": "Un ordinateur a vérifié moins de la moitié des nouvelles réponses.",
-    "zh": "新答案里，电脑核对过的还不到一半。"
+    "en": "Fewer than half of the new answers exist as a proof that a computer can check.",
+    "de": "Weniger als die Hälfte der neuen Antworten gibt es als Beweis, den ein Computer prüfen kann.",
+    "fr": "Moins de la moitié des nouvelles réponses existent sous forme de preuve qu’un ordinateur peut vérifier.",
+    "zh": "新答案里，写成电脑能检查的证明的，还不到一半。"
    },
    "unit": {
-    "en": "OpenAI’s public collection: 756 papers on 381 topics. Of every 100 main results, so many have been checked by a computer.",
-    "de": "Die öffentliche Sammlung von OpenAI: 756 Arbeiten zu 381 Themen. So viele von je 100 Hauptergebnissen hat ein Computer geprüft.",
-    "fr": "La collection publique d’OpenAI : 756 articles sur 381 sujets. Sur 100 résultats principaux, ceux qu’un ordinateur a vérifiés.",
-    "zh": "OpenAI 的公开论文集：381个主题，756篇论文。每100个主要结果里，电脑核对过的有多少。"
+    "en": "OpenAI’s public collection: 756 manuscripts in 381 families. Of every 100 main results, so many exist as a formal proof.",
+    "de": "Die öffentliche Sammlung von OpenAI: 756 Manuskripte in 381 Familien. So viele von je 100 Hauptergebnissen gibt es als formalen Beweis.",
+    "fr": "La collection publique d’OpenAI : 756 manuscrits en 381 familles. Sur 100 résultats principaux, ceux qui existent sous forme de preuve formelle.",
+    "zh": "OpenAI 的公开论文集：756篇手稿，分成381组。每100个主要结果里，写成形式化证明的有多少。"
    },
    "sets": [
     {
@@ -1624,10 +1624,10 @@
        "value": 42,
        "kind": "measured",
        "label": {
-        "en": "about 42 checked",
-        "de": "etwa 42 geprüft",
-        "fr": "environ 42 vérifiés",
-        "zh": "约42个核对过"
+        "en": "about 42 formal proofs",
+        "de": "etwa 42 formale Beweise",
+        "fr": "environ 42 preuves formelles",
+        "zh": "约42个形式化证明"
        },
        "source": 0
       },
@@ -3470,10 +3470,10 @@
     "zh": "100个人里有97个，分不出AI做的歌和真人的歌。"
    },
    "unit": {
-    "en": "A blind test in November 2025 with 9,000 people in 8 countries, two songs by AI and one real one, paid for by Deezer",
-    "de": "Ein Blindtest vom November 2025 mit 9.000 Leuten in 8 Ländern, zwei Songs von KI und ein echter, bezahlt von Deezer",
-    "fr": "Un test à l’aveugle de novembre 2025 avec 9 000 personnes dans 8 pays, deux chansons d’IA et une vraie, payé par Deezer",
-    "zh": "2025年11月的盲听测试：8个国家9,000人，两首AI的歌，一首真人的歌，Deezer 出的钱"
+    "en": "A blind test in October 2025 with 9,000 people in 8 countries, two songs by AI and one real one, ordered by Deezer",
+    "de": "Ein Blindtest vom Oktober 2025 mit 9.000 Leuten in 8 Ländern, zwei Songs von KI und ein echter, in Auftrag gegeben von Deezer",
+    "fr": "Un test à l’aveugle d’octobre 2025 avec 9 000 personnes dans 8 pays, deux chansons d’IA et une vraie, commandé par Deezer",
+    "zh": "2025年10月的盲听测试：8个国家9,000人，两首AI的歌，一首真人的歌，由 Deezer 委托"
    },
    "sets": [
     {
@@ -3957,13 +3957,8 @@
      "url": "https://ntrs.nasa.gov/citations/20090011852"
     },
     {
-     "name": {
-      "en": "Wikipedia, Chang’e 6",
-      "de": "Wikipedia, Chang’e 6",
-      "fr": "Wikipedia, Chang’e 6",
-      "zh": "维基百科，嫦娥六号"
-     },
-     "url": "https://en.wikipedia.org/wiki/Chang%27e_6"
+     "name": "Nature",
+     "url": "https://www.nature.com/articles/s41586-024-08382-0"
     }
    ]
   },

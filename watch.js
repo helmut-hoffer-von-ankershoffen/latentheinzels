@@ -4,6 +4,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let began = 0; // the night at which this visit began the movie: that counts once, and so does the end, for the same night
   let over = false;
+  let turned = false; // the phone has been held sideways in this visit: nobody has to say it any more
   (window.sitePage || (init => init(new AbortController().signal)))(signal => {
     const box = document.querySelector(".stage.watch");
     const night = window.night;
@@ -13,11 +14,13 @@
     const all = (selector, from = box) => [...from.querySelectorAll(selector)];
     const listen = (node, type, act, more = {}) => node.addEventListener(type, act, { signal, ...more });
     const bar = $(".wt-line");
+    const end = $(".wt-end");
     const [tap, foot, sign, drawer, sheet, body, now] = [".st-tap", ".wt-foot", ".wt-sign", ".wt-drawer", ".wt-sheet", ".wt-body", ".wt-now"].map(css => $(css));
     const tracks = () => night.data().tracks;
     const here = () => Number($(".st-pic").dataset.n) || 1;
     let shown = 0; // whose card lies in the sheet
     let quiet = 0;
+    let signs = false; // the round sign has had the picture of a night
 
     // ----- the drawer: low, and by itself gone after eight seconds, unless somebody is in it -----
     const open = () => box.classList.contains("drawn");
@@ -187,7 +190,7 @@
     let seen_ = 0;
     const looks = setInterval(() => {
       if (pointed()) { clearInterval(looks); return; }
-      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .ph-print") && !document.querySelector(".consent")?.getBoundingClientRect().height;
+      const free = night.full.can && !night.full.on() && film.on() && film.playing() && !document.hidden && !open() && !reads() && !$(".signed") && !document.querySelector("dialog[open], .ph-hint, .ph-print, .wt-turn") && performance.now() > (window.nightHint || 0) && !document.querySelector(".consent")?.getBoundingClientRect().height;
       seen_ = free ? seen_ + 1 : 0;
       if (seen_ < 8) return; // four seconds
       pointed(true);
@@ -213,6 +216,61 @@
       }).catch(() => {});
     }, 500);
     signal.addEventListener("abort", () => clearInterval(looks));
+
+    // ----- a phone held upright: from time to time a small one tips over to its side, "Turn it" (the owner, 24 December 2026). First when the film has run upright for 25 seconds,
+    // then when the title of a night has gone, every third one at most, four seconds each, and one hint at a time. Whoever has turned the phone once knows it. A window 700 pixels
+    // wide or more, an iPad's, shows the upright film large enough: nobody says anything there. -----
+    const TURN = { en: "Turn it", de: "Dreh mich", fr: "Tourne-moi", zh: "横过来看" };
+    const flat = matchMedia("(orientation: landscape)");
+    const rule = { after: 25, nights: 3, stay: 4, wide: 700 }; // a test may change them
+    let ran = 0; // seconds
+    let begun = null; // nights since it was last said; null: never yet
+    let of = 0;
+    let turn = null;
+    let waits = false; // it is its turn: "Take a picture" (photo.js) lets it go first
+    let other = -1e9; // when "Take a picture" or the hand was last there
+    const lying = () => { if (flat.matches && innerHeight < rule.wide) { turned = true; hush_(); } };
+    lying();
+    function hush_() { if (!turn) return; const gone = turn; turn = null; gone.classList.remove("on"); setTimeout(() => gone.remove(), still.matches ? 0 : 400); }
+    async function press_() { // Android turns by itself in full screen; an iPhone lets no page do that, there it only goes
+      hush_();
+      if (!night.full.can || !screen.orientation?.lock) return;
+      try { if (!night.full.on()) await document.documentElement.requestFullscreen(); await screen.orientation.lock("landscape"); } catch { /* it stays as it is held */ }
+    }
+    function say_() {
+      if (turn) return;
+      begun = 0;
+      window.nightHint = performance.now() + 40000;
+      turn = document.createElement("button");
+      Object.assign(turn, { type: "button", className: "wt-turn", tabIndex: -1, innerHTML: '<svg viewBox="0 0 24 24"><rect x="6.4" y="2.4" width="11.2" height="19.2" rx="2.4"/><path d="M10.6 18.6h2.8"/></svg><span></span>' });
+      turn.setAttribute("aria-hidden", "true");
+      $("span", turn).textContent = TURN[document.documentElement.lang.slice(0, 2)] || TURN.en;
+      turn.addEventListener("click", press_);
+      box.append(turn);
+      const mine = turn;
+      void turn.offsetWidth;
+      turn.classList.add("on");
+      setTimeout(() => { if (turn === mine) hush_(); }, rule.stay * 1000);
+    }
+    const tips = setInterval(() => {
+      waits = false;
+      if (!film.on() || turned || flat.matches || innerWidth >= rule.wide || !matchMedia("(pointer: coarse)").matches) { hush_(); return; }
+      if (!film.playing() || document.hidden || !end.hidden) { hush_(); return; }
+      ran += .5;
+      const n = here();
+      if (n !== of) { of = n; if (begun !== null) begun += 1; }
+      const track = tracks()[n - 1];
+      const since = film.place() - track.at - 1920 / track.bpm; // the title stands for eight bars
+      if (document.querySelector(".ph-hint, .ph-print, .wt-point")) other = performance.now();
+      const due = begun === null ? ran >= rule.after : begun >= rule.nights && since < 90; // at once when the title has gone, before anybody else asks for something
+      waits = due && !turn;
+      if (turn || !due || since < 1 || performance.now() < other + 40000 || open() || reads() || $(".signed, .named") || (word.classList.contains("on") && !box.classList.contains("unwatched")) || performance.now() < (window.nightHint || 0) || document.querySelector("dialog[open]")) return;
+      say_();
+    }, 500);
+    signal.addEventListener("abort", () => { clearInterval(tips); hush_(); });
+    listen(flat, "change", lying);
+    listen(document, "pointerdown", event => { if (turn && !turn.contains(event.target)) hush_(); }, { capture: true });
+    window.nightTurn = { rule, say: say_, waits: () => waits, state: () => ({ on: Boolean(turn), ran, begun, turned }) };
 
     // ----- the line of the whole set (seek.js) -----
     const line = window.nightSeek(bar, { signal, at: () => (film.started() ? film.place() : film.moment()), seek: film.seek, moves: seen => { $(".wt-t0").textContent = night.clock(seen); $(".wt-t1").textContent = night.clock(night.data().set.length); } });
@@ -254,7 +312,8 @@
       const picture = $("img", sign);
       wakes();
       const src = `/assets/night/lock-${n}.jpg`;
-      if (picture.getAttribute("src") !== src) picture.src = src;
+      if (picture.getAttribute("src") !== src) { if (!signs) picture.removeAttribute("src"); picture.src = src; } // at the first night the one that the page brings must not flash up
+      signs = true;
       $(".wt-1 b").textContent = track.title;
       $(".wt-1 span").textContent = `${track.name} · ${say("n_of", { n })}`;
       const [movie, explore] = all(".two a", drawer);
@@ -283,7 +342,6 @@
     // The night is over: the closing credits (roll.js draws them, a scroll of about two minutes), then the last picture (last.js), without it the way into the day. They are
     // got ready while the last song runs. The groove under them needs a sound that a press has opened: the first one in the movie does it (an iPhone gives it to nothing
     // else); where it stays shut they are silent. With reduced motion the lines stand still and somebody scrolls them himself.
-    const end = $(".wt-end");
     const paper = $("canvas", end);
     let ready_ = null; // {data, figures, photo, clips, swing, groove}
     let show_ = null; // the scroll that runs: {roll, from, source}

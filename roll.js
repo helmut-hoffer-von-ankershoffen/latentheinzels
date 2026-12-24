@@ -109,7 +109,7 @@
         for (const line of wrap(b, font(500, wide ? 2.3 : 2.75), room)) put([part(line, wide ? 2.3 : 2.75, NOTE, { weight: 500 })], wide ? 3.1 : 3.6);
         y += 1.5;
       } else if (k === "pair") {
-        put([part(a, wide ? 2 : 2.7, GOLD, { weight: 500 })], wide ? 3 : 3.7);
+        put([part(a, fit(a, wide ? 2 : 2.7, room, false, 500), GOLD, { weight: 500 })], wide ? 3 : 3.7);
         for (const line of wrap(b, font(700, wide ? 3.3 : 4.1), room)) put([part(line, wide ? 3.3 : 4.1, PEACH)], wide ? 4.3 : 5.2, { party: Boolean(item.c) });
         y += 1.7;
       } else if (k === "sum") { // a number, large, and what it counts
@@ -117,8 +117,8 @@
         const number = part(b, size, PARTY[(item.p ?? rows.length) % 14], { weight: 900, narrow: true });
         const words = wrap(a, font(600, wide ? 2.4 : 3), room - number.width - 1.8);
         if (words.length > 1) y += size * .22;
-        put([number, part(words[0], wide ? 2.4 : 3, PEACH, { weight: 600, x: left + number.width + 1.5 })], words.length > 1 ? size * .78 : size * 1.24, { party: Boolean(item.c) });
-        words.slice(1).forEach((line, i) => put([part(line, wide ? 2.4 : 3, PEACH, { weight: 600, x: left + number.width + 1.5 })], size * .72));
+        put([number, part(words[0], wide ? 2.4 : 3, PEACH, { weight: 600, x: left + number.width + 1.5 })], words.length > 1 ? size * .75 + (wide ? 2.4 : 3) * .275 : size * 1.24, { party: Boolean(item.c) });
+        for (const line of words.slice(1)) put([part(line, wide ? 2.4 : 3, PEACH, { weight: 600, x: left + number.width + 1.5 })], (wide ? 2.4 : 3) * 1.27); // from baseline to baseline the same step, the first stands with the number
         if (words.length > 1) y += size * .28;
       } else if (k === "flow") {
         const size = wide ? 2.35 : 3;
@@ -198,7 +198,7 @@
           if (fixed.some(each => start < each.start + each.seconds + BEAT && start + seconds > each.start - BEAT)) continue;
           let row = null;
           if (name === "guard") { if (places.some(each => line_(each, start + seconds) < vh && line_(each, start) + each.height > vh * .74)) continue; } else {
-            const good = each => each.parts[0] && (each.cast || (name !== "crab" && each.party)) && !rows.some(other => other.quiet && Math.abs(other.y - each.y) < 7) && places.every(other => Math.abs(middle(other) - middle(each)) > other.height / 2 + (name === "cat" || name === "hare" ? 7 : 5)) && Math.abs(line_(each, start) - vh * .78) < 9;
+            const good = each => each.parts[0] && (each.cast || (name !== "crab" && each.party)) && !rows.some(other => other.quiet && Math.abs(other.y - each.y) < 7) && places.every(other => Math.abs(middle(other) - middle(each)) > other.height / 2 + (name === "cat" || name === "hare" ? 7 : 5)) && Math.abs(line_(each, start) - vh * .78) < 9 && (name !== "cat" || end_(each) + Math.max(0, free(each, 12)) < vw - 11); // beside the lines or not at all
             row = rows.filter(good).sort((a, b) => free(a, 9) - free(b, 9))[0];
             if (!row) continue;
           }
@@ -308,7 +308,7 @@
     const PULL = [0, 0, -1, 1, 0, 0, 0, 0];
     const play = {
       guard(q, t) { const up = ease(q / .4) * ease((12 * BEAT - q) / .4); lamp(vw - (wide ? 14 : 9), vh - 12, 27, .46 * up); figure(Math.floor(t / BEAT) % 8 === 7 ? "guardcam" : "guard", vw - (wide ? 14 : 9), vh + 2 + (1 - up) * 30, wide ? 30 : 34, { turn: -.02 * kick(t) }); },
-      cat(q, t, { row }) { const b = Math.floor((q + 1e-6) / BEAT); const x = Math.max(end_(row) - 2.2, end_(row) + free(row, 9) + 2.5); figure(`cat${DANCE[b % 12]}`, x, topOf(row, t) + .25, (wide ? 16.5 : 12) * ease(q / .22) * ease((12 * BEAT - q) / .22), { flip: b % 4 > 1, squash: 1 - .05 * kick(q) }); },
+      cat(q, t, { row }) { const b = Math.floor((q + 1e-6) / BEAT); const x = end_(row) + Math.max(0, free(row, wide ? 14 : 10)) + (wide ? 3.6 : 2.7); figure(`cat${DANCE[b % 12]}`, x, line_(row, t) + row.height * .5 + Math.max(...row.parts.map(each => each.size)) * .36, (wide ? 16.5 : 12) * ease(q / .22) * ease((12 * BEAT - q) / .22), { flip: b % 4 > 1, squash: 1 - .05 * kick(q) }); },
       hare(q, t, { row }) { const b = Math.floor((q + 1e-6) / BEAT); const x = vw + 7 - ((vw * (wide ? .8 : 1) + 14) * q) / (14 * BEAT); figure(`hare${HIT[b % 8]}`, x, topOf(row, t) + .3 - Math.abs(Math.sin((q / BEAT) * Math.PI)) * .9, wide ? 16.5 : 13, { turn: .04 * Math.sin((q / BEAT) * Math.PI) }); },
       sheep(q, t, { row }) { for (const [late, size] of [[0, 1], [1.6, .82]]) { const p = (q - late * BEAT) / (7 * BEAT); if (p <= 0 || p >= 1) continue; const x = vw + 6 - (vw * (wide ? .8 : 1) + 12) * p; const hop = Math.abs(Math.sin(p * Math.PI * 3.5)); figure("sheep", x, topOf(row, t) + .4 - hop * 5.4, 7.4 * size, { flip: true, turn: Math.cos(p * Math.PI * 3.5) * .18 }); } },
       whale(q, t, { row }) { const p = q / (14 * BEAT); const x = vw + 13 - (vw + 26) * p; figure("whale", x, line_(row, t) + row.height * .5 + 5.4 + Math.sin(q * 1.9) * .7, wide ? 10.5 : 8, { turn: Math.sin(q * 1.9 + 1) * .05 }); },
@@ -320,7 +320,7 @@
         if (away) { const letter = [...last.text].pop(); pen.font = last.face; pen.fillStyle = last.color; pen.save(); pen.translate(x * u, (foot - (wide ? 8.4 : 7) - step * 1.4) * u); pen.rotate(Math.sin((q / BEAT) * Math.PI) * .16); pen.fillText(letter, -pen.measureText(letter).width / 2, 0); pen.restore(); }
       },
       snail(q, t, { row }) { figure("snail", Math.max(end_(row) - 3, end_(row) + free(row, 5) + 4) + 6 - q * .85, topOf(row, t) + .3, wide ? 7.4 : 5.6, { flip: true, squash: 1 + .02 * Math.sin(q * 3), alpha: ease(q / .3) }); },
-      run(q, t) { const p = q / (5 * BEAT); figure(`run${Math.floor(q * 13) % 8}`, vw + 9 - (vw + 18) * p, vh * .8 - Math.abs(Math.sin(q * 20)) * .5, wide ? 20 : 16); },
+      run(q, t, { row } = {}) { const p = q / (5 * BEAT); const ground = row ? line_(row, t) + row.height * .9 : vh * .8; figure(`run${Math.floor(q * 13) % 8}`, vw + 9 - (vw + 18) * p, ground - Math.abs(Math.sin(q * 20)) * .5, wide ? 20 : 16); }, // along his own line
       wand(q, t) { const b = Math.floor((q + 1e-6) / BEAT); const up = ease(q / .35) * ease((16 * BEAT - q) / .35); lamp(vw - (wide ? 19 : 14), vh * .66, 27, .46 * up); figure(`wand${WANDS[Math.floor(b / 2) % 8]}`, vw - (wide ? 19 : 14), vh * .96 + (1 - up) * 38, wide ? 33 : 21, { squash: 1 - .02 * kick(q) }); },
     };
     // what the figures do to the lines

@@ -294,7 +294,7 @@ details:not([open]) .less, details[open] .more { display: none; }
 .cv-top .cv-close { grid-area: 1 / 2; display: grid; place-items: center; width: 48px; height: 48px; margin: 4px; border-radius: 50%; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); color: #fff; }
 .cv-close svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 @media (hover: hover) { .cv-top button:hover { background: rgba(255,255,255,.3); } }
-.clip-view .cv-where { grid-area: 2 / 1 / auto / -1; justify-self: center; width: min(100%, var(--shown) * 9 / 16); padding: 6px 10px 14px; background: linear-gradient(rgba(10,8,9,.82), rgba(10,8,9,.6) 60%, rgba(10,8,9,0)); font-size: 15px; line-height: 1.25; text-align: center; pointer-events: none; }
+.clip-view .cv-where { grid-area: 2 / 1 / auto / -1; justify-self: center; width: min(100vw + 2px, var(--shown) * 9 / 16); padding: 6px 10px 22px; background: linear-gradient(rgba(10,8,9,.97), rgba(10,8,9,.88) 62%, rgba(10,8,9,0)); font-size: 15px; line-height: 1.25; text-align: center; pointer-events: none; }
 .cv-where b { display: block; font-size: 17px; font-weight: 800; color: #fff; }
 .cv-where span { color: #d8d2ca; }
 .cv-where i { font-style: normal; font-weight: 600; color: var(--topic, #ff9440); }
