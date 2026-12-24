@@ -31,6 +31,9 @@
   const words = () => WORDS[document.documentElement.lang.slice(0, 2)] || WORDS.en;
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // A page cannot write into the photo album of an iPhone or iPad, and a download lands in Files. The way into Photos is the system's own sheet, "Save Image":
+  // there Save opens it with the picture alone. Android shows a download in its gallery by itself, a computer keeps it in its folder (the owner, 24 December 2026).
+  const album = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let box = null; // the print and its buttons
   let busy = false;
 
@@ -256,7 +259,14 @@
       } else if (on(".ph-copy")) {
         navigator.clipboard.write([new ClipboardItem({ "image/png": blobOf(canvas, "image/png") })]).then(() => { tell("photo_saved"); done($(".ph-copy", box)); }, () => $(".ph-keep", box).click());
       } else if (on(".ph-link")) navigator.clipboard.writeText(url).then(() => { tell("link_copied_photo"); done($(".ph-link", box)); }, () => prompt(w.link, url));
-      else {
+      else if (on(".ph-save, .ph-keep") && album && navigator.canShare?.({ files: [file] })) {
+        event.preventDefault();
+        navigator.share({ files: [file] }).then(() => tell("photo_saved")).catch(error => {
+          if (["AbortError", "InvalidStateError"].includes(error.name)) return; // closed again, or already open
+          Object.assign(document.createElement("a"), { href: address, download: name }).click();
+          tell("photo_saved");
+        });
+      } else {
         if (on(".ph-save, .ph-keep")) tell("photo_saved");
         if (!on(".ph-panel")) panel.hidden = true;
       }
