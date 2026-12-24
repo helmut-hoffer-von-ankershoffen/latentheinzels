@@ -21,14 +21,6 @@
   open();
   addEventListener("hashchange", open, { signal });
 
-  // "Follow us" is counted: a number for the day, nothing about who (the set's own counter, night.js), and by Google only after a yes.
-  addEventListener("click", e => {
-    const kind = e.target.closest?.("[data-follow]")?.dataset.follow;
-    if (!kind || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || navigator.webdriver) return;
-    fetch("/count", { method: "POST", body: JSON.stringify({ key: "night/0", kind: `follow_${kind}` }), credentials: "omit", keepalive: true }).catch(() => { /* then it is not counted */ });
-    window.gtag?.("event", "follow", { night: 0, method: kind });
-  }, { signal });
-
   // The menu of languages closes by a press beside it or by Escape.
   const tongue = document.querySelector(".tongue");
   addEventListener("click", e => { if (tongue?.open && !tongue.contains(e.target)) tongue.open = false; }, { signal });

@@ -203,12 +203,6 @@ class Pages:
         links = [f'<a href="{esc(u)}">{n}</a>' for n, u in album.get("out", {}).items() if u]
         return f'<p class="out">{w["out"].format(w["out_and"].join([w.get("out_comma", ", ").join(links[:-1]), links[-1]] if len(links) > 1 else links))}</p>\n' if links else ""
 
-    def follow(self, lang):
-        """Under the newest album: the two channels where the band can be followed (the owner, 24 December 2026). front.js counts the press."""
-        w, of = WORDS[lang], dict(CHANNELS)
-        links = [f'<a href="{esc(url)}" data-follow="{name.lower()}" target="_blank" rel="noopener">{name}</a>' for name, url in (("YouTube", of["YouTube"] + "?sub_confirmation=1"), ("Instagram", of["Instagram"]))]
-        return f'<p class="out follow">{w["follow"].format(w["out_and"].join(links))}</p>\n'
-
     def album(self, album, lang, k):
         w, to = WORDS[lang], at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
         size = "first" if k == 0 else "large" if k < 3 else "less"
@@ -221,7 +215,7 @@ class Pages:
 <h2 lang="en"><a href="{to}">{nb.kept(album["name"])}</a></h2>
 <p class="line">{self.line(album, lang)}</p>
 {self.ways(album, lang)}
-{self.out_now(album, lang)}{self.follow(lang) if k == 0 else ""}</div>
+{self.out_now(album, lang)}</div>
 {self.places(album, lang) if k < 3 else ""}</section>
 '''
 
