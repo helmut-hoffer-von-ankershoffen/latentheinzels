@@ -161,7 +161,7 @@ class Pages:
         if album["picture"] == "guardrail":
             c = lambda name, w, h, css: f'<img class="{css}" src="/assets/choose/{name}.webp{mark(f"assets/choose/{name}.webp", SETS)}" width="{w}" height="{h}" decoding="async" alt="">'  # noqa: E731
             a = nb.size(self.night.art / "00-front.webp")
-            return "gate", (f'<span class="gate">{c("head", 520, 736, "g-head")}{c("hand-blue", 780, 549, "g-blue")}{c("hand-red", 780, 571, "g-red")}'
+            return "gate", (f'<span class="gate" data-point="/assets/choose/point.webp{mark("assets/choose/point.webp", SETS)}">{c("head", 520, 736, "g-head")}{c("hand-blue", 780, 549, "g-blue")}{c("hand-red", 780, 571, "g-red")}'
                             f'<img class="g-cover" src="{album["cover"]}" width="{a[0]}" height="{a[1]}" fetchpriority="high" decoding="async" alt=""></span>')
         if album["picture"] == "film-extended":
             return "screen", f'<span class="screen">{twofold("extended-p.webp", "extended-d.webp", eager=eager)}</span>'

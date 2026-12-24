@@ -267,6 +267,83 @@
     Promise.race([Promise.all(pictures), new Promise(done => setTimeout(done, 2500))]).then(() => setTimeout(() => root.classList.remove("come"), 250));
   }
 
+  // ----- now and then he points at "Watch the movie", and it wobbles (the owner, 24 December 2026): the first time after some seconds, then at times nobody can foresee, sometimes only the
+  // wobble; eight times at most. Not while somebody is at the two ways or the cover, looks elsewhere or wants no motion. -----
+  const gate = document.querySelector(".first .gate[data-point]"), way = document.querySelector(".first .ways > .way:not([hidden])");
+  if (gate && way && !still.matches) {
+    const TIP = [.053, .975], LONG = 1.13, OWN = 137; // of the picture: where the finger ends, from there to the sleeve's end in widths, and where it points in degrees
+    const rule = { first: [4000, 7000], next: [11000, 27000], most: 8, alone: .3 }; // a test may change them
+    const any = ([a, b]) => a + Math.random() * (b - a);
+    const poke = 640; // milliseconds from one touch to the next
+    let hand = null, times = 0, timer = 0, busy = false;
+    const wobble = (delay = 0) => {
+      const a = way.animate([0, -1.7, 1.5, -1.1, .7, 0].map((turn, i) => ({ transform: `scale(${i && i < 5 ? 1.045 : 1}) rotate(${turn}deg)` })), { duration: 620, delay, easing: "ease-in-out" });
+      setTimeout(() => way.classList.add("asks"), delay);
+      return a.finished.finally(() => way.classList.remove("asks"));
+    };
+    async function point() {
+      if (!hand) {
+        hand = Object.assign(new Image(420, 401), { className: "g-point", alt: "", decoding: "async", src: gate.dataset.point });
+        await hand.decode();
+      }
+      const [cover, to] = [gate.querySelector(".g-cover"), way].map(each => each.getBoundingClientRect());
+      const beside = to.left - cover.right > 70;
+      const home = beside ? gate : way.parentElement; // behind the cover, or before the two ways
+      if (hand.parentElement !== home) home.append(hand);
+      const box = home.getBoundingClientRect();
+      let tip, turn, width, flip;
+      if (beside) { // from behind the cover, straight to the button
+        tip = [to.left - 12, (to.top + to.bottom) / 2];
+        const from = [cover.right, cover.top + cover.height * .66];
+        turn = Math.atan2(tip[1] - from[1], tip[0] - from[0]) * 180 / Math.PI;
+        width = (Math.hypot(tip[0] - from[0], tip[1] - from[1]) + 50) / LONG;
+        flip = true;
+      } else { // under the cover stand the words: beside the short line above the button there is room for a small hand
+        const line = document.querySelector(".first .line span, .first .line").getBoundingClientRect();
+        tip = [to.right - 20, to.top + 12];
+        turn = 158;
+        width = Math.max(112, Math.min(200, (to.top - line.top + 8) * 2.2));
+        flip = false;
+      }
+      const high = width * 401 / 420, rad = turn * Math.PI / 180;
+      Object.assign(hand.style, { left: `${tip[0] - box.left - home.clientLeft - TIP[0] * width}px`, top: `${tip[1] - box.top - home.clientTop - TIP[1] * high}px`, width: `${width}px`, visibility: "visible" });
+      const at = back => `translate(${-Math.cos(rad) * back}px, ${-Math.sin(rad) * back}px) rotate(${turn - (flip ? 180 - OWN : OWN)}deg) scaleX(${flip ? -1 : 1})`;
+      const away = beside ? width * LONG : 46;
+      if (beside) gate.classList.add("points");
+      const come = 620, touches = 3, stay = poke * touches, all = 260 + come + stay + 520;
+      const t = ms => ms / all;
+      const frames = [{ offset: 0, transform: at(away), opacity: beside ? 1 : 0 }, { offset: t(260), transform: at(away), opacity: beside ? 1 : 0, easing: "cubic-bezier(.2, .9, .3, 1)" }];
+      for (let i = 0; i < touches; i += 1) {
+        const start = 260 + come + i * poke;
+        frames.push({ offset: t(start), transform: at(16), opacity: 1, easing: "cubic-bezier(.5, 0, .9, .6)" }, { offset: t(start + 170), transform: at(-3), opacity: 1, easing: "cubic-bezier(.1, .6, .4, 1)" });
+      }
+      frames.push({ offset: t(all - 520), transform: at(16), opacity: 1, easing: "cubic-bezier(.6, 0, .8, .4)" }, { offset: 1, transform: at(away), opacity: beside ? 1 : 0 });
+      const moves = hand.animate(frames, { duration: all });
+      wobble(260 + come + 150);
+      wobble(260 + come + 2 * poke + 150);
+      await moves.finished.catch(() => {});
+      hand.style.visibility = "hidden";
+      gate.classList.remove("points");
+    }
+    const free = () => {
+      const r = way.getBoundingClientRect();
+      return !document.hidden && !busy && r.top > 0 && r.bottom < innerHeight && !root.matches(".come, .leaving") && !document.querySelector(".first .ways:hover, .first .ways :focus-visible, .first .key:hover, dialog[open]") && !document.documentElement.classList.contains("films");
+    };
+    const next = wait => { clearTimeout(timer); if (times < rule.most && !signal.aborted) timer = setTimeout(turn_, wait); };
+    async function turn_() {
+      if (!free()) { next(2500); return; }
+      busy = true;
+      times += 1;
+      const seen = gate.getBoundingClientRect(), shown = Math.min(seen.bottom, innerHeight) - Math.max(seen.top, 0) > seen.height * .3; // on a phone he may be above the screen: then the button wobbles alone
+      try { await (!shown || (times > 1 && Math.random() < rule.alone) ? wobble() : point()); } catch { /* the page has gone, or the picture did not come */ }
+      busy = false;
+      next(any(rule.next));
+    }
+    signal.addEventListener("abort", () => clearTimeout(timer));
+    next(any(rule.first));
+    window.frontPoint = { rule, point, wobble, times: () => times };
+  }
+
   // ----- it snows over the whole album: calm, a few hundred flakes; it rests out of sight and for whoever wants no motion -----
   for (const canvas of document.querySelectorAll("canvas.snow")) {
     const g = canvas.getContext("2d");
