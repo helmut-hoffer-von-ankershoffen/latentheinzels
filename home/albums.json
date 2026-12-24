@@ -14,7 +14,7 @@
    "look": {"ground": "#0b0a0a", "deep": "#0b0a0a", "ink": "#f5ebe2", "soft": "#b3a89f", "accent": "#efcdb8", "type": "poster"},
    "picture": "guardrail", "cover": "/assets/night/art/00-front.webp",
    "ways": [{"go": "movie", "word": "movie"}, {"go": "nights", "word": "explore"}],
-   "out": {"SoundCloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light", "YouTube": ""},
+   "out": {"YouTube": "https://youtu.be/GsBf-xamh2Q", "YouTube Music": "https://music.youtube.com/watch?v=GsBf-xamh2Q", "SoundCloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light"},
    "places": "nights", "places_word": "nights"
   },
   {

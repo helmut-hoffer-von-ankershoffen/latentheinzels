@@ -197,7 +197,7 @@ class Pages:
         """Where the album is out; a channel without an address is not named (home/albums.json)."""
         w = WORDS[lang]
         links = [f'<a href="{esc(u)}">{n}</a>' for n, u in album.get("out", {}).items() if u]
-        return f'<p class="out">{w["out"].format(w["out_and"].join(links))}</p>\n' if links else ""
+        return f'<p class="out">{w["out"].format(w["out_and"].join([w.get("out_comma", ", ").join(links[:-1]), links[-1]] if len(links) > 1 else links))}</p>\n' if links else ""
 
     def album(self, album, lang, k):
         w, to = WORDS[lang], at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
