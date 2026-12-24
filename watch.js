@@ -4,6 +4,21 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let began = 0; // the night at which this visit began the movie: that counts once, and so does the end, for the same night
   let over = false;
+  // The band's four channels with their signs (simple-icons.org, public domain): in the menu of the movie, in the button over it, and after the credits (last.js).
+  const CHANNELS = [
+    ["youtube", "YouTube", "https://www.youtube.com/@latentheinzels?sub_confirmation=1", "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"],
+    ["instagram", "Instagram", "https://www.instagram.com/latent_heinzels_ai/", "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"],
+    ["soundcloud", "SoundCloud", "https://soundcloud.com/latentheinzels", "M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z"],
+    ["x", "X", "https://x.com/latentheinzels", "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"],
+  ];
+  const mark = path => `<svg class="logo-c" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+  window.nightChannels = act => CHANNELS.map(([kind, name, address, path]) => {
+    const a = document.createElement("a");
+    Object.assign(a, { className: `ch-${kind}`, href: address, target: "_blank", rel: "noopener", title: name, innerHTML: mark(path) });
+    a.setAttribute("aria-label", name);
+    a.addEventListener("click", () => act(kind));
+    return a;
+  });
   let turned = false; // the phone has been held sideways in this visit: nobody has to say it any more
   (window.sitePage || (init => init(new AbortController().signal)))(signal => {
     const box = document.querySelector(".stage.watch");
@@ -33,10 +48,41 @@
       sign.setAttribute("aria-expanded", String(on));
       clearTimeout(quiet);
       if (on) { rest(); if (keys) $(".wt-play").focus({ preventScroll: true }); } else if (drawer.contains(document.activeElement)) sign.focus({ preventScroll: true });
+      if (!on) fans(null);
     }
     function rest() {
       clearTimeout(quiet);
-      quiet = setTimeout(() => { if (drawer.querySelector(":focus-visible") || (matchMedia("(hover: hover)").matches && foot.matches(":hover"))) rest(); else draw(false); }, 8000);
+      quiet = setTimeout(() => { if (!fans_.hidden || drawer.querySelector(":focus-visible") || (matchMedia("(hover: hover)").matches && foot.matches(":hover"))) rest(); else draw(false); }, 8000);
+    }
+    // ----- "Become a fan" (the owner, 24 December 2026): the button in the drawer opens the four channels above it. And whoever gives a night his heart is asked once in a visit, by the same
+    // small card. A press on a channel stops the film, and after that nothing over the film asks any more ("stay-close-follow"). -----
+    const FANS = { en: ["Follow us", "Thank you. Follow us, too?"], de: ["Folg uns", "Danke! Folgst du uns auch?"], fr: ["Suis-nous", "Merci ! Tu nous suis aussi ?"], zh: ["关注我们", "谢谢！也关注我们吧？"] };
+    const NOTE = "stay-close-follow";
+    const follows = () => { try { return Boolean(localStorage.getItem(NOTE)); } catch { return false; } };
+    const followed = kind => {
+      try { localStorage.setItem(NOTE, "1"); } catch { /* it asks again next time */ }
+      night.count?.(`follow_${kind}`, here());
+      if (film.playing()) film.press();
+    };
+    const fans_ = document.createElement("div");
+    const fan = $(".wt-fan");
+    let thanked = false;
+    fans_.className = "wt-fans";
+    fans_.hidden = true;
+    fans_.append(document.createElement("p"), document.createElement("div"));
+    fans_.lastChild.append(...window.nightChannels(kind => { followed(kind); fans(null); }));
+    foot.append(fans_);
+    function fans(from_, thanks = false) {
+      const on = Boolean(from_) && (fans_.hidden || thanks);
+      if (!on && fans_.contains(document.activeElement)) fan.focus({ preventScroll: true });
+      fans_.hidden = !on;
+      fan.setAttribute("aria-expanded", String(on && !thanks));
+      if (!on) return;
+      fans_.firstChild.textContent = (FANS[document.documentElement.lang.slice(0, 2)] || FANS.en)[thanks ? 1 : 0];
+      const [a, b] = [from_.getBoundingClientRect(), foot.getBoundingClientRect()];
+      const wide = fans_.offsetWidth;
+      fans_.style.setProperty("--x", `${Math.round(Math.max(10, Math.min(b.width - wide - 10, a.left - b.left + a.width / 2 - wide / 2)))}px`);
+      rest();
     }
     for (const type of ["pointerdown", "pointermove", "keydown"]) listen(foot, type, () => { if (open()) rest(); }, { passive: true });
 
@@ -164,13 +210,19 @@
     const to = n => { if (n >= 1 && n <= 14) night.land(String(n)); };
     const share = button => { const n = here(); const at = night.place(); const second = at === null ? 0 : Math.max(0, Math.floor(at - tracks()[n - 1].at)); const [title, text] = night.data().stops[`play/${n}`]; film.send(title, text, film.link(n, second), button); };
     const whole = () => night.full();
-    const love = () => night.love($(".wt-love"), here());
+    const love = () => {
+      const button = $(".wt-love");
+      night.love(button, here());
+      if (button.getAttribute("aria-pressed") === "true" && open() && !thanked && !follows()) { thanked = true; fans(button, true); } else fans(null);
+    };
     $(".wt-full").hidden = !night.full.can;
     listen(sign, "click", event => { if (begin()) return; if (reads()) info(false); else draw(!open(), { keys: event.detail === 0 }); });
     listen($(".wt-play"), "click", () => film.press());
     listen($(".wt-back"), "click", () => to(here() - 1));
     listen($(".wt-on"), "click", () => to(here() + 1));
     listen($(".wt-love"), "click", love);
+    listen(fan, "click", () => fans(fan));
+    listen(drawer, "click", event => { if (!event.target.closest(".wt-fan, .wt-love")) fans(null); });
     listen($(".wt-share"), "click", event => share(event.currentTarget));
     listen($(".wt-info"), "click", () => info(true));
     listen($(".wt-full"), "click", whole);
@@ -276,7 +328,6 @@
     // just gone; the others wait for this one. A press stops the film, and whoever has pressed it once is not asked again in this browser ("stay-close-follow": the privacy notice names
     // it, and night.js forgets it with the rest). -----
     const FOLLOW = { en: "Follow us on YouTube", de: "Folg uns auf YouTube", fr: "Suis-nous sur YouTube", zh: "在 YouTube 上关注我们" };
-    const NOTE = "stay-close-follow";
     const manner = { first: 45, from: 30, to: 120, stay: 8, settled: 6, apart: 6 }; // seconds; a test may change them
     let card = null;
     let watched = 0; // seconds of the present track that somebody has seen
@@ -284,20 +335,17 @@
     let when_ = 0; // its second in the present track
     const said_ = new Set(); // the tracks in which it has been there
     let others = -1e9; // when another hint was last there
-    const follows = () => { try { return Boolean(localStorage.getItem(NOTE)); } catch { return false; } };
     function gone_() { if (!card) return; const old = card; card = null; old.classList.remove("on"); setTimeout(() => old.remove(), still.matches ? 0 : 400); }
     function invite() {
       if (card) return;
       said_.add(here());
       window.nightHint = performance.now() + (manner.stay + 6) * 1000; // short: "Take a picture" has its own best second in every film
       card = document.createElement("a");
-      Object.assign(card, { className: "wt-turn wt-follow", tabIndex: -1, href: "https://www.youtube.com/@latentheinzels?sub_confirmation=1", target: "_blank", rel: "noopener", innerHTML: '<svg viewBox="0 0 24 24"><rect x="2.2" y="5" width="19.6" height="14" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></svg><span></span>' });
+      Object.assign(card, { className: "wt-turn wt-follow", tabIndex: -1, href: CHANNELS[0][2], target: "_blank", rel: "noopener", innerHTML: `${mark(CHANNELS[0][3])}<span></span>` });
       card.setAttribute("aria-hidden", "true");
       $("span", card).textContent = FOLLOW[document.documentElement.lang.slice(0, 2)] || FOLLOW.en;
       card.addEventListener("click", () => {
-        try { localStorage.setItem(NOTE, "1"); } catch { /* it asks again next time */ }
-        night.count?.("follow_youtube", here());
-        if (film.playing()) film.press();
+        followed("youtube");
         gone_();
       });
       box.append(card);
@@ -352,7 +400,7 @@
         ArrowRight: () => to(here() + 1), ArrowLeft: () => to(here() - 1),
         ArrowDown: () => { if (reads()) return false; to(here() + 1); return true; }, ArrowUp: () => { if (reads()) return false; to(here() - 1); return true; },
         i: () => info(!reads()), l: love, s: () => share(sign), f: whole,
-        Escape: () => { if (reads()) info(false); else if (open()) draw(false); else if (night.full.on()) return false; else film.leave(); return true; },
+        Escape: () => { if (!fans_.hidden) fans(null); else if (reads()) info(false); else if (open()) draw(false); else if (night.full.on()) return false; else film.leave(); return true; },
       }[key.length === 1 ? key.toLowerCase() : key];
       if (act && act() !== false) event.preventDefault();
     });

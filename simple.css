@@ -1163,8 +1163,21 @@ a.up { display: none; } /* a.up: the painted head of 2027 is called .up, too */
 .wt-turn svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: wt-turn .9302326s infinite; }
 @keyframes wt-turn { 0%, 12%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.5, 0, .3, 1.25); } 46%, 68% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
 .drawn .wt-turn, .reads .wt-turn { display: none; }
+/* "Become a fan" in the drawer: on a phone upright a row of its own above the others, so that the cross stays where it is; else between the hands and the rest. The card with the four
+   channels opens above the drawer, over the button that was pressed (watch.js puts it there) */
+.watch .wt-fan { order: -1; gap: 8px; padding: 0 18px; } .wt-fan b { font: 700 15px/1 var(--text); } .watch .wt-fan svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.watch .wt-fan[aria-expanded="true"] { background: #f5f1e8; color: #0a0809; }
+.wt-fans { position: absolute; z-index: 1; bottom: calc(100% + 10px); left: var(--x, 10px); padding: 12px 14px 14px; border-radius: 16px; background: rgb(20 18 18 / .97); color: #f5f1e8; box-shadow: 0 10px 40px rgb(0 0 0 / .6); }
+.wt-fans[hidden] { display: none; }
+.wt-fans p { margin: 0 0 10px; font: 700 16px/1.25 var(--text); white-space: nowrap; } .wt-fans div { display: flex; gap: 8px; }
+.wt-fans a { display: grid; place-items: center; flex: 1 1 48px; min-width: 48px; height: 48px; border-radius: 24px; background: rgb(255 255 255 / .12); color: #f5f1e8; }
+.wt-fans a:focus-visible { outline: 3px solid #f0b04a; outline-offset: 2px; } @media (hover: hover) { .wt-fans a:hover { background: #f5f1e8; color: #0a0809; } }
+svg.logo-c { display: block; width: 22px; height: 22px; fill: currentColor; stroke: none; } .ch-soundcloud svg.logo-c { width: 27px; height: 27px; } .ch-x svg.logo-c { width: 18px; height: 18px; }
+@media (min-width: 600px) { .watch .wt-fan { justify-self: start; } }
+@media (orientation: landscape) { .wt-drawer { grid-template-columns: minmax(0, 1fr) auto auto; } .watch .wt-fan { order: 0; } }
+@media (orientation: landscape) and (max-width: 1099px) { .wt-drawer { grid-template-columns: minmax(0, 1fr) auto; } .watch .wt-fan { display: none; } } /* no room beside the hands: the heart asks */
 /* "Follow us on YouTube" over the running movie: the same pill, its sign keeps still; on a computer in the corner beside the round sign, never over the middle of the picture */
-.wt-follow { text-decoration: none; } .wt-follow svg { animation: none; }
+.wt-follow { text-decoration: none; } .wt-follow svg.logo-c { width: 26px; height: 26px; fill: #f00; stroke: none; animation: none; }
 .wt-follow:hover { background: #fff; }
 @media (max-width: 359px) { .wt-follow, .wt-follow.on { left: 12px; font-size: 15px; transform: translate(0, 10px); } .wt-follow.on { transform: none; } }
 @media (min-width: 700px), (orientation: landscape) { .wt-follow, .wt-follow.on { left: auto; right: calc(82px + env(safe-area-inset-right)); transform: translate(0, 10px); } .wt-follow.on { transform: none; } }

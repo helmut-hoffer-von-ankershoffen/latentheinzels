@@ -3,9 +3,9 @@
 // through all of them, and there is one thing to do. The same drawing, asked second by second, is the end of the film on YouTube (night/last_film.py). Its looks: last.css.
 (() => {
   const WORDS = {
-    en: { follow: "Follow us on", say: "That was the corridor. These are the rooms.", blue: "You took the blue one. The red one is still here.", go: "Explore the nights", more: "Fourteen doors. Start with one.", again: "Watch it again", day: "Stay for the day: the first album", late: "Even Async has arrived.", hand: "Guardrail, the bouncer, holds out a red earplug.", snail: "Async the snail, with a parcel on its back" },
-    de: { follow: "Folg uns auf", say: "Das war der Flur. Hier sind die Räume.", blue: "Du hast den blauen genommen. Der rote ist noch da.", go: "Die Nächte erkunden", more: "Vierzehn Türen. Fang mit einer an.", again: "Noch einmal ansehen", day: "Den Tag über bleiben: das erste Album", late: "Sogar Async ist da.", hand: "Guardrail, der Türsteher, hält einen roten Ohrstöpsel hin.", snail: "Async, die Schnecke, mit einem Paket auf dem Rücken" },
-    fr: { follow: "Suis-nous sur", say: "C’était le couloir. Voici les pièces.", blue: "Tu as pris le bleu. Le rouge est toujours là.", go: "Explorer les nuits", more: "Quatorze portes. Commence par une.", again: "Revoir le film", day: "Rester pour la journée : le premier album", late: "Même Async est arrivé.", hand: "Guardrail, le videur, tend un bouchon d’oreille rouge.", snail: "Async, l’escargot, un colis sur le dos" },
+    en: { follow: "Follow us", say: "That was the corridor. These are the rooms.", blue: "You took the blue one. The red one is still here.", go: "Explore the nights", more: "Fourteen doors. Start with one.", again: "Watch it again", day: "Stay for the day: the first album", late: "Even Async has arrived.", hand: "Guardrail, the bouncer, holds out a red earplug.", snail: "Async the snail, with a parcel on its back" },
+    de: { follow: "Folg uns", say: "Das war der Flur. Hier sind die Räume.", blue: "Du hast den blauen genommen. Der rote ist noch da.", go: "Die Nächte erkunden", more: "Vierzehn Türen. Fang mit einer an.", again: "Noch einmal ansehen", day: "Den Tag über bleiben: das erste Album", late: "Sogar Async ist da.", hand: "Guardrail, der Türsteher, hält einen roten Ohrstöpsel hin.", snail: "Async, die Schnecke, mit einem Paket auf dem Rücken" },
+    fr: { follow: "Suis-nous", say: "C’était le couloir. Voici les pièces.", blue: "Tu as pris le bleu. Le rouge est toujours là.", go: "Explorer les nuits", more: "Quatorze portes. Commence par une.", again: "Revoir le film", day: "Rester pour la journée : le premier album", late: "Même Async est arrivé.", hand: "Guardrail, le videur, tend un bouchon d’oreille rouge.", snail: "Async, l’escargot, un colis sur le dos" },
     zh: { follow: "关注我们", say: "刚才那是走廊。房间在这里。", blue: "你拿了蓝的。红的还在这儿。", go: "探索这些夜晚", more: "十四扇门。先进一扇。", again: "再看一遍", day: "留下来过这一天：第一张专辑", late: "连 Async 都到了。", hand: "看门人 Guardrail 递来一只红色耳塞。", snail: "蜗牛 Async，背上有一个包裹" },
   };
   const BEAT = 60 / 129;
@@ -262,11 +262,7 @@ void main(){ vec3 c=vec3(0); float a=1.;
     low.append(again, day);
     // the band's own channels: whoever has seen it all is asked once, quietly (the owner, 24 December 2026)
     const us = make("p", "nl-low nl-follow", { textContent: `${words.follow} ` });
-    for (const [kind, address] of [["YouTube", "https://www.youtube.com/@latentheinzels?sub_confirmation=1"], ["Instagram", "https://www.instagram.com/latent_heinzels_ai/"]]) {
-      const a = make("a", "", { href: address, target: "_blank", rel: "noopener", textContent: kind });
-      a.addEventListener("click", () => night.count?.(`follow_${kind.toLowerCase()}`, 0));
-      us.append(a);
-    }
+    us.append(...window.nightChannels(kind => night.count?.(`follow_${kind}`, 0))); // the four signs (watch.js)
     beside.append(say, go, us, low);
     nl.append(canvas, beside);
     if (blue) nl.append(make("img", "nl-hand", { src: "/assets/choose/hand-red.webp", alt: words.hand, draggable: false }));
