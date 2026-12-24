@@ -147,7 +147,7 @@ PROGRAMS = (
     ("sm", ("sm",) * 4, ("the helmsman that steers the agents", "der Steuermann, der die Agenten lenkt", "le timonier qui dirige les agents", "给智能体掌舵的舵手"), _GIT + "steuermaschine"),
     ("hm", ("hm",) * 4, ("the media workshop. Not public. It knows the ending.", "die Medienwerkstatt. Nicht öffentlich. Sie kennt das Ende.", "l’atelier des médias. Pas public. Il connaît la fin.", "媒体工坊。不公开。它知道结局。"), ""),
     ("Hard Felt", ("Hard Felt",) * 4, ("the blog", "das Blog", "le blog", "博客"), _GIT + "heinzel-hard-felt"),
-    ("the set and the band site", ("Stay Close",) * 4, ("this set and the band’s site", "dieses Set und die Seite der Band", "ce set et le site du groupe", "这套 set 和乐队的网站"), _GIT + "latentheinzels"),
+    ("the set and the band site", ("Stay Close Until We See the Light",) * 4, ("this set and the band’s site", "dieses Set und die Seite der Band", "ce set et le site du groupe", "这套 set 和乐队的网站"), _GIT + "latentheinzels"),
     ("films and music", ("Films, music", "Filme, Musik", "Films, musique", "影片和音乐"), ("the programs that drew the films and mixed the music", "die Programme, die die Filme gezeichnet und die Musik gemischt haben", "les programmes qui ont dessiné les films et mixé la musique", "画影片、做混音的程序"), ""),
 )
 HEADS = (("lines of code", "Zeilen Code", "lignes de code", "代码行"), ("lines of tests", "Zeilen Tests", "lignes de tests", "测试行"), ("tests", "Tests", "tests", "测试"))

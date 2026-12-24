@@ -501,7 +501,7 @@ class Night:
         if n:
             t = self.tracks[n - 1]
             beside = self.names["beside"].get(key, {}).get(lang, "")
-            title = f"{t['title']} · track {n} of the DJ set Stay Close" if lang == "en" else f'{t["title"]} · {w["nth"].format(n=n)}'
+            title = f"{t['title']} · {TITLE}"  # the set has one name, never a short form (the owner, 24 December 2026)
             return title, line or f'{beside or w["what_short"]} {w["set_by"]}'
         if key == "2027" and lang == "en":
             line = re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<p class="first">(.*?)</p>', self.night["intro"], flags=re.DOTALL)))
@@ -509,7 +509,7 @@ class Night:
         if key == "stay-close":
             return title or TITLE, f'{w["a_set"]} {w["pitch"]}' if lang != "zh" else w["a_set"] + w["pitch"]
         line = line or w["what"]
-        return title or (f"{names[key]} · Stay Close" if key in names else TITLE), line if key == "about" or "AIs" in line or "KIs" in line else f'{line} {w["set_by"]}'
+        return title or (f"{names[key]} · {TITLE}" if key in names else TITLE), line if key == "about" or "AIs" in line or "KIs" in line else f'{line} {w["set_by"]}'
 
     def head(self, lang, path, title, line, picture):
         address = lambda other: SITE + self.base(other) + path  # noqa: E731
@@ -1144,7 +1144,7 @@ class Night:
                      + (f'<h3>{w["bets_two"]}</h3><div{own}>{duel[0]}</div>' if duel else "") + f'<p><a href="{where}">{w["bets_essay"]}</a> <a href="{b}bets/{n}/">#{n}</a></p></li>')
         t = self.night["opening"] if not only else self.tracks[only - 1]["essay"] if only else None
         whole = (t or {}).get("whole") or {}
-        title = f'{w["bets_h"]} · Stay Close' if only is None else f'{whole.get("title", "")} · {w["bets_h"]}'
+        title = f'{w["bets_h"]} · {TITLE}' if only is None else f'{whole.get("title", "")} · {w["bets_h"]}'
         line = (f'{w["set_by"]} {w["bets_top"]}' if only is None else " ".join(f'{x["claim"]} {sure(x)}' for x in self.bets_shown(t or {})[:1]))
         path = "bets/" if only is None else f"bets/{only}/"
         head = self.head(lang, path, title, line, f"assets/night/card-{only or 0}.jpg")
@@ -1415,7 +1415,7 @@ class Simple(Night):
         self.use(lang)
         all_ = json.loads((HERE / "midnight.json").read_text(encoding="utf-8"))
         w, ui, b = all_[lang], self.ui[lang], self.base(lang)
-        page = self.head(lang, "midnight/", f'{w["title"]} · Stay Close', w["say"], "assets/night/card-7.jpg")
+        page = self.head(lang, "midnight/", f'{w["title"]} · {TITLE}', w["say"], "assets/night/card-7.jpg")
         page = re.sub(r'<link rel="stylesheet"[^>]*>\n?|<script src=[^>]*></script>\n?', "", page).replace("media-src 'self'", "media-src 'self' blob:", 1)
         page = page.replace("</head>", "".join(f'<link rel="stylesheet" href="/{f}{self.v.get(f, "")}">\n' for f in ("place.css", "night.css", "midnight.css")) + f'<script src="/midnight.js{self.v.get("midnight.js", "")}" defer></script>\n</head>', 1)
         films = []

@@ -611,7 +611,7 @@ DIAGRAM = {"en": ("How the machine works", "One human, a great many Heinzels, th
 
 def parts(night, lang):
     """The sections by their addresses: heading and line for a link in a messenger."""
-    w, end = WORDS[lang], {"en": "The making of Stay Close", "de": "Making-of Stay Close", "fr": "Le making-of de Stay Close", "zh": "Stay Close 幕后"}[lang]
+    w, end = WORDS[lang], {"en": "The making of Stay Close Until We See the Light", "de": "Making-of Stay Close Until We See the Light", "fr": "Le making-of de Stay Close Until We See the Light", "zh": "Stay Close Until We See the Light 幕后"}[lang]
     plain = lambda x: re.sub(r"\[(?:\w+\|)?(.*?)\]", r"\1", re.sub(r"<[^>]+>", "", x))  # noqa: E731
     first = lambda x: " ".join(night.sentences(plain(x))[:2]) if lang != "zh" else "".join(night.sentences(plain(x))[:2])  # noqa: E731
     of = {"evening": (w["evening"], night.night["made_head"]), "day-after": (w["day"], LATER["When we were dancing there"][1][lang][0]), "not-one-prompt": (GROUND[lang][0], first(GROUND[lang][1])), "who-is-who": (w["who"], w["intro"]),
