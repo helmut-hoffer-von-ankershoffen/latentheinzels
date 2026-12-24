@@ -5,7 +5,7 @@
 One album is one entry in home/albums.json; all of them go through the same template (Pages.album). The first fills the first screen, the next two are
 a little lower, from the fourth on two stand beside each other. Titles and places of the nights come from the set's own data (night/build.py), the cast
 from home/cast.json (home/split.py), products from shop.json, every address from home/addresses.py. These pages are light: no player of the set, no
-Analytics and so no banner. Looks: front.css and the colours of each album in albums.css (written here); movement: front.js.
+question about Analytics: who has said yes on another page is counted here, too. Looks: front.css and the colours of each album in albums.css (written here); movement: front.js.
 """
 
 import argparse
@@ -53,6 +53,10 @@ for mine, its in (("set", "stay-close/"), ("night", "8/"), ("movie", "play/"), (
         raise SystemExit(f'home/albums.json says /{path(mine, n=8)}, the set says {nb.real("/" + its)} (night/addresses.json)')
 
 
+# What a messenger shows for the front page: Guardrail behind the newest cover, a plug in each hand (the owner, 24 December 2026). A new album gets a new one.
+CARD = "assets/home/card-stay-close.jpg"
+
+
 def mark(name, folder=ROOT):
     return "?v=" + hashlib.sha256((folder / name).read_bytes()).hexdigest()[:8]
 
@@ -79,7 +83,7 @@ class Pages:
         tag = lambda o: ui[o]["lang"]  # noqa: E731
         others = "".join(f'<link rel="alternate" hreflang="{tag(o)}" href="{SITE}{at(o, key)}">\n' for o in ORDER) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{at("en", key)}">\n'
         data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
-        w, h = nb.size(SETS / card if (SETS / card).exists() else ROOT / card) if card.endswith(".webp") else (1568, 1568)
+        w, h = nb.size(SETS / card if (SETS / card).exists() else ROOT / card) if card.endswith(".webp") else (1200, 630) if card == CARD else (1568, 1568)
         return f'''<!doctype html>
 <html lang="{tag(lang)}">
 <head>
@@ -108,7 +112,7 @@ class Pages:
 <link rel="stylesheet" href="/albums.css{self.colours}">
 <script src="/front.js{mark("front.js")}" defer></script>
 <script src="/year.js{mark("year.js")}" defer></script>
-<script type="application/ld+json" id="site-ld">{data}</script>
+{"" if nb.PREVIEW else f'<script src="/analytics.js{mark("analytics.js")}" defer></script>' + chr(10)}<script type="application/ld+json" id="site-ld">{data}</script>
 </head>
 '''
 
@@ -199,6 +203,12 @@ class Pages:
         links = [f'<a href="{esc(u)}">{n}</a>' for n, u in album.get("out", {}).items() if u]
         return f'<p class="out">{w["out"].format(w["out_and"].join([w.get("out_comma", ", ").join(links[:-1]), links[-1]] if len(links) > 1 else links))}</p>\n' if links else ""
 
+    def follow(self, lang):
+        """Under the newest album: the two channels where the band can be followed (the owner, 24 December 2026). front.js counts the press."""
+        w, of = WORDS[lang], dict(CHANNELS)
+        links = [f'<a href="{esc(url)}" data-follow="{name.lower()}" target="_blank" rel="noopener">{name}</a>' for name, url in (("YouTube", of["YouTube"] + "?sub_confirmation=1"), ("Instagram", of["Instagram"]))]
+        return f'<p class="out follow">{w["follow"].format(w["out_and"].join(links))}</p>\n'
+
     def album(self, album, lang, k):
         w, to = WORDS[lang], at(lang, album["address"]) if album["address"] in TABLE["addresses"] else at(lang, "home") + album["address"]
         size = "first" if k == 0 else "large" if k < 3 else "less"
@@ -211,7 +221,7 @@ class Pages:
 <h2 lang="en"><a href="{to}">{nb.kept(album["name"])}</a></h2>
 <p class="line">{self.line(album, lang)}</p>
 {self.ways(album, lang)}
-{self.out_now(album, lang)}</div>
+{self.out_now(album, lang)}{self.follow(lang) if k == 0 else ""}</div>
 {self.places(album, lang) if k < 3 else ""}</section>
 '''
 
@@ -225,7 +235,7 @@ class Pages:
 <div><h2>{CAST[lang]["groups"][0]["title"]}</h2><p>{w["tale"]}</p><p class="do"><a class="open" href="{at(lang, "band")}">{w["meet"]}</a></p></div></section>
 ''' + (f'''<section class="shop" id="things"><h2>{w["merch"]}</h2><ul class="goods row">{four}</ul><p class="do"><a class="open" href="{at(lang, "merch")}">{w["all_merch"]}</a></p></section>
 ''' if four else "")
-        return self.page(lang, "home", w["title"], w["line"], "assets/band.jpg", self.graph(lang, "home", w["line"], True), "home", main)
+        return self.page(lang, "home", w["title"], w["line"], CARD, self.graph(lang, "home", w["line"], True), "home", main)
 
     # ----- the band -----
     def person(self, p, tag="h4"):

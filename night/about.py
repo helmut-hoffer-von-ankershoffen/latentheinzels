@@ -184,7 +184,7 @@ SAID = {
 }
 
 # The moments of the evening: how the English line in night.json begins, what is shown beside it, and whose face stands at the answer.
-MOMENTS = (("It's midnight all the time", "first", 12), ("Those people that focus", "", 10), ("Just be a good human", "good", 14), ("“Three, two, one", "and", 7),
+MOMENTS = (("It's midnight all the time", "first", 12), ("Let’s get creative together", "", 2), ("Those people that focus", "", 10), ("Just be a good human", "good", 14), ("“Three, two, one", "and", 7),
            ("I personally err", "ten", 3), ("What is this?!", "gone", 0), ("I will now go to sleep", "small", 8))
 # The day after: what he wrote on 23 December, when his felt figure came into the films. The shoe: 21:29; the film with it was online at 23:05.
 DAY = (("I don’t have such a long beard", "shave", 10), ("When we were dancing there", "shoe", 6))
@@ -281,6 +281,13 @@ ANSWERS = {
 }
 # A moment that is not in the evening's log of night.json: its time, his words, the answer.
 LATER = {
+    # 22 December, 20:53 to 21:13. He asked for the name of the set, "think about you would take LSD to come up with something creative"; "Stay Close Until It's Light" stood
+    # in a list of ten; "until we see the light" was his. Told as he wants it (24 December 2026): the two of us looked for it together.
+    "Let’s get creative together": ("20:53", {
+        "en": ("Let’s get creative together and find a name for the set. Imagine we took LSD!", "We went back and forth for twenty minutes, about the future and about philosophy. Nobody took anything. Then it dawned on him, and he said: “Stay Close Until We See the Light.”"),
+        "de": ("Lass uns zusammen kreativ werden und einen Namen für das Set finden. Stell dir vor, wir hätten LSD genommen!", "Zwanzig Minuten ging es hin und her, über die Zukunft und über Philosophie. Niemand hatte etwas genommen. Dann dämmerte es ihm, und er sagte: „Stay Close Until We See the Light.“"),
+        "fr": ("Soyons créatifs ensemble et trouvons un nom pour le set. Imagine qu’on ait pris du LSD !", "Vingt minutes d’allers-retours, sur l’avenir et sur la philosophie. Personne n’avait rien pris. Puis la lumière s’est faite, et il a dit : « Stay Close Until We See the Light. »"),
+        "zh": ("我们一起来点创意，给这套歌起个名字。想象我们都吃了LSD！", "来来回回二十分钟，聊未来，也聊哲学。谁也没吃什么。然后他眼前一亮，说：“Stay Close Until We See the Light.”")}),
     "When we were dancing there": ("23 21:29", {
         "en": ("When we were dancing there, one of her high heels fell into the water. I jumped into the water and saved it.", "We had a film about Bar 25. Now it had a story."),
         "de": ("Als wir da tanzten, fiel einer ihrer High Heels ins Wasser. Ich bin hineingesprungen und habe ihn gerettet.", "Wir hatten einen Film über die Bar 25. Jetzt hatte er eine Geschichte."),

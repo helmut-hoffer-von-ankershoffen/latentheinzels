@@ -17,7 +17,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 p { text-wrap: pretty; } .faces p, .cast p, .intro, .said p, .after p, .felt { text-wrap: balance; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: var(--edge); top: -80px; z-index: 9; padding: 10px 16px; background: #fff; color: #000; } .skip:focus { top: 8px; }
+/* only for people who move by keyboard: the first Tab shows it, in the free middle of the top line, never over the name */
+.skip { position: absolute; left: 50%; top: -80px; transform: translateX(-50%); z-index: 9; padding: 6px 14px; background: var(--ground); color: var(--ink); font: 700 15px/1.5 var(--text); font-stretch: 88%; text-decoration: none; white-space: nowrap; } .skip:focus-visible { top: 12px; outline: 2px solid var(--accent); outline-offset: 0; }
 h1, .bnd h2, .shop h2, .story h2, .everybody h2, .who h2, .shelf h2, .poster h2 { font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: .96; letter-spacing: -.005em; word-spacing: .06em; text-wrap: balance; }
 :lang(zh) h1, :lang(zh) .bnd h2, :lang(zh) .shop h2, :lang(zh) .who h2, :lang(zh) .everybody h2, :lang(zh) .shelf h2 { line-height: 1.12; }
 
@@ -56,7 +57,7 @@ h1, .bnd h2, .shop h2, .story h2, .everybody h2, .who h2, .shelf h2, .poster h2 
 .way { position: relative; z-index: 2; display: block; min-width: 0; margin: 0; padding: 15px 16px 17px; border: 0; border-radius: 0; background: var(--ground); color: var(--ink); font: 500 15.5px/1.32 var(--text); text-align: left; text-decoration: none; transition: background .2s, color .2s; }
 .way + .way { background: var(--accent); color: #0b0a0a; } .way[hidden] { display: none; } .way[hidden] + .way { grid-column: 1 / -1; }
 .way b { display: block; font-weight: 700; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.16; letter-spacing: -.01em; text-wrap: balance; } .way small { display: block; margin-top: 5px; font-size: inherit; font-weight: 500; font-variant-numeric: tabular-nums; text-wrap: balance; }
-.out { margin-top: 16px; font-size: 15.5px; color: var(--soft); } .out a { position: relative; z-index: 2; display: inline-block; padding: 6px 0; }
+.out.follow { margin-top: 0; } .out { margin-top: 16px; font-size: 15.5px; color: var(--soft); } .out a { position: relative; z-index: 2; display: inline-block; padding: 6px 0; }
 @media (hover: hover) { .way:hover { background: #fff; color: #0b0a0a; } .out a:hover { color: #fff; } }
 /* the movie begins: the page goes dark while it comes */
 .leaving body::after { content: ""; position: fixed; z-index: 99; inset: 0; background: #0b0a0a; animation: dark .5s both; } .leaving .key { animation: none; } @keyframes dark { from { opacity: 0; } }

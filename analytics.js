@@ -10,7 +10,6 @@
   const banner = document.querySelector(".consent");
   // On the privacy page only: the current choice, with withdrawal and a new Accept. Another page can bring it later.
   let panel = document.querySelector(".consent-panel");
-  if (!banner) return;
   const root = document.documentElement;
   let filmBar = document.querySelector(".film-bar");
   let choice = null;
@@ -62,6 +61,8 @@
   function load() {
     if (loaded) return;
     loaded = true;
+    // The front page takes the movie in without a reload, and this file with it: Google's tag is there once.
+    if (window.gtag) return;
     // Who accepted the first version has the cookies on the parent domain: they go before Google's script loads.
     removeParentCookies(cookieNames());
     window[`ga-disable-${ID}`] = false;
@@ -128,6 +129,13 @@
     if (inside) document.querySelector('footer a[href$="/privacy/"]')?.focus({ preventScroll: true });
   }
 
+  // The front page, the band, the artwork and the merch do not ask. Who has said yes on another page is counted there, too.
+  if (!banner) {
+    read();
+    if (choice === "allow") load();
+    return;
+  }
+
   banner.querySelector(".consent-decline").addEventListener("click", () => decide("decline"));
   banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow"));
 
@@ -156,8 +164,9 @@
   watch?.observe(banner, { box: "border-box" });
   if (filmBar) watch?.observe(filmBar, { box: "border-box" });
 
-  // Another page of this site came in without a reload (nav.js): its panel, the film's bar if it brought one, and
-  // with consent one page view for it. Without consent nothing is sent.
+  // Another page of this site came in without a reload (nav.js): its panel, and the film's bar if it brought one.
+  // Its page view is Google's own: with consent the tag counts every change of the address by itself (enhanced
+  // measurement, "page changes based on browser history"). One sent here as well counted each such page twice.
   document.addEventListener("site:swap", () => {
     panel = document.querySelector(".consent-panel");
     bindPanel();
@@ -171,9 +180,6 @@
       watch?.observe(filmBar, { box: "border-box" });
     }
     room();
-    if (choice === "allow" && loaded && window.gtag) {
-      window.gtag("event", "page_view", { page_location: location.href, page_title: document.title });
-    }
   });
 
   if (panel) panel.hidden = false;

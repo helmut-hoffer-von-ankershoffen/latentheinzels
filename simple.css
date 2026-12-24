@@ -1163,6 +1163,12 @@ a.up { display: none; } /* a.up: the painted head of 2027 is called .up, too */
 .wt-turn svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: wt-turn .9302326s infinite; }
 @keyframes wt-turn { 0%, 12%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.5, 0, .3, 1.25); } 46%, 68% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
 .drawn .wt-turn, .reads .wt-turn { display: none; }
+/* "Follow us on YouTube" over the running movie: the same pill, its sign keeps still; on a computer in the corner beside the round sign, never over the middle of the picture */
+.wt-follow { text-decoration: none; } .wt-follow svg { animation: none; }
+.wt-follow:hover { background: #fff; }
+@media (max-width: 359px) { .wt-follow, .wt-follow.on { left: 12px; font-size: 15px; transform: translate(0, 10px); } .wt-follow.on { transform: none; } }
+@media (min-width: 700px), (orientation: landscape) { .wt-follow, .wt-follow.on { left: auto; right: calc(82px + env(safe-area-inset-right)); transform: translate(0, 10px); } .wt-follow.on { transform: none; } }
+@media (orientation: landscape) { .wt-follow { bottom: calc(30px + var(--low)); } }
 @media (prefers-reduced-motion: reduce) { .wt-turn, .wt-turn.on { transition: none; } .wt-turn svg { animation: none; } }
 /* until night.js has the page in its hands: under /explore/ the words without the cover, under /movie/ black, never for a moment the start (night.css has the same for the other addresses) */
 @media (scripting: enabled) { body[data-only="explore"] :is(.t00 .ways, main > :not(.t00)), body[data-only="play"] :is(main, .night-bar) { display: none; } }

@@ -41,6 +41,7 @@
    "37 tracks in four cities"
   ],
   "out": "Out now on {}",
+  "follow": "Follow us on {}",
   "out_and": " and ",
   "artwork": "Artwork",
   "art_line": "The pictures of Latent Heinzels, album by album.",
@@ -92,6 +93,7 @@
    "四座城市，37首曲子"
   ],
   "out": "现已上线：{}",
+  "follow": "关注我们：{}",
   "out_and": "、",
   "out_comma": "、",
   "artwork": "艺术作品",
@@ -144,6 +146,7 @@
    "37 morceaux dans quatre villes"
   ],
   "out": "Disponible sur {}",
+  "follow": "Suis-nous sur {}",
   "out_and": " et ",
   "artwork": "Artwork",
   "art_line": "Les images de Latent Heinzels, album par album.",
@@ -195,6 +198,7 @@
    "37 Tracks in vier Städten"
   ],
   "out": "Jetzt auf {}",
+  "follow": "Folg uns auf {}",
   "out_and": " und ",
   "artwork": "Artwork",
   "art_line": "Die Bilder der Latent Heinzels, Album für Album.",

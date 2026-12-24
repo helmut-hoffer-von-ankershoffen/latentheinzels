@@ -272,6 +272,58 @@
     signal.addEventListener("abort", () => { clearInterval(tips); hush_(); });
     listen(flat, "change", lying);
     listen(document, "pointerdown", event => { if (turn && !turn.contains(event.target)) hush_(); }, { capture: true });
+    // ----- "Follow us on YouTube", over the running movie (the owner, 24 December 2026): once in every track, for eight seconds: the first time in a visit 45 seconds into the track, then at a second drawn anew for each track, from 30 on. Never while another hint is there or has
+    // just gone; the others wait for this one. A press stops the film, and whoever has pressed it once is not asked again in this browser ("stay-close-follow": the privacy notice names
+    // it, and night.js forgets it with the rest). -----
+    const FOLLOW = { en: "Follow us on YouTube", de: "Folg uns auf YouTube", fr: "Suis-nous sur YouTube", zh: "在 YouTube 上关注我们" };
+    const NOTE = "stay-close-follow";
+    const manner = { first: 45, from: 30, to: 120, stay: 8, settled: 6, apart: 6 }; // seconds; a test may change them
+    let card = null;
+    let watched = 0; // seconds of the present track that somebody has seen
+    let of_ = 0;
+    let when_ = 0; // its second in the present track
+    const said_ = new Set(); // the tracks in which it has been there
+    let others = -1e9; // when another hint was last there
+    const follows = () => { try { return Boolean(localStorage.getItem(NOTE)); } catch { return false; } };
+    function gone_() { if (!card) return; const old = card; card = null; old.classList.remove("on"); setTimeout(() => old.remove(), still.matches ? 0 : 400); }
+    function invite() {
+      if (card) return;
+      said_.add(here());
+      window.nightHint = performance.now() + (manner.stay + 6) * 1000; // short: "Take a picture" has its own best second in every film
+      card = document.createElement("a");
+      Object.assign(card, { className: "wt-turn wt-follow", tabIndex: -1, href: "https://www.youtube.com/@latentheinzels?sub_confirmation=1", target: "_blank", rel: "noopener", innerHTML: '<svg viewBox="0 0 24 24"><rect x="2.2" y="5" width="19.6" height="14" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></svg><span></span>' });
+      card.setAttribute("aria-hidden", "true");
+      $("span", card).textContent = FOLLOW[document.documentElement.lang.slice(0, 2)] || FOLLOW.en;
+      card.addEventListener("click", () => {
+        try { localStorage.setItem(NOTE, "1"); } catch { /* it asks again next time */ }
+        night.count?.("follow_youtube", here());
+        if (film.playing()) film.press();
+        gone_();
+      });
+      box.append(card);
+      const mine = card;
+      void card.offsetWidth;
+      card.classList.add("on");
+      setTimeout(() => { if (card === mine) gone_(); }, manner.stay * 1000);
+    }
+    const asks = setInterval(() => {
+      if (!film.on() || !film.playing() || document.hidden || !end.hidden) { gone_(); return; }
+      const n = here();
+      if (n !== of_) {
+        of_ = n;
+        watched = 0;
+        const long = (tracks()[n]?.at ?? night.data().set.length) - tracks()[n - 1].at;
+        when_ = said_.size ? manner.from + Math.random() * Math.max(0, Math.min(manner.to, long - 24) - manner.from) : manner.first;
+      }
+      watched += .5;
+      if (document.querySelector(".ph-hint, .ph-print, .wt-point, .wt-turn:not(.wt-follow)")) others = performance.now();
+      if (card && $(".signed")) gone_();
+      const due = !said_.has(n) && watched >= manner.settled && film.place() - tracks()[n - 1].at >= when_;
+      if (card || !due || left_() < manner.stay + 4 || performance.now() < others + manner.apart * 1000 || open() || reads() || $(".signed, .named") || (word.classList.contains("on") && !box.classList.contains("unwatched")) || document.querySelector("dialog[open]") || follows()) return;
+      invite();
+    }, 500);
+    signal.addEventListener("abort", () => { clearInterval(asks); gone_(); });
+    window.nightFollow = { rule: manner, say: invite, state: () => ({ on: Boolean(card), watched, when: when_, said: [...said_] }) };
     window.nightTurn = { rule, say: say_, waits: () => waits, state: () => ({ on: Boolean(turn), ran, begun, turned }) };
 
     // ----- the line of the whole set (seek.js) -----

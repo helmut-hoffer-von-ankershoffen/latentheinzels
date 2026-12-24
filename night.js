@@ -19,7 +19,7 @@
   const store = {
     get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* it remembers nothing, and plays the same */ } },
-    drop() { try { for (const key of [KEY, LOVED, TURN, SEEN, WAY, LIKED, "stay-close-night", "stay-close-photo"]) localStorage.removeItem(key); } catch { /* there was nothing */ } },
+    drop() { try { for (const key of [KEY, LOVED, TURN, SEEN, WAY, LIKED, "stay-close-night", "stay-close-photo", "stay-close-follow"]) localStorage.removeItem(key); } catch { /* there was nothing */ } },
   };
   const audio = window.nightSound?.audio || new Audio(); // the front page has begun it inside the press (front.js)
   audio.preload = "none";
@@ -621,6 +621,7 @@
     fetch("/count", { method: "POST", body: JSON.stringify({ key: `night/${n}`, kind }), credentials: "omit", keepalive: true }).catch(() => { /* then it is not counted */ });
     const [, what, how, place] = /^(photo|link)_(shared|copied)_?(\w*)$/.exec(kind) || [];
     if (what) window.gtag?.("event", "share", { night: n, content_type: what, method: how, ...(place && { place }) });
+    else if (kind.startsWith("follow_")) window.gtag?.("event", "follow", { night: n, method: kind.slice(7) });
     else if (GOOGLE[kind]) window.gtag?.("event", GOOGLE[kind], { night: n });
   }
   // A night is explored when somebody has stayed at it for five seconds: once in a visit, and not in the movie.
@@ -1717,6 +1718,7 @@
       const chosen = track || (push ? 0 : Math.min(14, Math.max(0, Math.floor(Number(asked_.get("track") || document.body.dataset.track) || 0))));
       const n = chosen || (from === "second" ? night.tracks[indexAt(moment)].n : started() || calm ? night.tracks[indexAt(place())].n : 1);
       if (from !== "second") moment = calm && !chosen ? place() : night.tracks[n - 1].at;
+      if (calm) document.title = night.stops[`play/${n}`]?.[0] || document.title; // before the address: Google reads both at once
       if (push) {
         const to = calm ? address(`play/${n}`) : `${address("play")}${chosen ? `?track=${chosen}` : ""}`;
         // From the menu its own entry becomes the film, as in jump: closing the menu would otherwise go back out of the film.
