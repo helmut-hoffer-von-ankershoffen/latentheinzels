@@ -268,12 +268,12 @@
   }
 
   // ----- now and then he points at "Watch the movie", and it wobbles (the owner, 24 December 2026): the first time after some seconds, then at times nobody can foresee, sometimes only the
-  // wobble. Twice as often since 25 December 2026 (the owner), and in between "Explore the nights" hops, a light running through its fourteen nights: the two take turns and never move
-  // together; fourteen times each at most. Not while somebody is at the two ways or the cover, looks elsewhere or wants no motion. -----
+  // wobble. Four times as often since 25 December 2026 (the owner, twice "double it": each comes about every six seconds), and in between "Explore the nights" hops, a light running through its fourteen nights: the two take turns and never move
+  // together; twenty-five times each at most, two and a half minutes. Not while somebody is at the two ways or the cover, looks elsewhere or wants no motion. -----
   const gate = document.querySelector(".first .gate[data-point]"), way = document.querySelector(".first .ways > .way:not([hidden])");
   if (gate && way && !still.matches) {
     const TIP = [.053, .975], LONG = 1.13, OWN = 137; // of the picture: where the finger ends, from there to the sleeve's end in widths, and where it points in degrees
-    const rule = { first: [3000, 5000], next: [2200, 5500], most: 14, alone: .15 }; // a test may change them
+    const rule = { first: [1800, 3200], next: [600, 1500], most: 25, alone: .1 }; // a test may change them
     const any = ([a, b]) => a + Math.random() * (b - a);
     const poke = 640; // milliseconds from one touch to the next
     const other = way.nextElementSibling?.matches(".way:not([hidden])") ? way.nextElementSibling : null; // "Explore the nights"
@@ -292,7 +292,7 @@
         other.append(lights);
       }
       other.classList.add("asks");
-      const step = 85, all = [...lights.children].map((lamp, i) => lamp.animate([{ opacity: .25, transform: "none" }, { opacity: 1, transform: "translateY(-5px) scale(1.7)", offset: .35 }, { opacity: .25, transform: "none" }],
+      const step = 62, all = [...lights.children].map((lamp, i) => lamp.animate([{ opacity: .25, transform: "none" }, { opacity: 1, transform: "translateY(-5px) scale(1.7)", offset: .35 }, { opacity: .25, transform: "none" }],
         { duration: 430, delay: 120 + i * step, easing: "ease-in-out", fill: "backwards" }));
       const up = [[0, 1, 1, 0], [0, 1.03, .92, .14], [-13, .985, 1.05, .32], [0, 1.035, .93, .5], [-6, .99, 1.025, .66], [0, 1.015, .97, .8], [0, 1, 1, 1]];
       other.animate(up.map(([y, wide, high, offset]) => ({ transform: `translateY(${y}px) scale(${wide}, ${high})`, offset, easing: y ? "ease-in" : "ease-out" })), { duration: 1150 });
@@ -328,7 +328,7 @@
       const at = back => `translate(${-Math.cos(rad) * back}px, ${-Math.sin(rad) * back}px) rotate(${turn - (flip ? 180 - OWN : OWN)}deg) scaleX(${flip ? -1 : 1})`;
       const away = beside ? width * LONG : 46;
       if (beside) gate.classList.add("points");
-      const come = 620, touches = 3, stay = poke * touches, all = 260 + come + stay + 520;
+      const come = 520, touches = 2, stay = poke * touches, all = 260 + come + stay + 520;
       const t = ms => ms / all;
       const frames = [{ offset: 0, transform: at(away), opacity: beside ? 1 : 0 }, { offset: t(260), transform: at(away), opacity: beside ? 1 : 0, easing: "cubic-bezier(.2, .9, .3, 1)" }];
       for (let i = 0; i < touches; i += 1) {
@@ -338,14 +338,14 @@
       frames.push({ offset: t(all - 520), transform: at(16), opacity: 1, easing: "cubic-bezier(.6, 0, .8, .4)" }, { offset: 1, transform: at(away), opacity: beside ? 1 : 0 });
       const moves = hand.animate(frames, { duration: all });
       wobble(260 + come + 150);
-      wobble(260 + come + 2 * poke + 150);
+      wobble(260 + come + poke + 150);
       await moves.finished.catch(() => {});
       hand.style.visibility = "hidden";
       gate.classList.remove("points");
     }
     const free = () => {
       const r = way.getBoundingClientRect();
-      return !document.hidden && !busy && r.top > 0 && r.bottom < innerHeight && !root.matches(".come, .leaving") && !document.querySelector(".first .ways:hover, .first .ways :focus-visible, .first .key:hover, dialog[open]") && !document.documentElement.classList.contains("films");
+      return !document.hidden && !busy && r.top < innerHeight - 40 && r.bottom > 40 && !root.matches(".come, .leaving") && !document.querySelector(".first .ways:hover, .first .ways :focus-visible, dialog[open]") && !document.documentElement.classList.contains("films");
     };
     const next = wait => { clearTimeout(timer); if ((times < rule.most || (other && hops < rule.most)) && !signal.aborted) timer = setTimeout(turn_, wait); };
     async function turn_() {
@@ -359,7 +359,7 @@
         return;
       }
       times += 1;
-      const seen = gate.getBoundingClientRect(), shown = Math.min(seen.bottom, innerHeight) - Math.max(seen.top, 0) > seen.height * .3; // on a phone he may be above the screen: then the button wobbles alone
+      const seen = gate.getBoundingClientRect(), shown = Math.min(seen.bottom, innerHeight) - Math.max(seen.top, 0) > seen.height * .3 && !gate.matches(":hover"); // on a phone he may be above the screen, and under the pointer he is busy: then the button wobbles alone
       try { await (!shown || (times > 1 && Math.random() < rule.alone) ? wobble() : point()); } catch { /* the page has gone, or the picture did not come */ }
       busy = false;
       next(any(rule.next));

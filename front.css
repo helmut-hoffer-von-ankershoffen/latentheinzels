@@ -71,7 +71,7 @@ h1, .bnd h2, .shop h2, .story h2, .everybody h2, .who h2, .shelf h2, .poster h2 
 .g-cover { z-index: 1; }
 /* now and then he points at the movie (front.js puts the hand there): from behind the cover, or on a phone out of the dark beside the line under the title */
 img.g-point.g-point { position: absolute; z-index: 0; max-width: none; height: auto; pointer-events: none; transform-origin: 5.3% 97.5%; transition: none; visibility: hidden; } .first .ways { position: relative; } .ways .g-point.g-point { z-index: 4; } .gate.points .g-red.g-red { transform: translateX(-100%); }
-.way.asks { z-index: 3; box-shadow: 0 0 0 1px var(--accent), 0 14px 40px rgb(0 0 0 / .6); }
+.way.asks { z-index: 3; box-shadow: 0 0 0 3px #ff9440, 0 14px 40px rgb(0 0 0 / .6); }
 /* and the second one hops, with fourteen lamps along its foot, one for each night (front.js) */
 .way + .way { transform-origin: 50% 100%; } .way .lamps { position: absolute; inset: auto 16px 6px; display: flex; justify-content: space-between; pointer-events: none; opacity: 0; transition: opacity .25s; } .way.asks .lamps { opacity: 1; } .lamps i { width: 5px; height: 5px; border-radius: 50%; background: #0b0a0a; opacity: .25; }
 html.come .g-head { transform: translateX(75%); } html.come .g-blue { transform: translateX(100%); } html.come .g-red { transform: translateX(-100%); }

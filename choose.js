@@ -140,6 +140,46 @@
       if (!film.started()) film.start(film.place()); else if (!film.playing()) window.night.play();
       hold(side);
     }, { capture: true, signal });
+
+    // ----- the two buttons take turns and ask to be pressed, as on the band's front page (the owner, 25 December 2026): his hand comes nearer and the movie wobbles, then the nights hop
+    // while a light runs through fourteen lamps along their foot, one for each night; each about every six seconds, twenty-five times at most. Not while somebody is at one of them. -----
+    if (!still.matches) {
+      const rule = { first: [600, 1500], next: [600, 1500], most: 50 }; // a test may change them
+      const any = ([a, b]) => a + Math.random() * (b - a);
+      const pause = wait => new Promise(done => setTimeout(done, wait));
+      const lamps = make("i", "gd-lamps");
+      lamps.setAttribute("aria-hidden", "true");
+      lamps.append(...Array.from({ length: 14 }, () => document.createElement("i")));
+      nights.append(lamps);
+      let turns = 0, wait = 0;
+      const wobble = () => movie.animate([0, -1.7, 1.5, -1.1, .7, 0].map((turn, i) => ({ transform: `scale(${i && i < 5 ? 1.045 : 1}) rotate(${turn}deg)` })), { duration: 620, easing: "ease-in-out" }).finished;
+      const hop = () => {
+        nights.animate([[0, 1, 1, 0], [0, 1.03, .92, .14], [-13, .985, 1.05, .32], [0, 1.035, .93, .5], [-6, .99, 1.025, .66], [0, 1.015, .97, .8], [0, 1, 1, 1]]
+          .map(([y, across, high, offset]) => ({ transform: `translateY(${y}px) scale(${across}, ${high})`, offset, easing: y ? "ease-in" : "ease-out" })), { duration: 1150 });
+        return Promise.all([...lamps.children].map((lamp, i) => lamp.animate([{ opacity: .25, transform: "none" }, { opacity: 1, transform: "translateY(-2px) scale(1.6)", offset: .35 }, { opacity: .25, transform: "none" }],
+          { duration: 430, delay: 120 + i * 62, easing: "ease-in-out", fill: "backwards" }).finished));
+      };
+      const free = () => {
+        const { top, bottom } = movie.getBoundingClientRect();
+        return ways.classList.contains("gd-ready") && !open && !document.hidden && !document.documentElement.classList.contains("films") && top < innerHeight - 40 && bottom > 40 && !ways.querySelector("a:hover, a:focus-visible");
+      };
+      const turn = async () => {
+        if (signal.aborted) return;
+        if (!free()) { wait = setTimeout(turn, 700); return; }
+        const [side, way, move] = turns % 2 ? ["red", nights, hop] : ["blue", movie, wobble];
+        turns += 1;
+        lean(side);
+        await pause(260);
+        way.classList.add("asks");
+        try { await move(); if (side === "blue") { await pause(120); await move(); } } catch { /* the page has gone */ }
+        way.classList.remove("asks");
+        if (!ways.querySelector("a:hover, a:focus-visible")) lean("");
+        if (turns < rule.most) wait = setTimeout(turn, any(rule.next));
+      };
+      wait = setTimeout(turn, any(rule.first));
+      signal.addEventListener("abort", () => clearTimeout(wait));
+      window.startTurns = { rule, turns: () => turns };
+    }
     addEventListener("keydown", event => {
       if (!open || event.repeat || ["Shift", "Control", "Alt", "Meta"].includes(event.key)) return;
       event.preventDefault();

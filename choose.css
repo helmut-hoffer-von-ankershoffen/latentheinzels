@@ -7,6 +7,9 @@
 
 /* ----- a phone: the earplug lies at the right end of its button's first line; one small sentence in the gap under both ----- */
 .gd-on .way { position: relative; }
+/* the two take turns and ask to be pressed (choose.js): a bright edge, and fourteen lamps along the foot of the nights, one for each */
+.gd-on .way.asks { z-index: 3; box-shadow: 0 0 0 3px #ff9440, 0 14px 40px rgb(0 0 0 / .6); } .gd-on .way ~ .way { transform-origin: 50% 100%; }
+.gd-lamps { position: absolute; right: 14px; bottom: 3px; left: 14px; display: flex; justify-content: space-between; pointer-events: none; opacity: 0; transition: opacity .25s; } .asks .gd-lamps { opacity: 1; } .gd-lamps i { width: 5px; height: 5px; border-radius: 50%; background: #120b08; opacity: .25; }
 .calm .gd-low { position: absolute; z-index: 1; top: 100%; right: calc((100% - 100cqw) / 2); left: calc((100% - 100cqw) / 2); display: block; height: 36px; margin: 0; padding: 0 12px; border: 0; background: none; color: var(--soft); font: 500 13.5px/16px var(--text); text-align: center; text-wrap: balance; cursor: pointer; transition: opacity .3s; }
 .gd-low svg { display: inline-block; width: 9px; height: 12px; margin-left: 3px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .gd-later { display: none; } .gd-scrolled .gd-low { opacity: 0; pointer-events: none; }
