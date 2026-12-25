@@ -268,19 +268,37 @@
   }
 
   // ----- now and then he points at "Watch the movie", and it wobbles (the owner, 24 December 2026): the first time after some seconds, then at times nobody can foresee, sometimes only the
-  // wobble; eight times at most. Not while somebody is at the two ways or the cover, looks elsewhere or wants no motion. -----
+  // wobble. Twice as often since 25 December 2026 (the owner), and in between "Explore the nights" hops, a light running through its fourteen nights: the two take turns and never move
+  // together; fourteen times each at most. Not while somebody is at the two ways or the cover, looks elsewhere or wants no motion. -----
   const gate = document.querySelector(".first .gate[data-point]"), way = document.querySelector(".first .ways > .way:not([hidden])");
   if (gate && way && !still.matches) {
     const TIP = [.053, .975], LONG = 1.13, OWN = 137; // of the picture: where the finger ends, from there to the sleeve's end in widths, and where it points in degrees
-    const rule = { first: [4000, 7000], next: [11000, 27000], most: 8, alone: .3 }; // a test may change them
+    const rule = { first: [3000, 5000], next: [2200, 5500], most: 14, alone: .15 }; // a test may change them
     const any = ([a, b]) => a + Math.random() * (b - a);
     const poke = 640; // milliseconds from one touch to the next
-    let hand = null, times = 0, timer = 0, busy = false;
+    const other = way.nextElementSibling?.matches(".way:not([hidden])") ? way.nextElementSibling : null; // "Explore the nights"
+    let hand = null, lights = null, times = 0, hops = 0, timer = 0, busy = false;
     const wobble = (delay = 0) => {
       const a = way.animate([0, -1.7, 1.5, -1.1, .7, 0].map((turn, i) => ({ transform: `scale(${i && i < 5 ? 1.045 : 1}) rotate(${turn}deg)` })), { duration: 620, delay, easing: "ease-in-out" });
       setTimeout(() => way.classList.add("asks"), delay);
       return a.finished.finally(() => way.classList.remove("asks"));
     };
+    // it ducks, hops twice, the second time lower, and a light runs once through fourteen small lamps along its foot, one for each night
+    async function hop() {
+      if (!lights) {
+        lights = Object.assign(document.createElement("i"), { className: "lamps" });
+        lights.setAttribute("aria-hidden", "true");
+        lights.append(...Array.from({ length: 14 }, () => document.createElement("i")));
+        other.append(lights);
+      }
+      other.classList.add("asks");
+      const step = 85, all = [...lights.children].map((lamp, i) => lamp.animate([{ opacity: .25, transform: "none" }, { opacity: 1, transform: "translateY(-5px) scale(1.7)", offset: .35 }, { opacity: .25, transform: "none" }],
+        { duration: 430, delay: 120 + i * step, easing: "ease-in-out", fill: "backwards" }));
+      const up = [[0, 1, 1, 0], [0, 1.03, .92, .14], [-13, .985, 1.05, .32], [0, 1.035, .93, .5], [-6, .99, 1.025, .66], [0, 1.015, .97, .8], [0, 1, 1, 1]];
+      other.animate(up.map(([y, wide, high, offset]) => ({ transform: `translateY(${y}px) scale(${wide}, ${high})`, offset, easing: y ? "ease-in" : "ease-out" })), { duration: 1150 });
+      await Promise.all(all.map(each => each.finished)).catch(() => {});
+      other.classList.remove("asks");
+    }
     async function point() {
       if (!hand) {
         hand = Object.assign(new Image(420, 401), { className: "g-point", alt: "", decoding: "async", src: gate.dataset.point });
@@ -329,10 +347,17 @@
       const r = way.getBoundingClientRect();
       return !document.hidden && !busy && r.top > 0 && r.bottom < innerHeight && !root.matches(".come, .leaving") && !document.querySelector(".first .ways:hover, .first .ways :focus-visible, .first .key:hover, dialog[open]") && !document.documentElement.classList.contains("films");
     };
-    const next = wait => { clearTimeout(timer); if (times < rule.most && !signal.aborted) timer = setTimeout(turn_, wait); };
+    const next = wait => { clearTimeout(timer); if ((times < rule.most || (other && hops < rule.most)) && !signal.aborted) timer = setTimeout(turn_, wait); };
     async function turn_() {
       if (!free()) { next(2500); return; }
       busy = true;
+      if (other && hops < times) {
+        hops += 1;
+        try { await hop(); } catch { /* the page has gone */ }
+        busy = false;
+        next(any(rule.next));
+        return;
+      }
       times += 1;
       const seen = gate.getBoundingClientRect(), shown = Math.min(seen.bottom, innerHeight) - Math.max(seen.top, 0) > seen.height * .3; // on a phone he may be above the screen: then the button wobbles alone
       try { await (!shown || (times > 1 && Math.random() < rule.alone) ? wobble() : point()); } catch { /* the page has gone, or the picture did not come */ }
@@ -341,7 +366,7 @@
     }
     signal.addEventListener("abort", () => clearTimeout(timer));
     next(any(rule.first));
-    window.frontPoint = { rule, point, wobble, times: () => times };
+    window.frontPoint = { rule, point, wobble, hop, times: () => times, hops: () => hops };
   }
 
   // ----- it snows over the whole album: calm, a few hundred flakes; it rests out of sight and for whoever wants no motion -----
