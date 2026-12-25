@@ -79,6 +79,7 @@ LANGS = tuple(o for o in ORDER if json.loads((HERE / "ui.json").read_text(encodi
 SIMPLE = bool(os.environ.get("NIGHT_SIMPLE"))  # the calm page instead of the long one: class Simple
 FACES = json.loads(os.environ.get("NIGHT_FACES", "{}"))  # file -> "?v=..", for pictures that may change under the same name
 HARD_FELT = "https://hard-felt.com"
+PLAYLIST = "PLV9WdsgnT6DQ"  # the fourteen films on YouTube, one after another
 CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; "
        "connect-src 'self'; base-uri 'none'; form-action 'none'; manifest-src 'self'")
 CHARTS = json.loads((HERE / "charts.json").read_text(encoding="utf-8")) if (HERE / "charts.json").exists() else {}
@@ -424,6 +425,7 @@ class Night:
         self.ui = read("ui.json")
         self.names = read("names.json")
         self.press_words = read("press.json")
+        self.films = read("films.json")  # as they are public on YouTube, 0 is the long one
         self.media = media  # {"src", "light", "length", "marks", "silence", "films": {n: seconds}, "clips": {n: [..]}}
         self.v = {}
 
@@ -547,15 +549,23 @@ class Night:
 <script src="/photo.js{self.v.get("photo.js", "")}" defer></script>
 <script src="/charts.js{self.v.get("charts.js", "")}" defer></script>
 {f'<script src="/bold.js{self.v.get("bold.js", "")}" defer></script>' if (ROOT / "bold.js").exists() else ""}
-{self.told_to_search(lang, path, n)}</head>
+{self.told_to_search(lang, path, n, line)}</head>
 '''
 
-    def told_to_search(self, lang, path, n):
-        """For search engines: the start is the album with its fourteen recordings, each night one of them. The front page says the same under the same @id."""
-        if not n and path != "stay-close/":
+    def told_to_search(self, lang, path, n, line):
+        """For search engines: the start is the album with its fourteen recordings, each night one of them. The front page says the same under the same @id.
+        The movie is the long film, from a night on that night's film: as they are public on YouTube, title, day and length read from there (films.json)."""
+        film = re.fullmatch(r"play/(?:(\d+)/)?", path)
+        if not n and not film and path != "stay-close/":
             return ""
         band = {"@type": "MusicGroup", "@id": f"{SITE}/#band", "name": "Latent Heinzels", "url": f"{SITE}/"}
         album = {"@type": "MusicAlbum", "@id": f"{SITE}/#stay-close", "name": TITLE, "url": f"{SITE}{real(f'{self.base(lang)}stay-close/')}"}
+        if film:
+            x = self.films[film[1] or "0"]
+            data = {"@type": "VideoObject", "@id": f"{SITE}{real(f'/{path}')}#film", "name": x["title"], "description": line, "url": f"{SITE}{real(self.base(lang) + path)}",
+                    "thumbnailUrl": [f"https://i.ytimg.com/vi/{x['id']}/maxresdefault.jpg", f"{SITE}/assets/night/card-{film[1] or 0}.jpg"], "uploadDate": x["published"], "duration": x["duration"],
+                    "embedUrl": f"https://www.youtube.com/embed/{x['id']}", "sameAs": f"https://www.youtube.com/watch?v={x['id']}", "creator": band, "isPartOf": album}
+            return self.block(data)
         marks = [*self.media["marks"], self.media["length"]]
 
         def recording(k):
@@ -565,6 +575,10 @@ class Night:
             data = recording(int(n[1])) | {"byArtist": band, "inAlbum": album}
         else:
             data = album | {"datePublished": RELEASED, "numTracks": len(self.tracks), "byArtist": band, "image": f"{SITE}/assets/night/card-0.jpg", "track": [recording(k) for k in range(1, 15)]}
+        return self.block(data)
+
+    @staticmethod
+    def block(data):
         text = json.dumps({"@context": "https://schema.org"} | data, ensure_ascii=False).replace("</", "<\\/")
         return f'<script type="application/ld+json">{text}</script>\n'
 
@@ -1505,7 +1519,14 @@ class Simple(Night):
             line, found = re.subn(w["else_from"], w["else_to"], line, count=1)
         if not found:
             raise SystemExit(f"essay {n} {lang}: the last line does not say whose the bets are: {last[0][:160]}")
-        return text[:last.start()] + f'<div class="closing">{self.team(lang, n, self.face(name, f"author-{k}.webp", 56), "au-face") if a else ""}{line}</div>' + text[last.end():]
+        return text[:last.start()] + f'<div class="closing">{self.team(lang, n, self.face(name, f"author-{k}.webp", 56), "au-face") if a else ""}{line}</div>' + (self.also(lang, n) if n else "") + text[last.end():]
+
+    def also(self, lang, n):
+        """Below the last line of a night's essay: where it stands on Hard Felt, and the night's whole film on YouTube."""
+        w = self.ui[lang]
+        out = lambda there, say: f'<a href="{there}" target="_blank" rel="noopener" aria-label="{say}{w["new_tab"]}">{say}<span aria-hidden="true"> ↗</span></a>'  # noqa: E731
+        return (f'<p class="also">{out(f"{HARD_FELT}{self.base(lang)}{self.night["links"]["essays"][str(n)]}/", w["also_essay"])} '
+                f'{out(f"https://www.youtube.com/watch?v={self.films[str(n)]["id"]}&amp;list={PLAYLIST}", w["also_film"])}</p>')
 
     def his(self, lang, text):
         """The one bet that is Helmut's own, with his face."""

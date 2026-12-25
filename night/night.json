@@ -685,7 +685,7 @@
   ]
  },
  "links": {
-  "read_me": "Read by the website's build. Before 'exact_from' every link leads to the profile; from that day on a track's own address is used where one is written under 'tracks' (soundcloud, youtube). 'clubs_told': set to true on the day the notes to the clubs are sent; About then says so. 'ten_years': Helmut's own odds (a number) for the bet on the ten years themselves; as long as it is null the bet is shown nowhere on /bets/. 'music_note': the line about the music service under essay 11 (false takes it out). 'numbers': the block 'How it was made, in numbers' on About and Press (false takes it out).",
+  "read_me": "Read by the website's build. Before 'exact_from' every link leads to the profile; from that day on a track's own address is used where one is written under 'tracks' (soundcloud, youtube). 'clubs_told': set to true on the day the notes to the clubs are sent; About then says so. 'ten_years': Helmut's own odds (a number) for the bet on the ten years themselves; as long as it is null the bet is shown nowhere on /bets/. 'music_note': the line about the music service under essay 11 (false takes it out). 'numbers': the block 'How it was made, in numbers' on About and Press (false takes it out). 'essays': the essay of each night, its address on Hard Felt (0: the one on the year).",
   "exact_from": "2026-12-23",
   "clubs_told": false,
   "clubs_told_text": "We wrote to them before it came out.",
@@ -754,10 +754,27 @@
     "opened": "answered a plain request on 2026-12-23, but X shows a machine no profile: a person has to look once"
    }
   ],
-  "essays": {},
+  "essays": {
+   "0": "will-2027-be-ten-years-long",
+   "1": "is-an-ai-somebody",
+   "2": "will-an-ai-go-shopping-for-me",
+   "3": "will-ai-build-the-next-ai-without-us",
+   "4": "will-somebody-be-filming-me-everywhere",
+   "5": "will-ai-discover-things-that-nobody-understands",
+   "6": "when-do-we-get-power-from-fusion",
+   "7": "can-anybody-know-what-ai-will-do-in-three-years",
+   "8": "will-ai-take-your-job-in-2027",
+   "9": "can-an-ai-be-your-friend",
+   "10": "will-a-robot-that-looks-like-a-person-come-to-my-home",
+   "11": "will-ai-music-replace-musicians",
+   "12": "will-cars-drive-themselves-where-i-live",
+   "13": "do-we-still-send-people-when-robots-can-go",
+   "14": "does-ai-make-us-lonelier"
+  },
   "tracks": {
    "0": {
-    "soundcloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light"
+    "soundcloud": "https://soundcloud.com/latentheinzels/stay-close-until-we-see-the-light",
+    "youtube": "https://youtu.be/GsBf-xamh2Q"
    }
   },
   "ten_years": 60,
