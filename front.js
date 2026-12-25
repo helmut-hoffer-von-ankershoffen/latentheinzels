@@ -9,7 +9,7 @@
   // ----- old addresses: the first home page held everything, and links to its parts are out there -----
   const part = decodeURIComponent(location.hash.slice(1));
   if (front && /^[a-z0-9-]+$/.test(part) && !document.getElementById(part)) {
-    const to = part === "merch" ? "merch/" : /^(music|info-)/.test(part) ? `dreaming-of-electric-snow/#${part}` : /^(berlin|paris|san-francisco|shenzhen)$/.test(part) ? `dreaming-of-electric-snow/${part}/` : /^(tracks|text|set|album|next|snow|motion)$/.test(part) ? "" : `band/#${part}`;
+    const to = part === "merch" ? "merch/" : /^(music|info-)/.test(part) ? `dreaming-of-electric-snow/#${part}` : /^(berlin|paris|san-francisco|shenzhen)-/.test(part) ? `dreaming-of-electric-snow/#still-${part}` : /^(berlin|paris|san-francisco|shenzhen)$/.test(part) ? `dreaming-of-electric-snow/${part}/` : /^(tracks|text|set|album|next|snow|motion)$/.test(part) ? "" : `band/#${part}`;
     if (to) { location.replace(lang + to); return; }
   }
   // On /band/ a link to somebody opens the closed group.

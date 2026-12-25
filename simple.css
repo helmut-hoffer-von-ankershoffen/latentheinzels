@@ -587,7 +587,7 @@ html .calm main .clips ul li.more:not(#x), .calm main .clips ul li { position: r
   .calm main .clips ul .sh-sound { top: calc(var(--tall) - 52px); right: 8px; }
   .sh-play { top: calc(var(--tall) / 2 - 32px); }
 }
-.watch.drawn .wt-name { bottom: calc(176px + var(--low)); }
+.watch.drawn .wt-name { bottom: calc(208px + var(--low)); }
 @media (orientation: landscape) { .watch.drawn .wt-name { bottom: calc(116px + var(--low)); } }
 @media (orientation: landscape) and (max-width: 960px) and (max-height: 520px) { .watch.drawn .wt-name { bottom: auto; } }
 
@@ -1163,9 +1163,9 @@ a.up { display: none; } /* a.up: the painted head of 2027 is called .up, too */
 .wt-turn svg { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: wt-turn .9302326s infinite; }
 @keyframes wt-turn { 0%, 12%, 100% { transform: rotate(0); animation-timing-function: cubic-bezier(.5, 0, .3, 1.25); } 46%, 68% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } }
 .drawn .wt-turn, .reads .wt-turn { display: none; }
-/* "Become a fan" in the drawer: on a phone upright a row of its own above the others, so that the cross stays where it is; else between the hands and the rest. The card with the four
+/* "Become a fan" in the drawer: on a phone upright the last row, under the others (the owner, 25 December 2026), and the cross goes up with its own row; else between the hands and the rest. The card with the four
    channels opens above the drawer, over the button that was pressed (watch.js puts it there) */
-.watch .wt-fan { order: -1; gap: 8px; padding: 0 18px; } .wt-fan b { font: 700 15px/1 var(--text); } .watch .wt-fan svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.watch .wt-fan { order: 1; gap: 8px; padding: 0 18px; } .wt-fan b { font: 700 15px/1 var(--text); } .watch .wt-fan svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
 .watch .wt-fan[aria-expanded="true"] { background: #f5f1e8; color: #0a0809; }
 .wt-fans { position: absolute; z-index: 1; bottom: calc(100% + 10px); left: var(--x, 10px); padding: 12px 14px 14px; border-radius: 16px; background: rgb(20 18 18 / .97); color: #f5f1e8; box-shadow: 0 10px 40px rgb(0 0 0 / .6); }
 .wt-fans[hidden] { display: none; }
@@ -1174,6 +1174,8 @@ a.up { display: none; } /* a.up: the painted head of 2027 is called .up, too */
 .wt-fans a:focus-visible { outline: 3px solid #f0b04a; outline-offset: 2px; } @media (hover: hover) { .wt-fans a:hover { background: #f5f1e8; color: #0a0809; } }
 svg.logo-c { display: block; width: 22px; height: 22px; fill: currentColor; stroke: none; } .ch-soundcloud svg.logo-c { width: 27px; height: 27px; } .ch-x svg.logo-c { width: 18px; height: 18px; }
 @media (min-width: 600px) { .watch .wt-fan { justify-self: start; } }
+@media (orientation: portrait) { .wt-sign { transition: bottom .28s cubic-bezier(.2, .8, .3, 1); } .drawn .wt-sign { bottom: calc(114px + var(--low)); } }
+@media (prefers-reduced-motion: reduce) { .watch .wt-sign { transition: none; } }
 @media (orientation: landscape) { .wt-drawer { grid-template-columns: minmax(0, 1fr) auto auto; } .watch .wt-fan { order: 0; } }
 @media (orientation: landscape) and (max-width: 1099px) { .wt-drawer { grid-template-columns: minmax(0, 1fr) auto; } .watch .wt-fan { display: none; } } /* no room beside the hands: the heart asks */
 /* "Follow us on YouTube" over the running movie: the same pill, its sign keeps still; on a computer in the corner beside the round sign, never over the middle of the picture */
