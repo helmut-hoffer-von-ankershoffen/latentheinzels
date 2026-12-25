@@ -1248,9 +1248,13 @@
   let moving = 0; // until when a scroll is ours
   let ready = false;
   let hold = null;
+  // Until a hand is on the page, it stands where its address says, whatever happens above it: letters and pictures that come late, a window that gets another width, a tab
+  // that was loaded behind another one. What lies under the same pixel afterwards may be another night (25 December 2026: 8 became 14). {home, put, turned, y, high, wide}
+  let landed = null;
 
   // The part under the upper third of the screen is the one somebody is at.
   function look() {
+    if (landed) return landed.home;
     const line_at = innerHeight * .38;
     // Somebody's half of a ticket lies above its place and belongs to it.
     const given = $("main > .pair.given");
@@ -1289,6 +1293,11 @@
     history.replaceState({ ...history.state, at: spot_() }, "", address(key) + (kept_.get(n) || ""));
   }
   let frame = 0;
+  // The bar at the window's side or a reading aid has moved the page, and nothing above it has changed: that is a hand, too. Right after a change of width it is the browser.
+  addEventListener("scroll", () => {
+    if (!landed || filming() || Math.abs(scrollY - landed.y) <= 4 || innerWidth !== landed.wide || $("main").offsetHeight !== landed.high) return;
+    if (performance.now() - landed.turned < 900) landed.put(); else landed = null;
+  });
   addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; settle(); shrink(); }); }, { passive: true });
   // A phone that is turned has other lines and other heights: what stood under the eye stands there again.
   let eye = null;
@@ -1305,6 +1314,7 @@
   addEventListener("resize", () => {
     if (innerWidth === wide_) return;
     wide_ = innerWidth;
+    if (landed && !filming()) { landed.turned = performance.now(); landed.put(); return; }
     if (!eye?.[0].isConnected || filming()) return;
     const [node, share_] = eye;
     moving = performance.now() + 700;
@@ -1329,6 +1339,7 @@
 
   // To a part of the page: near ones glide, far ones are simply there. The way back is the browser's own.
   function jump(key, { part = "", quiet = false, sudden = false } = {}) {
+    landed = null;
     if (filming()) film(false, { stay: true });
     const goal = (part && document.getElementById(part)) || section(key);
     if (!goal) return false;
@@ -1379,6 +1390,7 @@
   let whole_ = false;
   function everything(on) {
     whole_ = on;
+    if (ready) landed = null;
     document.documentElement.classList.toggle("all-open", on);
     const at = spot_();
     for (const fold of all("main details.drawer, main details.whole, main .drawer details.q")) fold.open = on;
@@ -1449,6 +1461,7 @@
     jump(goal.key, { part: goal.part });
   }, true);
   addEventListener("popstate", event => {
+    landed = null;
     hold?.disconnect();
     const top_ = $("dialog[open]");
     if (top_) { top_.close(); return; }
@@ -1512,11 +1525,15 @@
     if (half?.side === "mine") kept_.set(half.n, location.hash);
     dragging = false;
     for (const node of all(".fold, .ln, .love, .share, .send, .to-big, .forget, .first")) node.hidden = false;
+    // Whoever has scrolled while the scripts were still on their way keeps his line. Not after a reload: there the browser itself has scrolled, by the height of the whole page.
+    const early = !was_here && !back && document.body.dataset.only && performance.getEntriesByType("navigation")[0]?.type === "navigate" ? scrollY : 0;
     // The part of this address has been alone on the screen until now. The rest unfolds above and below it, in the same moment as the page is set to it.
     document.documentElement.classList.add("scrolls");
     document.body.removeAttribute("data-only");
     const goal = owns(new URL(location.href));
-    const at = back ? [kind(), back.dy] : location.hash.startsWith("#for") ? null : history.state?.at;
+    const kept_at = history.state?.at;
+    // The line somebody was at counts only in the part the address names.
+    const at = back ? [kind(), back.dy] : location.hash.startsWith("#for") ? null : kept_at && section(kept_at[0]) === stop_ ? kept_at : early && !goal?.part ? [kind(), early] : null;
     const part = goal?.part ? document.getElementById(goal.part) : null;
     if (part) unfold(part);
     if (new URLSearchParams(location.search).has("open")) everything(true);
@@ -1525,14 +1542,15 @@
       const given = $("main > .pair.given");
       moving = Math.max(moving, performance.now() + 700); // landing is not reading on: the bar stays
       scrollTo({ top: given ? topOf(given) : heightOf(at) ?? topOf(part || home) - (part && !part.matches("section") ? 52 : 0), behavior: "instant" });
+      if (landed) Object.assign(landed, { y: scrollY, high: $("main").offsetHeight, wide: innerWidth });
     };
+    landed = { home, put: place_, turned: -Infinity };
     place_();
-    // Letters, numbers and pictures above may still come and push. Until somebody touches the page it stays where the address says.
+    // Letters, numbers and pictures above may still come and push: until somebody touches the page it stays where the address says.
     hold?.disconnect();
-    const until = performance.now() + 6000;
-    let own_ = true;
-    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => { own_ = false; hold?.disconnect(); }, { once: true, passive: true });
-    hold = new ResizeObserver(() => { if (own_ && !filming() && performance.now() < until) place_(); });
+    const mine = landed;
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(type, () => { if (landed === mine) landed = null; }, { once: true, passive: true });
+    hold = new ResizeObserver(() => { if (landed === mine && !filming()) place_(); });
     hold.observe($("main"));
     ready = true;
     if (opened !== "play") { stop_ = null; settle(); }
