@@ -19,7 +19,7 @@
   const store = {
     get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* it remembers nothing, and plays the same */ } },
-    drop() { try { for (const key of [KEY, LOVED, TURN, SEEN, WAY, LIKED, "stay-close-night", "stay-close-photo", "stay-close-follow"]) localStorage.removeItem(key); } catch { /* there was nothing */ } },
+    drop() { try { for (const key of [KEY, LOVED, TURN, SEEN, WAY, LIKED, "stay-close-night", "stay-close-photo", "stay-close-follow", "stay-close-number"]) localStorage.removeItem(key); } catch { /* there was nothing */ } },
   };
   const audio = window.nightSound?.audio || new Audio(); // the front page has begun it inside the press (front.js)
   audio.preload = "none";

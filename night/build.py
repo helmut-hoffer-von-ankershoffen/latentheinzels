@@ -1327,6 +1327,8 @@ class Simple(Night):
         sheet, script, film = (f"{f}{self.v.get(f, '')}" for f in ("simple.css", "simple.js", "watch.js"))
         if re.fullmatch(r"([1-9]|1[0-4])/", a[1]):  # /13/?t=93 is the movie at this second: before anything is drawn, so without defer
             page = page.replace('<meta name="theme-color"', f'<script src="/second.js{self.v.get("second.js", "")}" data-to="{self.base(a[0])}play/{a[1]}"></script>\n<meta name="theme-color"', 1)
+        if a[1] == "2027/":
+            page = page.replace("</head>", f'<script src="/number.js{self.v.get("number.js", "")}" defer></script>\n</head>')
         page = page.replace("</head>", f'<link rel="stylesheet" href="/nudge.css{self.v.get("nudge.css", "")}">\n<script src="/nudge.js{self.v.get("nudge.js", "")}" defer></script>\n<link rel="stylesheet" href="/scroll.css{self.v.get("scroll.css", "")}">\n<script src="/scroll.js{self.v.get("scroll.js", "")}" defer></script>\n</head>')  # who points to Play
         return page.replace("</head>", f'<link rel="stylesheet" href="/{sheet}">\n<script src="/seek.js{self.v.get("seek.js", "")}" defer></script>\n<script src="/{script}" defer></script>\n<script src="/{film}" defer></script>\n<script src="/roll.js{self.v.get("roll.js", "")}" defer></script>\n<link rel="stylesheet" href="/last.css{self.v.get("last.css", "")}">\n<script src="/last.js{self.v.get("last.js", "")}" defer></script>\n</head>')
 
@@ -1735,7 +1737,32 @@ class Simple(Night):
         text, k = re.subn(r"<p>(?:(?!</p>).)*METR(?:(?!</p>).)*AI Futures Project(?:(?!</p>).)*</p>", lambda m: self.his(lang, m[0]) if "2028" in m[0] and re.search(rf"(?<!\d){self.night['links'].get('ten_years')}(?: |\xa0|\u202f|%)", m[0]) else m[0], whole[2], flags=re.DOTALL)
         if 'class="his"' not in text:
             raise SystemExit(f"2027 {lang}: Helmut's bet is not there")
-        return page[:whole.start()] + f'<div class="open"><h3>{esc(title)}</h3>{self.author(lang, 0)}{whole[1]}{self.signed(lang, 0, text)}{whole[3]}</div>' + page[whole.end():]
+        return page[:whole.start()] + self.number(lang) + f'<div class="open"><h3>{esc(title)}</h3>{self.author(lang, 0)}{whole[1]}{self.signed(lang, 0, text)}{whole[3]}</div>' + page[whole.end():]
+
+    def number(self, lang):
+        """"Your number": how sure is somebody of the bet on the ten years themselves? Beside it Helmut's number and his AIs', both from the essay (number.js)."""
+        w, essay = self.ui[lang], self.night["opening"]
+        whole = essay.get(f"whole_{lang}") or essay["whole"]
+        bet = next((x for x in whole["bets"] if "AI Futures Project" in x["claim"] and "2025" in x["claim"]), None)
+        his = self.night["links"].get("ten_years")
+        if not bet or not his:
+            raise SystemExit(f"2027 {lang}: the bet of \"Your number\" is not there")
+        numbers = {"his": his, "ais": bet["probability"]}
+        ask, join = whole["title"], "" if lang == "zh" else " "
+        fill = lambda key: re.sub(r"\{(his|ais|ask)\}", lambda m: str({**numbers, "ask": ask}[m[1]]), w[key])  # noqa: E731
+        words = {**numbers, "ask": ask, "first": w["yn_first"], "mine": w["yn_mine"], "ours": self.sentences(fill("yn_ours")), "say": w["yn_mine"] + join + fill("yn_ours"), "unit": "{n}\u202f%" if lang == "fr" else "{n}\u00a0%" if lang == "de" else "{n}%", "text": fill("yn_text"),
+                 "foot": f'{w["yn_foot"]} {SITE.removeprefix("https://")}{self.base(lang)}2027', "url": real(f"{self.base(lang)}2027/#your-number"), "none": w["yn_none"], "save": w["yn_save"], "copied": w["yn_copied"],
+                 **{k: w[f"yn_{k}"] for k in ("same_his", "same_ais", "over", "under", "near_his", "near_ais")}}
+        wide = size(self.art / "x1-d.webp")
+        art = lambda css: f'<img class="{css}" src="/assets/night/art/x1-d.webp" width="{wide[0]}" height="{wide[1]}" loading="lazy" decoding="async" alt="">'  # noqa: E731
+        ours = f'<li class="yn-ai">{self.face("", "author-0.webp", 48)}<span>{w["yn_ai"]}</span><b>{numbers["ais"]}</b></li><li class="yn-his">{self.face("", "helmut.jpg", 48)}<span>Helmut</span><b>{his}</b></li>'
+        return (f'<div class="yn" id="your-number" role="group" aria-labelledby="yn-h" hidden><h3 id="yn-h">{w["yn_h"]}</h3><p class="yn-ask">{esc(ask)} <span>{w["yn_how"]}</span></p>'
+                f'<div class="yn-year">{art("yn-dim")}{art("yn-lit")}<i></i><b class="yn-n" aria-hidden="true">?</b><input type="range" min="0" max="100" step="1" value="50" aria-labelledby="yn-h"></div>'
+                f'<ul class="yn-ours" hidden>{ours}</ul><p class="yn-say" aria-live="polite">{w["yn_first"]}</p><p class="yn-line"></p>'
+                f'<div class="yn-do" hidden><button class="yn-share" type="button">{w["yn_share"]}</button><button class="yn-copy" type="button">{w["yn_copy"]}</button></div>'
+                f'<p class="yn-keep" hidden>{w["yn_keep"]} <button class="yn-forget" type="button">{w["yn_forget"]}</button></p>'
+                f'<details class="q"><summary>{w["yn_bet"]}</summary><p>{esc(bet["claim"])} {esc(bet["if_silent"])}</p></details>'
+                f'<script type="application/json">{json.dumps(words, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script></div>')
 
     def pieces(self, lang, n):
         """What every card holds; its form is the place's own."""
@@ -1946,7 +1973,7 @@ def write(kind: str, out: Path, media: Path) -> None:
     files = ("place.css", *sorted(f.name for f in ROOT.glob("[0-9][0-9].js")), "place.js", "land.js", "bold.js", "bold.css", "night.css", "night-bar.css", "night.js", "ticket.js", "globe.js", "press.js", "nav.js", "year.js",
              "photo.js", "photo.css", "charts.js", "charts.css", "forward.js")
     if SIMPLE:
-        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "watch.js", "roll.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", *(("midnight.js", "midnight.css") if MIDNIGHT else ()), "consent.js", "choose.css", "choose.js", "last.js", "last.css", *(() if PREVIEW else ("analytics.js",)))
+        files = (*(f for f in files if f not in ("land.js", "bold.js", "bold.css", "ticket.js")), "simple.css", "seek.js", "simple.js", "number.js", "watch.js", "roll.js", "second.js", "nudge.js", "nudge.css", "scroll.js", "scroll.css", *(("midnight.js", "midnight.css") if MIDNIGHT else ()), "consent.js", "choose.css", "choose.js", "last.js", "last.css", *(() if PREVIEW else ("analytics.js",)))
     if SIMPLE and MIDNIGHT and "midnight.js" not in files:
         raise SystemExit("/midnight/ is built, but midnight.js is not in the list of files")
     files = tuple(f for f in files if (ROOT / f).exists())
