@@ -624,6 +624,8 @@
     else if (kind.startsWith("follow_")) window.gtag?.("event", "follow", { night: n, method: kind.slice(7) });
     else if (GOOGLE[kind]) window.gtag?.("event", GOOGLE[kind], { night: n });
   }
+  // The way to the newsletter of Hard Felt is counted by Google alone, after a yes, beside the presses on "Follow us"; what happens behind it is Substack's.
+  document.addEventListener("click", event => { if (!silent && event.target.closest?.(".hfl-go, .nl-letter")) window.gtag?.("event", "follow", { night: here(), method: "newsletter" }); }, true);
   // A night is explored when somebody has stayed at it for five seconds: once in a visit, and not in the movie.
   const explored = new Set();
   let staying = 0;

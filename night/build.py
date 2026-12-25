@@ -79,6 +79,7 @@ LANGS = tuple(o for o in ORDER if json.loads((HERE / "ui.json").read_text(encodi
 SIMPLE = bool(os.environ.get("NIGHT_SIMPLE"))  # the calm page instead of the long one: class Simple
 FACES = json.loads(os.environ.get("NIGHT_FACES", "{}"))  # file -> "?v=..", for pictures that may change under the same name
 HARD_FELT = "https://hard-felt.com"
+LETTER = "https://hardfelt.substack.com/subscribe"  # the newsletter's own sign-up page, as on hard-felt.com: no field of ours, no address passes through us
 PLAYLIST = "PLV9WdsgnT6DQ"  # the fourteen films on YouTube, one after another
 CSP = ("default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; "
        "connect-src 'self'; base-uri 'none'; form-action 'none'; manifest-src 'self'")
@@ -1530,6 +1531,13 @@ class Simple(Night):
         return (f'<p class="also">{out(f"{HARD_FELT}{self.base(lang)}{self.night["links"]["essays"][str(n)]}/", w["also_essay"])} '
                 f'{out(f"https://www.youtube.com/watch?v={self.films[str(n)]["id"]}&amp;list={PLAYLIST}", w["also_film"])}</p>')
 
+    def letter(self, lang, n=None):
+        """The way on to Hard Felt's newsletter, quiet: under a night's essay (simple.js shows one on a page) and, with n None, beside "Your number", where the bet is the reason to stay."""
+        w = self.ui[lang]
+        head, line = (w["nl_bet"], w["nl_until"]) if n is None else (w["nl_night"], w["nl_who"])
+        return (f'<div class="hfl"{"" if n is None else f" data-night={chr(34)}{n}{chr(34)}"} hidden><p class="hfl-say">{head}</p><p>{line}</p>'
+                f'<p><a class="hfl-go" href="{LETTER}" target="_blank" rel="noopener" aria-label="{w["nl_go"]}{w["new_tab"]}">{w["nl_go"]}<span aria-hidden="true"> ↗</span></a></p><p class="hfl-how">{w["nl_how"]}</p></div>')
+
     def his(self, lang, text):
         """The one bet that is Helmut's own, with his face."""
         return f'<div class="his"><a href="{self.base(lang)}about/">{self.face("Helmut", "helmut.jpg", 48)}</a>{text}</div>'
@@ -1724,7 +1732,7 @@ class Simple(Night):
             on = f'<a class="next" href="{b}dreaming-of-electric-snow/"><small>{w["good_morning"]}</small><span>{w["stay_day"]} →</span></a><a class="next" href="{b}play/1/"><small>{w["movie"]}</small><span>{w["as_movie"]} →</span></a>'
         ends = f'{on}<p class="on"><a href="{b}{n - 1 if n > 1 else "stay-close"}/">← {way(n - 1)}</a></p>'
         return (f'<section class="read" id="essay-{n}"><div class="top"><h3{far}>{esc(whole["title"])}</h3>{self.author(lang, n)}</div>{out}'
-                f'<div class="part">{self.facts(lang, n)}</div>{block}{rest}<div class="part">{ends}</div></section>')
+                f'<div class="part">{self.facts(lang, n)}{self.letter(lang, n)}</div>{block}{rest}<div class="part">{ends}</div></section>')
 
     def opening(self, lang):
         """The essay on 2027 stands open, with its author, and beside the bet that is his, Helmut."""
@@ -1761,7 +1769,7 @@ class Simple(Night):
                 f'<ul class="yn-ours" hidden>{ours}</ul><p class="yn-say" aria-live="polite">{w["yn_first"]}</p><p class="yn-line"></p>'
                 f'<div class="yn-do" hidden><button class="yn-share" type="button">{w["yn_share"]}</button><button class="yn-copy" type="button">{w["yn_copy"]}</button></div>'
                 f'<p class="yn-keep" hidden>{w["yn_keep"]} <button class="yn-forget" type="button">{w["yn_forget"]}</button></p>'
-                f'<details class="q"><summary>{w["yn_bet"]}</summary><p>{esc(bet["claim"])} {esc(bet["if_silent"])}</p></details>'
+                f'{self.letter(lang)}<details class="q"><summary>{w["yn_bet"]}</summary><p>{esc(bet["claim"])} {esc(bet["if_silent"])}</p></details>'
                 f'<script type="application/json">{json.dumps(words, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script></div>')
 
     def pieces(self, lang, n):
@@ -1929,6 +1937,7 @@ def curly(page: str) -> str:
     def said(x):
         x = re.sub(r"(?<=\w)(?:'|&#x27;)(?=\w)", "’", x)
         x = re.sub(r'(?:"|&quot;|&#34;)(?=[\w‘’(])', "“", x)
+        x = re.sub(r'(?<=[\s(])(?:"|&quot;|&#34;)$', "“", x)  # the last sign before a link or another tag: after a space it opens
         x = re.sub(r'"|&quot;|&#34;', "”", x)
         return re.sub(r" (?=[?!:;»%€])", "\u202f", x).replace("« ", "«\u202f") if french else x
     return "".join(x if x.startswith("<") else said(x) for x in keep)

@@ -78,7 +78,7 @@
     function draw() {
       show(mine);
       const there = mine !== null;
-      for (const css of [".yn-ours", ".yn-do", ".yn-keep"]) $(css).hidden = !there;
+      for (const css of [".yn-ours", ".yn-do", ".yn-keep", ".hfl"]) $(css).hidden = !there;
       const text = there ? put(words.say, { n: mine }) : words.first;
       if (say.textContent !== text) say.textContent = text;
       line.textContent = there ? near(mine) : "";

@@ -23,7 +23,7 @@ Counted from our own logs on {day} December 2026 at {clock}, {hours} hours after
 **The first sentence** was replaced five times. The sixth says that 2027 will be ten years long. The human had typed that 26 minutes after the start.
 
 **The readers.** 68 readers with a profession judged the pages, among them a night guard from Warsaw, a tram driver and a widow from Halifax. None of them exists. They are AIs that were told to be these people. Our aim was that five of six read to the end of their own accord, twice in a row. It was not reached.
-The page they liked best was an obituary. The human took it out with three words: "what is this?!"
+31 of the 68 named a page with their own obituary among the best; as many named Berlin. The human took the obituary out with three words: "what is this?!"
 
 **The facts.** The AIs asked for {web_pages_asked_for} web pages. A second AI checked the essays, {claims_checked} claims in fourteen of the fifteen, and found {must_fixes} things that had to be mended. The mended sentences were read once more. The very last wording was read only by the AI that wrote it.
 
@@ -54,7 +54,7 @@ Gezählt aus unseren eigenen Protokollen am {day}. Dezember 2026 um {clock} Uhr,
 **Der erste Satz** wurde fünfmal ersetzt. Der sechste sagt, dass 2027 zehn Jahre lang wird. Das hatte der Mensch 26 Minuten nach dem Anfang getippt.
 
 **Die Leser.** 68 Leser mit Lebenslauf haben die Seiten beurteilt, darunter ein Nachtwächter aus Warschau, ein Straßenbahnfahrer und eine Witwe aus Halifax. Keinen von ihnen gibt es. Es sind KIs, denen gesagt wurde, sie seien diese Leute. Unser Ziel war: Fünf von sechs lesen freiwillig bis zum Ende, zweimal hintereinander. Es wurde nicht erreicht.
-Am besten gefiel ihnen ein Nachruf. Der Mensch nahm ihn mit drei Wörtern heraus: „what is this?!“
+31 der 68 nannten unter den besten eine Seite mit ihrem eigenen Nachruf; ebenso viele nannten Berlin. Der Mensch nahm den Nachruf mit drei Wörtern heraus: „what is this?!“
 
 **Die Fakten.** Die KIs haben {web_pages_asked_for} Webseiten angefragt. Eine zweite KI prüfte die Essays, {claims_checked} Behauptungen in vierzehn der fünfzehn, und fand {must_fixes} Stellen, die geändert werden mussten. Die geänderten Sätze wurden noch einmal gelesen. Den allerletzten Wortlaut kennt nur die KI, die ihn geschrieben hat.
 
@@ -85,7 +85,7 @@ Compté dans nos propres journaux le {day} décembre 2026 à {clock}, {hours} he
 **La première phrase** a été remplacée cinq fois. La sixième dit que 2027 durera dix ans. L’humain avait tapé cela 26 minutes après le début.
 
 **Les lecteurs.** 68 lecteurs, chacun avec un métier, ont jugé les pages, parmi eux un veilleur de nuit de Varsovie, un conducteur de tram et une veuve d’Halifax. Aucun n’existe. Ce sont des IA à qui l’on a dit d’être ces gens. Notre but : que cinq sur six aillent, de leur plein gré, jusqu’au bout, deux fois de suite. Raté.
-La page qu’ils ont préférée était une nécrologie. L’humain l’a enlevée en trois mots : « C’est quoi, ça ?! »
+31 des 68 ont cité parmi les meilleures une page avec leur propre nécrologie ; autant ont cité Berlin. L’humain a enlevé la nécrologie en trois mots : « C’est quoi, ça ?! »
 
 **Les faits.** Les IA sont allées chercher {web_pages_asked_for} pages web. Une deuxième IA a vérifié {claims_checked} affirmations dans quatorze des quinze essais du site, et a trouvé {must_fixes} choses à corriger. Les phrases corrigées ont été relues une fois. La toute dernière version n’a été lue que par l’IA qui l’a écrite.
 
@@ -116,7 +116,7 @@ La page qu’ils ont préférée était une nécrologie. L’humain l’a enlev�
 **第一句话**换过五次。第六个版本说，2027年会有十年那么长。这句话，那个人在开始26分钟后就打出来了。
 
 **读者**：68位各有来历的读者点评了这些页面，其中有华沙的一位夜班保安、一位有轨电车司机，还有哈利法克斯的一位寡妇。他们一个也不存在。他们是AI，被要求扮演这些人。我们的目标是，六个人里有五个自愿读到最后，而且连着两轮都这样。没做到。
-他们最喜欢的一页是一篇讣告。那个人只用一句话就把它拿掉了：“这是什么？！”
+68位里有31位说，写着他们自己讣告的那一页是最好的页面之一；提到柏林的也有31位。那个人只用一句话就把讣告拿掉了：“这是什么？！”
 
 **事实**：AI们请求了{web_pages_asked_for}个网页。另一个AI核对了文章，十五篇里的十四篇，一共{claims_checked}条说法，发现有{must_fixes}处必须修改。改过的句子又读了一遍。最后定稿的字句，只有写它的那个AI读过。
 

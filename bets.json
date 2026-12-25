@@ -97,7 +97,7 @@
      "claim": "By 31 December 2027 an AI company publishes its own count in which AI leads more than three quarters of its research work.",
      "probability": 80,
      "settled_by": "https://www.anthropic.com/institute",
-     "if_silent": "No new count in 2027, no bet."
+     "if_silent": "No new count in 2027, no bet. Added on 25 December 2026: \"leads\" means level 4 or higher on the scale from 0 to 5 that Anthropic uses. AI does most of the work, a human gives the direction and supervises."
     },
     {
      "claim": "In no such count does AI do even half of the work with no person involved.",

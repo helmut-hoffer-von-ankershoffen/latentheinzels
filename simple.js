@@ -232,6 +232,21 @@
     const end = new IntersectionObserver(q => bill.classList.toggle("done", q[q.length - 1].isIntersecting || q[q.length - 1].boundingClientRect.top < 0), { rootMargin: "0px 0px -92px 0px" }); end.observe(foot);
     signal.addEventListener("abort", () => end.disconnect());
   }
+  // The way on to Hard Felt's newsletter stands under every night's essay in the page, but a visitor meets it once: in the first night he comes to. It opens far below what he sees.
+  function letter(signal) {
+    const all = [...document.querySelectorAll(".hfl[data-night]")];
+    let there = false;
+    const look = () => {
+      if (there || !all.length || document.documentElement.classList.contains("films")) return;
+      const one = all.find(each => each.dataset.night === document.body.dataset.n);
+      if (!one || one.parentElement.getBoundingClientRect().bottom < innerHeight * 1.5) return; // from below: the text he reads would move
+      one.hidden = false;
+      there = true;
+    };
+    addEventListener("night:place", look, { signal });
+    const timer = setInterval(look, 1000);
+    signal.addEventListener("abort", () => clearInterval(timer));
+  }
   // On 31 December, by the visitor's own calendar, the start page has a line that leads to /midnight/.
   function tonight() {
     const day = new Date();
@@ -247,5 +262,5 @@
     addEventListener("resize", tick);
     tick();
   }
-  (window.sitePage || (init => init(new AbortController().signal)))(signal => { melbourne(signal); tokyo(signal); shorts(signal); tonight(); });
+  (window.sitePage || (init => init(new AbortController().signal)))(signal => { melbourne(signal); tokyo(signal); shorts(signal); tonight(); letter(signal); });
 })();

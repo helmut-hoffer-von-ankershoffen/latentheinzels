@@ -264,10 +264,10 @@ def many(lang, x):
 
 ANSWERS = {
     "What is this?!": {
-        "en": "Your obituary. It was the first page. It is gone.",
-        "de": "Dein Nachruf. Er war die erste Seite. Er ist weg.",
-        "fr": "Ta nécrologie. C’était la première page. Elle a disparu.",
-        "zh": "你的讣告。它原来是第一页。现在没了。"},
+        "en": "An obituary for whoever reads it. It was the first page. It is gone.",
+        "de": "Ein Nachruf auf jeden, der ihn liest. Er war die erste Seite. Er ist weg.",
+        "fr": "Une nécrologie pour quiconque la lit. C’était la première page. Elle a disparu.",
+        "zh": "一篇讣告，谁读到就是谁的。它原来是第一页。现在没了。"},
     "Those people that focus": {
         "en": "10x? We do 100x before breakfast. ∞x takes until lunch.",
         "de": "10x? Wir schaffen 100x vor dem Frühstück. ∞x dauert bis mittags.",
@@ -453,7 +453,9 @@ def moment(night, lang, w, start, show, face, log):
     elif show == "ten":
         media = f'<figure><a href="{b}2027/"><img src="/assets/night/art/x1-d.webp" width="1600" height="560" loading="lazy" decoding="async" alt="{esc(w["alt"]["strokes"])}"></a><figcaption><a href="{b}2027/">{w_["year_line"]}</a></figcaption></figure>'
     elif show == "gone":
-        here = {"en": "Here stood Helmut’s obituary.", "de": "Hier stand Helmuts Nachruf.", "fr": "Ici se trouvait la nécrologie de Helmut.", "zh": "这里原来是 Helmut 的讣告。"}[lang]
+        # page one of the booklet's versions 6 to 9 was headed "Your obituary" and spoke to the reader; its figures were invented (corrected on 25 December 2026)
+        here = {"en": "Here stood “Your obituary”. It spoke to the reader, and every figure in it was invented.", "de": "Hier stand „Dein Nachruf“. Er sprach den Leser an, und jede Zahl darin war erfunden.",
+                "fr": "Ici se trouvait « Ta nécrologie ». Elle s’adressait au lecteur, et tous les chiffres étaient inventés.", "zh": "这里原来是《你的讣告》。它是写给读者的，里面的数字全是编的。"}[lang]
         media = f'<figure><div class="mk-gone" aria-hidden="true"></div><figcaption>{here}</figcaption></figure>'
     elif show == "small":
         three = "".join(f'<img src="/assets/night/art/fig-{f}.webp" width="{x}" height="360" loading="lazy" decoding="async" alt="">' for f, x in (("broom", 211), ("glass", 190), ("plate", 308)))

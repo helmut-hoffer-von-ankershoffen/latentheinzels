@@ -1124,16 +1124,16 @@
     "zh": "2027年和2026年有什么不同？"
    },
    "title": {
-    "en": "In nine months the share of the research that AI leads at Anthropic went from almost nothing to about half.",
-    "de": "In neun Monaten ist der Anteil der Forschung, den bei Anthropic KI anführt, von fast nichts auf etwa die Hälfte gestiegen.",
-    "fr": "En neuf mois, la part de la recherche que l’IA mène chez Anthropic est passée de presque rien à environ la moitié.",
-    "zh": "九个月里，Anthropic 由AI主导的研究工作，从几乎没有长到了大约一半。"
+    "en": "At Anthropic the share of the research in which AI does most of the work went from almost nothing to about half in nine months.",
+    "de": "In neun Monaten ist bei Anthropic der Anteil der Forschung, bei der KI das meiste macht, von fast nichts auf etwa die Hälfte gestiegen.",
+    "fr": "En neuf mois, chez Anthropic, la part de la recherche où l’IA fait la plus grande partie du travail est passée de presque rien à environ la moitié.",
+    "zh": "九个月里，在 Anthropic，大部分工作由AI来做的研究，从几乎没有长到了大约一半。"
    },
    "unit": {
-    "en": "Of every 100 parts of the research work, so many are led by AI: it does most of the work, and people act as its managers",
-    "de": "Von je 100 Teilen der Forschungsarbeit führt KI so viele an: Sie macht das meiste, und Menschen leiten sie an",
-    "fr": "Sur 100 parts du travail de recherche, celles que l’IA mène : elle fait l’essentiel, et des humains la dirigent",
-    "zh": "每100份研究工作里，由AI主导的有多少：大部分活是AI干的，人当它的经理"
+    "en": "Of every 100 parts of the research work, so many in which AI does most of the work, while people give the direction and supervise",
+    "de": "Von je 100 Teilen der Forschungsarbeit so viele, in denen KI das meiste macht, während Menschen die Richtung vorgeben und sie beaufsichtigen",
+    "fr": "Sur 100 parts du travail de recherche, celles où l’IA fait l’essentiel, tandis que des humains donnent la direction et surveillent",
+    "zh": "每100份研究工作里，有多少是大部分活由AI来干、人定方向并监督的"
    },
    "phrase": {
     "en": "{v} percent",

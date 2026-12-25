@@ -1207,5 +1207,12 @@ svg.logo-c { display: block; width: 22px; height: 22px; fill: currentColor; stro
 .yn-keep { margin: 16px 0 0; font: 500 15px/22px var(--text); } .yn-forget { min-height: 44px; margin: -11px 0; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; }
 .calm .es .yn .q { margin-top: 28px; }
 
+/* ----- the way on to Hard Felt's newsletter, quiet: once on a page of nights, and beside "Your number" (build.py, letter) ----- */
+.hfl[hidden], .stage .hfl { display: none !important; }
+.hfl { margin: 40px 0 0; padding: 24px 0; border-block: 1px solid color-mix(in srgb, currentColor 34%, transparent); }
+.calm .hfl p { max-width: 46ch; margin: 0; padding: 0; font: 500 17px/26px var(--text); color: inherit; text-wrap: pretty; } .calm .hfl .hfl-say { font: 700 21px/28px var(--text); text-wrap: balance; } .calm .hfl .hfl-say + p { margin-top: 4px; }
+.calm .hfl .hfl-go { display: inline-flex; align-items: center; min-height: 48px; margin: 16px 0 12px; padding: 0 20px; border: 1.5px solid currentColor; color: inherit; font: 700 17px/1.2 var(--text); text-decoration: none; } @media (hover: hover) { .calm .hfl .hfl-go:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.calm .hfl .hfl-how { max-width: 64ch; font: 500 15px/22px var(--text); } .calm .q + .hfl { margin-top: 0; border-top: 0; } .calm .yn .hfl + .q { margin-top: 0; border-top: 0; }
+
 /* until night.js has the page in its hands: under /explore/ the words without the cover, under /movie/ black, never for a moment the start (night.css has the same for the other addresses) */
 @media (scripting: enabled) { body[data-only="explore"] :is(.t00 .ways, main > :not(.t00)), body[data-only="play"] :is(main, .night-bar) { display: none; } }
